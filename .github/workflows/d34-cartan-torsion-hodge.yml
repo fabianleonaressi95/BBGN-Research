@@ -27,3 +27,9 @@ jobs:
             tests/test_q6_d33_exact_rational_hodge_cartan.py \
             tests/test_q6_d32_singer_hodge_cartan.py \
             tests/test_q6_t171_discrete_hodge_channels.py
+      - name: Upload exact rational D34 certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-d34-exact-rational-hodge-certificate
+          path: certificates/Q6_D34_CARTAN_TORSION_HODGE.json
+          if-no-files-found: error
