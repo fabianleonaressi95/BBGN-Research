@@ -26,7 +26,7 @@ S=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix}
 Then \(S^7=I\), and it permutes the seven nonzero Fano vectors. But
 \[
 e_3=(0,0,1)\longmapsto Se_3=(1,1,0),
-\qquad \operatorname{wt}(e_3)=1,quad
+\qquad \operatorname{wt}(e_3)=1,\\quad
 \operatorname{wt}(Se_3)=2.
 \]
 This is an exact obstruction to treating the Singer action as a Hamming-isometry.
