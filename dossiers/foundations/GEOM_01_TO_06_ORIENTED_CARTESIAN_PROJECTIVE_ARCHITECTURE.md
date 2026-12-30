@@ -37,4 +37,12 @@ Documentata e certificata in [T105_REFORMULATION_DISCRETE_MIXED_GAUGE_COUPLING.m
 
 ## GEOM-07 — Covarianza matriciale esatta $\mathcal{L}' = G\mathcal{L}G^\dagger$ (`EXACT_CERTIFICATE`)
 
-Verificata elemento per elemento su tutte le $128\times 128$ entrate di $\mathcal{L}$ in $\mathbb{Q}(i)$ per trasformazioni locali $G = \operatorname{diag}(\chi_-, \chi_+)$ in $S^1(\mathbb{Q})$ (`exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger = True`). Restano `OPEN` i passi `GEOM-08`–`GEOM-11` (accoppiamento parametrico $\mathcal{L}(\kappa, \varepsilon_X, \varepsilon_Y, \varepsilon_Z, \mu)$ e sopravvivenza del modo critico `BRIDGE-04`).
+Verificata elemento per elemento su tutte le $128\times 128$ entrate di $\mathcal{L}$ in $\mathbb{Q}(i)$ per trasformazioni locali $G = \operatorname{diag}(\chi_-, \chi_+)$ in $S^1(\mathbb{Q})$ (`exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger = True`).
+
+## GEOM-08 — Connessione mista $J$-invariante su `T105` (`EXACT_CERTIFICATE`)
+
+Scegliendo la 1-forma orientata $t_{x,i} = \frac{1}{3}(-1)^{x_{i+3}}$ sugli archi $i < 3$ ($t_{x,i}=0$ su $i \ge 3$), il Laplaciano magnetico $L_{A_-}^{\text{inv}}$ soddisfa **esattamente** $[J, L_{A_-}^{\text{inv}}] = 0$ su $\mathbb{Q}(i)$ mantenendo flusso misto non banale ($W_p \neq 1$) su tutte le `48` placchette miste dello stesso asse.
+
+## GEOM-10 — Certificazione esatta su $\mathbb{Z}/\mathbb{Q}$ di $\mathcal{A}_-(\kappa = 1/100)$ (`EXACT_CERTIFICATE`)
+
+L'operatore accoppiato nel settore $J$-dispari $\mathcal{A}_-(1/100) = \begin{pmatrix} A_-^{\text{left}} & \frac{1}{100}I_{564} \\ \frac{1}{100}I_{564} & A_-^{\text{right}} \end{pmatrix} \in \mathbb{Q}^{1128\times 1128}$ è certificato con inerzia esatta **`(1127, 1, 0)`** (`0` righe fallite nel controllo globale di Weyl $\|E\|_\infty$ su $\mathbb{Z}$). Restano `OPEN` i soli passi di sintesi finale `GEOM-09` e `GEOM-11`.

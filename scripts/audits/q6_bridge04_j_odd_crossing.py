@@ -130,6 +130,24 @@ def audit():
 
     assert diff_inf < shift
 
+    # GEOM-10: Coupled J-odd two-channel operator at kappa = 1/100
+    kappa = F(1, 100)
+    M_coupled_odd = {}
+    for (i, j), v in A_odd_L.items():
+        M_coupled_odd[(i, j)] = v
+    for (i, j), v in A_odd_R.items():
+        M_coupled_odd[(564 + i, 564 + j)] = v
+    for i in range(564):
+        M_coupled_odd[(i, 564 + i)] = kappa
+        M_coupled_odd[(564 + i, i)] = kappa
+
+    s_coupled = 1
+    for v in M_coupled_odd.values():
+        s_coupled = lcm(s_coupled, v.denominator)
+    in_coupled = certify_component_exact(M_coupled_odd, 1128, s_coupled)
+    assert in_coupled["failed_gershgorin_rows"] == 0
+    assert (in_coupled["pos"], in_coupled["neg"], in_coupled["zero"]) == (1127, 1, 0)
+
     return {
         "audit": "Q6_BRIDGE04_J_ODD_CROSSING",
         "epistemic_status": "EXACT_CERTIFICATE",
@@ -144,6 +162,8 @@ def audit():
         "exact_diff_inf_norm_float": float(diff_inf),
         "lambda_2_strictly_positive_along_segment": True,
         "critical_mode_simple_and_isolated": True,
+        "geom10_coupled_kappa": "1/100",
+        "geom10_coupled_inertia_1128": in_coupled,
     }
 
 

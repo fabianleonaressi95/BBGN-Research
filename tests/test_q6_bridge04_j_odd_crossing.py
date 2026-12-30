@@ -19,6 +19,9 @@ class Q6Bridge04Tests(unittest.TestCase):
         self.assertEqual(res["inertia_A_right_minus_shift"]["neg"], 1)
         self.assertTrue(res["lambda_2_strictly_positive_along_segment"])
         self.assertTrue(res["critical_mode_simple_and_isolated"])
+        self.assertEqual(res["geom10_coupled_kappa"], "1/100")
+        self.assertEqual(res["geom10_coupled_inertia_1128"]["neg"], 1)
+        self.assertEqual(res["geom10_coupled_inertia_1128"]["pos"], 1127)
 
     def test_certificate_json_exists(self):
         self.assertTrue(CERT_PATH.exists())

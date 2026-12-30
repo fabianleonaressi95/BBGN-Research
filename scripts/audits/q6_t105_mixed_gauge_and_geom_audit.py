@@ -251,10 +251,39 @@ def audit_t105_mixed_gauge_coupling():
         assert sum(L_rec[i][j][0] for j in range(64)) == 0
         assert all(L_rec[i][64 + j] == ZERO_QI for j in range(64))
 
+    # 5. GEOM-08: J-invariant mixed 1-form using signed parity (-1)^{x_{i+3}} / 3 on i < 3
+    j_inv_links = {}
+    for x, i, y in EDGES:
+        if i < 3:
+            t = F(-1, 3) if ((x >> (i + 3)) & 1) else F(1, 3)
+        else:
+            t = F(0)
+        u = cayley_u1(t)
+        j_inv_links[(x, y)] = u
+        j_inv_links[(y, x)] = qi_conj(u)
+
+    j_inv_flux = Counter()
+    for x, i, j in SQUARES:
+        xi, xj, xij = x | (1 << i), x | (1 << j), x | (1 << i) | (1 << j)
+        w = qi_mul(
+            qi_mul(j_inv_links[(x, xi)], j_inv_links[(xi, xij)]),
+            qi_mul(j_inv_links[(xij, xj)], j_inv_links[(xj, x)]),
+        )
+        if w != ONE_QI:
+            j_inv_flux["mixed_same_axis" if (i < 3 and j >= 3 and (i % 3) == (j % 3)) else "other"] += 1
+    assert dict(j_inv_flux) == {"mixed_same_axis": 48}
+
+    L_j_inv = build_magnetic_laplacian(j_inv_links)
+    for i in range(64):
+        for j in range(64):
+            assert L_j_inv[i][j] == L_j_inv[i ^ 63][j ^ 63]
+
     return {
         "epistemic_status": "EXACT_CERTIFICATE",
         "separable_vertex_lift_nonzero_flux_squares": sep_nontrivial_sq,
         "mixed_1form_nonzero_flux_squares": dict(mixed_sq_flux),
+        "geom08_j_invariant_mixed_1form_flux_squares": dict(j_inv_flux),
+        "geom08_exact_J_commutation_over_Qi": True,
         "coupled_operator_dim": 128,
         "exact_hermiticity_over_Qi": True,
         "exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger": True,

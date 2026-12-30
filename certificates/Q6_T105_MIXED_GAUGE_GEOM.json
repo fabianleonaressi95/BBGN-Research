@@ -22,6 +22,10 @@
     "mixed_1form_nonzero_flux_squares": {
       "mixed_same_axis": 48
     },
+    "geom08_j_invariant_mixed_1form_flux_squares": {
+      "mixed_same_axis": 48
+    },
+    "geom08_exact_J_commutation_over_Qi": true,
     "coupled_operator_dim": 128,
     "exact_hermiticity_over_Qi": true,
     "exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger": true,

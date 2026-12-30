@@ -10,7 +10,7 @@
     "failed_gershgorin_rows": 0,
     "global_offblock_row_radius": 1329698845226958848,
     "blocks_2x2": 0,
-    "time_s": 2.595
+    "time_s": 2.592
   },
   "inertia_A_left": {
     "dim": 564,
@@ -20,7 +20,7 @@
     "failed_gershgorin_rows": 0,
     "global_offblock_row_radius": 48271919987967209242624,
     "blocks_2x2": 0,
-    "time_s": 2.883
+    "time_s": 2.894
   },
   "inertia_A_right": {
     "dim": 564,
@@ -30,7 +30,7 @@
     "failed_gershgorin_rows": 0,
     "global_offblock_row_radius": 2472241207432566378856448,
     "blocks_2x2": 0,
-    "time_s": 3.153
+    "time_s": 2.875
   },
   "spectral_gap_shift": "3/100",
   "inertia_A_left_minus_shift": {
@@ -41,7 +41,7 @@
     "failed_gershgorin_rows": 0,
     "global_offblock_row_radius": 47003036733648035381248,
     "blocks_2x2": 1,
-    "time_s": 2.709
+    "time_s": 2.75
   },
   "inertia_A_right_minus_shift": {
     "dim": 564,
@@ -51,10 +51,21 @@
     "failed_gershgorin_rows": 0,
     "global_offblock_row_radius": 2401293264100051317161984,
     "blocks_2x2": 1,
-    "time_s": 2.914
+    "time_s": 2.918
   },
   "exact_diff_inf_norm": "733328259/200000000000",
   "exact_diff_inf_norm_float": 0.003666641295,
   "lambda_2_strictly_positive_along_segment": true,
-  "critical_mode_simple_and_isolated": true
+  "critical_mode_simple_and_isolated": true,
+  "geom10_coupled_kappa": "1/100",
+  "geom10_coupled_inertia_1128": {
+    "dim": 1128,
+    "pos": 1127,
+    "neg": 1,
+    "zero": 0,
+    "failed_gershgorin_rows": 0,
+    "global_offblock_row_radius": 4719943431363960714035200,
+    "blocks_2x2": 1,
+    "time_s": 17.477
+  }
 }
