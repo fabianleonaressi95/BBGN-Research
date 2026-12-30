@@ -1,0 +1,42 @@
+{
+  "audit": "Q6_BRIDGE03_DIAGONAL_COHERENT_CODES",
+  "epistemic_status": "EXACT_CERTIFICATE",
+  "cases": {
+    "baseline_hexagram_q2_m3_d3": {
+      "n": 6,
+      "m": 3,
+      "copies": 2,
+      "q": 2,
+      "code_size": 8,
+      "d_min": 3,
+      "diagonal_intersection_size": 4
+    },
+    "problem_6_32_q3_m4_d3": {
+      "n": 8,
+      "m": 4,
+      "copies": 2,
+      "q": 3,
+      "code_size": 243,
+      "d_min": 3,
+      "diagonal_intersection_size": 27
+    },
+    "problem_6_30_q2_m4_d4": {
+      "n": 8,
+      "m": 4,
+      "copies": 2,
+      "q": 2,
+      "code_size": 16,
+      "d_min": 4,
+      "diagonal_intersection_size": 8
+    },
+    "problem_6_31_k3_q2_m3_d3": {
+      "n": 9,
+      "m": 3,
+      "copies": 3,
+      "q": 2,
+      "code_size": 16,
+      "d_min": 3,
+      "diagonal_intersection_size": 8
+    }
+  }
+}
