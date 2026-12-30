@@ -50,7 +50,7 @@ def make_radial_invariant_symmetric_matrix():
 
 def make_generic_symmetric_matrix():
     n = len(STATES)
-    return [[(i + 1) * (j + 2) + (i == j) for j in range(n)] for i in range(n)]
+    return [[(i + 1) * (j + 1) + (i == j) for j in range(n)] for i in range(n)]
 
 
 def walsh_congruence(matrix):
