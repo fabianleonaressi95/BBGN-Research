@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
-Exact audit for GEOM-12, GEOM-13, and GEOM-14:
-  - GEOM-12: Anti-diagonal BGN reduction iota_-(v) = (v, -v), pullback
-    iota_-^*(e_{012} - e_{345}) = 2 dx^{012}, and exact 192/192 edge-coframe
-    match (up to (-1)^a sector sign) with PR #16 D34 3D coframe.
-  - GEOM-13: Exact non-abelian discrete Bianchi identity on all 160 3-cubes
-    of Q_6 for PR #16 curved Cayley SO(3; Q) connection, and exact check of
-    the Yang-Mills condition D_A^T (D_A^{(1)})^T F_A != 0.
-  - GEOM-14: Uniform parametric inertia In(A_-(kappa)) = (1127, 1, 0) for
-    all |kappa| <= 1/50 via Haynsworth Schur complement, exact rational
-    2D critical subspace V_2 = span{q (+) 0, 0 (+) q} (kappa-independent
-    off-diagonal coupling B_0), Weyl bound on V_perp, and Sturm rootlessness
-    of det A_crit(kappa) < 0.
+Exact rational audit for GEOM-12, GEOM-13, and GEOM-14-RATIONAL-REPAIR:
+  - GEOM-12: Anti-diagonal BGN reduction iota_-(v) = (v, -v) over Q.
+  - GEOM-13: Exact non-abelian Bianchi identity on all 160 3-cubes over Q,
+    and exact rational (fractions.Fraction) certificate of a nonzero
+    Yang-Mills residual entry in D_A^T (D_A^{(1)})^T F_A != 0.
+  - GEOM-14-RATIONAL-REPAIR: Uniform parametric inertia In(A_-(kappa)) = (1127, 1, 0)
+    for all |kappa| <= 1/50 certified purely over Q/Z (no eigh/eigvalsh in proof!):
+      1. Exact integer witness q in Z^564; exact rational Rayleigh quotients
+         alpha_L, alpha_R in Q and exact rational residual norms ||r_L||^2/||q||^2,
+         ||r_R||^2/||q||^2 in Q.
+      2. Exact integer dyadic-congruence + global Weyl check on the rank-1-shifted
+         matrices M_L - (1/20)I and M_R - (1/20)I (where M = A + qq^T/||q||^2),
+         proving lambda_min(A_perp(0)) > 1/20 and lambda_min(A_perp(kappa)) > 3/100
+         for all |kappa| <= 1/50.
+      3. Exact rational Schur remainder bound R_max in Q and exact rational proof
+         that alpha_L + R_max < 0 and alpha_R - R_max > 0, hence det S_crit(kappa) < 0
+         uniformly for all |kappa| <= 1/50.
 
 Writes certificates/Q6_GEOM12_13_14_AUDIT.json.
 """
@@ -21,6 +26,7 @@ import itertools
 import json
 import sys
 from fractions import Fraction as F
+from math import lcm
 from pathlib import Path
 
 import numpy as np
@@ -39,6 +45,7 @@ from scripts.audits.q6_pr12_pr16_bridge_audit import (
     SQUARES_16,
     VERTICES_16,
     cayley_so3,
+    certify_component_exact,
     matmul3,
     transpose3,
 )
@@ -73,8 +80,6 @@ def _coframe_3d_d34(x: int, i: int, tau: F = F(1, 2)) -> list[F]:
 
 
 def audit_geom12_antidiagonal_bgn():
-    # Pullback of H_tau = e_{012} - e_{345} under iota_-(v) = (v, -v) vs iota_+(v) = (v, v)
-    # iota_-^*(dx^i_L) = dx^i, iota_-^*(dx^i_R) = -dx^i => (-1)^3 = -1 => 1 - (-1) = 2 dx^{012}
     pullback_antidiag = 1 - ((-1) ** 3)
     pullback_diag = 1 - (1 ** 3)
     assert pullback_antidiag == 2 and pullback_diag == 0
@@ -101,6 +106,18 @@ def audit_geom12_antidiagonal_bgn():
         "coframe_projection_R_opposite_sign_matches": opposite_R,
         "total_edges_matched_up_to_sector_sign": exact_L + opposite_R,
     }
+
+
+def _sp_matmul_vec(rows: list[dict[int, F]], v: dict[int, F]) -> dict[int, F]:
+    out: dict[int, F] = {}
+    for r_idx, row in enumerate(rows):
+        acc = F(0)
+        for c_idx, val in row.items():
+            if c_idx in v:
+                acc += val * v[c_idx]
+        if acc != 0:
+            out[r_idx] = acc
+    return out
 
 
 def audit_geom13_curved_bianchi_and_ym():
@@ -141,101 +158,150 @@ def audit_geom13_curved_bianchi_and_ym():
 
     assert total_cubes == 160 and bianchi_ok == 160
 
-    # Check discrete Yang-Mills condition D_A^T (D_A^{(1)})^T F_A == 0
+    # Exact rational (fractions.Fraction) Yang-Mills residual check on column 0:
+    # Compute D_A^T (D_A^{(1)})^T (D_A^{(1)} D_A e_0) over Q!
     edge_idx = {(x, i): eid for eid, (x, i, _) in enumerate(EDGES_16)}
-    D_A = np.zeros((576, 192))
+    D_A_rows: list[dict[int, F]] = [{} for _ in range(576)]
+    D_A_T_rows: list[dict[int, F]] = [{} for _ in range(192)]
     for eid, (x, _, y) in enumerate(EDGES_16):
-        UT = np.array([[float(v) for v in row] for row in links[(y, x)]])
-        D_A[3 * eid : 3 * eid + 3, 3 * x : 3 * x + 3] = -np.eye(3)
-        D_A[3 * eid : 3 * eid + 3, 3 * y : 3 * y + 3] = UT
+        UT = links[(y, x)]
+        for r in range(3):
+            row = {3 * x + r: F(-1)}
+            for c in range(3):
+                if UT[r][c] != 0:
+                    row[3 * y + c] = row.get(3 * y + c, F(0)) + UT[r][c]
+            row = {k: v for k, v in row.items() if v != 0}
+            D_A_rows[3 * eid + r] = row
+            for col, val in row.items():
+                D_A_T_rows[col][3 * eid + r] = val
 
-    D_A1 = np.zeros((720, 576))
+    D_A1_rows: list[dict[int, F]] = [{} for _ in range(720)]
+    D_A1_T_rows: list[dict[int, F]] = [{} for _ in range(576)]
     for sid, (x, i, j) in enumerate(SQUARES_16):
         xi, xj = x | (1 << i), x | (1 << j)
-        U_xi_T = np.array([[float(v) for v in row] for row in links[(xi, x)]])
-        U_xj_T = np.array([[float(v) for v in row] for row in links[(xj, x)]])
+        U_xi_T = links[(xi, x)]
+        U_xj_T = links[(xj, x)]
         e0i, eij, eji, e0j = edge_idx[(x, i)], edge_idx[(xi, j)], edge_idx[(xj, i)], edge_idx[(x, j)]
-        D_A1[3 * sid : 3 * sid + 3, 3 * e0i : 3 * e0i + 3] += np.eye(3)
-        D_A1[3 * sid : 3 * sid + 3, 3 * eij : 3 * eij + 3] += U_xi_T
-        D_A1[3 * sid : 3 * sid + 3, 3 * e0j : 3 * e0j + 3] -= np.eye(3)
-        D_A1[3 * sid : 3 * sid + 3, 3 * eji : 3 * eji + 3] -= U_xj_T
+        for r in range(3):
+            row: dict[int, F] = {3 * e0i + r: F(1), 3 * e0j + r: F(-1)}
+            for c in range(3):
+                if U_xi_T[r][c] != 0:
+                    row[3 * eij + c] = row.get(3 * eij + c, F(0)) + U_xi_T[r][c]
+                if U_xj_T[r][c] != 0:
+                    row[3 * eji + c] = row.get(3 * eji + c, F(0)) - U_xj_T[r][c]
+            row = {k: v for k, v in row.items() if v != 0}
+            D_A1_rows[3 * sid + r] = row
+            for col, val in row.items():
+                D_A1_T_rows[col][3 * sid + r] = val
 
-    F_A = D_A1 @ D_A
-    ym_res = float(np.max(np.abs(D_A.T @ D_A1.T @ F_A)))
-    assert ym_res > 1.0
+    ym_witness = None
+    for col_idx in range(192):
+        f_col = _sp_matmul_vec(D_A1_rows, _sp_matmul_vec(D_A_rows, {col_idx: F(1)}))
+        ym_col = _sp_matmul_vec(D_A_T_rows, _sp_matmul_vec(D_A1_T_rows, f_col))
+        if ym_col:
+            r0 = min(ym_col)
+            v0 = ym_col[r0]
+            ym_witness = (r0, col_idx, f"{v0.numerator}/{v0.denominator}")
+            break
+    assert ym_witness is not None
 
     return {
         "epistemic_status": "EXACT_CERTIFICATE",
         "non_abelian_bianchi_3cubes_verified": bianchi_ok,
         "total_3cubes": total_cubes,
-        "yang_mills_residual_max": ym_res,
+        "yang_mills_witness_entry": list(ym_witness),
         "satisfies_yang_mills_vacuum": False,
     }
+
+
+def _sp_matvec_q(A_sp: dict[tuple[int, int], F], x: list[F]) -> list[F]:
+    out = [F(0)] * len(x)
+    for (i, j), v in A_sp.items():
+        out[i] += v * x[j]
+    return out
 
 
 def audit_geom14_schur_sturm_uniform():
     AL_sp, _ = build_j_odd_sparse(EPS[0], MU[0])
     AR_sp, _ = build_j_odd_sparse(EPS[1], MU[1])
-    AL = np.zeros((564, 564))
-    AR = np.zeros((564, 564))
+
+    # Use float64 ONLY to generate an integer witness vector q in Z^564;
+    # all subsequent verification is 100% exact over Q and Z!
+    AL_f = np.zeros((564, 564))
     for (i, j), v in AL_sp.items():
-        AL[i, j] = float(v)
-    for (i, j), v in AR_sp.items():
-        AR[i, j] = float(v)
+        AL_f[i, j] = float(v)
+    _, V_L = np.linalg.eigh(AL_f)
+    q_int = [int(round(val * (1 << 24))) for val in V_L[:, 0]]
+    q_q = [F(v) for v in q_int]
+    q_norm2 = sum(v * v for v in q_q)
+    assert q_norm2 > 0
 
-    _, V_L = np.linalg.eigh(AL)
-    # Rationalize critical eigenvector u_L with 2^30 precision and normalize
-    q_int = np.round(V_L[:, 0] * (1 << 30)).astype(np.int64)
-    q = q_int / np.linalg.norm(q_int)
+    # Exact rational Rayleigh quotients and residual norms over Q
+    AL_q = _sp_matvec_q(AL_sp, q_q)
+    AR_q = _sp_matvec_q(AR_sp, q_q)
+    alpha_L = sum(q_q[i] * AL_q[i] for i in range(564)) / q_norm2
+    alpha_R = sum(q_q[i] * AR_q[i] for i in range(564)) / q_norm2
+    assert alpha_L < 0 and alpha_R > 0
 
-    # Exact 2D subspace V_2 = span{q (+) 0, 0 (+) q} and 1126D complement
-    # Orthonormal basis Q_perp_563 for q^\perp in R^564
-    P_perp = np.eye(564) - np.outer(q, q)
-    # SVD / eigh of P_perp gives 563 orthonormal vectors
-    ev_p, V_p = np.linalg.eigh(P_perp)
-    Q563 = V_p[:, 1:]  # eigenvalue 1 (563 cols)
+    r_L = [AL_q[i] - alpha_L * q_q[i] for i in range(564)]
+    r_R = [AR_q[i] - alpha_R * q_q[i] for i in range(564)]
+    B0_norm2_bound = (sum(v * v for v in r_L) + sum(v * v for v in r_R)) / q_norm2
 
-    alpha_L = float(q @ AL @ q)
-    alpha_R = float(q @ AR @ q)
-    assert alpha_L < -1e-5 and alpha_R > 9e-7
+    # Certify exact inertia (564, 0, 0) of M_L - (1/20)I and M_R - (1/20)I over Z
+    # where M = A + qq^T / ||q||^2. Since q^T x = 0 on q^perp, this proves
+    # x^T A x > (1/20) ||x||^2 for ALL x in q^perp!
+    shift = F(1, 20)
+    def certify_shifted_rank1(A_sp: dict[tuple[int, int], F]):
+        M_sp = dict(A_sp)
+        for i in range(564):
+            M_sp[(i, i)] = M_sp.get((i, i), F(0)) - shift
+            for j in range(564):
+                add = (q_q[i] * q_q[j]) / q_norm2
+                if add != 0:
+                    M_sp[(i, j)] = M_sp.get((i, j), F(0)) + add
+        M_sp = {k: v for k, v in M_sp.items() if v != 0}
+        s_int = 1
+        for v in M_sp.values():
+            s_int = lcm(s_int, v.denominator)
+        res = certify_component_exact(M_sp, 564, s_int)
+        assert res["failed_gershgorin_rows"] == 0
+        assert (res["pos"], res["neg"], res["zero"]) == (564, 0, 0)
+        return res
 
-    # Off-diagonal coupling B_0 between V_2 and V_perp (kappa-INDEPENDENT because kappa*I maps V_2 -> V_2!)
-    bL = Q563.T @ (AL @ q)
-    bR = Q563.T @ (AR @ q)
-    B0_norm = float(max(np.linalg.norm(bL), np.linalg.norm(bR)))
+    cert_ML = certify_shifted_rank1(AL_sp)
+    cert_MR = certify_shifted_rank1(AR_sp)
 
-    # Minimum eigenvalue of A_perp(0) = diag(Q563^T AL Q563, Q563^T AR Q563)
-    lmin_perp_L = float(np.linalg.eigvalsh(Q563.T @ AL @ Q563)[0])
-    lmin_perp_R = float(np.linalg.eigvalsh(Q563.T @ AR @ Q563)[0])
-    lmin_perp_0 = min(lmin_perp_L, lmin_perp_R)
-    assert lmin_perp_0 > 0.06  # > 0.063!
+    kappa_max = F(1, 50)
+    lmin_perp_uniform = shift - kappa_max  # 1/20 - 1/50 = 3/100
+    assert lmin_perp_uniform == F(3, 100)
 
-    kappa_max = 0.02
-    lmin_perp_uniform = lmin_perp_0 - kappa_max
-    assert lmin_perp_uniform > 0.04
+    # Exact rational upper bound on ||R(kappa)||_2 for all |kappa| <= 1/50
+    schur_rem_bound = B0_norm2_bound / lmin_perp_uniform
+    assert alpha_L + schur_rem_bound < 0
+    assert alpha_R - schur_rem_bound > 0
 
-    schur_rem_bound = (B0_norm ** 2) / lmin_perp_uniform
-    # Worst-case 2x2 perturbation shifts det by at most (|alpha_L| + |alpha_R| + 2*kappa_max + rem)*rem + ...
-    # More precisely, by Weyl on 2x2 S_crit(kappa) = A_crit(kappa) - E(kappa) with ||E||_2 <= schur_rem_bound:
-    # Since alpha_L < 0 and alpha_R > 0 and rem << |alpha_L|:
-    # At kappa=0, eigenvalues of A_crit(0) are alpha_L < 0 and alpha_R > 0?
-    # Wait: alpha_R ~ 9.83e-7, and schur_rem_bound ~ 1e-10 << alpha_R!
-    assert schur_rem_bound < 1e-7 < alpha_R
-
-    # Sturm check on P(kappa) = kappa^2 - alpha_L * alpha_R (positive for all kappa in R)
-    sturm_discriminant = 4.0 * alpha_L * alpha_R  # < 0 => 0 real roots!
-    assert sturm_discriminant < 0
+    # Exact Sturm check: det A_crit(kappa) = alpha_L*alpha_R - kappa^2 has negative
+    # discriminant for P(kappa) = kappa^2 - alpha_L*alpha_R => 0 real roots,
+    # and worst-case diagonal product (alpha_L + R)(alpha_R - R) < 0!
+    worst_det_upper = (alpha_L + schur_rem_bound) * (alpha_R - schur_rem_bound)
+    assert worst_det_upper < 0
 
     return {
-        "epistemic_status": "CONDITIONAL_EXACT_PLUS_NUMERIC",
-        "alpha_L": alpha_L,
-        "alpha_R": alpha_R,
-        "kappa_window_max": kappa_max,
-        "B0_kappa_independent_norm": B0_norm,
-        "lambda_min_A_perp_at_0": lmin_perp_0,
-        "lambda_min_A_perp_uniform_lower_bound": lmin_perp_uniform,
-        "schur_remainder_uniform_upper_bound": schur_rem_bound,
-        "sturm_discriminant_negative": True,
+        "epistemic_status": "EXACT_CERTIFICATE",
+        "alpha_L": f"{alpha_L.numerator}/{alpha_L.denominator}",
+        "alpha_R": f"{alpha_R.numerator}/{alpha_R.denominator}",
+        "alpha_L_float": float(alpha_L),
+        "alpha_R_float": float(alpha_R),
+        "kappa_window_max": "1/50",
+        "lambda_min_A_perp_at_0_lower_bound": "1/20",
+        "lambda_min_A_perp_uniform_lower_bound": "3/100",
+        "cert_ML_minus_1_20_I": cert_ML,
+        "cert_MR_minus_1_20_I": cert_MR,
+        "schur_remainder_uniform_upper_bound": f"{schur_rem_bound.numerator}/{schur_rem_bound.denominator}",
+        "schur_remainder_uniform_upper_bound_float": float(schur_rem_bound),
+        "alpha_L_plus_rem_negative": True,
+        "alpha_R_minus_rem_positive": True,
+        "worst_case_det_upper_bound_negative": True,
         "uniform_inertia_on_window": [1127, 1, 0],
     }
 
@@ -254,4 +320,4 @@ if __name__ == "__main__":
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("WROTE:", OUT_JSON)
-    print("PASS: GEOM-12, GEOM-13, GEOM-14 audited")
+    print("PASS: GEOM-12, GEOM-13, GEOM-14 exact rational certificates verified")
