@@ -14,8 +14,8 @@ The 20-dossier programme is a navigation and source-audit framework, not a claim
 | D02 | Baldi — converse characterization of the Vesica Piscis (2020) | Source identified; preprint metadata qualified | OPEN |
 | D03 | Baldi/Sparavigna — regular pentagon and golden ratio (candidate contextual source) | Candidate identified; BBGN relevance OPEN | OPEN |
 | D04 | Borgi et al. — Equivariant Sheaf Neural Networks (2026) | arXiv:2608.28853 identified | OPEN |
-| D05 | Borgi — combinatorial and incidence-geometric constructions | SOURCE TO IDENTIFY | OPEN |
-| D06 | Borgi — Fano configurations and finite geometries | SOURCE TO IDENTIFY | OPEN |
+| D05 | Braithwaite et al. — Heterogeneous Sheaf Neural Networks (2024) | arXiv:2409.08036 identified | OPEN |
+| D06 | Borgi et al. — Polynomial Neural Sheaf Diffusion (2025/2026) | arXiv:2512.00242 identified | OPEN |
 | D07 | Guadagnuolo — Bochner–Weitzenböck framework | SOURCE TO IDENTIFY | OPEN |
 | D08 | Guadagnuolo — Example 5.3 and the heptagonal bipyramid B7 | Example reference reported; original source edition/pages to verify | OPEN |
 | D09 | Guadagnuolo — vertex sheaves and the q_v construction | SOURCE TO IDENTIFY | OPEN |
