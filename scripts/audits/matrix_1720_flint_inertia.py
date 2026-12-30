@@ -96,6 +96,7 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
     positive = negative = zero = 0
     ledger_hash = hashlib.sha256()
     max_entry_chars = max((len(str(v)) for row in rows for v in row.values()), default=1)
+    max_pivot_degree = 0
 
     while active:
         if max_pivots and len(blocks) >= max_pivots:
@@ -104,6 +105,8 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
                 "completed_pivots": len(blocks),
                 "active_dimension": len(active),
                 "active_nnz": sum(len(rows[i]) for i in active),
+                "pivot_block_sizes": [b["size"] for b in blocks],
+                "max_pivot_degree": max_pivot_degree,
                 "max_rational_string_length": max_entry_chars,
                 "pivot_ledger_sha256_prefix": ledger_hash.hexdigest(),
                 "inertia": None,
@@ -116,6 +119,7 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
             d = rows[p][p]
             neighbors = sorted(j for j, value in rows[p].items()
                                if j in active and j != p and value)
+            max_pivot_degree = max(max_pivot_degree, len(neighbors))
             lrows = {i: [rows[i][p] / d] for i in neighbors}
             for pos, i in enumerate(neighbors):
                 for j in neighbors[pos:]:
@@ -152,6 +156,7 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
             if not det:
                 raise ArithmeticError("selected 2x2 pivot is singular")
             neighbors = sorted((set(rows[p]) | set(rows[q])) & (active - {p, q}))
+            max_pivot_degree = max(max_pivot_degree, len(neighbors))
             lrows = {}
             for i in neighbors:
                 x, y = rows[i].get(p, fmpq(0)), rows[i].get(q, fmpq(0))
@@ -226,6 +231,7 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
         "zero": zero,
         "pivot_count": len(blocks),
         "pivot_block_sizes": [b["size"] for b in blocks],
+        "max_pivot_degree": max_pivot_degree,
         "pivot_ledger_sha256": ledger_hash.hexdigest(),
         "max_rational_string_length": max_entry_chars,
         "method": "FLINT fmpq sparse symmetric-indefinite 1x1/2x2 LDL^T over Q",
