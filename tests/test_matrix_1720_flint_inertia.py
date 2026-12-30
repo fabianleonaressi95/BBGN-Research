@@ -39,3 +39,19 @@ def test_bounded_preflight_never_claims_an_inertia():
                                        verify_reconstruction=False)
     assert result["status"] == "PREFLIGHT_ONLY"
     assert result["inertia"] is None
+
+
+def test_positive_denominator_clearing_and_component_split():
+    from fractions import Fraction
+    from scripts.audits.matrix_1720_flint_inertia import integer_component_entries
+
+    matrix = {
+        (0, 0): Fraction(1, 2),
+        (1, 1): Fraction(-3, 4),
+        (2, 2): Fraction(5, 1),
+    }
+    scale, components = integer_component_entries(matrix, 3)
+    assert scale == 4
+    assert [component["dimension"] for component in components] == [1, 1, 1]
+    values = sorted(entry[2] for component in components for entry in component["entries"])
+    assert values == [-3, 2, 20]
