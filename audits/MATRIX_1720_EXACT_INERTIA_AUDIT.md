@@ -72,7 +72,7 @@ Dall'analisi diretta di `scripts/audits/q6_exact_block_ldlt.py` e della simulazi
 
 - `EXACT_CERTIFICATE`: ricostruzione di `A_left` e `A_right` ($1720\times 1720$), simmetria su $\mathbb{Q}$, `nnz = 35,800`, 5 denominatori, componenti `[1128, 592]`, SHA-256 COO, simulazione fill-in (`368,564` al passo 850), non-chiusura di Freudenthal sotto $z_L$-flip.
 - `PROVED`: non applicabilità della riduzione CRR-6; equivalenza d'inerzia $\operatorname{In}(M) = \operatorname{In}(B_{592}) + \operatorname{In}(B_{1128})$ per $B = s M \in \mathbb{Z}^{1720\times 1720}$.
-- `OPEN`: calcolo certificato finale delle inerzie esatte dei 4 endpoint `[7, 6, 6, 7]` (da eseguire con Strategia C).
+- `SUPERSEDED BY FASE 7`: calcolo certificato finale delle inerzie esatte dei quattro endpoint, completato con congruenza diadica e Gershgorin intero.
 
 
 ---
