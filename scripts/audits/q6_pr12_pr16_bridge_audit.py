@@ -491,7 +491,7 @@ def exhaustive_flat_cochain_map_basis_checks():
                 Be = edge_bases[eidx]
                 X = inclusion_12(A_VECS, support_12(edge), Ico, inc_cache)
                 sign = orientation * (-1 if omitted % 2 else 1)
-                dim_e = len(Be) - 1
+                dim_e = len(Be[0]) - 1
                 block = [
                     [
                         sign * sum(Bt[r + 1][q + 1] * X[q + 1][c + 1]
