@@ -26,7 +26,7 @@ concurrency:
 jobs:
   exact-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,21 +39,21 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install pytest -r requirements-bbgn.txt
       - name: Compile audit modules
-        run: |
-          python -m compileall -q scripts/audits tests
+        run: python -m compileall -q scripts/audits tests
       - name: Run exact structural audit
-        run: |
-          python3 scripts/audits/matrix_1720_exact_audit.py
-      - name: Test structural audit, FLINT backend, and dyadic Gershgorin certifier
+        run: python3 scripts/audits/matrix_1720_exact_audit.py
+      - name: Certify all four exact endpoint inertias
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python3 scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py
+      - name: Test structural audit, FLINT unit backend, and exact Gershgorin certificate
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pytest -q tests/test_matrix_1720_exact_audit.py tests/test_matrix_1720_flint_inertia.py tests/test_matrix_1720_dyadic_gershgorin.py
-      - name: Certify exact [7, 6, 6, 7] endpoint inertias via dyadic congruence + integer Gershgorin
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-        run: |
-          python3 scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py
+          python -m pytest -q \
+            tests/test_matrix_1720_exact_audit.py \
+            tests/test_matrix_1720_flint_inertia.py \
+            tests/test_matrix_1720_dyadic_gershgorin.py
       - name: Upload exact [7, 6, 6, 7] inertia certificate
         uses: actions/upload-artifact@v4
         with:
