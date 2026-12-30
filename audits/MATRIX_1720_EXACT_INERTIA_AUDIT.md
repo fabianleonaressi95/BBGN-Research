@@ -118,3 +118,28 @@ Il preflight è terminato con successo su entrambe le matrici, verificando prima
 L'artefatto CI è `matrix-1720-flint-preflight` (artifact ID `18253071693`). Il preflight ha completato in circa 11 secondi per la fase di assemblaggio/eliminazione dei due endpoint, ma il suo stato resta `PREFLIGHT_ONLY`: non certifica l'inerzia.
 
 Il workflow è stato esteso con un tentativo di fattorizzazione completa di `A_left` (componenti 1128 e 592), timeout 15 minuti, e caricamento del certificato solo se la ricostruzione esatta `P M P^T = L D L^T` termina correttamente. L'esito di questo tentativo resta da verificare.
+
+---
+
+## Fase 7 — Certificazione Esatta Completa `[7, 6, 6, 7]` via Congruenza Diadica e Gershgorin Intero (`EXACT_CERTIFICATE`)
+
+**Script riproducibile:** `scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py`  
+**Test unitari:** `tests/test_matrix_1720_dyadic_gershgorin.py`  
+**Certificato JSON:** `certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json`
+
+### Metodo matematico (senza crescita esponenziale dei denominatori)
+1. Si eliminano i denominatori con $s > 0$ ottenendo $B = s M \in \mathbb{Z}^{n\times n}$ e si separano le componenti connesse (`592` e `1128`/`1120`).
+2. Da una fattorizzazione $LDL^T$ in `float64` (pivot simmetrici $1\times 1$ e $2\times 2$), si costruisce una matrice triangolare inferiore **unitaria** $U = \widetilde U_{\text{int}} / 2^{30} \in \mathbb{Q}^{n\times n}$ ($U_{ii} = 1$ esattamente $\implies \det(U) = 1$ esattamente su $\mathbb{Q}$).
+3. Per la legge di Sylvester, $R = (2^{30} U)(P B P^T)(2^{30} U)^T \in \mathbb{Z}^{n\times n}$ ha **esattamente la stessa inerzia** di $M$. Il prodotto viene eseguito **esattamente in aritmetica intera** mediante scomposizione esatta in *limbs* (`base 2^22` e `2^16`, zero overflow su `int64`).
+4. Si verifica **esattamente su $\mathbb{Z}$** la dominanza diagonale stretta di Gershgorin su ogni riga $1\times 1$ ($|R_{ii}| > \sum_{j\neq i}|R_{ij}|$) e su ogni blocco $2\times 2$ ($\det < 0$ e $r^2 + |a+c|r < -\det$ con $r = \max(\text{off}_0, \text{off}_1)$).
+
+### Risultati certificati su tutti e 4 gli endpoint (0 righe fallite)
+
+| Endpoint | Dimensione | Inerzia `(pos, neg, zero)` | Righe Gershgorin fallite | Tempi componenti (s) |
+|---|---:|---|---:|---|
+| **`A_left`** ($\varepsilon=27579/40000,\ \mu=7047/100000$) | $1720$ | **`(1713, 7, 0)`** | **0** | `3.92s` (`592`) + `18.84s` (`1128`) |
+| **`A_right`** ($\varepsilon=13791/20000,\ \mu=704601/10000000$) | $1720$ | **`(1714, 6, 0)`** | **0** | `3.81s` (`592`) + `18.78s` (`1128`) |
+| **`B_left`** ($\varepsilon=27579/40000,\ \mu=7047/100000$) | $1712$ | **`(1706, 6, 0)`** | **0** | `3.84s` (`592`) + `24.16s` (`1120`) |
+| **`B_right`** ($\varepsilon=13791/20000,\ \mu=704601/10000000$) | $1712$ | **`(1705, 7, 0)`** | **0** | `4.49s` (`592`) + `21.52s` (`1120`) |
+
+**Conclusione (`EXACT_CERTIFICATE` + `PROVED`):** le inerzie negative dei quattro endpoint sono esattamente **`[7, 6, 6, 7]`** con **zero** autovalori nulli. Per continuità del fascio simmetrico $K_1(\varepsilon) - \mu G_1(\varepsilon)$, ciò certifica l'esistenza di almeno un attraversamento spettrale A/B nell'intervallo considerato.

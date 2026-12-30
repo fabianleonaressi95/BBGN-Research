@@ -1,0 +1,132 @@
+{
+  "audit": "MATRIX_1720_DYADIC_GERSHGORIN_INERTIA",
+  "status": "EXACT_CERTIFICATE (Sylvester dyadic congruence det(U)=1 + exact integer Gershgorin)",
+  "endpoint_negative_counts": [
+    7,
+    6,
+    6,
+    7
+  ],
+  "endpoints": [
+    {
+      "label": "A_left",
+      "dimension": 1720,
+      "positive_denominator_multiplier": 4000000000,
+      "inertia": {
+        "positive": 1713,
+        "negative": 7,
+        "zero": 0
+      },
+      "components": [
+        {
+          "dim": 592,
+          "pos": 592,
+          "neg": 0,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 0,
+          "time_s": 3.917
+        },
+        {
+          "dim": 1128,
+          "pos": 1121,
+          "neg": 7,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 2,
+          "time_s": 18.842
+        }
+      ]
+    },
+    {
+      "label": "A_right",
+      "dimension": 1720,
+      "positive_denominator_multiplier": 200000000000,
+      "inertia": {
+        "positive": 1714,
+        "negative": 6,
+        "zero": 0
+      },
+      "components": [
+        {
+          "dim": 592,
+          "pos": 592,
+          "neg": 0,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 0,
+          "time_s": 3.807
+        },
+        {
+          "dim": 1128,
+          "pos": 1122,
+          "neg": 6,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 3,
+          "time_s": 18.784
+        }
+      ]
+    },
+    {
+      "label": "B_left",
+      "dimension": 1712,
+      "positive_denominator_multiplier": 4000000000,
+      "inertia": {
+        "positive": 1706,
+        "negative": 6,
+        "zero": 0
+      },
+      "components": [
+        {
+          "dim": 592,
+          "pos": 592,
+          "neg": 0,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 0,
+          "time_s": 3.838
+        },
+        {
+          "dim": 1120,
+          "pos": 1114,
+          "neg": 6,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 4,
+          "time_s": 24.16
+        }
+      ]
+    },
+    {
+      "label": "B_right",
+      "dimension": 1712,
+      "positive_denominator_multiplier": 200000000000,
+      "inertia": {
+        "positive": 1705,
+        "negative": 7,
+        "zero": 0
+      },
+      "components": [
+        {
+          "dim": 592,
+          "pos": 592,
+          "neg": 0,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 0,
+          "time_s": 4.494
+        },
+        {
+          "dim": 1120,
+          "pos": 1113,
+          "neg": 7,
+          "zero": 0,
+          "failed_gershgorin_rows": 0,
+          "blocks_2x2": 6,
+          "time_s": 21.519
+        }
+      ]
+    }
+  ]
+}

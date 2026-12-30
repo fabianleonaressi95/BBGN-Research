@@ -41,11 +41,22 @@ jobs:
       - name: Run exact structural audit
         run: |
           python3 scripts/audits/matrix_1720_exact_audit.py
-      - name: Test structural audit and FLINT inertia backend
+      - name: Test structural audit, FLINT backend, and dyadic Gershgorin certifier
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pytest -q tests/test_matrix_1720_exact_audit.py tests/test_matrix_1720_flint_inertia.py
+          python -m pytest -q tests/test_matrix_1720_exact_audit.py tests/test_matrix_1720_flint_inertia.py tests/test_matrix_1720_dyadic_gershgorin.py
+      - name: Certify exact [7, 6, 6, 7] endpoint inertias via dyadic congruence + integer Gershgorin
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python3 scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py
+      - name: Upload exact [7, 6, 6, 7] inertia certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-1720-dyadic-gershgorin-inertia
+          path: certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json
+          if-no-files-found: error
       - name: Preflight FLINT on the actual 1720x1720 endpoint matrices
         env:
           PYTHONPATH: ${{ github.workspace }}
