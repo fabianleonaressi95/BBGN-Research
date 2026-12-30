@@ -15,7 +15,7 @@ Addresses all three limits of D33:
    - dim(im (D_{A,T}^{(1)})^T) = rank_Q(D_{A,T}^{(1)})
    - dim(im D_A + im (D_{A,T}^{(1)})^T) = rank_Q([D_A | (D_{A,T}^{(1)})^T])
    - dim(im D_A intersect im (D_{A,T}^{(1)})^T) (curvature-torsion mixing!)
-   - dim H^1 = dim(ker D_A^T intersect ker D_{A,T}^{(1)}) = 576 - rank([D_A | (D_{A,T}^{(1)})^T]).
+   - dim of the modified harmonic subspace ker(D_A^T) intersect ker(D_{A,T}^{(1)}) = 576 - rank([D_A | (D_{A,T}^{(1)})^T]); this is not called cohomology unless the operators form a cochain complex.
 
 Writes certificates/Q6_D34_CARTAN_TORSION_HODGE.json.
 """
@@ -235,6 +235,8 @@ def analyze_se3_hodge_cartan(label, se3_links, use_mod_p=False):
         "dim_sum_exact_plus_coexact": dim_sum,
         "dim_intersection_exact_cap_coexact": dim_intersection,
         "dim_harmonic_ker_Delta1": dim_harmonic,
+        "harmonic_space_definition": "ker(D_A^T) intersect ker(D_AT1)",
+        "cochain_complex": (nz_curv_sq == 0),
     }
 
 
@@ -244,7 +246,7 @@ def main():
 
     payload = {
         "audit": "Q6_D34_CARTAN_TORSION_HODGE",
-        "status": "EXACT_Q_RANK_AUDIT (sparse Fraction Gaussian elimination; no modular rank substitution)",
+        "status": "EXACT_Q_RANK_CERTIFICATE (sparse Fraction Gaussian elimination; no modular rank substitution)",
         "regimes": [flat_tele, curved_cartan],
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
