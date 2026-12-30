@@ -102,3 +102,19 @@ Sono stati aggiunti test su matrici piccole note, inclusi un pivot 2x2 necessari
 **Stato corrente:** backend implementato; certificazione completa di `A_left` e `A_right` ancora **OPEN** fino a quando un'esecuzione integrale termina e la verifica `P M P^T = L D L^T` passa su entrambe le componenti di entrambe le matrici. Il solo superamento dei test unitari non autorizza a dichiarare l'inerzia 1720x1720.
 
 Dipendenza aggiunta: `python-flint>=0.8.0`. Il workflow installa la dipendenza, compila gli script, ripete l'audit strutturale, lancia i test del backend ed esegue un preflight limitato a 128 pivot per componente sulle due matrici reali, dopo aver verificato gli SHA-256 COO canonici. Il preflight produce un artefatto scaricabile e non avvia la fattorizzazione integrale.
+
+
+### Esito preflight reale a 128 pivot (run CI 52779384161)
+
+Il preflight è terminato con successo su entrambe le matrici, verificando prima gli SHA-256 COO canonici e la separazione 1128+592. Per ciascuna componente sono stati eseguiti 128 pivot 1x1 esatti; non è stata ancora calcolata l'inerzia completa.
+
+| Matrice | Componente | Dimensione residua | nnz attivi | Grado massimo pivot | Lunghezza massima stringa razionale |
+|---|---:|---:|---:|---:|---:|
+| A_left | 1128 | 1000 | 24,944 | 13 | 34 |
+| A_left | 592 | 464 | 48,924 | 54 | 242 |
+| A_right | 1128 | 1000 | 24,944 | 13 | 40 |
+| A_right | 592 | 464 | 48,924 | 54 | 316 |
+
+L'artefatto CI è `matrix-1720-flint-preflight` (artifact ID `18253071693`). Il preflight ha completato in circa 11 secondi per la fase di assemblaggio/eliminazione dei due endpoint, ma il suo stato resta `PREFLIGHT_ONLY`: non certifica l'inerzia.
+
+Il workflow è stato esteso con un tentativo di fattorizzazione completa di `A_left` (componenti 1128 e 592), timeout 15 minuti, e caricamento del certificato solo se la ricostruzione esatta `P M P^T = L D L^T` termina correttamente. L'esito di questo tentativo resta da verificare.
