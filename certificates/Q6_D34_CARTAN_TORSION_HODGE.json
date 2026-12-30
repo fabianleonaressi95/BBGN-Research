@@ -1,10 +1,10 @@
 {
   "audit": "Q6_D34_CARTAN_TORSION_HODGE",
-  "status": "EXACT_Q_RANK_CERTIFICATE (fractions.Fraction sparse Gaussian elimination; no modular rank substitution)",
+  "status": "EXACT_Q_RANK_CERTIFICATE (row-wise denominator clearing + FLINT fmpz_mat.rank over Q)",
   "regimes": [
     {
       "regime": "0_flat_teleparallel_SE3_Q",
-      "rank_method": "exact_Q_sparse_gaussian",
+      "rank_method": "exact_Q_FLINT_fmpz_mat_rank_after_row_denominator_clearing",
       "nonzero_curvature_squares": 0,
       "nonzero_cartan_torsion_squares": 96,
       "C1_total_dim": 576,
@@ -18,7 +18,7 @@
     },
     {
       "regime": "1_curved_Cayley_BBGN_SE3_Q",
-      "rank_method": "exact_Q_sparse_gaussian",
+      "rank_method": "exact_Q_FLINT_fmpz_mat_rank_after_row_denominator_clearing",
       "nonzero_curvature_squares": 224,
       "nonzero_cartan_torsion_squares": 240,
       "C1_total_dim": 576,
