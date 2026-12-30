@@ -99,32 +99,32 @@ Ogni asse ha due direzioni opposte. Zenit e Nadir sono quindi i due versi dell'a
 ### Codifica a sei bit
 
 Si fissa
-[
+$
 V=\mathbb F_2^3\oplus\mathbb F_2^3,
 \qquad q=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
-]
+$
 I tre bit del canale sinistro (L) e i tre bit del canale destro (R) si riferiscono, nello stesso ordine, agli assi (X,Y,Z). Pertanto (Q_6) è il prodotto di due copie binarie dello spazio coordinato tridimensionale, non una collezione di sei assi geometrici indipendenti.
 
 La mappa di segno
-[
+$
 \epsilon:V\to\{\pm1\}^6,\qquad
 \epsilon(q)_i=(-1)^{q_i}
-]
+$
 è una biiezione tra i 64 stati e i 64 vertici del cubo-segno. La traslazione
-[
+$
 J(q)=q+(1,1,1\mid1,1,1)
-]
+$
 corrisponde all'antipodale (x\mapsto -x). Queste sono identità **EXACT_CERTIFICATE** immediate dalla definizione, e possono essere controllate enumerando i 64 stati.
 
 ### Decomposizione Fano
 
 La partizione per annullamento dei due canali è
-[
+$
 V=\{(0,0)\}\sqcup
 ((\mathbb F_2^3\setminus\{0\})\times\{0\})\sqcup
 (\{0\}\times(\mathbb F_2^3\setminus\{0\}))\sqcup
 ((\mathbb F_2^3\setminus\{0\})^2),
-]
+$
 con cardinalità (1+7+7+49=64). I due insiemi di sette elementi sono i punti non nulli dei due spazi vettoriali tridimensionali binari; il settore da 49 è il loro prodotto. Le rette di Fano sono determinate dalla dipendenza lineare binaria (per (a,b\ne0), (a\ne b), la terza coordinata è (a+b)). Questa incidenza è una struttura su $\mathbb F_2$, non un orientamento reale automatico.
 
 La base ordinata ((X,Y,Z)) è una scelta di coordinate. L'azione astratta di (GL(3,2)) su ciascun fattore preserva la struttura vettoriale e l'incidenza di Fano, ma in generale cambia i vettori della base: non va descritta come fissaggio punto per punto degli assi nominati. Per il prodotto, (GL(3,2)\times GL(3,2)) agisce sui due canali; l'eventuale scambio dei fattori è un'ulteriore simmetria da dichiarare separatamente.
