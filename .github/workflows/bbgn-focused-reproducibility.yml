@@ -41,6 +41,12 @@ jobs:
           python -m compileall -q scripts src tests
       - name: Run exact base-7 Singer/Fano/Q6 certificate
         run: python scripts/audits/base7_singer_q6_audit.py
+      - name: Run exact Singer–barycentre compatibility audit
+        run: python scripts/audits/q6_singer_barycentric_hodge_compatibility.py
+      - name: Test Singer–barycentre/Hodge compatibility
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m pytest -q tests/test_q6_singer_barycentric_hodge_compatibility.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
