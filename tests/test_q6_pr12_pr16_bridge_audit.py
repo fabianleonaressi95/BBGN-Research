@@ -51,15 +51,21 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
         self.assertFalse(res["pr16_is_schur_or_restriction_of_pr12"])
 
     def test_exact_inertia_endpoints(self):
-        a_left = certify_endpoint_inertia("A_left", A_VECS, EPS[0], MU[0])
-        a_right = certify_endpoint_inertia("A_right", A_VECS, EPS[1], MU[1])
-        b_left = certify_endpoint_inertia("B_left", B_VECS, EPS[0], MU[0])
-        b_right = certify_endpoint_inertia("B_right", B_VECS, EPS[1], MU[1])
+        # The workflow runs the expensive exact audit once before unittest.
+        # Tests validate that generated certificate instead of rebuilding four
+        # 1.7k-dimensional matrices a second time.
+        data = json.loads(CERT_PATH.read_text(encoding="utf-8"))
+        endpoints = data["exact_inertia_endpoints"]["endpoints"]
         self.assertEqual(
-            [a_left["inertia"]["negative"], a_right["inertia"]["negative"], b_left["inertia"]["negative"], b_right["inertia"]["negative"]],
+            [ep["inertia"]["negative"] for ep in endpoints],
             [7, 6, 6, 7],
         )
-        for ep in (a_left, a_right, b_left, b_right):
+        self.assertEqual(
+            [(ep["inertia"]["positive"], ep["inertia"]["negative"], ep["inertia"]["zero"])
+             for ep in endpoints],
+            [(1713, 7, 0), (1714, 6, 0), (1706, 6, 0), (1705, 7, 0)],
+        )
+        for ep in endpoints:
             for comp in ep["components"]:
                 self.assertEqual(comp["failed_gershgorin_rows"], 0)
 
