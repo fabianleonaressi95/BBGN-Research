@@ -13,7 +13,7 @@ This dossier consolidates results already developed in the source repository `fa
 | T253, `research/singer_anisotropy/T253_TorsionSinger.md` | Exact order-seven Singer action on the seven nonzero vectors of \(\mathbb F_2^3\); exact Hamming-weight witness; torsion-free flat geometric countermodel with metric anisotropy; separate flat torsionful Cartan toy model | Singer/Hamming anisotropy does not imply torsion. A Q6 torsion contribution remains OPEN. |
 | T170, `theorems/T170-extended-jitterbug-homothetic-barycentric-gradient-law.md` | Octahedral support geometry; facewise mean tangential-gradient formula; exponential-tilt barycentre response for the eight face centres; homothetic covariance law | A geometric support calculation is not a proof of the complete mechanical continuation. |
 | T171, `theorems/T171-covariance-mediated-barycentric-response-law.md` | General finite-ensemble identity \(c'=\operatorname{Cov}_p(v,\phi)\); affine specialization \(c'=\Sigma g\); log-partition gradient/Hessian; positivity, anisotropy and diameter bound; moving-landmark derivative | This is a finite-dimensional response theorem, not by itself a discrete de Rham gradient, a constitutive law, or a dynamics. |
-| T173, `theorems/T173-q6-vertex-sector-spectral-theorem.md` | Q6 Hamming-degree vertex sectors; exact mass/stiffness scalar formulas; Hodge-1 low clusters with gradient dimension 6 and coexact/curl dimension 15 | The grading is not a left/right or chiral splitting. The Singer action is not a symmetry of the standard cubical Q6 graph. |
+| T173, `theorems/T173-q6-vertex-sector-spectral-theorem.md` | Q6 Hamming-degree vertex sectors and exact mass/stiffness scalar formulas; low Hodge-1 edge clusters (gradient dimension 6, coexact/curl dimension 15) numerically verified at refinement n=1 | The edge-cluster decomposition is NUMERIC at n=1, not promoted here to an exact certificate; the grading is not left/right or chiral. Singer is not a symmetry of standard cubical Q6. |
 | T354, `research/fano_heptagonal_bipyramid/T354_split_hodge_transfer.md` | Q6-to-Q3 split cochain transfer, adapted positive-definite metric for every \(\lambda>0\), exact Hodge-Laplacian intertwining under its hypotheses | The split is \(\operatorname{im}P\oplus\ker R\), not automatically binocular left/right; Singer equivariance is not established. |
 
 ## 2. T253: anisotropy is not synonymous with torsion
@@ -113,7 +113,7 @@ and
 \]
 The first is pure exact/gradient; the second is pure coexact/curl in the stated FEEC metric and refinement.
 
-This is a genuine gradient-versus-curl distinction. It is **not** a two-channel left/right split, and the old proposed 3+3 split is explicitly superseded as a basis artefact.
+This is a genuine gradient-versus-curl distinction in the reported n=1 FEEC edge spectrum; its multiplicities and channel purity are numerically verified on the full eigenspaces. It is **not** a two-channel left/right split, and the old proposed 3+3 split is explicitly superseded as a basis artefact.
 
 Crucially, T253's Singer matrix changes Hamming weight 1 to 2. Therefore its diagonal action on \(Q_6=\mathbb F_2^3\oplus\mathbb F_2^3\) is not an automorphism of the standard Hamming graph or its cubical edges. It consequently does not supply a chain map on the standard cubical cochain complex, and no commutation with the T173 Hodge Laplacian follows. This is the present obstruction, not a missing numerical eigenvalue calculation.
 
@@ -154,7 +154,7 @@ This is a proved split-Hodge decomposition under T354's hypotheses. It is not a 
 | T253 torsion-free anisotropic countermodel | PROVED (existing geometric countermodel) |
 | T171 covariance law under an equivariant real landmark representation | PROVED (Theorem in §4) |
 | Singer seven-cycle permutation lift on \(\mathbb R^7\) and covariance naturality | EXACT_CERTIFICATE (new rational audit) |
-| T173 Q6 gradient dimension 6 / coexact dimension 15 | PROVED / EXACT under T173 FEEC hypotheses |
+| T173 Q6 edge gradient dimension 6 / coexact dimension 15 at n=1 | NUMERICALLY VERIFIED on the full edge eigenspaces |
 | T354 split-Hodge transfer and adapted-metric intertwining | PROVED under T354 hypotheses; exact matrix certificate at \(\lambda=1\) |
 | Singer symmetry of the standard cubical Q6 Hodge pencil | OPEN; the diagonal Singer action is not cubical |
 | Identification of T354's two summands with binocular left/right channels | OPEN |
