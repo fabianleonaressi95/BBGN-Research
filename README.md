@@ -13,12 +13,12 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - BGTD and Cartan connections
 - Torsion, curvature, and holonomy
 - Q6 constructions when they form part of a documented BBGN dossier
-- Exploratory radial/transverse Q6 coordinates and exact Schur-reduction criteria
+- Exploratory radial/transverse Q6 coordinates, finite Walsh-sector decomposition, and exact inertia criteria
 - Spectral and cohomological analysis
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
-The separate inertia project was **not part of the initial dossier import**. A later exploratory note now records a possible Q6 radial/transverse interface, but it does not identify Q6 states with the 1720-dimensional matrix indices.
+The separate inertia project was **not part of the initial dossier import**. The CRR-6 notes now prove a conditional four-sector Walsh decomposition for Q6 operators with the required radial-translation symmetry. The separate 1720-dimensional matrix still has no verified Q6 index action or block structure.
 
 ## Dossier index
 
@@ -47,7 +47,7 @@ A successful software test is not, by itself, a mathematical proof. Record the t
 .
 ├── README.md
 ├── audits/
-│   └── D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md
+│   ├── D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md\n│   ├── CRR6_RADIAL_TRANSVERSE_AND_SCHUR_INERTIA.md\n│   └── CRR6_ANALYTIC_DECOMPOSITION_AND_INERTIA_THEOREMS.md
 ├── certificates/
 │   └── README.md
 └── dossiers/
