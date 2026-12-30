@@ -130,7 +130,6 @@ def singer_permutation_representation():
         tuple(int(row == image[col]) for col in range(7))
         for row in range(7)
     )
-    assert matmul_q(pmat, pmat) != ()  # dimensions are well-formed
     p7 = pmat
     for _ in range(6):
         p7 = matmul_q(p7, pmat)
@@ -165,20 +164,21 @@ def singer_permutation_representation():
     for i, j in enumerate(image):
         pushed_p[j] = probs[i]
         pushed_phi[j] = phi[i]
-    pushed_c = matvec_q(pmat, c)
-    pushed_sig = matmul_q(matmul_q(pmat, sig), transpose(pmat))
+    pushed_c = tuple(pushed_p)
+    pushed_sig = tuple(
+        tuple(
+            (pushed_p[r] if r == s else Fraction(0))
+            - pushed_p[r] * pushed_p[s]
+            for s in range(n)
+        )
+        for r in range(n)
+    )
     pushed_g = matvec_q(pmat, g)
     pushed_response = matvec_q(pushed_sig, pushed_g)
     assert pushed_c == matvec_q(pmat, c)
+    assert pushed_sig == matmul_q(matmul_q(pmat, sig), transpose(pmat))
+    assert tuple(pushed_phi) == pushed_g
     assert pushed_response == matvec_q(pmat, response)
-
-    # Check the pushed distribution itself against the transformed moments.
-    c_from_push = tuple(
-        sum(pushed_p[i] * (pushed_c[i] if i == j else Fraction(0))
-            for i in range(n))
-        for j in range(n)
-    )
-    assert len(c_from_push) == n
     assert base["exact_covariance_identity"]
     return {
         "fano_point_cycle_order": 7,
