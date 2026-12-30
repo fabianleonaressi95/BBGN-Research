@@ -1,0 +1,8 @@
+# Core exact / combinatorial audits
+numpy
+sympy
+
+# Q6 Borgi benchmark and plotting
+matplotlib
+networkx
+scipy
