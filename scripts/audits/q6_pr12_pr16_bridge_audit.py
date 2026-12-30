@@ -53,9 +53,13 @@ B_VECS = A_VECS[:5] + [(1, 1, 1)]
 EPS = [F(27579, 40000), F(13791, 20000)]
 MU = [F(7047, 100000), F(704601, 10000000)]
 
+# Golden hashes for all four endpoint matrices, copied from the PR #12
+# exact-integer audit.  Every endpoint is now checked before inertia work.
 CANONICAL_SHA256 = {
     "A_left": "6b12811f053439d3759ff201405d245985ce92c2eaab1549b014a825f2c11a52",
     "A_right": "35ecb60988f1f300d48e5a60b2cb69737419c8f81034267518443c51d22426bf",
+    "B_left": "a0d7ef052a6db1df35c933be7b74f6ad777e79c1dc3f6a89ea58384ac78f6eeb",
+    "B_right": "82826ae4b707ea8e0af2b362707d873e229b5ffcb28552c8ce7ca853fbc7b841",
 }
 
 
@@ -452,6 +456,82 @@ def audit_cartan_diagonal_transport():
     }
 
 
+def exhaustive_flat_cochain_map_basis_checks():
+    """Check the flat square chain-map identity on every local edge-fibre basis.
+
+    For each of 240 squares, assemble the exact 3 x dim(edge) map contributed
+    by both Freudenthal triangles for each of the four axis edges and the
+    internal diagonal.  Compare with the cubical boundary map (zero on the
+    diagonal).  Equality of these matrices proves the identity for every
+    rational cochain, by linearity; no random probe is used.
+    """
+    levels = enumerate_simplices_12()
+    edge_idx = {e: idx for idx, e in enumerate(levels[1])}
+    edge_bases = [local_basis_12(A_VECS, support_12(e)) for e in levels[1]]
+    tri_idx = {t: idx for idx, t in enumerate(levels[2])}
+    tri_bases = [local_basis_12(A_VECS, support_12(t)) for t in levels[2]]
+    inc_cache = {}
+    matrix_checks = 0
+    coordinate_checks = 0
+
+    for x, i, j in SQUARES_16:
+        xi, xj, xij = x | (1 << i), x | (1 << j), x | (1 << i) | (1 << j)
+        vx, vxi, vxj, vxij = (x16_to_v12(z) for z in (x, xi, xj, xij))
+        t1 = (vx, vxi, vxij)
+        t2 = (vx, vxj, vxij)
+        contributions = {}
+
+        for tri, orientation in ((t1, 1), (t2, -1)):
+            tidx = tri_idx[tri]
+            Bt = tri_bases[tidx]
+            Ico = support_12(tri)
+            for omitted in range(3):
+                edge = tri[:omitted] + tri[omitted + 1:]
+                eidx = edge_idx[edge]
+                Be = edge_bases[eidx]
+                X = inclusion_12(A_VECS, support_12(edge), Ico, inc_cache)
+                sign = orientation * (-1 if omitted % 2 else 1)
+                dim_e = len(Be) - 1
+                block = [
+                    [
+                        sign * sum(Bt[r + 1][q + 1] * X[q + 1][c + 1]
+                                   for q in range(len(X) - 1))
+                        for c in range(dim_e)
+                    ]
+                    for r in range(3)
+                ]
+                if edge not in contributions:
+                    contributions[edge] = [[F(0) for _ in range(dim_e)] for _ in range(3)]
+                for r in range(3):
+                    for c in range(dim_e):
+                        contributions[edge][r][c] += block[r][c]
+
+        axis_signs = {
+            tuple(sorted((vx, vxi)): 1,
+            tuple(sorted((vxi, vxij)): 1,
+            tuple(sorted((vxj, vxij)): -1,
+            tuple(sorted((vx, vxj)): -1,
+        }
+        for edge, actual in contributions.items():
+            Be = edge_bases[edge_idx[edge]]
+            dim_e = len(Be) - 1
+            sign = axis_signs.get(edge, 0)
+            expected = [
+                [F(sign) * Be[r + 1][c + 1] for c in range(dim_e)]
+                for r in range(3)
+            ]
+            if actual != expected:
+                raise AssertionError(f"flat cochain-map basis mismatch on square {(x, i, j)}, edge {edge}")
+            matrix_checks += 1
+            coordinate_checks += dim_e
+
+    return {
+        "edge_fibre_matrix_checks": matrix_checks,
+        "edge_fibre_basis_coordinates_checked": coordinate_checks,
+        "mismatches": 0,
+    }
+
+
 def audit_cochain_map_and_schur():
     levels = enumerate_simplices_12()
     edge_idx_12 = {e: idx for idx, e in enumerate(levels[1])}
@@ -560,13 +640,17 @@ def audit_cochain_map_and_schur():
         if lhs != rhs:
             schur_mismatches += 1
 
+    flat_basis_audit = exhaustive_flat_cochain_map_basis_checks()
     assert flat_mismatches == 0
+    assert flat_basis_audit["mismatches"] == 0
+    assert flat_basis_audit["edge_fibre_matrix_checks"] == 1200
     assert curved_residual_matches == 240
     assert schur_mismatches == 0
 
     return {
         "epistemic_status": "EXACT_CERTIFICATE",
         "flat_torsion_free_cochain_map_mismatches": flat_mismatches,
+        "flat_torsion_free_cochain_map_exhaustive_basis_audit": flat_basis_audit,
         "curved_cartan_residual_identity_matches": curved_residual_matches,
         "schur_diagonal_elimination_mismatches": schur_mismatches,
         "schur_factor": "1/2",
