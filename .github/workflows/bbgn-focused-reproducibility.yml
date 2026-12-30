@@ -43,4 +43,4 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pytest -q             tests/test_q6_bgn_minimal_fano_extension.py             tests/test_q6_bgn_sheaf_descent_audit.py             tests/test_q6_fano_heawood_cellular_sheaf_bridge.py             tests/test_q6_degree_one_cubical_weitzenboeck.py             tests/test_q6_discrete_cartan.py             tests/test_q6_sheaf_gauge.py             tests/test_q6_sheaf_weitzenbock.py
+          python -m pytest -q             tests/test_q6_bgn_minimal_fano_extension.py             tests/test_q6_bgn_sheaf_descent_audit.py             tests/test_q6_fano_heawood_cellular_sheaf_bridge.py             tests/test_q6_degree_one_cubical_weitzenboeck.py             tests/test_q6_discrete_cartan.py             tests/test_q6_sheaf_gauge.py             tests/test_q6_sheaf_weitzenbock.py tests/test_b7_example_5_3_curvature_exact.py
