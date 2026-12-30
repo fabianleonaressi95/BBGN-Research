@@ -1,121 +1,110 @@
-# D29 — Base-7 number spiral, Singer cycle, Fano incidence, and Q6
+# D29 — Base-7 spiral, Singer–Fano incidence, and the oriented six-bit Q6 frame
 
-**Status:** exact finite-algebraic audit added; geometric and BBGN bridges remain OPEN.
+**Scope update (2026-12-30):** this dossier now distinguishes the full six-bit state space, its exact Fano-sector decomposition, and a *provisional* four-state axis/centre exclusion. The latter is audited as a candidate, not asserted as an established geometric reduction.
 
-## 1. Base-7 number spiral
+## 1. Six-bit state space and the established decomposition
 
-Khyzhniak's proposed a-spiral is defined for integers a>1. Its main axis contains a^n; its n-th turn contains
+Use the ordered frame X = East–West, Y = North–South, Z = Zenith–Nadir, with two channels:
 \[
-m_n=a^{n+1}-a^n=(a-1)a^n
+Q_6=\mathbb F_2^3\oplus\mathbb F_2^3,\qquad
+q=(L\mid R)=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
 \]
-successive natural numbers, and each turn represents numbers with n+1 digits in base a. The radial distance between turns is arbitrary, so the source does not specify a unique radial embedding. Source: Khyzhniak, *Number Spirals*, DOI [10.5281/zenodo.15024975](https://doi.org/10.5281/zenodo.15024975), *Norwegian Journal of Development of the International Science* 152 (2025), pp. 24–36; see also [Number spirals and numeral systems](https://www.mathforblondes.com/2024/03/number-spirals-and-numeral-systems.html).
-
-For a=7:
+Thus |Q6|=64. The exact sector partition is
 \[
-m_n=6\cdot7^n,\qquad \text{turn }n=\{7^n,\ldots,7^{n+1}-1\}.
+64=1+7+7+49,
 \]
-The first turn sizes are 6, 42, 294, 2058, ...; the main-axis values are 1, 7, 49, 343, ... . This is the numerical construction defined by that source, not automatically a regular heptagonal spiral or a curve with specified C7 symmetry.
+namely (0,0), (L≠0,R=0), (L=0,R≠0), and (L≠0,R≠0). The two seven-element sectors are the nonzero points in the left and right binary Fano vector spaces; the 49-element sector is their Cartesian product. This is a finite vector-space/Fano encoding, not by itself a real oriented-incidence construction.
 
-## 2. Singer cycle from F_8
+The sign lift b↦(-1)^b gives two signed triples. Global bit complement is the antipodal map on the sign cube. The coordinate labels X,Y,Z specify a chosen ordered basis: a general GL(3,2) transformation need not preserve those named axes.
 
-Let
-\[
-\mathbb F_8=\mathbb F_2[\alpha]/(\alpha^3+\alpha+1),\qquad
-\alpha^3=\alpha+1.
-\]
-The element alpha has multiplicative order 7. In the ordered basis (1, alpha, alpha^2), multiplication by alpha is
-\[
-A=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
-\qquad A^7=I,\quad A\ne I.
-\]
-The seven nonzero field elements alpha^k identify with the seven nonzero vectors of F_2^3. Thus
-\[
-\phi:\mathbb Z/7\mathbb Z\to\mathbb F_8^\times,\quad
-\phi(k)=\alpha^k,\qquad \phi(k+1)=\alpha\phi(k).
-\]
-This is an exact intertwining of cyclic label shift with the Singer action. It is not a field isomorphism: Z/7Z and F_8 have different characteristics and addition laws.
+## 2. Candidate rotational-axis states and centre
 
-The coordinate list in basis (1, alpha, alpha^2) is:
+A previous working proposal singled out the three diagonal basis states
 \[
-\begin{array}{c|c}
-k&\alpha^k\\\hline
-0&(1,0,0)\\1&(0,1,0)\\2&(0,0,1)\\3&(1,1,0)\\
-4&(0,1,1)\\5&(1,1,1)\\6&(1,0,1)
-\end{array}
+A_{\rm cand}=\{(e_X,e_X),(e_Y,e_Y),(e_Z,e_Z)\}
+=\{(1,1),(2,2),(4,4)\},
+\]
+where each three-bit vector is encoded by its integer bit mask in X,Y,Z order, and the centre candidate
+\[
+N_{\rm cand}=\{(0,0)\}.
+\]
+This gives a set-theoretic complement of size 60:
+\[
+V_{\rm cand}=Q_6\setminus(A_{\rm cand}\cup N_{\rm cand}),\qquad
+64=3+1+60.
 \]
 
-## 3. Fano lines as a cyclic difference set
+**Interpretation status: CONDITIONAL/OPEN.** These three paired basis states are a precise candidate subset. Their identification with physical rotational axes, and the identification of (0,0) with a radial axis/origin in the intended projective geometry, require an independently specified geometric map. In particular, a point/state is not itself an axis (a one-dimensional family), and the zero vector is not automatically a projective point at infinity. The 60-state complement is therefore a well-defined finite set for this candidate choice, but not yet an established geometric quotient or reduction.
 
-The triple {1, alpha, alpha^3} is a line because 1+alpha=alpha^3. Multiplication by alpha^j generates
+## 3. Exact stability audit for the candidate 3+1+60 partition
+
+Let A be multiplication by α in F8=F2[α]/(α³+α+1), in basis (1,α,α²):
 \[
-L_j=\{j,j+1,j+3\}\pmod7,\quad j=0,\ldots,6.
+A=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix}.
 \]
-Hence the cyclic difference set D={0,1,3} generates all seven Fano lines.
+It has order 7. Its diagonal action on Q6 is Â(L,R)=(AL,AR).
 
-For point-row / line-column incidence matrix
+In the ordered coordinate basis, A sends
 \[
-N_{ij}=1\iff i-j\pmod7\in\{0,1,3\},
+e_X\mapsto e_Y,\quad e_Y\mapsto e_Z,\quad
+e_Z\mapsto e_X+e_Y.
 \]
-the exact audit verifies
+Consequently,
 \[
-NN^T=2I_7+J_7,\qquad |\det N|=24.
+A_{\rm cand}\mapsto
+\{(e_Y,e_Y),(e_Z,e_Z),(e_X+e_Y,e_X+e_Y)\}
+\ne A_{\rm cand}.
 \]
-The cyclic permutation P e_j=e_(j+1) satisfies P^7=I and PN=NP.
+The centre candidate (0,0) is fixed. Therefore the four-state removed set is not Singer-invariant, and neither is its 60-state complement. This is an exact obstruction to claiming that the proposed 3+1+60 partition is preserved by the full diagonal Singer cycle.
 
-## 4. What the base-7 correspondence preserves
+The block swap (L,R)↦(R,L), in contrast, fixes each of the three diagonal candidate states and the centre, so it preserves all three candidate subsets.
 
-A number on turn n has digits
+The full Singer action remains valid on the underlying vector space and on each abstract Fano point set. It simply does not preserve this particular chosen coordinate-axis subset. This is basis dependence, not a contradiction in the Singer/Fano construction.
+
+## 4. Base-7 spiral and the Singer cycle
+
+For the proposed a-spiral construction of Khyzhniak, the turn n has (a−1)aⁿ positions. At a=7:
 \[
-(d_n,d_{n-1},\ldots,d_0),\quad
-d_n\in\{1,\ldots,6\},\quad d_j\in\mathbb Z/7\mathbb Z.
+m_n=6\cdot7^n,\qquad
+\text{turn }n=\{7^n,\ldots,7^{n+1}-1\}.
 \]
-Label each trailing digit by alpha^(d_j). Translating all trailing digits by r modulo 7,
-\[
-(d_n,d_{n-1},\ldots,d_0)\mapsto
-(d_n,d_{n-1}+r,\ldots,d_0+r),
-\]
-corresponds exactly to multiplying each encoded trailing coordinate by alpha^r. The leading digit is fixed because it must remain nonzero; its six allowed values are not invariant under the full seven-cycle.
+The first turn sizes are 6, 42, 294, 2058, ... . The source leaves the radial spacing between turns arbitrary; it does not specify a unique radial embedding or imply a regular heptagonal curve.
 
-This is an order-7 action on each shell (trivial on the zero-th shell, which has no trailing digits). It is **not** the operation of moving to the next integer around the turn, and it does not preserve numerical order or the angular successor relation. It is a finite combinatorial equivariance, not a geometric realization of the continuous spiral.
+Set F8=F2[α]/(α³+α+1). The seven nonzero elements α^k, k∈Z/7Z, label the seven Fano points, and k↦k+1 corresponds exactly to multiplication by α. The seven Fano lines are the cyclic translates of D={0,1,3}. This is an exact finite cyclic labeling and incidence construction. It is not an identification of Z/7Z with F8 as fields, nor does it identify digit successor with angular successor on the continuous spiral.
 
-## 5. Extension to Q6: vector-space symmetry, cubical obstruction
+## 5. Q6 Singer action and the cubical obstruction
 
-Write the vertices of Q6 as F_2^6=F_2^3 direct-sum F_2^3. The block-diagonal transformation
-\[
-\widehat A=A\oplus A
-\]
-has order 7, acts as a Singer cycle on the seven nonzero vectors of each block, and commutes with the block swap (u,v)->(v,u).
+The diagonal action Â=A⊕A has order 7 and commutes with channel swap. It acts on the two Fano vector spaces. It is not an automorphism of the standard Hamming graph Q6: a weight-one coordinate vector is mapped to a weight-two vector. Thus vector-space/Fano covariance must not be conflated with cubical-edge covariance.
 
-It is **not** an automorphism of the standard Hamming graph Q6. In the right block,
-\[
-e_3=(0,0,1)\mapsto(1,1,0),
-\]
-so a weight-one vector maps to a weight-two vector. The edge (0,e_3) is sent to a non-edge. This exact counterexample rules out interpreting A-hat as a cubical graph symmetry.
+## 6. Reproducible audits
 
-## 6. Reproducible certificate
-
-The standard-library-only script is scripts/audits/base7_singer_q6_audit.py; the regression is tests/test_base7_singer_q6_audit.py; the committed exact output is certificates/base7_singer_q6_audit.json. The regression compares the JSON certificate with the script's independently recomputed result.
+- Base-7/Singer/Fano/Q6 audit: `scripts/audits/base7_singer_q6_audit.py`.
+- Candidate oriented-axis stability audit: `scripts/audits/q6_oriented_axes_stability_audit.py`.
+- Exact candidate certificate: `certificates/q6_oriented_axes_stability_audit.json`.
+- Regression: `tests/test_q6_oriented_axes_stability_audit.py`.
 
 Run:
+```bash
+python3 scripts/audits/q6_oriented_axes_stability_audit.py
+python3 -m pytest -q tests/test_q6_oriented_axes_stability_audit.py
+```
 
-    python3 scripts/audits/base7_singer_q6_audit.py
-    python3 -m pytest -q tests/test_base7_singer_q6_audit.py
+The audit enumerates all 64 states, checks the 3+1+60 partition, computes the exact Singer images of the candidate axes, verifies that the centre is fixed, verifies that the candidate axis set and residual set are not Singer-invariant, and verifies that channel swap preserves the candidate partition.
 
-It verifies the field and matrix order, the seven Fano lines and unique line through every point pair, NN^T=2I+J, |det N|=24, P^7=I, PN=NP, shell cardinalities, trailing-digit equivariance, the order-7 action on Q6, block-swap commutation, and the Hamming-weight counterexample. Exact claims use integer or finite-field arithmetic, not floating-point calculations.
-
-## 7. Epistemic status
+## 7. Evidence status and open bridges
 
 | Claim | Status |
 |---|---|
-| m_n=6*7^n and base-7 shell description, within the cited proposed construction | SOURCE-DEFINED / EXACT COUNT |
-| Cyclic labels biject with F_8^* | EXACT_BIJECTION |
-| Tail-digit shift intertwines with multiplication by alpha | EXACT |
-| Difference set {0,1,3} generates Fano incidence | EXACT_CERTIFICATE |
-| A-hat acts on both Fano blocks and commutes with block swap | EXACT |
-| A-hat preserves standard Q6 edges | FALSIFIED |
-| Canonical continuous-geometry bridge from spiral to Fano/Q6 | OPEN |
-| Compatibility with B7 sheaf transport or BBGN torsion | OPEN |
+| Q6 has 64 states and exact 1+7+7+49 sector partition | EXACT |
+| Base-7 shell cardinality 6·7ⁿ in the cited proposed spiral | EXACT COUNT / SOURCE-DEFINED |
+| Singer C7 acts on the seven nonzero vectors of each Fano block | EXACT |
+| D={0,1,3} generates the seven Fano lines | EXACT |
+| Candidate sets have cardinalities 3, 1, 60 | EXACT SET COUNT |
+| Candidate axis/centre interpretation as physical geometry | CONDITIONAL / OPEN |
+| Candidate 3+1+60 partition is invariant under diagonal Singer | FALSIFIED |
+| Candidate partition is invariant under channel swap | EXACT |
+| Â is an automorphism of standard cubical Q6 | FALSIFIED |
+| Continuous radial/rotational realization of the number spiral | OPEN |
+| Compatibility with B7 sheaf transport, BGTD/Cartan connection, and BBGN torsion | OPEN |
 
-## 8. Next mathematically legitimate step
-
-Do not force A-hat into the cubical automorphism group. First decide whether the intended BBGN object is (i) the standard cubical graph Q6, where this Singer action is not a graph automorphism, or (ii) the underlying vector space with two Fano incidence structures, where it is a valid order-7 symmetry but a separate incidence/transport complex must be defined. Only after the second object is specified can compatibility with the B7 edge–flag correspondence and BBGN torsion be tested. No such compatibility is claimed here.
+No B7/Cartan/torsion compatibility is claimed. The next valid step is to supply the intended geometric map that turns the six-bit states into radial/rotational objects, then audit its incidence, orientation, metric, and transport properties. Do not silently replace the established 1+7+7+49 partition by 3+1+60: the latter is only the complement of the explicitly named candidate subset.
