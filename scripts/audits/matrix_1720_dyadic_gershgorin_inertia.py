@@ -307,8 +307,8 @@ def main():
             "integer_congruence_scale_factor": "2^60"
         },
         "block_gershgorin": {
-            "external_row_radius": "max(off0, off1)",
-            "proof": "For symmetric E, ||E||_2 <= ||E||_infinity = max(off0,off1); Weyl plus min_abs_eigenvalue(D)>r, equivalent to -det(D)>r^2+|trace(D)|r."
+            "external_row_radius": "global max_i sum_{j outside block(i)} |R_ij| over every row of the component",
+            "proof": "For E=R-blockdiag(D_i), E is symmetric and ||E||_2 <= ||E||_infinity = global radius. Every block eigenvalue has absolute value greater than this radius; Weyl along D+tE preserves inertia."
         },
         "endpoint_negative_counts": negs,
         "endpoints": results,
