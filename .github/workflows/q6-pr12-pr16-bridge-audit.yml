@@ -23,4 +23,5 @@ jobs:
           python3 scripts/audits/q6_bridge03_diagonal_coherent_codes.py
           python3 scripts/audits/q6_bridge04_j_odd_crossing.py
           python3 scripts/audits/q6_t105_mixed_gauge_and_geom_audit.py
-          python3 -m unittest tests/test_q6_pr12_pr16_bridge_audit.py tests/test_q6_bridge03_diagonal_coherent_codes.py tests/test_q6_bridge04_j_odd_crossing.py tests/test_q6_t105_mixed_gauge_and_geom_audit.py
+          python3 scripts/audits/q6_geom12_13_14_audit.py
+          python3 -m unittest tests/test_q6_pr12_pr16_bridge_audit.py tests/test_q6_bridge03_diagonal_coherent_codes.py tests/test_q6_bridge04_j_odd_crossing.py tests/test_q6_t105_mixed_gauge_and_geom_audit.py tests/test_q6_geom12_13_14_audit.py

@@ -1,0 +1,34 @@
+{
+  "audit": "Q6_GEOM12_13_14_AUDIT",
+  "geom12_antidiagonal_bgn": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "pullback_antidiagonal_H_tau_coeff": 2,
+    "pullback_diagonal_H_tau_coeff": 0,
+    "coframe_projection_L_exact_matches": 96,
+    "coframe_projection_R_opposite_sign_matches": 96,
+    "total_edges_matched_up_to_sector_sign": 192
+  },
+  "geom13_curved_bianchi_and_ym": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "non_abelian_bianchi_3cubes_verified": 160,
+    "total_3cubes": 160,
+    "yang_mills_residual_max": 1.2511719462355515,
+    "satisfies_yang_mills_vacuum": false
+  },
+  "geom14_schur_sturm_uniform": {
+    "epistemic_status": "CONDITIONAL_EXACT_PLUS_NUMERIC",
+    "alpha_L": -1.0332743625349986e-05,
+    "alpha_R": 9.833152069787034e-07,
+    "kappa_window_max": 0.02,
+    "B0_kappa_independent_norm": 5.1359703616281274e-05,
+    "lambda_min_A_perp_at_0": 0.06378894650747306,
+    "lambda_min_A_perp_uniform_lower_bound": 0.04378894650747306,
+    "schur_remainder_uniform_upper_bound": 6.023938381577833e-08,
+    "sturm_discriminant_negative": true,
+    "uniform_inertia_on_window": [
+      1127,
+      1,
+      0
+    ]
+  }
+}
