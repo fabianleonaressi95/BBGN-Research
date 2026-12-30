@@ -101,4 +101,4 @@ Sono stati aggiunti test su matrici piccole note, inclusi un pivot 2x2 necessari
 
 **Stato corrente:** backend implementato; certificazione completa di `A_left` e `A_right` ancora **OPEN** fino a quando un'esecuzione integrale termina e la verifica `P M P^T = L D L^T` passa su entrambe le componenti di entrambe le matrici. Il solo superamento dei test unitari non autorizza a dichiarare l'inerzia 1720x1720.
 
-Dipendenza aggiunta: `python-flint>=0.8.0`. Il workflow installa la dipendenza, compila gli script, ripete l'audit strutturale, lancia i test del backend ed esegue un preflight limitato a 32 pivot per componente sulle due matrici reali, dopo aver verificato gli SHA-256 COO canonici. Il preflight produce un artefatto scaricabile e non avvia la fattorizzazione integrale.
+Dipendenza aggiunta: `python-flint>=0.8.0`. Il workflow installa la dipendenza, compila gli script, ripete l'audit strutturale, lancia i test del backend ed esegue un preflight limitato a 128 pivot per componente sulle due matrici reali, dopo aver verificato gli SHA-256 COO canonici. Il preflight produce un artefatto scaricabile e non avvia la fattorizzazione integrale.
