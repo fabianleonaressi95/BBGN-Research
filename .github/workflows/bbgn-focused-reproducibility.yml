@@ -39,7 +39,7 @@ jobs:
       - name: Compile imported BBGN modules
         run: |
           python -m compileall -q scripts src tests
-      - name: Run focused B7 and Q6 tests
+      - name: Run exact base-7 Singer/Fano/Q6 certificate\n        run: python scripts/audits/base7_singer_q6_audit.py\n      - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
