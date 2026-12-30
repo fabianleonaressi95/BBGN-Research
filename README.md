@@ -30,24 +30,24 @@ The projective-geometric programme uses three oriented Cartesian axes, not two:
 These are three unoriented coordinate axes, each equipped with a pair of opposite oriented directions. In particular, Zenith and Nadir are the two directions of the (Z)-axis; neither is an additional fourth axis.
 
 The Q6 state is organized as two ordered three-bit channels over the same (X,Y,Z) coordinate frame:
-[
+$
 V=\mathbb F_2^3\oplus\mathbb F_2^3,\qquad
 q=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
-]
+$
 The left channel is (L=(l_X,l_Y,l_Z)), and the right channel is (R=(r_X,r_Y,r_Z)). Thus the six bits are not an unrelated six-dimensional label: they are the binary coordinates of two channel copies of the three-axis frame.
 
-For a bit (b\in\mathbb F_2), the sign lift is (\epsilon(b)=(-1)^b$. It gives two signed triples
-[
+For a bit $b\in\mathbb F_2$, the sign lift is $\epsilon(b)=(-1)^b$. It gives two signed triples
+$
 \epsilon(L)=( (-1)^{l_X},(-1)^{l_Y},(-1)^{l_Z}),\quad
 \epsilon(R)=( (-1)^{r_X},(-1)^{r_Y},(-1)^{r_Z}),
-]
+$
 and hence a vertex of the six-dimensional sign cube $\{\pm1\}^6$. The global bit-complement
 (J(q)=q+(1,1,1\mid1,1,1)) acts on the sign lift by the antipodal map (x\mapsto -x).
 
 The binary state space has the exact sector decomposition
-[
+$
 64=1+7+7+49:
-]
+$
 ((L,R)=(0,0)), (L\ne0,R=0), (L=0,R\ne0), and (L\ne0,R\ne0), respectively. Each nonzero three-bit vector is a point of the corresponding binary Fano plane. This identifies the two seven-element sectors with the left and right Fano point sets and the 49-element sector with their Cartesian product. Fano incidence is binary incidence data; it must not be called an oriented real incidence structure without a separate orientability construction.
 
 **Basis dependence matters.** The labels (X,Y,Z) specify an ordered basis in each $\mathbb F_2^3$. The full action of $GL(3,2)$ changes that basis, so an arbitrary element of $GL(3,2)$ need not preserve the three named coordinate-axis labels individually. Any claimed geometric covariance must state whether it is covariance of the abstract Fano vector space or preservation of the chosen oriented Cartesian frame.
