@@ -46,6 +46,10 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
         res = audit_cochain_map_and_schur()
         self.assertEqual(res["epistemic_status"], "EXACT_CERTIFICATE")
         self.assertEqual(res["flat_torsion_free_cochain_map_mismatches"], 0)
+        exhaustive = res["flat_torsion_free_cochain_map_exhaustive_basis_audit"]
+        self.assertEqual(exhaustive["edge_fibre_matrix_checks"], 1200)
+        self.assertEqual(exhaustive["mismatches"], 0)
+        self.assertGreater(exhaustive["edge_fibre_basis_coordinates_checked"], 0)
         self.assertEqual(res["curved_cartan_residual_identity_matches"], 240)
         self.assertEqual(res["schur_diagonal_elimination_mismatches"], 0)
         self.assertFalse(res["pr16_is_schur_or_restriction_of_pr12"])
@@ -65,6 +69,13 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
              for ep in endpoints],
             [(1713, 7, 0), (1714, 6, 0), (1706, 6, 0), (1705, 7, 0)],
         )
+        expected_sha = {
+            "A_left": "6b12811f053439d3759ff201405d245985ce92c2eaab1549b014a825f2c11a52",
+            "A_right": "35ecb60988f1f300d48e5a60b2cb69737419c8f81034267518443c51d22426bf",
+            "B_left": "a0d7ef052a6db1df35c933be7b74f6ad777e79c1dc3f6a89ea58384ac78f6eeb",
+            "B_right": "82826ae4b707ea8e0af2b362707d873e229b5ffcb28552c8ce7ca853fbc7b841",
+        }
+        self.assertEqual({ep["label"]: ep["canonical_coo_sha256"] for ep in endpoints}, expected_sha)
         for ep in endpoints:
             for comp in ep["components"]:
                 self.assertEqual(comp["failed_gershgorin_rows"], 0)
