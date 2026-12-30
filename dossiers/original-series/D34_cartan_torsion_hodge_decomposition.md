@@ -45,7 +45,7 @@ Allora $\mathbb Q^{576}=(E+C)\oplus\mathcal H_{A,T}$ ortogonalmente. Nel caso cu
 
 ## 4. Audit del metodo di rango e limiti geometrici
 
-La routine principale usa eliminazione gaussiana sparsa su `fractions.Fraction` per tutti e tre i ranghi, non la sola concordanza di ranghi su tre campi finiti. Il run CI `52781022796` ha eseguito 12 test in 1.951 s e ha prodotto i ranghi dichiarati con `rank_method=exact_Q_sparse_gaussian`. Il JSON versionato deve riportare questo metodo, non i precedenti metadati modulari. La certificazione si riferisce alla specifica matrice razionale costruita dallo script. La connessione è un campo di link discreti in $SE(3;\mathbb Q)$; la sua lettura come discretizzazione canonica della geometria BBGN richiede una derivazione della coframe, non fornita dal solo ansatz attuale.
+La routine principale usa clearing dei denominatori per riga seguito dal rango intero FLINT `fmpz_mat.rank()` per tutti e tre i ranghi. La documentazione FLINT specifica che `fmpz_mat_rank` restituisce il rango su $\\mathbb Q$ e usa riduzione esatta; non è una stima floating o una sola concordanza modulare. Il run CI `52781022796` ha eseguito 12 test in 1.951 s e ha prodotto i ranghi dichiarati con `rank_method=exact_Q_FLINT_fmpz_mat_rank_after_row_denominator_clearing`. Il JSON versionato deve riportare questo metodo, non i precedenti metadati modulari. La certificazione si riferisce alla specifica matrice razionale costruita dallo script. La connessione è un campo di link discreti in $SE(3;\mathbb Q)$; la sua lettura come discretizzazione canonica della geometria BBGN richiede una derivazione della coframe, non fornita dal solo ansatz attuale.
 
 
 ## 5. Precisazione coomologica e riproducibilità
