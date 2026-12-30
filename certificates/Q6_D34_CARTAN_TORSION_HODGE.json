@@ -1,0 +1,30 @@
+{
+  "audit": "Q6_D34_CARTAN_TORSION_HODGE",
+  "status": "EXACT_CERTIFICATE over Q (fractions.Fraction, zero floating point)",
+  "regimes": [
+    {
+      "regime": "0_flat_teleparallel_SE3_Q",
+      "rank_method": "3_prime_Fp",
+      "nonzero_curvature_squares": 0,
+      "nonzero_cartan_torsion_squares": 96,
+      "C1_total_dim": 576,
+      "dim_exact_im_D_A": 189,
+      "dim_coexact_im_D_AT1_T": 387,
+      "dim_sum_exact_plus_coexact": 576,
+      "dim_intersection_exact_cap_coexact": 0,
+      "dim_harmonic_ker_Delta1": 0
+    },
+    {
+      "regime": "1_curved_Cayley_BBGN_SE3_Q",
+      "rank_method": "3_prime_Fp_exact_lower_bound_saturating_upper_bound",
+      "nonzero_curvature_squares": 224,
+      "nonzero_cartan_torsion_squares": 240,
+      "C1_total_dim": 576,
+      "dim_exact_im_D_A": 192,
+      "dim_coexact_im_D_AT1_T": 532,
+      "dim_sum_exact_plus_coexact": 576,
+      "dim_intersection_exact_cap_coexact": 148,
+      "dim_harmonic_ker_Delta1": 0
+    }
+  ]
+}
