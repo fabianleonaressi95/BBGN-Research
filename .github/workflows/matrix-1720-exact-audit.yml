@@ -21,7 +21,7 @@ permissions:
 
 concurrency:
   group: matrix-1720-exact-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   exact-audit:
