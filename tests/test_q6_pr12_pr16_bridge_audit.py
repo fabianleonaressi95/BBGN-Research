@@ -101,6 +101,62 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
                 pi, pj = vec_global[perm[li]], vec_global[perm[lj]]
                 self.assertEqual(M.get((pi, pj), 0), v)
 
+
+    def test_kim_six_hexagram_diagonal_coherent_code(self):
+        # Kim, Propositions 4.5-4.6 and Corollary 4.7.
+        def span(generators):
+            out = {0}
+            for g in generators:
+                out |= {x ^ g for x in tuple(out)}
+            return out
+
+        def bits(s):
+            return tuple(int(c) for c in s)
+
+        def reverse6(x):
+            b = bits(format(x, "06b"))
+            return int("".join(str(v) for v in reversed(b)), 2)
+
+        ca_generators = [int(s, 2) for s in ("101101", "011011", "000111")]
+        dual_generators = [int(s, 2) for s in ("101101", "011011", "111000")]
+        ca = span(ca_generators)
+        ca_dual = span(dual_generators)
+
+        # The six-bit cube is the set of all ordered lower/upper trigram pairs.
+        hexagrams = {
+            (tuple((x >> k) & 1 for k in range(3)),
+             tuple((x >> k) & 1 for k in range(3, 6)))
+            for x in range(64)
+        }
+        self.assertEqual(len(hexagrams), 64)
+
+        diagonal = {x for x in range(64)
+                    if (x & 0b111) == ((x >> 3) & 0b111)}
+        even_diagonal = {
+            x for x in diagonal
+            if ((x & 1) + ((x >> 1) & 1) + ((x >> 2) & 1)) % 2 == 0
+        }
+        self.assertEqual(len(diagonal), 8)
+        self.assertEqual(len(ca), 8)
+        self.assertEqual(len(ca_dual), 8)
+        self.assertEqual(ca & diagonal, even_diagonal)
+        self.assertEqual(ca & ca_dual, even_diagonal)
+        self.assertEqual(len(even_diagonal), 4)
+
+        # Minimum Hamming distance is exactly three.
+        weights = [((x ^ y).bit_count()) for x in ca for y in ca if x != y]
+        self.assertEqual(min(weights), 3)
+
+        # Reversing the six line positions exchanges the code and its dual.
+        self.assertEqual({reverse6(x) for x in ca}, ca_dual)
+
+        # K'un is the zero word; Ch'ien lies in the unique deep-hole coset
+        # CA + 001001 described in Kim's six-bit case.
+        self.assertIn(0, ca)
+        deep_holes = {x ^ int("001001", 2) for x in ca}
+        self.assertIn(int("111111", 2), deep_holes)
+        self.assertNotIn(int("111111", 2), ca)
+
     def test_certificate_json_matches_expected(self):
         self.assertTrue(CERT_PATH.exists())
         data = json.loads(CERT_PATH.read_text(encoding="utf-8"))
