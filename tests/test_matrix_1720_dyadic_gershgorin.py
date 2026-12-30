@@ -28,11 +28,11 @@ class DyadicGershgorinInertiaTests(unittest.TestCase):
         self.assertEqual((res["pos"], res["neg"], res["zero"]), (2, 1, 0))
 
     def test_symmetric_block_uses_max_row_radius_not_sum(self):
-        # D=[[0,3],[3,0]] has eigenvalues +/-3. External symmetric E has
-        # row sums 1 and 2, so ||E||_2 <= max(1,2)=2 < 3 and inertia is stable.
-        # The stronger but unnecessary sum bound 1+2=3 would fail strictly.
-        self.assertTrue(certify_2x2_block_gershgorin(0, 3, 0, 1, 2))
-        # At radius 3, the strict Weyl/Gershgorin separation is not certified.
+        # D=[[0,3],[3,0]] has eigenvalues +/-3. The full symmetric
+        # off-block remainder has global maximum absolute row sum 2,
+        # so ||E||_2 <= 2 < 3 and inertia is stable.
+        self.assertTrue(certify_2x2_block_gershgorin(0, 3, 0, 2, 2))
+        # At global radius 3, strict separation from zero is not certified.
         self.assertFalse(certify_2x2_block_gershgorin(0, 3, 0, 3, 3))
 
     def test_four_endpoint_certificate_exists_and_matches_7_6_6_7(self):
