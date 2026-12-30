@@ -13,7 +13,6 @@ from scripts.audits.matrix_1720_dyadic_gershgorin_inertia import (
 
 class DyadicGershgorinInertiaTests(unittest.TestCase):
     def test_zero_diagonal_indefinite_2x2_block(self):
-        # [[0, 3, 1], [3, 0, 1], [1, 1, 5]] -> det = -45 - 6 + 0? Wait: det = -(3*15 + ...)?
         # Eigenvalues of [[0,3,1],[3,0,1],[1,1,5]]:
         # diag(2x2) has det=-9, schur = 5 - [1,1][[0,1/3],[1/3,0]][1,1] = 5 - 2/3 = 13/3 > 0 => (2 pos, 1 neg)
         M = {
