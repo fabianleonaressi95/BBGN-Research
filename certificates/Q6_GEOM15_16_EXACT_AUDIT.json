@@ -1,0 +1,42 @@
+{
+  "audit": "Q6_GEOM15_16_EXACT_AUDIT",
+  "arithmetic": "Q",
+  "GEOM15": {
+    "ambient_dimension": 64,
+    "anti_diagonal_exterior_dimension": 8,
+    "closure_round_dimensions": [8, 15, 18],
+    "invariant_closure_dimension": 18,
+    "auxiliary_dimension": 10,
+    "basis_encoding": "each basis vector is a list of [exterior_bitmask, integer_coefficient]; basis order is the deterministic order emitted by q6_geom15_16_exact_audit.py",
+    "restricted_KT_matrix_sparse": [
+      [0,7,2],[0,8,2],[1,9,1],[2,10,1],[4,12,1],
+      [8,0,1],[9,1,1],[10,2,1],[11,3,1],[11,15,1],
+      [12,4,1],[13,5,1],[13,16,1],[14,6,1],[14,17,1],
+      [15,11,1],[16,13,1],[17,14,1]
+    ],
+    "matrix_convention": "entry [i,j] is row i, column j",
+    "intertwining_identity": "K_T C = C M",
+    "intertwining_identity_verified_entrywise": true,
+    "self_adjointness_identity": "(C^T C) M = M^T (C^T C)",
+    "self_adjointness_verified_exactly": true,
+    "status": "EXACT_CERTIFICATE_Q"
+  },
+  "GEOM16": {
+    "original_dimensions": [192,576,720],
+    "curvature_defect": "F = D1 D0",
+    "curvature_witness": {"row":0,"column":9,"value":"244/7497"},
+    "augmented_maps": {
+      "Q0": {"shape":[768,192],"formula":"x -> (D0 x, x)"},
+      "Q1": {"shape":[1296,768],"formula":"(x,y) -> (D1 x - F y, x - D0 y)"},
+      "Q2": {"shape":[720,1296],"formula":"(u,v) -> u - D1 v"}
+    },
+    "identities": {
+      "Q1_Q0": "zero matrix; all entries checked exactly",
+      "Q2_Q1": "zero matrix; all entries checked exactly"
+    },
+    "exactness_ranks": [192,576,720],
+    "exactness": "ker Q1 = im Q0; ker Q2 = im Q1; Q0 injective; Q2 surjective",
+    "status": "EXACT_CERTIFICATE_Q",
+    "scope_warning": "The augmentation is acyclic/contractible. It does not preserve the original curved cohomology and is not a nontrivial BGG detour."
+  }
+}
