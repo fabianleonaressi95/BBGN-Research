@@ -75,7 +75,7 @@ A successful software test is not, by itself, a mathematical proof. Preserve the
 
 ## Current audit and next steps
 
-The active audit register is [D01–D20 source and certificate audit](../audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md). It records, separately, (i) what was imported, (ii) what has been compared with primary sources, and (iii) which computational artifacts have been recovered and verified in this repository. These are not interchangeable states.
+The active audit register is [D01–D20 source and certificate audit](../audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md), supplemented by the [mathematical claim review D05–D20](../audits/D05-D20_MATHEMATICAL_CLAIM_REVIEW.md). It records, separately, (i) what was imported, (ii) what has been compared with primary sources, and (iii) which computational artifacts have been recovered and verified in this repository. These are not interchangeable states.
 
 **Initial finding:** the historical D01–D20 notes refer to scripts and JSON outputs from the previous repository, but those artifacts are not yet present in the new repository's `certificates/` directory. Until they are recovered and checked, historical `EXACT_CERTIFICATE` labels must be treated as claims awaiting revalidation, not as newly verified certificates.
 
