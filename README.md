@@ -20,6 +20,45 @@ The repository collects, organizes, and audits research dossiers concerning the 
 
 The separate inertia project was **not part of the initial dossier import**. A later exploratory note now records a possible Q6 radial/transverse interface, but it does not identify Q6 states with the 1720-dimensional matrix indices.
 
+## Oriented projective frame and the six-bit Q6 model
+
+The projective-geometric programme uses three oriented Cartesian axes, not two:
+
+- (X): East–West;
+- (Y): North–South;
+- (Z): Zenith–Nadir.
+
+These are three unoriented coordinate axes, each equipped with a pair of opposite oriented directions. In particular, Zenith and Nadir are the two directions of the (Z)-axis; neither is an additional fourth axis.
+
+The Q6 state is organized as two ordered three-bit channels over the same (X,Y,Z) coordinate frame:
+```math
+V=\mathbb F_2^3\oplus\mathbb F_2^3,\qquad
+q=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
+```
+The left channel is (L=(l_X,l_Y,l_Z)), and the right channel is (R=(r_X,r_Y,r_Z)). Thus the six bits are not an unrelated six-dimensional label: they are the binary coordinates of two channel copies of the three-axis frame.
+
+For a bit $b\in\mathbb F_2$, the sign lift is $\epsilon(b)=(-1)^b$. It gives two signed triples
+```math
+\epsilon(L)=( (-1)^{l_X},(-1)^{l_Y},(-1)^{l_Z}),\quad
+\epsilon(R)=( (-1)^{r_X},(-1)^{r_Y},(-1)^{r_Z}),
+```
+and hence a vertex of the six-dimensional sign cube $\{\pm1\}^6$. The global bit-complement
+(J(q)=q+(1,1,1\mid1,1,1)) acts on the sign lift by the antipodal map (x\mapsto -x).
+
+The binary state space has the exact sector decomposition
+```math
+64=1+7+7+49:
+```
+((L,R)=(0,0)), (L\ne0,R=0), (L=0,R\ne0), and (L\ne0,R\ne0), respectively. Each nonzero three-bit vector is a point of the corresponding binary Fano plane. This identifies the two seven-element sectors with the left and right Fano point sets and the 49-element sector with their Cartesian product. Fano incidence is binary incidence data; it must not be called an oriented real incidence structure without a separate orientability construction.
+
+**Basis dependence matters.** The labels (X,Y,Z) specify an ordered basis in each $\mathbb F_2^3$. The full action of $GL(3,2)$ changes that basis, so an arbitrary element of $GL(3,2)$ need not preserve the three named coordinate-axis labels individually. Any claimed geometric covariance must state whether it is covariance of the abstract Fano vector space or preservation of the chosen oriented Cartesian frame.
+
+The previously discussed reduction (64\to60), described informally as removing a null-axis contribution, is **OPEN** until the four removed states, the map defining the reduction, and its compatibility with antipodal symmetry and Fano incidence are specified explicitly. The binary zero vector is not automatically a projective point at infinity, and the 60-state set must not be presented as established merely from the count.
+
+Evidence status for this bridge:
+- **EXACT**: the vector-space decomposition, the (1+7+7+49) partition, the sign-cube lift, and the antipodal action follow directly from the definitions.
+- **CONDITIONAL/OPEN**: interpretation as an oriented projective geometry, the geometric meaning of the two channels, the (64\to60) reduction, and compatibility with the B7/BBGN transport and torsion constructions require additional maps and proofs.
+
 ## Dossier index
 
 | ID | Dossier | Status |
