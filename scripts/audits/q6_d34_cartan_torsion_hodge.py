@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import json
 from fractions import Fraction as F
+from math import lcm
+from flint import fmpz_mat
 from pathlib import Path
 
 from scripts.audits.q6_t171_discrete_hodge_channels import EDGES, LEFT, SQUARES, VERTICES
@@ -84,29 +86,21 @@ def build_se3_cartan_links_q(curved=True, tau=F(1, 2)):
 
 
 def rank_sparse_q_fast(rows_dict, ncols):
-    """Exact Gaussian elimination rank over Q on sparse row dicts,
-    using shortest-row ordering and sparsest-pivot reduction."""
-    pivots = {}
-    for r in sorted(rows_dict, key=len):
-        cur = {c: v for c, v in r.items() if v != 0}
-        while cur:
-            cand = [col for col in cur if col in pivots]
-            if cand:
-                c = min(cand, key=lambda col: len(pivots[col]))
-                piv_row = pivots[c]
-                fac = cur[c]
-                for pc, pv in piv_row.items():
-                    nv = cur.get(pc, F(0)) - fac * pv
-                    if nv == 0:
-                        cur.pop(pc, None)
-                    else:
-                        cur[pc] = nv
-            else:
-                c = min(cur)
-                inv = F(1) / cur[c]
-                pivots[c] = {pc: pv * inv for pc, pv in cur.items()}
-                break
-    return len(pivots)
+    """Exact rank over Q using FLINT's exact fmpz_mat.rank().
+
+    Clear denominators independently in each row. Each row is multiplied by
+    a nonzero integer, so row rank over Q is unchanged. FLINT computes the
+    integer matrix rank exactly over Q (its rank routine is not a floating or
+    probabilistic rank estimate).
+    """
+    dense = [[0 for _ in range(ncols)] for _ in range(len(rows_dict))]
+    for i, row in enumerate(rows_dict):
+        scale = 1
+        for value in row.values():
+            scale = lcm(scale, value.denominator)
+        for col, value in row.items():
+            dense[i][col] = value.numerator * (scale // value.denominator)
+    return int(fmpz_mat(dense).rank())
 
 
 def rank_sparse_mod_p(rows_dict, p=1000000007):
@@ -212,7 +206,7 @@ def analyze_se3_hodge_cartan(label, se3_links, use_mod_p=False):
         dim_exact = rank_sparse_q_fast(D_A_T_rows, 576)
         dim_coexact = rank_sparse_q_fast(D_AT1_rows, 576)
         dim_sum = rank_sparse_q_fast(D_A_T_rows + D_AT1_rows, 576)
-        rank_method = "exact_Q_sparse_gaussian"
+        rank_method = "exact_Q_FLINT_fmpz_mat_rank_after_row_denominator_clearing"
     else:
         primes = (1000000007, 1000000009, 1000000021)
         ex_list = [rank_sparse_mod_p(D_A_T_rows, p) for p in primes]
@@ -246,7 +240,7 @@ def main():
 
     payload = {
         "audit": "Q6_D34_CARTAN_TORSION_HODGE",
-        "status": "EXACT_Q_RANK_CERTIFICATE (sparse Fraction Gaussian elimination; no modular rank substitution)",
+        "status": "EXACT_Q_RANK_CERTIFICATE (row-wise denominator clearing + FLINT fmpz_mat.rank over Q)",
         "regimes": [flat_tele, curved_cartan],
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
