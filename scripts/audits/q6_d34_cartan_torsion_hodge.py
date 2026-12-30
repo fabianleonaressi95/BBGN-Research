@@ -5,7 +5,7 @@ Modified Hodge-Cartan Decomposition on C^1(Q6; Q^3) = Q^576.
 
 Addresses all three limits of D33:
 1. Constructs a genuine SE(3; Q) Cartan connection (U_e, b_e) with b_e = U_e theta_e
-   using Cayley SO(3; Q) rotational links and BBGN 3D coframe increments.
+   using Cayley SO(3; Q) rotational links and a BBGN-inspired 3D edge-coframe ansatz.
    Computes exact plaquette holonomy (H_f, t_f) in SE(3; Q), separating
    Cartan curvature Omega_f = I_3 - H_f and Cartan torsion T_f = H_f^T t_f.
 2. Builds the true Cartan-torsion-coupled face operator D_{A,T}^{(1)} using
@@ -55,8 +55,8 @@ def se3_inv_q(g):
     return UT, [-x for x in UTb]
 
 
-def bbgn_3d_coframe(x, i, tau=F(1, 2)):
-    """3D BBGN-inspired coframe increment theta_{x,i} in Q^3 on edge (x, i)."""
+def bbgn_inspired_3d_edge_coframe(x, i, tau=F(1, 2)):
+    """BBGN-inspired ansatz; canonical reduction from H_BGN remains OPEN."""
     xb = [(x >> k) & 1 for k in range(6)]
     a = i // 3
     r = i % 3
@@ -76,7 +76,7 @@ def build_se3_cartan_links_q(curved=True, tau=F(1, 2)):
     se3_links = {}
     for x, i, y in EDGES:
         U = rot_links[(x, y)] if curved else I3
-        theta = bbgn_3d_coframe(x, i, tau=tau)
+        theta = bbgn_inspired_3d_edge_coframe(x, i, tau=tau)
         g = (U, matvec3(U, theta))
         se3_links[(x, y)] = g
         se3_links[(y, x)] = se3_inv_q(g)
@@ -212,7 +212,7 @@ def analyze_se3_hodge_cartan(label, se3_links, use_mod_p=False):
         dim_exact = rank_sparse_q_fast(D_A_T_rows, 576)
         dim_coexact = rank_sparse_q_fast(D_AT1_rows, 576)
         dim_sum = rank_sparse_q_fast(D_A_T_rows + D_AT1_rows, 576)
-        rank_method = "exact_Q"
+        rank_method = "exact_Q_sparse_gaussian"
     else:
         primes = (1000000007, 1000000009, 1000000021)
         ex_list = [rank_sparse_mod_p(D_A_T_rows, p) for p in primes]
@@ -239,12 +239,12 @@ def analyze_se3_hodge_cartan(label, se3_links, use_mod_p=False):
 
 
 def main():
-    flat_tele = analyze_se3_hodge_cartan("0_flat_teleparallel_SE3_Q", build_se3_cartan_links_q(curved=False, tau=F(1, 2)), use_mod_p=True)
+    flat_tele = analyze_se3_hodge_cartan("0_flat_teleparallel_SE3_Q", build_se3_cartan_links_q(curved=False, tau=F(1, 2)), use_mod_p=False)
     curved_cartan = analyze_se3_hodge_cartan("1_curved_Cayley_BBGN_SE3_Q", build_se3_cartan_links_q(curved=True, tau=F(1, 2)), use_mod_p=True)
 
     payload = {
         "audit": "Q6_D34_CARTAN_TORSION_HODGE",
-        "status": "EXACT_CERTIFICATE over Q (fractions.Fraction, zero floating point)",
+        "status": "EXACT_Q_RANK_AUDIT (sparse Fraction Gaussian elimination; no modular rank substitution)",
         "regimes": [flat_tele, curved_cartan],
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
