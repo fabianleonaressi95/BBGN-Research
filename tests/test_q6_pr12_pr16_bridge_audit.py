@@ -49,7 +49,7 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
         exhaustive = res["flat_torsion_free_cochain_map_exhaustive_basis_audit"]
         self.assertEqual(exhaustive["edge_fibre_matrix_checks"], 1200)
         self.assertEqual(exhaustive["mismatches"], 0)
-        self.assertGreater(exhaustive["edge_fibre_basis_coordinates_checked"], 0)
+        self.assertEqual(exhaustive["edge_fibre_basis_coordinates_checked"], 1440)
         self.assertEqual(res["curved_cartan_residual_identity_matches"], 240)
         self.assertEqual(res["schur_diagonal_elimination_mismatches"], 0)
         self.assertFalse(res["pr16_is_schur_or_restriction_of_pr12"])
