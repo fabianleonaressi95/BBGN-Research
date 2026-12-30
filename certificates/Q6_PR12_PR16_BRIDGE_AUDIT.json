@@ -1,0 +1,347 @@
+{
+  "audit": "Q6_PR12_PR16_BRIDGE_AUDIT",
+  "correspondence_and_dimensions": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "vertex_bijection": "x_16 = sum(v_12[k] << k for k in 0..5); index 1 of PR12 maps to x=32 of PR16",
+    "freudenthal_simplex_counts": [
+      64,
+      592,
+      1440,
+      960
+    ],
+    "edge_breakdown": {
+      "axis_192": 192,
+      "square_diagonals_240": 240,
+      "body_diagonals_160": 160
+    },
+    "triangle_breakdown": {
+      "square_face_480": 480,
+      "interior_cube_960": 960
+    },
+    "pr12_family_A_dims": [
+      64,
+      1720,
+      5136,
+      3696
+    ],
+    "pr12_family_A_split": {
+      "scalar": [
+        64,
+        592,
+        1440,
+        960
+      ],
+      "vector": [
+        0,
+        1128,
+        3696,
+        2736
+      ]
+    },
+    "pr12_family_B_dims": [
+      64,
+      1712,
+      5088,
+      3648
+    ],
+    "pr12_family_B_split": {
+      "scalar": [
+        64,
+        592,
+        1440,
+        960
+      ],
+      "vector": [
+        0,
+        1120,
+        3648,
+        2688
+      ]
+    },
+    "pr16_cubical_dims": {
+      "C0": 192,
+      "C1": 576,
+      "C2": 720
+    },
+    "inclusion_maps_strictly_block_diagonal": true
+  },
+  "cartan_diagonal_transport": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "regimes": {
+      "flat_teleparallel": {
+        "total_squares": 240,
+        "both_zero": 144,
+        "torsion_only": 96,
+        "curvature_only": 0,
+        "curvature_and_torsion_nonzero": 0,
+        "flat_rotation_pairs": {
+          "(0, 1)": 16,
+          "(0, 2)": 16,
+          "(0, 3)": 16,
+          "(0, 4)": 16,
+          "(0, 5)": 16,
+          "(1, 2)": 16,
+          "(1, 3)": 16,
+          "(1, 4)": 16,
+          "(1, 5)": 16,
+          "(2, 3)": 16,
+          "(2, 4)": 16,
+          "(2, 5)": 16,
+          "(3, 4)": 16,
+          "(3, 5)": 16,
+          "(4, 5)": 16
+        },
+        "sample_certificates": [
+          {
+            "square": [
+              0,
+              0,
+              1
+            ],
+            "rotational_holonomy_is_I3": true,
+            "cartan_torsion": [
+              "0/1",
+              "0/1",
+              "1/2"
+            ]
+          },
+          {
+            "square": [
+              0,
+              0,
+              2
+            ],
+            "rotational_holonomy_is_I3": true,
+            "cartan_torsion": [
+              "0/1",
+              "-1/2",
+              "0/1"
+            ]
+          },
+          {
+            "square": [
+              1,
+              1,
+              2
+            ],
+            "rotational_holonomy_is_I3": true,
+            "cartan_torsion": [
+              "1/2",
+              "0/1",
+              "0/1"
+            ]
+          }
+        ]
+      },
+      "curved_cayley_bbgn": {
+        "total_squares": 240,
+        "both_zero": 0,
+        "torsion_only": 16,
+        "curvature_only": 0,
+        "curvature_and_torsion_nonzero": 224,
+        "flat_rotation_pairs": {
+          "(0, 2)": 8,
+          "(3, 5)": 8
+        },
+        "sample_certificates": [
+          {
+            "square": [
+              0,
+              0,
+              1
+            ],
+            "rotational_holonomy_is_I3": false,
+            "cartan_torsion": [
+              "-1336/7497",
+              "868906/2166633",
+              "1231207/4333266"
+            ]
+          },
+          {
+            "square": [
+              0,
+              0,
+              2
+            ],
+            "rotational_holonomy_is_I3": true,
+            "cartan_torsion": [
+              "0/1",
+              "1/34",
+              "2/17"
+            ]
+          },
+          {
+            "square": [
+              1,
+              1,
+              2
+            ],
+            "rotational_holonomy_is_I3": false,
+            "cartan_torsion": [
+              "-743/14994",
+              "919606/2166633",
+              "1063535/2166633"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cochain_map_and_schur": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "flat_torsion_free_cochain_map_mismatches": 0,
+    "curved_cartan_residual_identity_matches": 240,
+    "schur_diagonal_elimination_mismatches": 0,
+    "schur_factor": "1/2",
+    "pr16_is_schur_or_restriction_of_pr12": false,
+    "structural_obstructions": [
+      "C^0_vec = 0 in PR #12 vs C^0_cub = Q^192 in PR #16",
+      "Axis-edge fibre dim 1 (192 total) in PR #12 vs dim 3 (576 total) in PR #16",
+      "PR #12 includes 960 interior 3-cube triangles, 160 body diagonals, and -mu*G1",
+      "PR #16 includes SE(3;Q) transport U_e, torsion M_f, and I_3 metric vs diag(1-eps,1,1)"
+    ]
+  },
+  "exact_inertia_endpoints": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "negative_eigenvalue_pattern": [
+      7,
+      6,
+      6,
+      7
+    ],
+    "endpoints": [
+      {
+        "label": "A_left",
+        "dimension": 1720,
+        "canonical_coo_sha256": "6b12811f053439d3759ff201405d245985ce92c2eaab1549b014a825f2c11a52",
+        "positive_denominator_multiplier": 4000000000,
+        "inertia": {
+          "positive": 1713,
+          "negative": 7,
+          "zero": 0
+        },
+        "components": [
+          {
+            "dim": 592,
+            "pos": 592,
+            "neg": 0,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 11969276307237266988884,
+            "blocks_2x2": 0,
+            "time_s": 3.221
+          },
+          {
+            "dim": 1128,
+            "pos": 1121,
+            "neg": 7,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 96252322019093208104960,
+            "blocks_2x2": 2,
+            "time_s": 18.246
+          }
+        ]
+      },
+      {
+        "label": "A_right",
+        "dimension": 1720,
+        "canonical_coo_sha256": "35ecb60988f1f300d48e5a60b2cb69737419c8f81034267518443c51d22426bf",
+        "positive_denominator_multiplier": 200000000000,
+        "inertia": {
+          "positive": 1714,
+          "negative": 6,
+          "zero": 0
+        },
+        "components": [
+          {
+            "dim": 592,
+            "pos": 592,
+            "neg": 0,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 621370607085557441919930,
+            "blocks_2x2": 0,
+            "time_s": 3.389
+          },
+          {
+            "dim": 1128,
+            "pos": 1122,
+            "neg": 6,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 4791628121556659310952448,
+            "blocks_2x2": 3,
+            "time_s": 18.011
+          }
+        ]
+      },
+      {
+        "label": "B_left",
+        "dimension": 1712,
+        "canonical_coo_sha256": "a0d7ef052a6db1df35c933be7b74f6ad777e79c1dc3f6a89ea58384ac78f6eeb",
+        "positive_denominator_multiplier": 4000000000,
+        "inertia": {
+          "positive": 1706,
+          "negative": 6,
+          "zero": 0
+        },
+        "components": [
+          {
+            "dim": 592,
+            "pos": 592,
+            "neg": 0,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 11969276307237266988884,
+            "blocks_2x2": 0,
+            "time_s": 3.225
+          },
+          {
+            "dim": 1120,
+            "pos": 1114,
+            "neg": 6,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 40154594066616826200064,
+            "blocks_2x2": 4,
+            "time_s": 22.601
+          }
+        ]
+      },
+      {
+        "label": "B_right",
+        "dimension": 1712,
+        "canonical_coo_sha256": "82826ae4b707ea8e0af2b362707d873e229b5ffcb28552c8ce7ca853fbc7b841",
+        "positive_denominator_multiplier": 200000000000,
+        "inertia": {
+          "positive": 1705,
+          "negative": 7,
+          "zero": 0
+        },
+        "components": [
+          {
+            "dim": 592,
+            "pos": 592,
+            "neg": 0,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 621370607085557441919930,
+            "blocks_2x2": 0,
+            "time_s": 2.935
+          },
+          {
+            "dim": 1120,
+            "pos": 1113,
+            "neg": 7,
+            "zero": 0,
+            "failed_gershgorin_rows": 0,
+            "global_offblock_row_radius": 2043074076263375100182528,
+            "blocks_2x2": 6,
+            "time_s": 17.193
+          }
+        ]
+      }
+    ]
+  }
+}

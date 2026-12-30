@@ -18,7 +18,7 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
-The separate inertia project was **not part of the initial dossier import**. The CRR-6 notes now prove a conditional four-sector Walsh decomposition for Q6 operators with the required radial-translation symmetry. The separate 1720-dimensional matrix still has no verified Q6 index action or block structure.
+The separate inertia project was **not part of the initial dossier import**. The CRR-6 notes prove a conditional four-sector Walsh decomposition for Q6 operators with the required radial-translation symmetry, while the separate 1720/1712-dimensional Freudenthal sheaf matrices are non-CRR-6 and are now audited and linked to PR #16/PR #17 in `dossiers/bridges/BRIDGE_01_square_freudenthal_chain_map.md` (with `EXACT_CERTIFICATE` inertia `[7, 6, 6, 7]`).
 
 ## Oriented projective frame and the six-bit Q6 model
 
@@ -65,6 +65,7 @@ Evidence status for this bridge:
 |---|---|---|
 | D01–D20 | Historical technical dossier series: B7, BGTD/Cartan, Q6 torsion, and associated audits | Imported; see `dossiers/original-series/` |
 | D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |
+| BRIDGE-01 | Audit & bridge PR #12 ↔ PR #16 ↔ PR #17 (Freudenthal 240 squares, SE(3;Q) Cartan holonomy, cochain map, Schur complement, `[7,6,6,7]` exact inertia) | `EXACT_CERTIFICATE` (with explicit `OPEN` limits documented) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
