@@ -17,6 +17,8 @@ The imported Markdown and BibTeX files retain their original contents. The desti
 - D26: individual programme dossier for Alessio Borgi.
 - D27: individual programme dossier for Francesco Maria Guadagnuolo.
 - D28: common BBGN programme dossier.
+- D31: T171 barycentric response as a Q6 exact field with cancelling L/R curl (PR #13).
+- D32: Singer–Hodge–Cartan covariant extension of D31 (curvature obstruction & Singer non-cubicality).
 
 D22–D24 (Kaniadakis deformations) and D29 onward (subsequent Q6 technical extensions) are intentionally not included in this initial author-dossier import. They can be evaluated separately for relevance and provenance.
 
