@@ -73,3 +73,31 @@ Dall'analisi diretta di `scripts/audits/q6_exact_block_ldlt.py` e della simulazi
 - `EXACT_CERTIFICATE`: ricostruzione di `A_left` e `A_right` ($1720\times 1720$), simmetria su $\mathbb{Q}$, `nnz = 35,800`, 5 denominatori, componenti `[1128, 592]`, SHA-256 COO, simulazione fill-in (`368,564` al passo 850), non-chiusura di Freudenthal sotto $z_L$-flip.
 - `PROVED`: non applicabilità della riduzione CRR-6; equivalenza d'inerzia $\operatorname{In}(M) = \operatorname{In}(B_{592}) + \operatorname{In}(B_{1128})$ per $B = s M \in \mathbb{Z}^{1720\times 1720}$.
 - `OPEN`: calcolo certificato finale delle inerzie esatte dei 4 endpoint `[7, 6, 6, 7]` (da eseguire con Strategia C).
+
+
+---
+
+## Fase 6 — Backend FLINT per la futura certificazione d'inerzia
+
+È stato aggiunto `scripts/audits/matrix_1720_flint_inertia.py`, backend sperimentale di eliminazione simmetrica sparsa con `python-flint` (`fmpq`), pivot esatti (1\times1) e (2\times2), ordinamento minimum-degree e verifica esatta della ricostruzione (PMP^T=LDL^T).
+
+### Riduzione a componenti e denominatori
+
+Per ogni matrice si calcola il minimo comune multiplo positivo (s) dei denominatori e si costruisce (B=sM\in\mathbb Z^{1720\times1720}). Poiché (s>0), l'inerzia non cambia. Le componenti connesse vengono poi isolate e fattorizzate separatamente, mantenendo la permutazione locale esplicita.
+
+### Pivot e certificato
+
+- Il backend usa aritmetica razionale FLINT, non floating point.
+- I pivot (1\times1) e (2\times2) sono scelti solo quando il blocco è non singolare.
+- Per un blocco (2\times2), il segno del determinante e della traccia determina esattamente la sua inerzia.
+- Al termine, il codice ricostruisce esattamente la matrice permutata da (L,D) e verifica ogni entrata.
+- Il certificato registra inerzia, dimensioni dei pivot, permutazione e hash SHA-256 del ledger dei pivot.
+- `--preflight-pivots N` interrompe deliberatamente il calcolo dopo (N) pivot per componente e produce solo una diagnosi di costo: non riporta un'inerzia.
+
+### Test e limiti epistemici
+
+Sono stati aggiunti test su matrici piccole note, inclusi un pivot (2\times2) necessario, una matrice singolare e una congruenza unimodulare. Questi test verificano il backend, non l'inerzia delle matrici (1720\times1720).
+
+**Stato corrente:** backend implementato; certificazione completa di (A_{\mathrm{left}}) e (A_{\mathrm{right}}) ancora **OPEN** fino a quando un'esecuzione integrale termina e la verifica (PMP^T=LDL^T) passa su entrambe le componenti di entrambe le matrici. Il solo superamento dei test unitari non autorizza a dichiarare l'inerzia (1720\times1720).
+
+Dipendenza aggiunta: `python-flint>=0.8.0`. Il workflow installa la dipendenza, compila gli script, ripete l'audit strutturale e lancia i test del backend. Non avvia automaticamente una fattorizzazione integrale potenzialmente costosa.
