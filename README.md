@@ -1,0 +1,85 @@
+# BBGN Research Dossiers
+
+Research archive for the **Baldi–Borgi–Guadagnuolo–Naressi (BBGN)** mathematical programme.
+
+The repository collects, organizes, and audits research dossiers concerning the mathematical constructions and published work of Mauro Maria Baldi, Alessio Borgi, and Francesco Maria Guadagnuolo, together with the collaborative developments explicitly belonging to the BBGN programme.
+
+## Scope
+
+- Discrete and combinatorial geometry
+- Fano geometry and incidence structures
+- The heptagonal bipyramid (B7) and its sheaf constructions
+- Bochner–Weitzenböck theory
+- BGTD and Cartan connections
+- Torsion, curvature, and holonomy
+- Q6 constructions when they form part of a documented BBGN dossier
+- Spectral and cohomological analysis
+- Reproducible computational certificates and audits
+- Research notes, references, and correspondence relevant to these dossiers
+
+The separate inertia project is **not part of the initial dossier import**. It will be considered as a distinct, later phase.
+
+## Dossier index
+
+| ID | Dossier | Status |
+|---|---|---|
+| D01–D20 | Source-oriented dossiers on the works and constructions of Baldi, Borgi, and Guadagnuolo | To be catalogued |
+| D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Planned |
+
+A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
+
+## Evidence labels
+
+Use these labels consistently:
+
+- **PROVED** — established by a mathematical proof.
+- **EXACT_CERTIFICATE** — established by an exact, reproducible symbolic or finite certificate.
+- **NUMERIC** — supported by numerical computation, not an exact proof.
+- **CONDITIONAL** — valid under explicitly stated assumptions.
+- **OPEN** — unresolved or not yet established.
+
+A successful software test is not, by itself, a mathematical proof. Record the tested claim, method, input data, software environment, and complete result.
+
+## Repository organization
+
+```text
+.
+├── README.md
+├── dossiers/
+│   ├── README.md
+│   ├── D01/
+│   └── ...
+├── sources/
+│   └── README.md
+├── constructions/
+│   └── README.md
+├── certificates/
+│   └── README.md
+└── bibliography/
+    └── README.md
+```
+
+## Dossier format
+
+Each dossier should contain, where applicable:
+
+1. **Identification** — title, authors, publication/preprint details, stable links.
+2. **Source map** — relevant sections, pages, definitions, and theorem numbers.
+3. **Mathematical content** — notation, hypotheses, constructions, and claims.
+4. **Derivations** — proofs or explicit derivation steps, with dependencies.
+5. **Computational audit** — code, exact inputs, outputs, and reproduction instructions.
+6. **Evidence status** — one label for each substantive claim.
+7. **Open questions** — unresolved points, counterexamples, and required next steps.
+8. **Change log** — dated corrections and additions.
+
+## Working principles
+
+- Preserve the distinction between source authors' results and subsequent BBGN developments.
+- Never attribute a conjecture, computational observation, or proposed bridge to an original author as a theorem.
+- Keep exact and numerical evidence separate.
+- Record source locations precisely; do not rely on uncited summaries.
+- Do not merge pull requests unless explicitly requested by the repository owner.
+
+## Initial status
+
+This repository has been initialized as an empty dossier archive. Dossier content will be added in a source-first order, with the index updated as each dossier is verified.
