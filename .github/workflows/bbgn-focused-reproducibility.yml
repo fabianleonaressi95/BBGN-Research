@@ -1,6 +1,9 @@
 name: BBGN focused reproducibility
 
 on:
+  push:
+    branches:
+      - "archive/bbgn-reproducibility-assets"
   pull_request:
     paths:
       - "scripts/**"
