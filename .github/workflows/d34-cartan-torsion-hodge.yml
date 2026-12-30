@@ -7,6 +7,7 @@ on:
       - 'scripts/audits/q6_d34_cartan_torsion_hodge.py'
       - 'tests/test_q6_d34_cartan_torsion_hodge.py'
       - 'certificates/Q6_D34_CARTAN_TORSION_HODGE.json'
+      - '.github/workflows/d34-cartan-torsion-hodge.yml'
   workflow_dispatch:
 
 jobs:
