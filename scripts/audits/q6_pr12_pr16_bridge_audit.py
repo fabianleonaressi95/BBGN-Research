@@ -514,7 +514,7 @@ def exhaustive_flat_cochain_map_basis_checks():
         }
         for edge, actual in contributions.items():
             Be = edge_bases[edge_idx[edge]]
-            dim_e = len(Be) - 1
+            dim_e = len(Be[0]) - 1
             sign = axis_signs.get(edge, 0)
             expected = [
                 [F(sign) * Be[r + 1][c + 1] for c in range(dim_e)]
