@@ -43,6 +43,12 @@ Verificata elemento per elemento su tutte le $128\times 128$ entrate di $\mathca
 
 Scegliendo la 1-forma orientata $t_{x,i} = \frac{1}{3}(-1)^{x_{i+3}}$ sugli archi $i < 3$ ($t_{x,i}=0$ su $i \ge 3$), il Laplaciano magnetico $L_{A_-}^{\text{inv}}$ soddisfa **esattamente** $[J, L_{A_-}^{\text{inv}}] = 0$ su $\mathbb{Q}(i)$ mantenendo flusso misto non banale ($W_p \neq 1$) su tutte le `48` placchette miste dello stesso asse.
 
+## GEOM-09 — Isolamento del settore $J$-dispari sotto accoppiamento $\kappa \neq 0$ (`EXACT_CERTIFICATE`)
+
+Sul sistema accoppiato a due canali $\mathcal{L}(\kappa) \in \mathbb{Q}(i)^{128\times 128}$ con involuzione $\mathcal{J} = J \oplus J$:
+- Se $A_-, A_+$ e $K$ sono $J$-invarianti (ad es. $A_-^{\text{inv}}$ di `GEOM-08`, $A_+ = 0$ e $K = \kappa I_{64}$), allora $[\mathcal{J}, \mathcal{L}(\kappa)] = 0$ **identicamente su $\mathbb{Q}(i)$ per ogni $\kappa$** (`geom09_coupled_128_J_invariant_with_J_sym_K = True`), mantenendo il settore $J$-dispari ($64\times 64$) esattamente isolato anche con $\kappa \neq 0$.
+- Se invece $K$ rompe la parità antipodale (ad es. $K_x = \kappa(-1)^{x_0}$), la commutazione fallisce su tutti i `64` siti e i due settori di parità si mescolano.
+
 ## GEOM-10 — Certificazione esatta su $\mathbb{Z}/\mathbb{Q}$ di $\mathcal{A}_-(\kappa = 1/100)$ (`EXACT_CERTIFICATE`)
 
-L'operatore accoppiato nel settore $J$-dispari $\mathcal{A}_-(1/100) = \begin{pmatrix} A_-^{\text{left}} & \frac{1}{100}I_{564} \\ \frac{1}{100}I_{564} & A_-^{\text{right}} \end{pmatrix} \in \mathbb{Q}^{1128\times 1128}$ è certificato con inerzia esatta **`(1127, 1, 0)`** (`0` righe fallite nel controllo globale di Weyl $\|E\|_\infty$ su $\mathbb{Z}$). Restano `OPEN` i soli passi di sintesi finale `GEOM-09` e `GEOM-11`.
+L'operatore accoppiato nel settore $J$-dispari $\mathcal{A}_-(1/100) = \begin{pmatrix} A_-^{\text{left}} & \frac{1}{100}I_{564} \\ \frac{1}{100}I_{564} & A_-^{\text{right}} \end{pmatrix} \in \mathbb{Q}^{1128\times 1128}$ è certificato con inerzia esatta **`(1127, 1, 0)`** (`0` righe fallite nel controllo globale di Weyl $\|E\|_\infty$ su $\mathbb{Z}$). Resta `OPEN` la sola sintesi finale `GEOM-11`.

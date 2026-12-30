@@ -278,12 +278,33 @@ def audit_t105_mixed_gauge_coupling():
         for j in range(64):
             assert L_j_inv[i][j] == L_j_inv[i ^ 63][j ^ 63]
 
+    # 6. GEOM-09: Full 128x128 coupled operator J-invariance check with kappa = 1/4
+    #    When A_- (j_inv_links), A_+ (triv_links), and K = kappa * I_64 are J-invariant,
+    #    [J (+) J, L_inv(kappa)] == 0 identically over Q(i).
+    #    If K breaks J-symmetry (e.g., K_x = kappa * (-1)^{x_0}), [J (+) J, L(kappa)] != 0.
+    L_inv_coupled = assemble_block_L(L_j_inv, L_kirch, K_diag)
+    for i in range(128):
+        ji = (i ^ 63) if i < 64 else (64 + ((i - 64) ^ 63))
+        for j in range(128):
+            jj = (j ^ 63) if j < 64 else (64 + ((j - 64) ^ 63))
+            assert L_inv_coupled[i][j] == L_inv_coupled[ji][jj]
+
+    K_j_break = [(kappa if ((x & 1) == 0) else -kappa, F(0)) for x in VERTICES]
+    L_j_broken = assemble_block_L(L_j_inv, L_kirch, K_j_break)
+    j_break_mismatches = 0
+    for i in range(64):
+        if L_j_broken[i][64 + i] != L_j_broken[i ^ 63][64 + (i ^ 63)]:
+            j_break_mismatches += 1
+    assert j_break_mismatches == 64
+
     return {
         "epistemic_status": "EXACT_CERTIFICATE",
         "separable_vertex_lift_nonzero_flux_squares": sep_nontrivial_sq,
         "mixed_1form_nonzero_flux_squares": dict(mixed_sq_flux),
         "geom08_j_invariant_mixed_1form_flux_squares": dict(j_inv_flux),
         "geom08_exact_J_commutation_over_Qi": True,
+        "geom09_coupled_128_J_invariant_with_J_sym_K": True,
+        "geom09_j_breaking_K_mismatches": j_break_mismatches,
         "coupled_operator_dim": 128,
         "exact_hermiticity_over_Qi": True,
         "exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger": True,
