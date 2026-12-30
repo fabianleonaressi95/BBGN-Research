@@ -1,0 +1,147 @@
+{
+  "field": "F_8=F_2[a]/(a^3+a+1)",
+  "singer_order": 7,
+  "fano_lines": [
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      2,
+      3,
+      5
+    ],
+    [
+      3,
+      4,
+      6
+    ],
+    [
+      0,
+      4,
+      5
+    ],
+    [
+      1,
+      5,
+      6
+    ],
+    [
+      0,
+      2,
+      6
+    ]
+  ],
+  "incidence_gram": [
+    [
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+    ]
+  ],
+  "abs_det_incidence": 24,
+  "base7_shell_counts_n0_to_n5": [
+    6,
+    42,
+    294,
+    2058,
+    14406,
+    100842
+  ],
+  "q6_diagonal_singer_order": 7,
+  "block_swap_commutes": true,
+  "standard_q6_graph_automorphism": false,
+  "counterexample": {
+    "input": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "image": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "input_weight": 1,
+    "image_weight": 2
+  },
+  "status": {
+    "digit_labeling_to_fano_points": "EXACT_BIJECTION",
+    "tail_shift_singer_equivariance": "EXACT",
+    "fano_incidence": "EXACT",
+    "q6_vector_space_action": "EXACT",
+    "q6_cubical_compatibility": "FALSIFIED",
+    "continuous_spiral_bridge": "OPEN",
+    "bbgn_torsion_compatibility": "OPEN"
+  }
+}
