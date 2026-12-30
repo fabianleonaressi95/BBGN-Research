@@ -21,7 +21,7 @@ class D34CartanTorsionHodgeTests(unittest.TestCase):
         self.assertGreater(r["nonzero_cartan_torsion_squares"], 0)
         # In flat Q6 with R^3 fibers, betti_1(Q6) = 0, so harm = 0 and ex + coex = 576
         #Wait: on Q6 2-skeleton, 1-cohomology H^1(Q6) = 0 (since Q6 2-skeleton is simply connected)!
-        self.assertEqual(r["rank_method"], "exact_Q_sparse_gaussian")
+        self.assertEqual(r["rank_method"], "exact_Q_FLINT_fmpz_mat_rank_after_row_denominator_clearing")
         self.assertTrue(r["cochain_complex"])
         self.assertEqual(r["dim_exact_im_D_A"], 189)
         self.assertEqual(r["dim_coexact_im_D_AT1_T"], 387)
@@ -33,7 +33,7 @@ class D34CartanTorsionHodgeTests(unittest.TestCase):
         self.assertGreater(r["nonzero_curvature_squares"], 0)
         self.assertGreater(r["nonzero_cartan_torsion_squares"], 0)
         self.assertEqual(r["dim_sum_exact_plus_coexact"] + r["dim_harmonic_ker_Delta1"], 576)
-        self.assertEqual(r["rank_method"], "exact_Q_sparse_gaussian")
+        self.assertEqual(r["rank_method"], "exact_Q_FLINT_fmpz_mat_rank_after_row_denominator_clearing")
         self.assertFalse(r["cochain_complex"])
         self.assertEqual(r["harmonic_space_definition"], "ker(D_A^T) intersect ker(D_AT1)")
         self.assertEqual(r["dim_exact_im_D_A"], 192)
