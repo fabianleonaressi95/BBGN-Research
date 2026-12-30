@@ -128,5 +128,15 @@
         }
       ]
     }
-  ]
+  ],
+  "congruence": {
+    "unit_lower_triangular": true,
+    "dyadic_bits": 30,
+    "determinant_over_Q": "1",
+    "integer_congruence_scale_factor": "2^60"
+  },
+  "block_gershgorin": {
+    "external_row_radius": "max(off0, off1)",
+    "proof": "For symmetric E, ||E||_2 <= ||E||_infinity = max(off0,off1); Weyl plus min_abs_eigenvalue(D)>r, equivalent to -det(D)>r^2+|trace(D)|r."
+  }
 }
