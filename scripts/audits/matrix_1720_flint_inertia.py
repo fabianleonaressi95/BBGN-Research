@@ -316,13 +316,21 @@ def build_real_endpoint(label, preflight_pivots=0):
             verify_reconstruction=(preflight_pivots == 0),
         )
         output.append({"dimension": component["dimension"], **result})
+    complete = all(x["status"] == "EXACT_CERTIFICATE" for x in output)
+    total_inertia = None
+    if complete:
+        total_inertia = {
+            key: sum(component[key] for component in output)
+            for key in ("positive", "negative", "zero")
+        }
     return {
         "label": label,
         "canonical_coo_sha256": coo_hash,
         "positive_integer_scale": scale,
         "component_sizes_desc": component_sizes,
         "components": output,
-        "inertia_complete": all(x["status"] == "EXACT_CERTIFICATE" for x in output),
+        "inertia_complete": complete,
+        "total_inertia": total_inertia,
     }
 
 
@@ -331,6 +339,8 @@ def main():
     parser.add_argument("--label", choices=("A_left", "A_right", "both"), default="both")
     parser.add_argument("--preflight-pivots", type=int, default=0,
                         help="stop each component after N pivots; not a certificate")
+    parser.add_argument("--output", default="certificates/MATRIX_1720_FLINT_INERTIA.json",
+                        help="JSON report path")
     args = parser.parse_args()
     labels = ("A_left", "A_right") if args.label == "both" else (args.label,)
     result = {
@@ -349,7 +359,7 @@ def main():
               f"complete={item['inertia_complete']}", flush=True)
     complete = all(x["inertia_complete"] for x in result["matrices"])
     result["status"] = "EXACT_CERTIFICATE" if complete else "PREFLIGHT_ONLY"
-    out = Path("certificates/MATRIX_1720_FLINT_INERTIA.json")
+    out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"WROTE {out}", flush=True)
