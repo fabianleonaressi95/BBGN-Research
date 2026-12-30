@@ -72,6 +72,22 @@ def walsh_congruence(matrix):
     return transformed, columns
 
 
+
+def commutes_with_radial_generators(matrix):
+    """Check exact simultaneous-translation invariance for two generators."""
+    index = {state: i for i, state in enumerate(STATES)}
+    for shift in ((1, 0), (0, 1)):
+        for i, (w, z) in enumerate(STATES):
+            shifted_z = tuple(a ^ b for a, b in zip(z, shift))
+            ii = index[(w, shifted_z)]
+            for j, (wp, zp) in enumerate(STATES):
+                shifted_zp = tuple(a ^ b for a, b in zip(zp, shift))
+                jj = index[(wp, shifted_zp)]
+                if matrix[ii][jj] != matrix[i][j]:
+                    return False
+    return True
+
+
 def character_block_labels(columns):
     return [eta for _, eta in columns]
 
