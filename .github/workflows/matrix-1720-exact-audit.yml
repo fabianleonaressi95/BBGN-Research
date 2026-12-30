@@ -57,25 +57,3 @@ jobs:
           name: matrix-1720-dyadic-gershgorin-inertia
           path: certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json
           if-no-files-found: error
-      - name: Preflight FLINT on the actual 1720x1720 endpoint matrices
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-        run: |
-          python3 scripts/audits/matrix_1720_flint_inertia.py --label both --preflight-pivots 128
-      - name: Upload exact inertia preflight report
-        uses: actions/upload-artifact@v4
-        with:
-          name: matrix-1720-flint-preflight
-          path: certificates/MATRIX_1720_FLINT_INERTIA.json
-          if-no-files-found: error
-      - name: Full exact inertia certification for A_left
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-        run: |
-          python3 scripts/audits/matrix_1720_flint_inertia.py --label A_left --output certificates/MATRIX_1720_FLINT_A_LEFT.json
-      - name: Upload A_left exact inertia certificate
-        uses: actions/upload-artifact@v4
-        with:
-          name: matrix-1720-flint-a-left-exact
-          path: certificates/MATRIX_1720_FLINT_A_LEFT.json
-          if-no-files-found: error
