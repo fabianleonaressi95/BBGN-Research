@@ -58,16 +58,16 @@ Nessun trasporto diagonale $g_{\text{diag}}$ può annullare simultaneamente il d
 
 - **Decomposizione ortogonale esatta in PR #12 (`PROVED`):** tutte le mappe di inclusione $X$ e la metrica $H(\varepsilon) = \operatorname{diag}(1+\varepsilon, 1-\varepsilon, 1, 1)$ sono strettamente diagonali a blocchi fra $e_0$ e $\{0\}\times\mathbb{Q}^3$. Pertanto $M(\varepsilon,\mu) = M_{\text{scalar}}(\varepsilon,\mu) \oplus M_{\text{vec}}(\varepsilon,\mu)$ (`592 ⊕ 1128` oppure `592 ⊕ 1120`).
 - **Mappe sulle fibre vettoriali:** $\iota_1^{\text{axis}} : C^1_{\text{vec}} \to C^1_{\text{cub}} = \mathbb{Q}^{576}$ (restrizione ai 192 spigoli assiali ed embedding $\operatorname{span}\{v_i\} \hookrightarrow \mathbb{Q}^3$) e $\iota_2^{\text{sq}} : C^2_{\text{vec}} \to C^2_{\text{cub}} = \mathbb{Q}^{720}$ (somma orientata $T_1 + T_2$ dopo embedding in $\mathbb{Q}^3$).
-- **Regime piatto senza torsione (`EXACT_CERTIFICATE`):** $\iota_2^{\text{sq}} D_{1,\text{vec}}^{\text{Freud}} = d_1^{\text{cub}} \iota_1^{\text{axis}}$ vale **identicamente** su tutti i 240 quadrati (`0/240` discrepanze), con cancellazione esatta delle 240 diagonali interne.
+- **Regime piatto senza torsione (`EXACT_CERTIFICATE`):** $\iota_2^{\text{sq}} D_{1,\text{vec}}^{\text{Freud}} = d_1^{\text{cub}} \iota_1^{\text{axis}}$ è verificata confrontando le matrici locali su **tutti i vettori di base delle fibre**: 1.200 matrici spigolo-quadrato (quattro lati + diagonale per ciascun quadrato), zero discrepanze. Per linearità, questo certifica l'identità per ogni cochain razionale; le 240 diagonali interne si cancellano esattamente.
 - **Regime piatto con torsione e regime curvo (`EXACT_CERTIFICATE`):** la relazione è deformata dall'operatore di torsione $M_f = I_3 + [T_f]_\times$ e dal difetto rotazionale sui lati lontani:
   $$(D_{A,T}^{(1)} \iota_1^{\text{axis}} \alpha)_f - M_f (\iota_2^{\text{sq}} D_{1,\text{vec}}^{\text{Freud}} \alpha)_f = M_f \left[ (U_{x,x_i}^T - I_3)\alpha_{x_i,j} - (U_{x,x_j}^T - I_3)\alpha_{x_j,i} \right]$$
-  verificata esattamente su tutti i 240 quadrati (`240/240`).
+  controllata esattamente su un cochain razionale deterministico per ciascuno dei 240 quadrati (`240/240`); questo è un test di regressione dell'identità, non viene presentato da solo come prova universale per tutti i cochain.
 
 ---
 
 ## 5. Confronto Hodge, complemento di Schur e forme quadratiche (`EXACT_CERTIFICATE` / `PROVED`)
 
-- **Identità di Schur sulle 240 diagonali di quadrato (`EXACT_CERTIFICATE`):** restringendo $D_{1,\text{vec}}^T G_{2,\text{vec}}(\varepsilon) D_{1,\text{vec}}$ ai 480 triangoli di faccia quadrata ($\mu=0$), il complemento di Schur che elimina i 240 blocchi diagonali $\alpha_d \in \operatorname{span}\{v_i, v_j\}$ (con ottimo $\alpha_d^* = \frac{1}{2}(u + w)$) produce esattamente $\frac{1}{2}$ dell'energia di curl cubicale nella metrica $H_{\text{vec}}(\varepsilon) = \operatorname{diag}(1-\varepsilon, 1, 1)$ su tutti i 240 quadrati (`0/240` discrepanze).
+- **Identità di Schur sulle 240 diagonali di quadrato (`EXACT_CERTIFICATE`):** restringendo $D_{1,\text{vec}}^T G_{2,\text{vec}}(\varepsilon) D_{1,\text{vec}}$ ai 480 triangoli di faccia quadrata ($\mu=0$), il complemento di Schur che elimina i 240 blocchi diagonali $\alpha_d \in \operatorname{span}\{v_i, v_j\}$ (con ottimo $\alpha_d^* = \frac{1}{2}(u + w)$) produce esattamente $\frac{1}{2}$ dell'energia di curl cubicale nella metrica $H_{\text{vec}}(\varepsilon) = \operatorname{diag}(1-\varepsilon, 1, 1)$. L'identità universale segue dall'espansione $\|u-z\|_H^2+\|w-z\|_H^2 = \frac12\|u-w\|_H^2$ per $z=(u+w)/2$; il codice ne verifica inoltre un test razionale su ciascuno dei 240 quadrati.
 - **Non-equivalenza globale (`PROVED`):** $\Delta_1^{\text{PR16}} = D_A D_A^T + (D_{A,T}^{(1)})^T D_{A,T}^{(1)}$ **non** si ottiene da $M(\varepsilon, \mu)$ per restrizione o complemento di Schur, poiché: (i) $C^0_{\text{vec}} = 0$ in PR #12 (assenza del termine $D_A D_A^T$); (ii) fibra assiale 1D vs 3D (`192` vs `576`); (iii) presenza in PR #12 di 960 triangoli interni, 160 diagonali di 3-cubo e termine $-\mu G_1(\varepsilon)$; (iv) presenza in PR #16 del trasporto $SO(3;\mathbb{Q})$, della torsione $M_f$ e della metrica $I_3$.
 
 ---
@@ -80,10 +80,10 @@ Mediante eliminazione esatta dei denominatori $B = sM \in \mathbb{Z}^{n\times n}
 |---|---:|---|---|---|---|---:|
 | `A_left` | `1720` | `6b12811f...` | `(592, 0, 0)` | `(1121, 7, 0)` | **`(1713, 7, 0)`** | `0` |
 | `A_right` | `1720` | `35ecb609...` | `(592, 0, 0)` | `(1122, 6, 0)` | **`(1714, 6, 0)`** | `0` |
-| `B_left` | `1712` | — | `(592, 0, 0)` | `(1114, 6, 0)` | **`(1706, 6, 0)`** | `0` |
-| `B_right` | `1712` | — | `(592, 0, 0)` | `(1113, 7, 0)` | **`(1705, 7, 0)`** | `0` |
+| `B_left` | `1712` | `a0d7ef05...` | `(592, 0, 0)` | `(1114, 6, 0)` | **`(1706, 6, 0)`** | `0` |
+| `B_right` | `1712` | `82826ae4...` | `(592, 0, 0)` | `(1113, 7, 0)` | **`(1705, 7, 0)`** | `0` |
 
-Tutti i `[7, 6, 6, 7]` autovalori negativi risiedono esclusivamente nella componente vettoriale (`1128`/`1120`), mentre la componente scalare (`592`) è strettamente definita positiva. La riduzione CRR-6 radiale–rotazionale resta **non applicabile** (`PROVED` in PR #12).
+Lo script controlla ora tutti e quattro gli SHA-256 canonici prima della fattorizzazione, inclusi gli endpoint B. Tutti i `[7, 6, 6, 7]` autovalori negativi risiedono esclusivamente nella componente vettoriale (`1128`/`1120`), mentre la componente scalare (`592`) è strettamente definita positiva. La riduzione CRR-6 radiale–rotazionale resta **non applicabile** (`PROVED` in PR #12).
 
 ---
 
