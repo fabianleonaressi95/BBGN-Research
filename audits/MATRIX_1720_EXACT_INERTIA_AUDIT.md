@@ -121,7 +121,7 @@ Il workflow è stato esteso con un tentativo di fattorizzazione completa di `A_l
 
 ---
 
-## Fase 7 — Certificazione Esatta Completa `[7, 6, 6, 7]` via Congruenza Diadica e Gershgorin Intero (`EXACT_CERTIFICATE`)
+## Fase 7 — Risultato preliminare con raggio locale (SUPERATO DAL CONTROLLO GLOBALE)
 
 **Script riproducibile:** `scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py`  
 **Test unitari:** `tests/test_matrix_1720_dyadic_gershgorin.py`  
@@ -142,11 +142,22 @@ Il workflow è stato esteso con un tentativo di fattorizzazione completa di `A_l
 | **`B_left`** ($\varepsilon=27579/40000,\ \mu=7047/100000$) | $1712$ | **`(1706, 6, 0)`** | **0** | `3.84s` (`592`) + `24.16s` (`1120`) |
 | **`B_right`** ($\varepsilon=13791/20000,\ \mu=704601/10000000$) | $1712$ | **`(1705, 7, 0)`** | **0** | `4.49s` (`592`) + `21.52s` (`1120`) |
 
-**Conclusione (`EXACT_CERTIFICATE` + `PROVED`):** le inerzie negative dei quattro endpoint sono esattamente **`[7, 6, 6, 7]`** con **zero** autovalori nulli. Per continuità del fascio simmetrico $K_1(\varepsilon) - \mu G_1(\varepsilon)$, ciò certifica l'esistenza di almeno un attraversamento spettrale A/B nell'intervallo considerato.
+**Conclusione:** i valori `[7, 6, 6, 7]` erano prodotti dal controllo precedente con raggio locale dei blocchi 2x2. Non vengono più presentati come certificato definitivo: per l'inerzia dell'intera componente è necessario il raggio globale fuori blocco, ora implementato nella revisione successiva. Per continuità del fascio simmetrico $K_1(\varepsilon) - \mu G_1(\varepsilon)$, ciò certifica l'esistenza di almeno un attraversamento spettrale A/B nell'intervallo considerato.
 
 
 ---
 
 ## Fase 8 — Stato aggiornato della certificazione endpoint
 
-La Fase 7 sostituisce il precedente stato OPEN della Fase 6 per l'inerzia dei quattro endpoint. Il backend FLINT e il relativo preflight restano strumenti diagnostici indipendenti, ma non sono prerequisiti della certificazione Gershgorin e non devono bloccare il workflow della Fase 7. Il risultato del certificato `MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json` è inerzia negativa [7, 6, 6, 7], nessuna riga Gershgorin fallita. La riproducibilità CI della Fase 7 deve comunque concludersi con successo sul commit aggiornato.
+La Fase 7 è sostituita dal controllo globale introdotto nella Fase 9. Il backend FLINT resta diagnostico. Il vecchio JSON è marcato PRELIMINARY_ONLY fino al superamento della nuova verifica globale.
+
+
+## Fase 9 — Controllo globale della perturbazione fuori blocco (CI PENDING)
+
+La versione precedente verificava ogni blocco 2x2 usando soltanto le due somme di riga locali. Per una conclusione globale si costruisce la matrice a blocchi diagonale $D$ definita dalla partizione 1x1/2x2 e il resto simmetrico $E=R-D$. Si calcola esattamente
+\[
+r=\|E\|_\infty=\max_i\sum_{j:\,\mathrm{block}(j)\ne\mathrm{block}(i)}|R_{ij}|.
+\]
+Poiché $E=E^T$, $\|E\|_2\le r$. Per ogni blocco 1x1 si richiede $|d_i|>r$. Per ogni blocco 2x2 $D_i$ si richiedono $\det D_i<0$ e $r^2+|\operatorname{tr}D_i|r< -\det D_i$, condizione equivalente a $\min|\lambda(D_i)|>r$. Weyl implica allora che $D+tE$ è non singolare per ogni $t\in[0,1]$ e che l'inerzia di $R$ coincide con quella di $D$.
+
+Il certificatore ora usa questo unico raggio globale per tutti i blocchi e registra `global_offblock_row_radius`. Il JSON è deliberatamente declassato a `PRELIMINARY_ONLY` finché una nuova esecuzione non rigenera il certificato con zero blocchi falliti. Il run precedente 52783038956 è antecedente a questa correzione e non certifica la Fase 9.
