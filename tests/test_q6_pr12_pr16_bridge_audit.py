@@ -63,6 +63,44 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
             for comp in ep["components"]:
                 self.assertEqual(comp["failed_gershgorin_rows"], 0)
 
+    def test_antipodal_J_commutation_exact_over_Q(self):
+        from scripts.audits.q6_pr12_pr16_bridge_audit import (
+            build_pencil_q,
+            local_basis_12,
+            support_12,
+        )
+
+        M, _, levels = build_pencil_q(A_VECS, EPS[0], MU[0])
+        basis_cache = {}
+        vec_global = []
+        vec_meta = []
+        offset = 0
+        for e in levels[1]:
+            sd = support_12(e)
+            if sd not in basis_cache:
+                basis_cache[sd] = local_basis_12(A_VECS, sd)
+            B = basis_cache[sd]
+            for c in range(1, len(B[0])):
+                vec_global.append(offset + c)
+                vec_meta.append((e, c))
+            offset += len(B[0])
+
+        g2loc = {g: i for i, g in enumerate(vec_global)}
+        edge_to_locs = {}
+        for loc, (e, _) in enumerate(vec_meta):
+            edge_to_locs.setdefault(e, []).append(loc)
+
+        perm = {}
+        for loc, (e, c) in enumerate(vec_meta):
+            je = tuple(sorted((tuple(1 - b for b in e[0]), tuple(1 - b for b in e[1]))))
+            perm[loc] = edge_to_locs[je][c - 1]
+
+        for (i, j), v in M.items():
+            if i in g2loc and j in g2loc:
+                li, lj = g2loc[i], g2loc[j]
+                pi, pj = vec_global[perm[li]], vec_global[perm[lj]]
+                self.assertEqual(M.get((pi, pj), 0), v)
+
     def test_certificate_json_matches_expected(self):
         self.assertTrue(CERT_PATH.exists())
         data = json.loads(CERT_PATH.read_text(encoding="utf-8"))

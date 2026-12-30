@@ -66,6 +66,7 @@ Evidence status for this bridge:
 | D01–D20 | Historical technical dossier series: B7, BGTD/Cartan, Q6 torsion, and associated audits | Imported; see `dossiers/original-series/` |
 | D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |
 | BRIDGE-01 | Audit & bridge PR #12 ↔ PR #16 ↔ PR #17 (Freudenthal 240 squares, SE(3;Q) Cartan holonomy, cochain map, Schur complement, `[7,6,6,7]` exact inertia) | `EXACT_CERTIFICATE` (with explicit `OPEN` limits documented) |
+| BRIDGE-02 | Antipodal $J$-symmetry ($564\oplus 564$), $(H(\varepsilon), \mathcal{F}_{\text{vec}})$ anisotropy, and $Q_6$/hexagram correspondence | `CONJECTURAL_BRIDGE` (`[J, M_vec]=0` `EXACT_CERTIFICATE`; causal hexagram link `OPEN`) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
