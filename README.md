@@ -86,7 +86,7 @@ Each dossier should contain, where applicable:
 
 The historical D01–D20 series and supplementary author/source notes have been imported. The import preserves historical content; it is **not** a blanket re-verification of every claim.
 
-The source-and-certificate audit is now tracked in [`audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md`](audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md). Its initial inventory found that the historical dossiers refer to scripts and certificate outputs from the previous repository that have not yet been re-imported into this repository. Therefore, claims marked `EXACT_CERTIFICATE` in historical notes remain pending artifact recovery and verification here.
+The source-and-certificate audit is tracked in [`audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md`](audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md), with a mathematical claim review for D05–D20 in [`audits/D05-D20_MATHEMATICAL_CLAIM_REVIEW.md`](audits/D05-D20_MATHEMATICAL_CLAIM_REVIEW.md). Its initial inventory found that the historical dossiers refer to scripts and certificate outputs from the previous repository that have not yet been re-imported into this repository. Therefore, claims marked `EXACT_CERTIFICATE` in historical notes remain pending artifact recovery and verification here.
 
 Current audit state:
 - D01–D20 inventoried.
