@@ -1,42 +1,73 @@
 # Dossier catalogue
 
-This catalogue assigns stable identifiers to the source-oriented dossiers in the BBGN archive.
+This catalogue separates the **historical technical dossier series** from the later **author/source notes**. The original numbering is preserved; supplementary source notes are not assigned those historical IDs.
 
-## Editorial rule
+## Historical series D01–D20
 
-The 20-dossier programme is a navigation and source-audit framework, not a claim that 20 distinct theorems have already been established. Each entry must be anchored to an identifiable source. Where the exact publication, version, page, or theorem number has not yet been checked, it is explicitly marked **SOURCE TO IDENTIFY** rather than guessed.
+The files are preserved from the previous BBGN archive under `dossiers/original-series/`. Their contents are imported without silently rewriting the original claims.
 
-## Initial dossier map
+| ID | Original subject | Archive file |
+|---|---|---|
+| D01 | Reading index and source sheets | `D01_01_indice_lettura_e_schede.md` |
+| D02 | Classical geometry compared with BBGN–Q6 | `D02_02_confronto_classici_vs_BBGN_Q6.md` |
+| D03 | Open questions and geometric neural-network architecture | `D03_03_questioni_aperte_e_architettura_NN.md` |
+| D04 | Paper bibliography | `D04_04_bibliografia_paper.bib` |
+| D05 | Affine reconstruction of B7 and network task | `D05_05_ricostruzione_affine_B7_e_task_rete.md` |
+| D06 | Quantitative BBGN–Q6 neural-network experiments | `D06_06_esperimenti_quantitativi_BBGN_Q6_NN.md` |
+| D07 | Intrinsic B7 cellular sheaf definition | `D07_07_fascio_intrinseco_B7_definizione.md` |
+| D08 | Intrinsic characterisation of B7 weights | `D08_08_caratterizzazione_intrinseca_pesi_B7.md` |
+| D09 | B7 metric, curvature, and symmetry audit | `D09_09_audit_metriche_curvatura_simmetrie_B7.md` |
+| D10 | B7 sheaf, BGTD connection, and torsion | `D10_10_fascio_B7_connessione_BGTD_torsione.md` |
+| D11 | B7 orbits and selection principle | `D11_11_orbite_e_principio_selezione_B7.md` |
+| D12 | Uniqueness, isometry, and gauge audit for BGTD/B7 | `D12_12_audit_unicita_isometria_gauge_BGTD_B7.md` |
+| D13a | B7 coframe, Cartan structure equation, exact gauge | `D13a_13_coframe_equazione_cartan_e_gauge_esatto_B7.md` |
+| D13b | Mathematical synthesis of B7 sheaf, BGTD, and BBGN | `D13b_13_sintesi_matematica_fascio_B7_BGTD_BBGN.md` |
+| D14 | B7–BGTD–Cartan–Q6 bridge | `D14_14_ponte_B7_BGTD_Cartan_Q6_BBGN.md` |
+| D15 | Quadratic torsion invariant on Q6 and (K_T) | `D15_15_invariante_quadratico_torsione_Q6_KT.md` |
+| D16 | Graded decomposition of (K_T), Clifford and Fano structures | `D16_16_decomposizione_graduata_KT_clifford_fano.md` |
+| D17 | Parametric stability and perturbations of (K_T) | `D17_17_stabilita_parametrica_e_perturbazioni_KT.md` |
+| D18 | Covariant B7 sheaf connection and Cartan torsion | `D18_18_connessione_covariante_fascio_B7_torsione_Cartan.md` |
+| D19 | Index, exact rank, and Dirac stability on B7 | `D19_19_indice_rango_esatto_stabilita_dirac_B7.md` |
+| D20 | Nilpotency, curvature defect, and B7 deformations | `D20_20_nilpotenza_difetto_curvatura_deformazioni_B7.md` |
 
-| ID | Working subject | Source status | Evidence status |
-|---|---|---|---|
-| D01 | Baldi/Sparavigna — mathematical study of the Vesica Piscis (2016) | Source identified | OPEN |
-| D02 | Baldi — converse characterization of the Vesica Piscis (2020) | Source identified; preprint metadata qualified | OPEN |
-| D03 | Baldi/Sparavigna — regular pentagon and golden ratio (candidate contextual source) | Candidate identified; BBGN relevance OPEN | OPEN |
-| D04 | Borgi et al. — Equivariant Sheaf Neural Networks (2026) | arXiv:2608.28853 identified | OPEN |
-| D05 | Braithwaite et al. — Heterogeneous Sheaf Neural Networks (2024) | arXiv:2409.08036 identified | OPEN |
-| D06 | Borgi et al. — Polynomial Neural Sheaf Diffusion (2025/2026) | arXiv:2512.00242 identified | OPEN |
-| D07 | Guadagnuolo et al. — cellular sheaf Bochner–Weitzenböck framework (2026) | arXiv:2610.28455, §§2–5 identified | OPEN |
-| D08 | B7 — heptagonal bipyramid, Example 5.3 | arXiv:2610.28455, §5.2 verified | OPEN |
-| D09 | B7 — vertex weights and scalar sheaf restrictions | arXiv:2610.28455, §5.2, eq. (5.1) verified | OPEN |
-| D10 | B7 — combinatorics, orientations, and cellular chain complex | Carrier counts source-verified; exact matrix audit pending | OPEN |
-| D11 | B7 — sheaf Forman curvature and discrete Bochner theorem | arXiv:2610.28455, §§5.1–5.2 verified | OPEN |
-| D12 | B7 — gauge choices and canonical geometric data | BBGN audit material; distinguish from original source | OPEN |
-| D13 | BGTD — bridge from B7 data to Cartan geometry | BBGN development; source definitions to document | OPEN |
-| D14 | Cartan connections, torsion, and holonomy on B7 | BBGN computational results; exact/numeric claims separated | OPEN |
-| D15 | B7-to-Q6 bridge and transport | BBGN development; full equivalence remains OPEN | OPEN |
-| D16 | Q6 — cubical complex and cellular Hodge data | Source genealogy to identify; derived computations to audit | OPEN |
-| D17 | Q6 — Fano incidence and the D={0,1,3} construction | BBGN development; full commutativity remains OPEN | OPEN |
-| D18 | Q6 — antipodal symmetry, sectors, and spectral structure | Source genealogy to identify; distinguish exact from numeric | OPEN |
-| D19 | BBGN — torsion operator and exterior-algebra model | BBGN construction; exact basis/conventions to document | OPEN |
-| D20 | Research synthesis, neural-network directions, and open problems | Synthesis only; not a theorem dossier | OPEN |
+**Numbering note:** the historical archive contains two distinct files labelled 13. Both are retained as D13a/D13b to prevent data loss. The earlier archive also contains a second D21; the Fano fibration dossier is kept separately as D21 and the index/rank stability dossier retains its descriptive filename in the source archive.
 
-## Important attribution note
+## Supplementary author/source notes
 
-The source *Oriented Projective Geometry: A Framework for Geometric Computations* (J. Stolfi, 1991) is a background reference for oriented projective geometry. It is not to be presented as a work by Alessio Borgi. Likewise, constructions developed collaboratively under the BBGN name must be labelled as subsequent developments, not as results of Baldi, Borgi, or Guadagnuolo unless the primary source establishes that attribution.
+These notes are stored under `dossiers/author-sources/`; they do not replace or renumber the historical D01–D20 series.
 
-D21 is reserved separately for the Fano fibration of B7 and incidence data associated with D={0,1,3}; it is not folded into D17.
+| Note | Subject |
+|---|---|
+| BALDI-VESICA-2016 | Sparavigna–Baldi, mathematical study of the Vesica Piscis |
+| BALDI-VESICA-2020 | Baldi, converse property of the Vesica Piscis |
+| BALDI-PENTAGON-2017 | Sparavigna–Baldi, regular pentagon and golden ratio |
+| BORGI-ESNN-2026 | Equivariant Sheaf Neural Networks |
+| BORGI-HETSHEAF-2024 | Heterogeneous Sheaf Neural Networks |
+| BORGI-POLYNSD-2025 | Polynomial Neural Sheaf Diffusion |
+| GUADAGNUOLO-BOCHNER-WEITZENBOECK-2026 | Cellular sheaf Bochner–Weitzenböck framework |
+| B7-EXAMPLE-5.3 | Heptagonal bipyramid and Example 5.3 |
+| B7-SHEAF-WEIGHTS-q | Vertex weights and scalar sheaf restrictions |
+| B7-CELLULAR-CARRIER | B7 combinatorics and oriented cellular structure |
+| B7-FORMAN-CURVATURE-BOCHNER-THEOREM | Sheaf Forman curvature and discrete Bochner theorem |
 
-## Completion protocol
+## Further dossier sequence
 
-For each dossier, add the primary source citation and exact page/section/theorem references before writing a detailed mathematical exposition. Then add definitions, hypotheses, derivations, evidence labels, computational reproduction instructions, and unresolved questions.
+D21 is reserved for the Fano fibration of B7 and incidence data associated with (D=\{0,1,3\}). D22–D24 concern Kaniadakis deformations and are not part of the initial D01–D20 import. D25–D28 are the comparative and individual programme dossiers; they will be catalogued separately.
+
+## Evidence labels
+
+- **PROVED** — established by a mathematical proof.
+- **EXACT_CERTIFICATE** — established by an exact, reproducible symbolic or finite certificate.
+- **NUMERIC** — supported by numerical computation, not an exact proof.
+- **CONDITIONAL** — valid under explicitly stated assumptions.
+- **OPEN** — unresolved or not yet established.
+
+A successful software test is not, by itself, a mathematical proof. Preserve the tested claim, method, input data, software environment, and complete result.
+
+## Working principles
+
+- Preserve the distinction between original authors' results and subsequent BBGN developments.
+- Do not silently attribute a joint paper to one author.
+- Do not promote numerical observations to theorems.
+- Keep original source documents and later BBGN extensions in separate records.
+- Do not merge pull requests unless explicitly requested.
