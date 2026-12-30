@@ -54,6 +54,16 @@ These notes are stored under `dossiers/author-sources/`; they do not replace or 
 
 D21 is reserved for the Fano fibration of B7 and incidence data associated with (D=\{0,1,3\}). D22–D24 concern Kaniadakis deformations and are not part of the initial D01–D20 import. D25–D28 are the comparative and individual programme dossiers; they will be catalogued separately.
 
+## Technical extensions D29–D31
+
+| ID | Subject | Status |
+|---|---|---|
+| D29 | Base-7 spiral, Singer–Fano incidence, and oriented six-bit Q6 candidate axes | Exact finite algebra; physical interpretation OPEN |
+| D30 | Singer anisotropy, barycentric covariance response, Q6 spectral sectors, and split-Hodge transfer | Conditional naturality theorem PROVED; direct cubical Singer/Hodge bridge OPEN |
+| D31 | T171 probability tangent mapped by d0 to Q6 edge response; directional L/R curls cancel on mixed squares | General Hodge cancellation theorem PROVED; exact rational Q6 witness; covariant-gauge and Singer extensions OPEN |
+
+These later research extensions do not replace the historical D01–D28 archive.
+
 ## Evidence labels
 
 - **PROVED** — established by a mathematical proof.
