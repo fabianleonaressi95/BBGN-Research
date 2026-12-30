@@ -94,7 +94,7 @@ so a weight-one vector maps to a weight-two vector. The edge (0,e_3) is sent to 
 
 ## 6. Reproducible certificate
 
-The standard-library-only script is scripts/audits/base7_singer_q6_audit.py; the regression is tests/test_base7_singer_q6_audit.py.
+The standard-library-only script is scripts/audits/base7_singer_q6_audit.py; the regression is tests/test_base7_singer_q6_audit.py; the committed exact output is certificates/base7_singer_q6_audit.json. The regression compares the JSON certificate with the script's independently recomputed result.
 
 Run:
 
