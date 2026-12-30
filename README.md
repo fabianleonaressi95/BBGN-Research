@@ -69,6 +69,8 @@ Evidence status for this bridge:
 | BRIDGE-02 | Antipodal $J$-symmetry ($564\oplus 564$), $(H(\varepsilon), \mathcal{F}_{\text{vec}})$ anisotropy, and $Q_6$/hexagram correspondence | `CONJECTURAL_BRIDGE` (`[J, M_vec]=0` `EXACT_CERTIFICATE`; causal hexagram link `OPEN`) |
 | BRIDGE-03 | Diagonal-coherent codes (Kim 2026) on $Q_6$ and $\mathbb{F}_3$ (`EQC-1`): $q=3$ (`[8,5,3]_3`), $d=4$ (`[8,4,4]_2`), $k=3$ (`[9,4,3]_2`) | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE` for $q$-ary $d=3$, $d=4$, $k\ge 3$; $d\ge 5$ `OPEN`) |
 | BRIDGE-04 | Exact $J$-odd ($564\times 564$) critical-mode crossing certification (`A_left` `(563,1,0)` $\to$ `A_right` `(564,0,0)`), simplicity & isolation ($\lambda_2 > 0.0263$) | `CLOSED` (`EXACT_CERTIFICATE` + `PROVED` isolation; Hellmann–Feynman `NUMERIC`) |
+| T105-REFORM | T105 discrete mixed-gauge coupling on $Q_6$ ($S^1(\mathbb{Q})$, 144 mixed plaquettes, coupled $\mathcal{L}$, Kirchhoff recovery) | `EXACT_CERTIFICATE` + `PROVED` ($\kappa$-inertia link `OPEN`) |
+| GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
