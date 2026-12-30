@@ -187,12 +187,24 @@ def certify_component_exact(M_comp, n, s_int, k_bits=30):
         for j in range(i + 1, n):
             assert R[i, j] == R[j, i]
 
+    # Form the block-diagonal part D of R and its symmetric off-block
+    # remainder E. A single global radius controls the full perturbation:
+    # ||E||_2 <= ||E||_infinity = max_i sum_{j outside block(i)} |R_ij|.
+    block_of = {}
+    for block_id, (bsz, idx) in enumerate(blocks):
+        for q in range(bsz):
+            block_of[idx + q] = block_id
+    global_radius = 0
+    for i in range(n):
+        row_radius = sum(abs(int(R[i, j])) for j in range(n)
+                          if block_of[j] != block_of[i])
+        global_radius = max(global_radius, row_radius)
+
     pos = neg = zero = failed = 0
     for bsz, idx in blocks:
         if bsz == 1:
             diag = int(R[idx, idx])
-            off = sum(abs(int(R[idx, j])) for j in range(n) if j != idx)
-            if abs(diag) <= off:
+            if abs(diag) <= global_radius:
                 failed += 1
             elif diag > 0:
                 pos += 1
@@ -200,11 +212,8 @@ def certify_component_exact(M_comp, n, s_int, k_bits=30):
                 neg += 1
         else:
             a, b, c = int(R[idx, idx]), int(R[idx, idx + 1]), int(R[idx + 1, idx + 1])
-            off0 = sum(abs(int(R[idx, j])) for j in range(n) if j not in (idx, idx + 1))
-            off1 = sum(abs(int(R[idx + 1, j])) for j in range(n) if j not in (idx, idx + 1))
-            # Exact block Gershgorin/Weyl test; max(off0,off1) is the
-            # symmetric perturbation infinity norm and hence bounds ||E||_2.
-            if certify_2x2_block_gershgorin(a, b, c, off0, off1):
+            # Use the same GLOBAL off-block row radius for every block.
+            if certify_2x2_block_gershgorin(a, b, c, global_radius, global_radius):
                 pos += 1
                 neg += 1
             else:
@@ -217,6 +226,7 @@ def certify_component_exact(M_comp, n, s_int, k_bits=30):
         "neg": neg,
         "zero": zero,
         "failed_gershgorin_rows": failed,
+        "global_offblock_row_radius": global_radius,
         "blocks_2x2": sum(1 for s, _ in blocks if s == 2),
         "time_s": round(dt, 3),
     }
