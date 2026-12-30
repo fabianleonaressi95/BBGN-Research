@@ -1,0 +1,42 @@
+# Dossier catalogue
+
+This catalogue assigns stable identifiers to the source-oriented dossiers in the BBGN archive.
+
+## Editorial rule
+
+The 20-dossier programme is a navigation and source-audit framework, not a claim that 20 distinct theorems have already been established. Each entry must be anchored to an identifiable source. Where the exact publication, version, page, or theorem number has not yet been checked, it is explicitly marked **SOURCE TO IDENTIFY** rather than guessed.
+
+## Initial dossier map
+
+| ID | Working subject | Source status | Evidence status |
+|---|---|---|---|
+| D01 | Baldi — Vesica Piscis and foundational geometric constructions | SOURCE TO IDENTIFY | OPEN |
+| D02 | Baldi — Cartesian/oriented geometric framework | SOURCE TO IDENTIFY | OPEN |
+| D03 | Baldi — triplets, anisotropy, and geometric parameters | SOURCE TO IDENTIFY | OPEN |
+| D04 | Borgi — oriented/projective geometry and computational framework | Stolfi (1991) identified as background, not attributed to Borgi | OPEN |
+| D05 | Borgi — combinatorial and incidence-geometric constructions | SOURCE TO IDENTIFY | OPEN |
+| D06 | Borgi — Fano configurations and finite geometries | SOURCE TO IDENTIFY | OPEN |
+| D07 | Guadagnuolo — Bochner–Weitzenböck framework | SOURCE TO IDENTIFY | OPEN |
+| D08 | Guadagnuolo — Example 5.3 and the heptagonal bipyramid B7 | Example reference reported; original source edition/pages to verify | OPEN |
+| D09 | Guadagnuolo — vertex sheaves and the q_v construction | SOURCE TO IDENTIFY | OPEN |
+| D10 | B7 — cellular structure, incidence, and Euler data | Derived dossier; source and conventions to document | CONDITIONAL |
+| D11 | B7 — discrete curvature and positivity versus cohomology | Example 5.3 context to verify from source | OPEN |
+| D12 | B7 — gauge choices and canonical geometric data | BBGN audit material; distinguish from original source | OPEN |
+| D13 | BGTD — bridge from B7 data to Cartan geometry | BBGN development; source definitions to document | OPEN |
+| D14 | Cartan connections, torsion, and holonomy on B7 | BBGN computational results; exact/numeric claims separated | OPEN |
+| D15 | B7-to-Q6 bridge and transport | BBGN development; full equivalence remains OPEN | OPEN |
+| D16 | Q6 — cubical complex and cellular Hodge data | Source genealogy to identify; derived computations to audit | OPEN |
+| D17 | Q6 — Fano incidence and the D={0,1,3} construction | BBGN development; full commutativity remains OPEN | OPEN |
+| D18 | Q6 — antipodal symmetry, sectors, and spectral structure | Source genealogy to identify; distinguish exact from numeric | OPEN |
+| D19 | BBGN — torsion operator and exterior-algebra model | BBGN construction; exact basis/conventions to document | OPEN |
+| D20 | Research synthesis, neural-network directions, and open problems | Synthesis only; not a theorem dossier | OPEN |
+
+## Important attribution note
+
+The source *Oriented Projective Geometry: A Framework for Geometric Computations* (J. Stolfi, 1991) is a background reference for oriented projective geometry. It is not to be presented as a work by Alessio Borgi. Likewise, constructions developed collaboratively under the BBGN name must be labelled as subsequent developments, not as results of Baldi, Borgi, or Guadagnuolo unless the primary source establishes that attribution.
+
+D21 is reserved separately for the Fano fibration of B7 and incidence data associated with D={0,1,3}; it is not folded into D17.
+
+## Completion protocol
+
+For each dossier, add the primary source citation and exact page/section/theorem references before writing a detailed mathematical exposition. Then add definitions, hypotheses, derivations, evidence labels, computational reproduction instructions, and unresolved questions.
