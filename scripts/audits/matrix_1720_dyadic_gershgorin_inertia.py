@@ -11,8 +11,9 @@ Exact inertia certificate for the Q6 Freudenthal endpoint matrices
      verified against Python arbitrary-precision int) for R = (2^k U)(P B P^T)(2^k U)^T.
   5. Exact integer Gershgorin strict diagonal/block-2x2 dominance check:
      - 1x1 block: |R_{ii}| > sum_{j!=i} |R_{ij}|
-     - 2x2 block [[a,b],[b,c]]: det = ac - b^2 < 0 and r^2 + |a+c|*r < b^2 - ac
-       where r = max(off_row0, off_row1).
+     - 2x2 block [[a,b],[b,c]]: det = ac - b^2 < 0 and
+       r^2 + |a+c|*r < b^2 - ac, using the GLOBAL maximum off-block
+       absolute row sum over every row of the component.
 
 Writes certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json.
 """
@@ -134,13 +135,13 @@ def exact_int_matmul_limbs(W_obj, U_int_obj, limb_w=22, limb_u=16):
 def certify_2x2_block_gershgorin(a, b, c, off0, off1):
     """Certify inertia (1+,1-) of a symmetric 2x2 block under symmetric coupling.
 
-    The external symmetric perturbation E has ||E||_2 <= ||E||_infinity
-    = max(off0, off1), where offi is the absolute row sum outside the block.
-    The two eigenvalues of D=[[a,b],[b,c]] straddle zero when det(D)<0.
+    The caller passes the GLOBAL maximum off-block absolute row sum of
+    every row in the connected component as both off0 and off1. Thus the
+    symmetric off-block remainder E satisfies ||E||_2 <= ||E||_infinity=r.
+    The eigenvalues of D=[[a,b],[b,c]] straddle zero when det(D)<0.
     Their minimum absolute value exceeds r iff
         -det(D) > r**2 + abs(trace(D))*r.
-    Weyl's inequality then preserves the block inertia. The MAX row sum is
-    the valid operator-norm bound; summing off0+off1 is unnecessary.
+    Weyl's inequality then preserves the block inertia.
     """
     r = max(off0, off1)
     det2 = a * c - b * b
