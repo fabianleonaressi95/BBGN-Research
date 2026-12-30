@@ -81,3 +81,75 @@ Un dossier può essere marcato **AUDITED** soltanto quando:
 - le affermazioni non verificate sono corrette o marcate OPEN.
 
 Nessun workflow CI viene introdotto in questa fase. Nessuna PR viene mergiata automaticamente.
+
+
+## Collegamento geometria proiettiva orientata–Q6: tre assi e due canali
+
+Questa sezione fissa la convenzione di lavoro da usare nei dossier Q6. Non sostituisce le definizioni storiche: le rende esplicite e separa le identità finite già dimostrate dalle interpretazioni geometriche ancora aperte.
+
+### Frame cartesiano orientato
+
+Il riferimento ha esattamente tre assi:
+- (X): Est–Ovest;
+- (Y): Nord–Sud;
+- (Z): Zenit–Nadir.
+
+Ogni asse ha due direzioni opposte. Zenit e Nadir sono quindi i due versi dell'asse (Z), non due assi distinti. Il frame orientato fornisce tre coordinate e sei direzioni.
+
+### Codifica a sei bit
+
+Si fissa
+[
+V=\mathbb F_2^3\oplus\mathbb F_2^3,
+\qquad q=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
+]
+I tre bit del canale sinistro (L) e i tre bit del canale destro (R) si riferiscono, nello stesso ordine, agli assi (X,Y,Z). Pertanto (Q_6) è il prodotto di due copie binarie dello spazio coordinato tridimensionale, non una collezione di sei assi geometrici indipendenti.
+
+La mappa di segno
+[
+\epsilon:V\to\{\pm1\}^6,\qquad
+\epsilon(q)_i=(-1)^{q_i}
+]
+è una biiezione tra i 64 stati e i 64 vertici del cubo-segno. La traslazione
+[
+J(q)=q+(1,1,1\mid1,1,1)
+]
+corrisponde all'antipodale (x\mapsto -x). Queste sono identità **EXACT_CERTIFICATE** immediate dalla definizione, e possono essere controllate enumerando i 64 stati.
+
+### Decomposizione Fano
+
+La partizione per annullamento dei due canali è
+[
+V=\{(0,0)\}\sqcup
+((\mathbb F_2^3\setminus\{0\})\times\{0\})\sqcup
+(\{0\}\times(\mathbb F_2^3\setminus\{0\}))\sqcup
+((\mathbb F_2^3\setminus\{0\})^2),
+]
+con cardinalità (1+7+7+49=64). I due insiemi di sette elementi sono i punti non nulli dei due spazi vettoriali tridimensionali binari; il settore da 49 è il loro prodotto. Le rette di Fano sono determinate dalla dipendenza lineare binaria (per (a,b\ne0), (a\ne b), la terza coordinata è (a+b)). Questa incidenza è una struttura su \(\mathbb F_2\), non un orientamento reale automatico.
+
+La base ordinata ((X,Y,Z)) è una scelta di coordinate. L'azione astratta di (GL(3,2)) su ciascun fattore preserva la struttura vettoriale e l'incidenza di Fano, ma in generale cambia i vettori della base: non va descritta come fissaggio punto per punto degli assi nominati. Per il prodotto, (GL(3,2)\times GL(3,2)) agisce sui due canali; l'eventuale scambio dei fattori è un'ulteriore simmetria da dichiarare separatamente.
+
+### Stato delle affermazioni
+
+| Affermazione | Stato | Motivazione / controllo richiesto |
+|---|---|---|
+| Tre assi (X,Y,Z), con sei versi Est/Ovest, Nord/Sud, Zenit/Nadir | **DEFINIZIONE DEL PROGRAMMA** | Convenzione geometrica fissata; non è un teorema derivato dai dossier storici. |
+| (V=\mathbb F_2^3\oplus\mathbb F_2^3), 64 stati | **PROVED** | Definizione del carrier binario e conteggio (2^6=64). |
+| Partizione (1+7+7+49) | **EXACT_CERTIFICATE** | Partizione disgiunta per i quattro casi (L=0/R=0); conteggio diretto. |
+| Corrispondenza dei sette vettori non nulli con i punti di ciascun piano di Fano | **PROVED** | Modello standard del piano di Fano come punti di \(\mathbb F_2^3\setminus\{0\}\), rette ({a,b,a+b}). |
+| Lift a \(\{\pm1\}^6\) e azione antipodale di (J) | **EXACT_CERTIFICATE** | Biiezione coordinata e identità (epsilon(q+\mathbf1)=-epsilon(q)). |
+| Identificazione con una geometria proiettiva reale orientata completa | **OPEN** | Occorrono la mappa proiettiva, le relazioni di orientazione e la dimostrazione di compatibilità con le incidenze binarie. |
+| Riduzione (64\to60) mediante esclusione del contributo nullo | **OPEN** | Non è ancora specificato quali quattro stati si eliminino, né la mappa/fibra, né la compatibilità con (J), le azioni di gruppo e la struttura cubica. Non identificare il vettore binario nullo con un punto all'infinito. |
+| Compatibilità con fibratura B7, trasporto BGTD/Cartan e torsione BBGN | **OPEN** | Richiede mappe esplicite e verifiche di commutatività/intertwining; il conteggio dei settori non basta. |
+
+### Test finiti minimi da aggiungere ai certificati
+
+1. Enumerare i 64 vettori e verificare che la mappa di segno sia biiettiva.
+2. Verificare per tutti i 64 vettori che (\epsilon(J(q))=-\epsilon(q)).
+3. Verificare la partizione disgiunta (1,7,7,49), senza sovrapposizioni.
+4. Enumerare le 7 rette di ciascun piano di Fano e controllare la regola ({a,b,a+b}).
+5. Verificare separatamente l'azione dei generatori dichiarati di (GL(3,2)) sui due fattori e la loro azione sul prodotto.
+6. Non inserire un test (64\to60) finché la selezione dei quattro stati e la relativa mappa non sono definite matematicamente.
+
+Questi controlli sono finiti ed eseguibili con aritmetica intera su \(\mathbb F_2\); non richiedono Lean né un workflow pesante. Il loro superamento certificherebbe le identità combinatorie elencate, non l'equivalenza con B7 né la geometria proiettiva reale completa.
+
