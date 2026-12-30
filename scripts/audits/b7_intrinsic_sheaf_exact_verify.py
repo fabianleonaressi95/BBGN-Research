@@ -275,9 +275,12 @@ def build_and_verify_sheaf(geom, q_dict):
 # Phase 3: Parallel edges & intrinsic weight characterization
 # ---------------------------------------------------------------------------
 def parallel_edges_and_ricci_check(geom, q_dict):
-    """For each edge e=[u,v], find the 2 opposite vertices z1, z2 in its 2 faces,
-    and the parallel edges e' != e sharing a vertex with e but NOT sharing a face with e.
-    Evaluate the candidate formula Ric(e) = q_u^2 + q_v^2 + q_z1^2 + q_z2^2 - sum_{e' || e} q_x q_y."""
+    """Compute Example 5.3 sheaf curvature exactly over Q.
+
+    For e=[w,x] and a parallel neighbour e'=[w,y], equation (21) uses
+    q_x*q_y: the endpoints opposite the shared vertex, not both endpoints
+    of e'. This distinction is essential for reproducing the source table.
+    """
     edges = geom["edges"]
     faces = geom["faces"]
     edge_faces = {en: [] for en, _, _ in edges}
@@ -298,28 +301,32 @@ def parallel_edges_and_ricci_check(geom, q_dict):
             for _, een, _ in f_bdry:
                 coface_edges.add(een)
 
-        # Edges sharing a vertex with e, NOT in a common triangular face with e
         par_edges = []
         for een, eu, ev in edges:
             if een == en or een in coface_edges:
                 continue
-            if u in (eu, ev) or v in (eu, ev):
-                par_edges.append((een, eu, ev))
+            shared = {u, v}.intersection((eu, ev))
+            if len(shared) == 1:
+                x = next(iter({u, v} - shared))
+                y = next(iter({eu, ev} - shared))
+                par_edges.append((een, x, y))
 
         ric_val = (
-            q_dict[u] ** 2 + q_dict[v] ** 2 + q_dict[opp_verts[0]] ** 2 + q_dict[opp_verts[1]] ** 2
-            - sum(q_dict[eu] * q_dict[ev] for _, eu, ev in par_edges)
+            q_dict[u] ** 2 + q_dict[v] ** 2
+            + q_dict[opp_verts[0]] ** 2 + q_dict[opp_verts[1]] ** 2
+            - sum(q_dict[x] * q_dict[y] for _, x, y in par_edges)
         )
         out.append({
             "edge": en,
             "endpoints": [u, v],
             "opposite_vertices": opp_verts,
-            "parallel_edges_common_vertex_no_common_face": [een for een, _, _ in par_edges],
+            "parallel_edges_opposite_endpoints": [
+                {"edge": een, "x": x, "y": y} for een, x, y in par_edges
+            ],
             "parallel_count": len(par_edges),
             "ricci_candidate_value": ric_val,
         })
     return out
-
 
 def symmetry_and_uniqueness_tests(geom):
     q_ex53 = {"A": 3, "B": 3, "v0": 1, "v1": 6, "v2": 11, "v3": 8, "v4": 11, "v5": 6, "v6": 1}
@@ -383,7 +390,7 @@ def main():
           sym_tests["apex_swap_A_B_invariant"], sym_tests["equator_C7_rotation_invariant"])
     print("Ricci candidate values by edge:")
     for r in par_ric:
-        print(f"  {r['edge']:3s} ({r['endpoints'][0]}-{r['endpoints'][1]}): par={r['parallel_count']} {r['parallel_edges_common_vertex_no_common_face']} -> ric={r['ricci_candidate_value']}")
+        print(f"  {r['edge']:3s} ({r['endpoints'][0]}-{r['endpoints'][1]}): par={r['parallel_count']} {r['parallel_edges_opposite_endpoints']} -> ric={r['ricci_candidate_value']}")
 
 
 if __name__ == "__main__":
