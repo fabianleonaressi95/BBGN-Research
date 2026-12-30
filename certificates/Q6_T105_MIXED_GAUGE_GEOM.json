@@ -1,0 +1,60 @@
+{
+  "audit": "Q6_T105_MIXED_GAUGE_AND_GEOM",
+  "geom02_decomposition": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "bit_permutation": "(lX, lY, lZ | rX, rY, rZ) -> (lX, rX | lY, rY | lZ, rZ)",
+    "edges_per_axis_XYZ": {
+      "X": 64,
+      "Y": 64,
+      "Z": 64
+    },
+    "squares_classification": {
+      "intra_L": 48,
+      "mixed_LR_same_axis": 48,
+      "mixed_LR_cross_axis": 96,
+      "intra_R": 48
+    },
+    "total_mixed_LR_squares": 144
+  },
+  "t105_mixed_gauge_coupling": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "separable_vertex_lift_nonzero_flux_squares": 0,
+    "mixed_1form_nonzero_flux_squares": {
+      "mixed_same_axis": 48
+    },
+    "geom08_j_invariant_mixed_1form_flux_squares": {
+      "mixed_same_axis": 48
+    },
+    "geom08_exact_J_commutation_over_Qi": true,
+    "geom09_coupled_128_J_invariant_with_J_sym_K": true,
+    "geom09_j_breaking_K_mismatches": 64,
+    "coupled_operator_dim": 128,
+    "exact_hermiticity_over_Qi": true,
+    "exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger": true,
+    "gauge_invariance_tr1_and_tr2_exact": true,
+    "separable_kirchhoff_recovery_exact": true
+  },
+  "geom04_block_gershgorin_xyz": {
+    "epistemic_status": "NUMERIC",
+    "cubical_blocks_dim": {
+      "X": 64,
+      "Y": 64,
+      "Z": 64
+    },
+    "block_gershgorin_intervals": {
+      "X": [
+        2.0000000000000027,
+        11.999999999999995
+      ],
+      "Y": [
+        2.0,
+        12.000000000000002
+      ],
+      "Z": [
+        1.999999999999998,
+        12.0
+      ]
+    },
+    "all_eigenvalues_contained": true
+  }
+}
