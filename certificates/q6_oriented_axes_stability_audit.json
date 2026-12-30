@@ -1,0 +1,59 @@
+{
+  "q6_state_count": 64,
+  "established_fano_sector_sizes": [
+    1,
+    7,
+    7,
+    49
+  ],
+  "candidate_axis_states": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "candidate_centre_state": [
+    0,
+    0
+  ],
+  "candidate_partition_sizes": [
+    3,
+    1,
+    60
+  ],
+  "singer_axis_image": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "singer_fixes_centre": true,
+  "singer_preserves_candidate_axis_set": false,
+  "singer_preserves_candidate_removed_set": false,
+  "singer_preserves_candidate_residual_set": false,
+  "channel_swap_preserves_candidate_partition": true,
+  "diagonal_singer_order_on_q6": 7,
+  "interpretation": "CONDITIONAL_OPEN",
+  "status": {
+    "candidate_set_counts": "EXACT",
+    "candidate_partition_singer_stability": "FALSIFIED",
+    "candidate_partition_swap_stability": "EXACT",
+    "physical_axis_identification": "OPEN"
+  }
+}
