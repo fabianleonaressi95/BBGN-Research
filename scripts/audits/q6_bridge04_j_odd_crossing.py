@@ -40,8 +40,8 @@ from scripts.audits.q6_pr12_pr16_bridge_audit import (
 OUT_JSON = REPO / "certificates" / "Q6_BRIDGE04_J_ODD_CROSSING.json"
 
 
-def build_j_odd_sparse(eps: F, mu: F) -> dict[tuple[int, int], F]:
-    M, _, levels = build_pencil_q(A_VECS, eps, mu)
+def build_j_odd_sparse(eps: F, mu: F, vecs=A_VECS) -> tuple[dict[tuple[int, int], F], int]:
+    M, _, levels = build_pencil_q(vecs, eps, mu)
     basis_cache = {}
     vec_global = []
     vec_meta = []
@@ -49,7 +49,7 @@ def build_j_odd_sparse(eps: F, mu: F) -> dict[tuple[int, int], F]:
     for e in levels[1]:
         sd = support_12(e)
         if sd not in basis_cache:
-            basis_cache[sd] = local_basis_12(A_VECS, sd)
+            basis_cache[sd] = local_basis_12(vecs, sd)
         B = basis_cache[sd]
         for c in range(1, len(B[0])):
             vec_global.append(offset + c)
@@ -75,7 +75,6 @@ def build_j_odd_sparse(eps: F, mu: F) -> dict[tuple[int, int], F]:
         loc_to_pair[jloc] = (pair_count, -1)
         pair_count += 1
 
-    assert pair_count == 564
     A_odd = {}
     for (i, j), v in M.items():
         if i in g2loc and j in g2loc:
@@ -84,33 +83,44 @@ def build_j_odd_sparse(eps: F, mu: F) -> dict[tuple[int, int], F]:
             pj, sj = loc_to_pair[lj]
             if si == 1:
                 A_odd[(pi, pj)] = A_odd.get((pi, pj), F(0)) + sj * v
-    return {k: v for k, v in A_odd.items() if v != 0}
+    return {k: v for k, v in A_odd.items() if v != 0}, pair_count
 
 
-def certify_shifted_odd(A_odd: dict[tuple[int, int], F], shift: F = F(0)):
+def certify_shifted_odd(A_odd: dict[tuple[int, int], F], dim: int = 564, shift: F = F(0)):
     M_s = dict(A_odd)
     if shift != 0:
-        for i in range(564):
+        for i in range(dim):
             M_s[(i, i)] = M_s.get((i, i), F(0)) - shift
     s_int = 1
     for v in M_s.values():
         s_int = lcm(s_int, v.denominator)
-    res = certify_component_exact(M_s, 564, s_int)
+    res = certify_component_exact(M_s, dim, s_int)
     assert res["failed_gershgorin_rows"] == 0
     return res
 
 
 def audit():
-    A_odd_0 = build_j_odd_sparse(F(0), MU[0])
-    A_odd_L = build_j_odd_sparse(EPS[0], MU[0])
-    A_odd_R = build_j_odd_sparse(EPS[1], MU[1])
+    from scripts.audits.q6_pr12_pr16_bridge_audit import B_VECS
+
+    A_odd_0, dA = build_j_odd_sparse(F(0), MU[0], A_VECS)
+    A_odd_L, _ = build_j_odd_sparse(EPS[0], MU[0], A_VECS)
+    A_odd_R, _ = build_j_odd_sparse(EPS[1], MU[1], A_VECS)
+    assert dA == 564
 
     shift = F(3, 100)
-    in_0 = certify_shifted_odd(A_odd_0)
-    in_L = certify_shifted_odd(A_odd_L)
-    in_R = certify_shifted_odd(A_odd_R)
-    in_L_shift = certify_shifted_odd(A_odd_L, shift)
-    in_R_shift = certify_shifted_odd(A_odd_R, shift)
+    in_0 = certify_shifted_odd(A_odd_0, 564)
+    in_L = certify_shifted_odd(A_odd_L, 564)
+    in_R = certify_shifted_odd(A_odd_R, 564)
+    in_L_shift = certify_shifted_odd(A_odd_L, 564, shift)
+    in_R_shift = certify_shifted_odd(A_odd_R, 564, shift)
+
+    B_odd_L, dB = build_j_odd_sparse(EPS[0], MU[0], B_VECS)
+    B_odd_R, _ = build_j_odd_sparse(EPS[1], MU[1], B_VECS)
+    assert dB == 560
+    in_BL = certify_shifted_odd(B_odd_L, 560)
+    in_BR = certify_shifted_odd(B_odd_R, 560)
+    assert (in_BL["pos"], in_BL["neg"], in_BL["zero"]) == (560, 0, 0)
+    assert (in_BR["pos"], in_BR["neg"], in_BR["zero"]) == (559, 1, 0)
 
     assert (in_0["pos"], in_0["neg"], in_0["zero"]) == (564, 0, 0)
     assert (in_L["pos"], in_L["neg"], in_L["zero"]) == (563, 1, 0)
@@ -164,6 +174,10 @@ def audit():
         "critical_mode_simple_and_isolated": True,
         "geom10_coupled_kappa": "1/100",
         "geom10_coupled_inertia_1128": in_coupled,
+        "geom11_family_B_j_odd_dim": 560,
+        "geom11_inertia_B_left_j_odd": in_BL,
+        "geom11_inertia_B_right_j_odd": in_BR,
+        "geom11_j_odd_neg_pattern": [in_L["neg"], in_R["neg"], in_BL["neg"], in_BR["neg"]],
     }
 
 
