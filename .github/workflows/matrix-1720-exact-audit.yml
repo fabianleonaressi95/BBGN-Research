@@ -1,0 +1,24 @@
+name: Matrix 1720 Exact Audit
+
+on:
+  pull_request:
+    paths:
+      - 'audits/MATRIX_1720_EXACT_INERTIA_AUDIT.md'
+      - 'scripts/audits/matrix_1720_exact_audit.py'
+      - 'tests/test_matrix_1720_exact_audit.py'
+      - 'certificates/MATRIX_1720_EXACT_AUDIT.json'
+  workflow_dispatch:
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run 1720x1720 exact rational audit and unit tests
+        run: |
+          python3 scripts/audits/matrix_1720_exact_audit.py
+          python3 tests/test_matrix_1720_exact_audit.py
