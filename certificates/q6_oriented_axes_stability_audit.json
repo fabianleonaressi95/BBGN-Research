@@ -43,17 +43,19 @@
       4
     ]
   ],
-  "singer_fixes_centre": true,
   "singer_preserves_candidate_axis_set": false,
-  "singer_preserves_candidate_removed_set": false,
-  "singer_preserves_candidate_residual_set": false,
+  "gl32_order": 168,
+  "diagonal_gl32_axis_stabilizer_order": 6,
+  "diagonal_gl32_axis_stabilizer": "coordinate permutation group S3",
+  "independent_gl32_pair_axis_stabilizer_order": 6,
+  "including_channel_swap_stabilizer_order": 12,
   "channel_swap_preserves_candidate_partition": true,
-  "diagonal_singer_order_on_q6": 7,
+  "singer_intersection_with_axis_stabilizer_order": 1,
   "interpretation": "CONDITIONAL_OPEN",
   "status": {
-    "candidate_set_counts": "EXACT",
+    "finite_group_stabilizer": "EXACT",
     "candidate_partition_singer_stability": "FALSIFIED",
-    "candidate_partition_swap_stability": "EXACT",
+    "candidate_partition_channel_swap_stability": "EXACT",
     "physical_axis_identification": "OPEN"
   }
 }
