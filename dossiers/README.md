@@ -50,6 +50,17 @@ These notes are stored under `dossiers/author-sources/`; they do not replace or 
 | B7-CELLULAR-CARRIER | B7 combinatorics and oriented cellular structure |
 | B7-FORMAN-CURVATURE-BOCHNER-THEOREM | Sheaf Forman curvature and discrete Bochner theorem |
 
+## Supplementary GEOM sequence
+
+These are mathematical extensions of the Q6/PR #18 bridge; they do not renumber the historical D01–D20 archive.
+
+| ID | Subject | File |
+|---|---|---|
+| GEOM-15 | Full BGN operator intertwining: exact invariant-subspace criterion and obstruction to the naive anti-diagonal exterior restriction | `foundations/GEOM_15_BGN_OPERATOR_INTERTWINING.md` |
+| GEOM-16 | Curved connection: Maurer–Cartan criterion for an augmented cochain complex | `foundations/GEOM_16_CURVED_MAURER_CARTAN_COMPLEX.md` |
+
+GEOM-15 does not claim that the full BGN-to-PR16 intertwining is solved: it proves the exact obstruction to the naive exterior restriction and states the necessary-and-sufficient matrix test for any proposed reduction. GEOM-16 does not claim existence of an augmented complex: it converts that open question into a finite rational matrix problem with explicit nilpotency equations.
+
 ## Further dossier sequence
 
 D21 is reserved for the Fano fibration of B7 and incidence data associated with (D=\{0,1,3\}). D22–D24 concern Kaniadakis deformations and are not part of the initial D01–D20 import. D25–D28 are the comparative and individual programme dossiers; they will be catalogued separately.
