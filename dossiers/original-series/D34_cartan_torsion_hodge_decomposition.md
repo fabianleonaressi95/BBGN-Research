@@ -40,7 +40,7 @@ Allora $\mathbb Q^{576}=(E+C)\oplus\mathcal H_{A,T}$ ortogonalmente. Nel caso cu
 
 - **`PROVED` + `EXACT_CERTIFICATE`:** nel modello teleparallelo piatto ($U_e=I_3$, $T_f \neq 0$ su $96$ quadrati), $\operatorname{im}(D_A)$ e $\operatorname{im}((D_{A,T}^{(1)})^T)$ restano **disgiunti** ($\dim\cap = 0$, $\dim\mathcal H_{A,T} = 0$, $189 + 387 = 576$).
 - **`EXACT_CERTIFICATE` (eliminazione sparsa esatta su $\mathbb{Q}$):** nel modello curvo Cayley + coframe BBGN-inspired, la curvatura genera un mescolamento di dimensione `148` tra i sottospazi esatto e co-esatto; il nucleo armonico modificato $\mathcal H_{A,T}$ ha dimensione `0`.
-- **Limite dichiarato:** i valori `148` e `532` riguardano la specifica famiglia razionale Cayley + coframe BBGN-inspired ($\tau=1/2$), non un teorema universale. La derivazione della coframe dall'operatore/tensore BBGN canonico $H_{\rm BGN}=e^{012}-e^{345}$ resta `OPEN`. Nel regime curvo $E\cap C$ ha dimensione `148`: pertanto $C^1=(E+C)\oplus\mathcal H^1$ è la decomposizione ortogonale completa, ma $E+C$ non è una somma diretta $E\oplus C$.
+- **Limite dichiarato:** i valori `148` e `532` riguardano la specifica famiglia razionale Cayley + coframe BBGN-inspired ($\tau=1/2$), non un teorema universale. La derivazione della coframe dall'operatore/tensore BBGN canonico $H_{\rm BGN}=e^{012}-e^{345}$ resta `OPEN`. Nel regime curvo $E\cap C$ ha dimensione `148`: pertanto $C^1=(E+C)\oplus\mathcal H_{A,T}$ è la decomposizione ortogonale completa, ma $E+C$ non è una somma diretta $E\oplus C$.
 
 
 ## 4. Audit del metodo di rango e limiti geometrici
