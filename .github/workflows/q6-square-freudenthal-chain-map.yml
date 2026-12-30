@@ -1,0 +1,29 @@
+name: Q6 Square Freudenthal Chain Map
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/audits/q6_square_freudenthal_chain_map.py'
+      - 'tests/test_q6_square_freudenthal_chain_map.py'
+      - 'dossiers/bridges/BRIDGE_01_square_freudenthal_chain_map.md'
+      - '.github/workflows/q6-square-freudenthal-chain-map.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-chain-map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile
+        run: python -m compileall -q scripts/audits tests
+      - name: Run exact certificate
+        run: python scripts/audits/q6_square_freudenthal_chain_map.py
+      - name: Run unit tests
+        run: python -m unittest -v tests/test_q6_square_freudenthal_chain_map.py
