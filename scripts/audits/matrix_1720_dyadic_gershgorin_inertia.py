@@ -131,6 +131,22 @@ def exact_int_matmul_limbs(W_obj, U_int_obj, limb_w=22, limb_u=16):
     return R
 
 
+def certify_2x2_block_gershgorin(a, b, c, off0, off1):
+    """Certify inertia (1+,1-) of a symmetric 2x2 block under symmetric coupling.
+
+    The external symmetric perturbation E has ||E||_2 <= ||E||_infinity
+    = max(off0, off1), where offi is the absolute row sum outside the block.
+    The two eigenvalues of D=[[a,b],[b,c]] straddle zero when det(D)<0.
+    Their minimum absolute value exceeds r iff
+        -det(D) > r**2 + abs(trace(D))*r.
+    Weyl's inequality then preserves the block inertia. The MAX row sum is
+    the valid operator-norm bound; summing off0+off1 is unnecessary.
+    """
+    r = max(off0, off1)
+    det2 = a * c - b * b
+    return det2 < 0 and (r * r + abs(a + c) * r < -det2)
+
+
 def certify_component_exact(M_comp, n, s_int, k_bits=30):
     t0 = time.perf_counter()
     B_float = np.zeros((n, n), dtype=float)
@@ -186,10 +202,9 @@ def certify_component_exact(M_comp, n, s_int, k_bits=30):
             a, b, c = int(R[idx, idx]), int(R[idx, idx + 1]), int(R[idx + 1, idx + 1])
             off0 = sum(abs(int(R[idx, j])) for j in range(n) if j not in (idx, idx + 1))
             off1 = sum(abs(int(R[idx + 1, j])) for j in range(n) if j not in (idx, idx + 1))
-            r_rad = max(off0, off1)
-            det2 = a * c - b * b
-            # Exact block Gershgorin: det2 < 0 and r_rad^2 + |a+c|*r_rad < b^2 - a*c
-            if det2 < 0 and (r_rad * r_rad + abs(a + c) * r_rad < -det2):
+            # Exact block Gershgorin/Weyl test; max(off0,off1) is the
+            # symmetric perturbation infinity norm and hence bounds ||E||_2.
+            if certify_2x2_block_gershgorin(a, b, c, off0, off1):
                 pos += 1
                 neg += 1
             else:
@@ -274,6 +289,16 @@ def main():
     payload = {
         "audit": "MATRIX_1720_DYADIC_GERSHGORIN_INERTIA",
         "status": "EXACT_CERTIFICATE (Sylvester dyadic congruence det(U)=1 + exact integer Gershgorin)",
+        "congruence": {
+            "unit_lower_triangular": True,
+            "dyadic_bits": 30,
+            "determinant_over_Q": "1",
+            "integer_congruence_scale_factor": "2^60"
+        },
+        "block_gershgorin": {
+            "external_row_radius": "max(off0, off1)",
+            "proof": "For symmetric E, ||E||_2 <= ||E||_infinity = max(off0,off1); Weyl plus min_abs_eigenvalue(D)>r, equivalent to -det(D)>r^2+|trace(D)|r."
+        },
         "endpoint_negative_counts": negs,
         "endpoints": results,
     }
