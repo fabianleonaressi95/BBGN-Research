@@ -6,7 +6,8 @@ from pathlib import Path
 
 from scripts.audits.matrix_1720_dyadic_gershgorin_inertia import (
     OUT_JSON,
-    certify_component_exact,\n    certify_2x2_block_gershgorin,
+    certify_component_exact,
+    certify_2x2_block_gershgorin,
 )
 
 
