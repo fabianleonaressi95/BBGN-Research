@@ -16,11 +16,11 @@ The 20-dossier programme is a navigation and source-audit framework, not a claim
 | D04 | Borgi et al. — Equivariant Sheaf Neural Networks (2026) | arXiv:2608.28853 identified | OPEN |
 | D05 | Braithwaite et al. — Heterogeneous Sheaf Neural Networks (2024) | arXiv:2409.08036 identified | OPEN |
 | D06 | Borgi et al. — Polynomial Neural Sheaf Diffusion (2025/2026) | arXiv:2512.00242 identified | OPEN |
-| D07 | Guadagnuolo — Bochner–Weitzenböck framework | SOURCE TO IDENTIFY | OPEN |
-| D08 | Guadagnuolo — Example 5.3 and the heptagonal bipyramid B7 | Example reference reported; original source edition/pages to verify | OPEN |
-| D09 | Guadagnuolo — vertex sheaves and the q_v construction | SOURCE TO IDENTIFY | OPEN |
-| D10 | B7 — cellular structure, incidence, and Euler data | Derived dossier; source and conventions to document | CONDITIONAL |
-| D11 | B7 — discrete curvature and positivity versus cohomology | Example 5.3 context to verify from source | OPEN |
+| D07 | Guadagnuolo et al. — cellular sheaf Bochner–Weitzenböck framework (2026) | arXiv:2610.28455, §§2–5 identified | OPEN |
+| D08 | B7 — heptagonal bipyramid, Example 5.3 | arXiv:2610.28455, §5.2 verified | OPEN |
+| D09 | B7 — vertex weights and scalar sheaf restrictions | arXiv:2610.28455, §5.2, eq. (5.1) verified | OPEN |
+| D10 | B7 — combinatorics, orientations, and cellular chain complex | Carrier counts source-verified; exact matrix audit pending | OPEN |
+| D11 | B7 — sheaf Forman curvature and discrete Bochner theorem | arXiv:2610.28455, §§5.1–5.2 verified | OPEN |
 | D12 | B7 — gauge choices and canonical geometric data | BBGN audit material; distinguish from original source | OPEN |
 | D13 | BGTD — bridge from B7 data to Cartan geometry | BBGN development; source definitions to document | OPEN |
 | D14 | Cartan connections, torsion, and holonomy on B7 | BBGN computational results; exact/numeric claims separated | OPEN |
