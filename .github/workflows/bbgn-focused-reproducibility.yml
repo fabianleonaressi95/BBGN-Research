@@ -9,7 +9,7 @@ on:
       - "scripts/**"
       - "src/**"
       - "tests/**"
-      - "certificates/legacy/**"
+      - "certificates/**"
       - "requirements-bbgn.txt"
       - ".github/workflows/bbgn-focused-reproducibility.yml"
   workflow_dispatch:
@@ -39,8 +39,10 @@ jobs:
       - name: Compile imported BBGN modules
         run: |
           python -m compileall -q scripts src tests
+      - name: Run exact base-7 Singer/Fano/Q6 certificate
+        run: python scripts/audits/base7_singer_q6_audit.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python -m pytest -q             tests/test_q6_bgn_minimal_fano_extension.py             tests/test_q6_bgn_sheaf_descent_audit.py             tests/test_q6_fano_heawood_cellular_sheaf_bridge.py             tests/test_q6_degree_one_cubical_weitzenboeck.py             tests/test_q6_discrete_cartan.py             tests/test_q6_sheaf_gauge.py             tests/test_q6_sheaf_weitzenbock.py
+          python -m pytest -q             tests/test_q6_bgn_minimal_fano_extension.py             tests/test_q6_bgn_sheaf_descent_audit.py             tests/test_q6_fano_heawood_cellular_sheaf_bridge.py             tests/test_q6_degree_one_cubical_weitzenboeck.py             tests/test_q6_discrete_cartan.py             tests/test_q6_sheaf_gauge.py             tests/test_q6_sheaf_weitzenbock.py             tests/test_base7_singer_q6_audit.py
