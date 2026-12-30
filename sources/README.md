@@ -7,9 +7,9 @@ This directory records primary and secondary references used by the BBGN dossier
 | Ref | Source | Role | Verification |
 |---|---|---|---|
 | S01 | J. Stolfi, *Oriented Projective Geometry: A Framework for Geometric Computations* (1991) | Background for oriented projective geometry; not a Borgi publication | Bibliographic identity known; exact edition and page references to verify |
-| S02 | Guadagnuolo source containing Example 5.3 on the heptagonal bipyramid and the Bochner–Weitzenböck setting | Primary source for D08–D11 | Full bibliographic record and exact pages not yet verified |
-| S03 | Baldi source(s) on Vesica Piscis and geometric constructions | Primary sources for D01–D03 | Exact titles, versions, and page references not yet verified |
-| S04 | Borgi source(s) on the relevant geometric/computational constructions | Primary sources for D04–D06 | Exact titles, versions, and page references not yet verified |
+| S02 | Guadagnuolo, Borgi, Thanou, Liò, arXiv:2610.28455 (2026) | Primary source for B7 Example 5.3 and cellular-sheaf Bochner–Weitzenböck theory | §§2.1, 2.3, 3–6; Example 5.3 in §5.2 verified |
+| S03 | Sparavigna–Baldi (2016); Baldi (2020), Vesica Piscis | Primary sources for supplementary Baldi notes | Institutional records and manuscript DOI/URL recorded in `S03-baldi-vesica-piscis.md` |
+| S04–S06 | Borgi et al., ESNN (2026), HetSheaf (2024), PolyNSD (2025/2026) | Primary sources for supplementary Borgi notes | arXiv identifiers and author pages recorded in individual source files |
 
 ## Verification standard
 
