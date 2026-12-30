@@ -5,11 +5,6 @@ Only the finite Q6 coordinate construction is certified here.
 """
 from itertools import product
 
-ZERO = (0, 0)
-RADIAL_STATES = {
-    (lx, ly, 0, rx, ry, 0)
-    for lx, ly, rx, ry in product((0,), repeat=4)
-}
 # Explicitly enumerate radial coordinates z_L,z_R.
 RADIAL_STATES = {
     (0, 0, zl, 0, 0, zr)
