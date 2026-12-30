@@ -10,10 +10,10 @@ The 20-dossier programme is a navigation and source-audit framework, not a claim
 
 | ID | Working subject | Source status | Evidence status |
 |---|---|---|---|
-| D01 | Baldi — Vesica Piscis and foundational geometric constructions | SOURCE TO IDENTIFY | OPEN |
-| D02 | Baldi — Cartesian/oriented geometric framework | SOURCE TO IDENTIFY | OPEN |
-| D03 | Baldi — triplets, anisotropy, and geometric parameters | SOURCE TO IDENTIFY | OPEN |
-| D04 | Borgi — oriented/projective geometry and computational framework | Stolfi (1991) identified as background, not attributed to Borgi | OPEN |
+| D01 | Baldi/Sparavigna — mathematical study of the Vesica Piscis (2016) | Source identified | OPEN |
+| D02 | Baldi — converse characterization of the Vesica Piscis (2020) | Source identified; preprint metadata qualified | OPEN |
+| D03 | Baldi/Sparavigna — regular pentagon and golden ratio (candidate contextual source) | Candidate identified; BBGN relevance OPEN | OPEN |
+| D04 | Borgi et al. — Equivariant Sheaf Neural Networks (2026) | arXiv:2608.28853 identified | OPEN |
 | D05 | Borgi — combinatorial and incidence-geometric constructions | SOURCE TO IDENTIFY | OPEN |
 | D06 | Borgi — Fano configurations and finite geometries | SOURCE TO IDENTIFY | OPEN |
 | D07 | Guadagnuolo — Bochner–Weitzenböck framework | SOURCE TO IDENTIFY | OPEN |
