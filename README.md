@@ -13,11 +13,12 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - BGTD and Cartan connections
 - Torsion, curvature, and holonomy
 - Q6 constructions when they form part of a documented BBGN dossier
+- Exploratory radial/transverse Q6 coordinates and exact Schur-reduction criteria
 - Spectral and cohomological analysis
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
-The separate inertia project is **not part of the initial dossier import**. It will be considered as a distinct, later phase.
+The separate inertia project was **not part of the initial dossier import**. A later exploratory note now records a possible Q6 radial/transverse interface, but it does not identify Q6 states with the 1720-dimensional matrix indices.
 
 ## Dossier index
 
@@ -93,6 +94,7 @@ Current audit state:
 - Source comparison: in progress, dossier by dossier.
 - Certificate recovery and reproduction: in progress.
 - Borgi and Guadagnuolo author-specific dossiers: next phase after the D01–D20 source audit.
-- Inertia work: explicitly deferred until the BBGN dossier phase is complete.
+- CRR-6 radial/transverse split: finite coordinate construction checked; rotational interpretation and Q6-to-1720 index map OPEN.
+- Inertia bridge: no matrix factorization or inertia certificate claimed.
 
-No workflow is required for this documentary audit. No pull request is merged unless explicitly requested.
+The focused reproducibility workflow includes the CRR-6 finite coordinate test. It certifies only the finite Q6 partition and subgroup action, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
