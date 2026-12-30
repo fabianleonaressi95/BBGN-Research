@@ -143,3 +143,10 @@ Il workflow è stato esteso con un tentativo di fattorizzazione completa di `A_l
 | **`B_right`** ($\varepsilon=13791/20000,\ \mu=704601/10000000$) | $1712$ | **`(1705, 7, 0)`** | **0** | `4.49s` (`592`) + `21.52s` (`1120`) |
 
 **Conclusione (`EXACT_CERTIFICATE` + `PROVED`):** le inerzie negative dei quattro endpoint sono esattamente **`[7, 6, 6, 7]`** con **zero** autovalori nulli. Per continuità del fascio simmetrico $K_1(\varepsilon) - \mu G_1(\varepsilon)$, ciò certifica l'esistenza di almeno un attraversamento spettrale A/B nell'intervallo considerato.
+
+
+---
+
+## Fase 8 — Stato aggiornato della certificazione endpoint
+
+La Fase 7 sostituisce il precedente stato OPEN della Fase 6 per l'inerzia dei quattro endpoint. Il backend FLINT e il relativo preflight restano strumenti diagnostici indipendenti, ma non sono prerequisiti della certificazione Gershgorin e non devono bloccare il workflow della Fase 7. Il risultato del certificato `MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json` è inerzia negativa [7, 6, 6, 7], nessuna riga Gershgorin fallita. La riproducibilità CI della Fase 7 deve comunque concludersi con successo sul commit aggiornato.
