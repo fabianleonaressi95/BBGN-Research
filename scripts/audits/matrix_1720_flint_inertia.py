@@ -287,7 +287,21 @@ def build_real_endpoint(label, preflight_pivots=0):
     matrix, dims, _ = audit.build_pencil_q(audit.A_VECS, audit.EPS[idx], audit.MU[idx])
     if dims[1] != 1720:
         raise AssertionError(f"expected dimension 1720, got {dims[1]}")
+    expected_hashes = {
+        "A_left": "6b12811f053439d3759ff201405d245985ce92c2eaab1549b014a825f2c11a52",
+        "A_right": "35ecb60988f1f300d48e5a60b2cb69737419c8f81034267518443c51d22426bf",
+    }
+    coo_hash = audit.canonical_coo_sha256(matrix)
+    if coo_hash != expected_hashes[label]:
+        raise AssertionError(
+            f"{label}: canonical COO SHA-256 mismatch: {coo_hash}"
+        )
     scale, components = integer_component_entries(matrix, dims[1])
+    component_sizes = [component["dimension"] for component in components]
+    if component_sizes != [1128, 592]:
+        raise AssertionError(
+            f"{label}: expected exact component split [1128, 592], got {component_sizes}"
+        )
     output = []
     for component in components:
         result = exact_sparse_ldlt_inertia(
@@ -298,7 +312,9 @@ def build_real_endpoint(label, preflight_pivots=0):
         output.append({"dimension": component["dimension"], **result})
     return {
         "label": label,
+        "canonical_coo_sha256": coo_hash,
         "positive_integer_scale": scale,
+        "component_sizes_desc": component_sizes,
         "components": output,
         "inertia_complete": all(x["status"] == "EXACT_CERTIFICATE" for x in output),
     }
