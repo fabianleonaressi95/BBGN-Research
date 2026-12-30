@@ -1,0 +1,129 @@
+{
+  "audit": "MATRIX_1720_EXACT_AUDIT",
+  "status": "EXACT_CERTIFICATE (structure, symmetry, sparsity, SHA-256, CRR-6 non-applicability)",
+  "source_definition": "fabianleonaressi95/theorem@audit/q6-ab-exact-inertia:scripts/audits/q6_freudenthal_ab_exact_inertia.py",
+  "matrices": [
+    {
+      "label": "A_left",
+      "epsilon": "27579/40000",
+      "mu": "7047/100000",
+      "dimension": 1720,
+      "cochain_dims": [
+        64,
+        1720,
+        5136,
+        3696
+      ],
+      "nnz_full": 35800,
+      "density": 0.012101135749053542,
+      "exactly_symmetric_over_Q": true,
+      "diagonal_pos_neg_zero": [
+        1720,
+        0,
+        0
+      ],
+      "max_abs_numerator": 317134569213,
+      "max_denominator": 4000000000,
+      "denominator_histogram": {
+        "1": 11872,
+        "40000": 21344,
+        "50000": 280,
+        "100000": 896,
+        "4000000000": 1408
+      },
+      "canonical_coo_sha256": "6b12811f053439d3759ff201405d245985ce92c2eaab1549b014a825f2c11a52",
+      "connected_components_desc": [
+        1128,
+        592
+      ],
+      "full_matrix_symbolic_fill": {
+        "total_symbolic_fill_edges": 228388,
+        "fill_edges_by_step_850": 220318,
+        "remaining_active_nnz_at_step_850": 368564,
+        "max_elimination_degree": 473
+      },
+      "per_component_symbolic_fill": {
+        "1128": {
+          "nnz": 20968,
+          "symbolic_fill": {
+            "total_symbolic_fill_edges": 150461,
+            "fill_edges_by_step_850": 150461,
+            "remaining_active_nnz_at_step_850": 77284,
+            "max_elimination_degree": 473
+          }
+        },
+        "592": {
+          "nnz": 14832,
+          "symbolic_fill": {
+            "total_symbolic_fill_edges": 77927,
+            "fill_edges_by_step_850": null,
+            "remaining_active_nnz_at_step_850": null,
+            "max_elimination_degree": 343
+          }
+        }
+      },
+      "crr6_freudenthal_edge_set_closed_under_zL_flip": false
+    },
+    {
+      "label": "A_right",
+      "epsilon": "13791/20000",
+      "mu": "704601/10000000",
+      "dimension": 1720,
+      "cochain_dims": [
+        64,
+        1720,
+        5136,
+        3696
+      ],
+      "nnz_full": 35800,
+      "density": 0.012101135749053542,
+      "exactly_symmetric_over_Q": true,
+      "diagonal_pos_neg_zero": [
+        1720,
+        0,
+        0
+      ],
+      "max_abs_numerator": 15856515032391,
+      "max_denominator": 200000000000,
+      "denominator_histogram": {
+        "1": 11872,
+        "20000": 21344,
+        "5000000": 280,
+        "10000000": 896,
+        "200000000000": 1408
+      },
+      "canonical_coo_sha256": "35ecb60988f1f300d48e5a60b2cb69737419c8f81034267518443c51d22426bf",
+      "connected_components_desc": [
+        1128,
+        592
+      ],
+      "full_matrix_symbolic_fill": {
+        "total_symbolic_fill_edges": 228388,
+        "fill_edges_by_step_850": 220318,
+        "remaining_active_nnz_at_step_850": 368564,
+        "max_elimination_degree": 473
+      },
+      "per_component_symbolic_fill": {
+        "1128": {
+          "nnz": 20968,
+          "symbolic_fill": {
+            "total_symbolic_fill_edges": 150461,
+            "fill_edges_by_step_850": 150461,
+            "remaining_active_nnz_at_step_850": 77284,
+            "max_elimination_degree": 473
+          }
+        },
+        "592": {
+          "nnz": 14832,
+          "symbolic_fill": {
+            "total_symbolic_fill_edges": 77927,
+            "fill_edges_by_step_850": null,
+            "remaining_active_nnz_at_step_850": null,
+            "max_elimination_degree": 343
+          }
+        }
+      },
+      "crr6_freudenthal_edge_set_closed_under_zL_flip": false
+    }
+  ]
+}

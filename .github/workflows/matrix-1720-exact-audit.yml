@@ -1,0 +1,62 @@
+name: Matrix 1720 Exact Audit
+
+on:
+  pull_request:
+    paths:
+      - 'audits/MATRIX_1720_EXACT_INERTIA_AUDIT.md'
+      - 'scripts/audits/matrix_1720_exact_audit.py'
+      - 'scripts/audits/matrix_1720_flint_inertia.py'
+      - 'scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py'
+      - 'tests/test_matrix_1720_exact_audit.py'
+      - 'tests/test_matrix_1720_flint_inertia.py'
+      - 'tests/test_matrix_1720_dyadic_gershgorin.py'
+      - 'certificates/MATRIX_1720_EXACT_AUDIT.json'
+      - 'certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json'
+      - 'requirements-bbgn.txt'
+      - '.github/workflows/matrix-1720-exact-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-1720-exact-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-bbgn.txt
+      - name: Install exact arithmetic dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest -r requirements-bbgn.txt
+      - name: Compile audit modules
+        run: python -m compileall -q scripts/audits tests
+      - name: Run exact structural audit
+        run: python3 scripts/audits/matrix_1720_exact_audit.py
+      - name: Certify all four exact endpoint inertias
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python3 scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py
+      - name: Test structural audit, FLINT unit backend, and exact Gershgorin certificate
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python -m pytest -q \
+            tests/test_matrix_1720_exact_audit.py \
+            tests/test_matrix_1720_flint_inertia.py \
+            tests/test_matrix_1720_dyadic_gershgorin.py
+      - name: Upload exact [7, 6, 6, 7] inertia certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-1720-dyadic-gershgorin-inertia
+          path: certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json
+          if-no-files-found: error
