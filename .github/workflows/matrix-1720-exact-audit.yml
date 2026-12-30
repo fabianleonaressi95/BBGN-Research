@@ -50,7 +50,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          python3 scripts/audits/matrix_1720_flint_inertia.py --label both --preflight-pivots 32
+          python3 scripts/audits/matrix_1720_flint_inertia.py --label both --preflight-pivots 128
       - name: Upload exact inertia preflight report
         uses: actions/upload-artifact@v4
         with:
