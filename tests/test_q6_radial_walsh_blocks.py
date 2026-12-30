@@ -3,7 +3,8 @@ from scripts.audits.q6_radial_walsh_blocks import (
     make_radial_invariant_symmetric_matrix,
     verify_radial_walsh_theorem,
     walsh_congruence,
-    character_block_labels,\n    commutes_with_radial_generators,
+    character_block_labels,
+    commutes_with_radial_generators,
 )
 
 
