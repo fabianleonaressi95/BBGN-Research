@@ -1,6 +1,6 @@
 {
   "audit": "MATRIX_1720_DYADIC_GERSHGORIN_INERTIA",
-  "status": "EXACT_CERTIFICATE (Sylvester dyadic congruence det(U)=1 + exact integer Gershgorin)",
+  "status": "PRELIMINARY_ONLY — prior local 2x2 radii superseded; awaiting global off-block norm recheck",
   "endpoint_negative_counts": [
     7,
     6,
@@ -129,14 +129,38 @@
       ]
     }
   ],
-  "congruence": {
-    "unit_lower_triangular": true,
-    "dyadic_bits": 30,
-    "determinant_over_Q": "1",
-    "integer_congruence_scale_factor": "2^60"
-  },
-  "block_gershgorin": {
-    "external_row_radius": "max(off0, off1)",
-    "proof": "For symmetric E, ||E||_2 <= ||E||_infinity = max(off0,off1); Weyl plus min_abs_eigenvalue(D)>r, equivalent to -det(D)>r^2+|trace(D)|r."
-  }
+  "preliminary_local_radius_inertias": [
+    {
+      "label": "A_left",
+      "inertia": {
+        "positive": 1713,
+        "negative": 7,
+        "zero": 0
+      }
+    },
+    {
+      "label": "A_right",
+      "inertia": {
+        "positive": 1714,
+        "negative": 6,
+        "zero": 0
+      }
+    },
+    {
+      "label": "B_left",
+      "inertia": {
+        "positive": 1706,
+        "negative": 6,
+        "zero": 0
+      }
+    },
+    {
+      "label": "B_right",
+      "inertia": {
+        "positive": 1705,
+        "negative": 7,
+        "zero": 0
+      }
+    }
+  ]
 }
