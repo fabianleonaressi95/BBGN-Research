@@ -51,3 +51,43 @@ Partire dalle matrici di trasporto Cayley e dalla curvatura esatta; introdurre i
 - A. R. Gover, A. Latini, A. Waldron, *Metric Projective Geometry, BGG Detour Complexes and Partially Massless Gauge Theories* (2016). Le ipotesi specifiche dei detour complexes devono essere controllate prima del trasferimento al caso discreto.
 
 **Classificazione:** identità di curvatura/Bianchi e criterio Maurer–Cartan `PROVED`; esistenza di un complesso aumentato per la connessione curva Cayley di PR #16 `OPEN`.
+
+
+## 6. Exact finite-dimensional uncurving by a shifted contractible copy (EXACT_CERTIFICATE_Q)
+
+For the specific curved D34/Cayley data, the audit rebuilds the exact rational matrices
+\[
+D_0:\mathbb Q^{192}\to\mathbb Q^{576},\qquad
+D_1:\mathbb Q^{576}\to\mathbb Q^{720},
+\]
+and the nonzero curvature defect \(F=D_1D_0\ne0\). It then introduces one degree-shifted auxiliary copy and defines
+\[
+Q_0x=(D_0x,x),
+\]
+\[
+Q_1(x,y)=(D_1x-Fy,\;x-D_0y),
+\]
+\[
+Q_2(u,v)=u-D_1v.
+\]
+The dimensions are
+\[
+\mathbb Q^{192}\xrightarrow{Q_0}
+\mathbb Q^{576}\oplus\mathbb Q^{192}
+\xrightarrow{Q_1}
+\mathbb Q^{720}\oplus\mathbb Q^{576}
+\xrightarrow{Q_2}\mathbb Q^{720}.
+\]
+Because \(F=D_1D_0\), direct block multiplication gives
+\[
+Q_1Q_0=0,\qquad Q_2Q_1=0
+\]
+entry-by-entry over \(\mathbb Q\). Exactness follows without a numerical rank calculation:
+- \(Q_0\) is injective from its identity component;
+- if \(Q_1(x,y)=0\), its lower component gives \(x=D_0y\), hence \((x,y)=Q_0y\);
+- if \(Q_2(u,v)=0\), then \(u=D_1v\), and \((u,v)=Q_1(v,0)\);
+- \(Q_2\) is surjective from its identity component.
+
+Consequently the augmented sequence is an **exact, contractible finite-dimensional complex**, with ranks \(192,576,720\). The original curved operators \(D_0,D_1\) are retained as explicit blocks, while the defect is absorbed by the auxiliary block \(-F\). The construction is natural under simultaneous gauge transformations of the original complex and its shifted copy; when \(F=0\), the correction block vanishes.
+
+**Important scope limitation:** this is a universal acyclic uncurving/dilation (a mapping-cone-type construction), not a nontrivial BGG detour and not a theorem that the original curved cohomology is preserved. It solves the finite square-zero augmentation problem in a precise, explicit sense. A geometrically minimal, local, non-acyclic BGG resolution with prescribed cohomology remains OPEN.
