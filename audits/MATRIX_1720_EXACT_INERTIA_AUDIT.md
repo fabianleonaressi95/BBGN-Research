@@ -77,27 +77,28 @@ Dall'analisi diretta di `scripts/audits/q6_exact_block_ldlt.py` e della simulazi
 
 ---
 
+
 ## Fase 6 — Backend FLINT per la futura certificazione d'inerzia
 
-È stato aggiunto `scripts/audits/matrix_1720_flint_inertia.py`, backend sperimentale di eliminazione simmetrica sparsa con `python-flint` (`fmpq`), pivot esatti (1\times1) e (2\times2), ordinamento minimum-degree e verifica esatta della ricostruzione (PMP^T=LDL^T).
+È stato aggiunto `scripts/audits/matrix_1720_flint_inertia.py`, backend sperimentale di eliminazione simmetrica sparsa con `python-flint` (`fmpq`), pivot esatti 1x1 e 2x2, ordinamento minimum-degree e verifica esatta della ricostruzione `P M P^T = L D L^T`.
 
 ### Riduzione a componenti e denominatori
 
-Per ogni matrice si calcola il minimo comune multiplo positivo (s) dei denominatori e si costruisce (B=sM\in\mathbb Z^{1720\times1720}). Poiché (s>0), l'inerzia non cambia. Le componenti connesse vengono poi isolate e fattorizzate separatamente, mantenendo la permutazione locale esplicita.
+Per ogni matrice si calcola il minimo comune multiplo positivo `s` dei denominatori e si costruisce `B = s M` in `Z^(1720x1720)`. Poiché `s > 0`, l'inerzia non cambia. Le componenti connesse vengono isolate e fattorizzate separatamente, mantenendo esplicita la permutazione locale.
 
 ### Pivot e certificato
 
 - Il backend usa aritmetica razionale FLINT, non floating point.
-- I pivot (1\times1) e (2\times2) sono scelti solo quando il blocco è non singolare.
-- Per un blocco (2\times2), il segno del determinante e della traccia determina esattamente la sua inerzia.
-- Al termine, il codice ricostruisce esattamente la matrice permutata da (L,D) e verifica ogni entrata.
+- I pivot 1x1 e 2x2 sono scelti solo quando il blocco è non singolare.
+- Per un blocco 2x2, il segno del determinante e della traccia determina esattamente la sua inerzia.
+- Al termine, il codice ricostruisce esattamente la matrice permutata da L e D e verifica ogni entrata.
 - Il certificato registra inerzia, dimensioni dei pivot, permutazione e hash SHA-256 del ledger dei pivot.
-- `--preflight-pivots N` interrompe deliberatamente il calcolo dopo (N) pivot per componente e produce solo una diagnosi di costo: non riporta un'inerzia.
+- `--preflight-pivots N` interrompe deliberatamente il calcolo dopo N pivot per componente e produce solo una diagnosi di costo: non riporta un'inerzia.
 
 ### Test e limiti epistemici
 
-Sono stati aggiunti test su matrici piccole note, inclusi un pivot (2\times2) necessario, una matrice singolare e una congruenza unimodulare. Questi test verificano il backend, non l'inerzia delle matrici (1720\times1720).
+Sono stati aggiunti test su matrici piccole note, inclusi un pivot 2x2 necessario, una matrice singolare e una congruenza unimodulare. Questi test verificano il backend, non l'inerzia delle matrici 1720x1720.
 
-**Stato corrente:** backend implementato; certificazione completa di (A_{\mathrm{left}}) e (A_{\mathrm{right}}) ancora **OPEN** fino a quando un'esecuzione integrale termina e la verifica (PMP^T=LDL^T) passa su entrambe le componenti di entrambe le matrici. Il solo superamento dei test unitari non autorizza a dichiarare l'inerzia (1720\times1720).
+**Stato corrente:** backend implementato; certificazione completa di `A_left` e `A_right` ancora **OPEN** fino a quando un'esecuzione integrale termina e la verifica `P M P^T = L D L^T` passa su entrambe le componenti di entrambe le matrici. Il solo superamento dei test unitari non autorizza a dichiarare l'inerzia 1720x1720.
 
 Dipendenza aggiunta: `python-flint>=0.8.0`. Il workflow installa la dipendenza, compila gli script, ripete l'audit strutturale e lancia i test del backend. Non avvia automaticamente una fattorizzazione integrale potenzialmente costosa.
