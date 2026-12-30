@@ -23,8 +23,8 @@ The separate inertia project is **not part of the initial dossier import**. It w
 
 | ID | Dossier | Status |
 |---|---|---|
-| D01–D20 | Source-oriented dossiers on the works and constructions of Baldi, Borgi, and Guadagnuolo | To be catalogued |
-| D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Planned |
+| D01–D20 | Historical technical dossier series: B7, BGTD/Cartan, Q6 torsion, and associated audits | Imported; see `dossiers/original-series/` |
+| D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
@@ -80,6 +80,6 @@ Each dossier should contain, where applicable:
 - Record source locations precisely; do not rely on uncited summaries.
 - Do not merge pull requests unless explicitly requested by the repository owner.
 
-## Initial status
+## Current status
 
-This repository has been initialized as an empty dossier archive. Dossier content will be added in a source-first order, with the index updated as each dossier is verified.
+The historical D01–D20 series, D21, D25, and the individual/common programme dossiers D26–D28 have been imported from the previous BBGN archive. Supplementary primary-source notes for Baldi, Borgi, and Guadagnuolo are maintained separately under `dossiers/author-sources/`. This is a documentary migration, not a blanket re-verification of every imported claim. See `dossiers/README.md` for the catalogue and `dossiers/original-series/README.md` for provenance.
