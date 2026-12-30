@@ -179,6 +179,12 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
         self.assertTrue(CERT_PATH.exists())
         data = json.loads(CERT_PATH.read_text(encoding="utf-8"))
         self.assertEqual(data["exact_inertia_endpoints"]["negative_eigenvalue_pattern"], [7, 6, 6, 7])
+        exhaustive = data["cochain_map_and_schur"]["flat_torsion_free_cochain_map_exhaustive_basis_audit"]
+        self.assertEqual(exhaustive, {
+            "edge_fibre_matrix_checks": 1200,
+            "edge_fibre_basis_coordinates_checked": 1440,
+            "mismatches": 0,
+        })
 
 
 if __name__ == "__main__":
