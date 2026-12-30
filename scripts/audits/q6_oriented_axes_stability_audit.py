@@ -37,7 +37,6 @@ def audit():
     assert len(states) == 64
     assert len(axis_set) == 3 and CENTRE not in axis_set
     assert len(removed) == 4 and len(residual) == 60
-    assert all(singer(singer(q)) != q or True for q in states)  # action evaluated below
     axis_image = {singer(q) for q in axis_set}
     centre_image = singer(CENTRE)
     removed_image = {singer(q) for q in removed}
