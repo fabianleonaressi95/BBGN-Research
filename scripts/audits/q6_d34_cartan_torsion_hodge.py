@@ -240,7 +240,7 @@ def analyze_se3_hodge_cartan(label, se3_links, use_mod_p=False):
 
 def main():
     flat_tele = analyze_se3_hodge_cartan("0_flat_teleparallel_SE3_Q", build_se3_cartan_links_q(curved=False, tau=F(1, 2)), use_mod_p=False)
-    curved_cartan = analyze_se3_hodge_cartan("1_curved_Cayley_BBGN_SE3_Q", build_se3_cartan_links_q(curved=True, tau=F(1, 2)), use_mod_p=True)
+    curved_cartan = analyze_se3_hodge_cartan("1_curved_Cayley_BBGN_SE3_Q", build_se3_cartan_links_q(curved=True, tau=F(1, 2)), use_mod_p=False)
 
     payload = {
         "audit": "Q6_D34_CARTAN_TORSION_HODGE",
