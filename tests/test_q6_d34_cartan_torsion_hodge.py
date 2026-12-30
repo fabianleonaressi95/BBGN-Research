@@ -1,6 +1,7 @@
 """Unit tests for D34 true SE(3; Q) Cartan torsion & 3-component Hodge decomposition."""
 import json
 import unittest
+from fractions import Fraction as F
 from pathlib import Path
 
 from scripts.audits.q6_d34_cartan_torsion_hodge import (
