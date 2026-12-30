@@ -121,9 +121,9 @@ during this change; therefore no such bridge is asserted here.
 
 Run the finite checks with:
 
-\`\`\`bash
+```bash
 python -m pytest -q tests/test_q6_radial_transverse.py
-\`\`\`
+```
 
 The tests exhaust all 64 Q6 states, enumerate all six elements of
 \(GL(2,2)\) in each channel, verify preservation of the two sectors under
