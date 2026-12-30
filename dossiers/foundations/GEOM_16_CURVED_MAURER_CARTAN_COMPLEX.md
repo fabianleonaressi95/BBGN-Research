@@ -60,7 +60,7 @@ For the specific curved D34/Cayley data, the audit rebuilds the exact rational m
 D_0:\mathbb Q^{192}\to\mathbb Q^{576},\qquad
 D_1:\mathbb Q^{576}\to\mathbb Q^{720},
 \]
-and the nonzero curvature defect \(F=D_1D_0\ne0\). It then introduces one degree-shifted auxiliary copy and defines
+and the nonzero curvature defect \\(F=D_1D_0\\ne0\\). The exact sparse-matrix witness is \\(F_{0,9}=244/7497\\). It then introduces one degree-shifted auxiliary copy and defines
 \[
 Q_0x=(D_0x,x),
 \]
