@@ -1,0 +1,62 @@
+{
+  "audit": "Q6_GEOM12_13_14_AUDIT",
+  "geom12_antidiagonal_bgn": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "pullback_antidiagonal_H_tau_coeff": 2,
+    "pullback_diagonal_H_tau_coeff": 0,
+    "coframe_projection_L_exact_matches": 96,
+    "coframe_projection_R_opposite_sign_matches": 96,
+    "total_edges_matched_up_to_sector_sign": 192
+  },
+  "geom13_curved_bianchi_and_ym": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "non_abelian_bianchi_3cubes_verified": 160,
+    "total_3cubes": 160,
+    "yang_mills_witness_entry": [
+      9,
+      9,
+      "64/441"
+    ],
+    "satisfies_yang_mills_vacuum": false
+  },
+  "geom14_schur_sturm_uniform": {
+    "epistemic_status": "EXACT_CERTIFICATE",
+    "alpha_L": "-1454204035326861911/140737483787251500000000",
+    "alpha_R": "6919489339887472823/7036874189362575000000000",
+    "alpha_L_float": -1.0332741471526783e-05,
+    "alpha_R_float": 9.833186090419879e-07,
+    "kappa_window_max": "1/50",
+    "lambda_min_A_perp_at_0_lower_bound": "1/20",
+    "lambda_min_A_perp_uniform_lower_bound": "3/100",
+    "cert_ML_minus_1_20_I": {
+      "dim": 564,
+      "pos": 564,
+      "neg": 0,
+      "zero": 0,
+      "failed_gershgorin_rows": 0,
+      "global_offblock_row_radius": 13934346516724456532978500130232598528,
+      "blocks_2x2": 0,
+      "time_s": 5.256
+    },
+    "cert_MR_minus_1_20_I": {
+      "dim": 564,
+      "pos": 564,
+      "neg": 0,
+      "zero": 0,
+      "failed_gershgorin_rows": 0,
+      "global_offblock_row_radius": 698157892653446193097713859685110513664,
+      "blocks_2x2": 0,
+      "time_s": 5.334
+    },
+    "schur_remainder_uniform_upper_bound": "1760421114045773280287839850606583255530207/19014757769056203663085367282160000000000000000000",
+    "schur_remainder_uniform_upper_bound_float": 9.258183224982264e-08,
+    "alpha_L_plus_rem_negative": true,
+    "alpha_R_minus_rem_positive": true,
+    "worst_case_det_upper_bound_negative": true,
+    "uniform_inertia_on_window": [
+      1127,
+      1,
+      0
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+name: Q6 PR12-PR16-PR17 Bridge Audit
+
+on:
+  push:
+    branches: ["bridge/**"]
+  pull_request:
+
+jobs:
+  bridge-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy
+      - name: Run full PR12-PR16-PR17 bridge audit and unit tests
+        run: |
+          python3 scripts/audits/q6_pr12_pr16_bridge_audit.py
+          python3 scripts/audits/q6_bridge03_diagonal_coherent_codes.py
+          python3 scripts/audits/q6_bridge04_j_odd_crossing.py
+          python3 scripts/audits/q6_t105_mixed_gauge_and_geom_audit.py
+          python3 scripts/audits/q6_geom12_13_14_audit.py
+          python3 -m unittest tests/test_q6_pr12_pr16_bridge_audit.py tests/test_q6_bridge03_diagonal_coherent_codes.py tests/test_q6_bridge04_j_odd_crossing.py tests/test_q6_t105_mixed_gauge_and_geom_audit.py tests/test_q6_geom12_13_14_audit.py
