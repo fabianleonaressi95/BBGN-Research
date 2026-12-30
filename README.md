@@ -24,7 +24,8 @@ The separate inertia project is **not part of the initial dossier import**. It w
 | ID | Dossier | Status |
 |---|---|---|
 | D01–D20 | Historical technical dossier series: B7, BGTD/Cartan, Q6 torsion, and associated audits | Imported; see `dossiers/original-series/` |
-| D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |\n| D29 | Base-7 number spiral, Singer cycle, Fano incidence, and Q6 | Exact finite-algebraic audit; continuous and BBGN bridges OPEN |
+| D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |
+| D29 | Base-7 number spiral, Singer cycle, Fano incidence, and Q6 | Exact finite-algebraic audit; continuous and BBGN bridges OPEN |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
