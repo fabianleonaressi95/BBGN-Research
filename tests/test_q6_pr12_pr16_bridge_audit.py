@@ -110,15 +110,16 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
                 out |= {x ^ g for x in tuple(out)}
             return out
 
-        def bits(s):
-            return tuple(int(c) for c in s)
+        # The displayed string is ordered from the bottom line upward:
+        # its first character is coordinate/bit 0 of (L | R).
+        def word(s):
+            return sum(int(ch) << i for i, ch in enumerate(s))
 
         def reverse6(x):
-            b = bits(format(x, "06b"))
-            return int("".join(str(v) for v in reversed(b)), 2)
+            return sum(((x >> i) & 1) << (5 - i) for i in range(6))
 
-        ca_generators = [int(s, 2) for s in ("101101", "011011", "000111")]
-        dual_generators = [int(s, 2) for s in ("101101", "011011", "111000")]
+        ca_generators = [word(s) for s in ("101101", "011011", "000111")]
+        dual_generators = [word(s) for s in ("101101", "011011", "111000")]
         ca = span(ca_generators)
         ca_dual = span(dual_generators)
 
@@ -153,8 +154,8 @@ class Q6PR12PR16BridgeAuditTests(unittest.TestCase):
         # K'un is the zero word; Ch'ien lies in the unique deep-hole coset
         # CA + 001001 described in Kim's six-bit case.
         self.assertIn(0, ca)
-        deep_holes = {x ^ int("001001", 2) for x in ca}
-        self.assertIn(int("111111", 2), deep_holes)
+        deep_holes = {x ^ word("001001") for x in ca}
+        self.assertIn(word("111111"), deep_holes)
         self.assertNotIn(int("111111", 2), ca)
 
     def test_certificate_json_matches_expected(self):
