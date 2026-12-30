@@ -507,10 +507,10 @@ def exhaustive_flat_cochain_map_basis_checks():
                         contributions[edge][r][c] += block[r][c]
 
         axis_signs = {
-            tuple(sorted((vx, vxi)): 1,
-            tuple(sorted((vxi, vxij)): 1,
-            tuple(sorted((vxj, vxij)): -1,
-            tuple(sorted((vx, vxj)): -1,
+            tuple(sorted((vx, vxi))): 1,
+            tuple(sorted((vxi, vxij))): 1,
+            tuple(sorted((vxj, vxij))): -1,
+            tuple(sorted((vx, vxj))): -1,
         }
         for edge, actual in contributions.items():
             Be = edge_bases[edge_idx[edge]]
