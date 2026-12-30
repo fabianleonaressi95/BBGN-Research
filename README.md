@@ -26,6 +26,7 @@ The separate inertia project is **not part of the initial dossier import**. It w
 | D01–D20 | Historical technical dossier series: B7, BGTD/Cartan, Q6 torsion, and associated audits | Imported; see `dossiers/original-series/` |
 | D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |
 | D29 | Base-7 number spiral, Singer cycle, Fano incidence, and oriented Q6 | Exact finite-algebraic audit; candidate-axis stabilizer S3 (order 6), S3×C2 with channel swap (order 12); physical and BBGN bridges OPEN |
+| D30 | Singer anisotropy, T170–T171 gradient–barycentre response, T173 Q6 gradient/curl spectrum, and T354 split-Hodge transfer | Conditional covariance naturality PROVED; exact seven-point permutation audit; standard cubical Singer/Hodge bridge and left/right identification OPEN |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
