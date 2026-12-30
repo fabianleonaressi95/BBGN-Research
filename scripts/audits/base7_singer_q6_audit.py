@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact base-7 / Singer / Fano / Q6 audit; standard library only."""
-from itertools import combinations
+from itertools import combinations, product
 import json
 
 MODULUS = 0b1011
@@ -76,8 +76,8 @@ def encode_tail(digits):
 
 
 def fano_lines():
-    return tuple(tuple(sorted((j, (j + 1) % 7, (j + 3) % 7))
-                       for j in range(7))
+    return tuple(tuple(sorted((j, (j + 1) % 7, (j + 3) % 7)))
+                 for j in range(7))
 
 
 def incidence():
@@ -110,6 +110,14 @@ def det_bareiss(matrix):
 def imul(a, b):
     return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(len(b)))
                        for j in range(len(b[0]))) for i in range(len(a)))
+
+
+def ipow(a, n):
+    size = len(a)
+    out = tuple(tuple(int(i == j) for j in range(size)) for i in range(size))
+    for _ in range(n):
+        out = imul(out, a)
+    return out
 
 
 def cycle7():
@@ -152,7 +160,8 @@ def audit():
     assert abs(det_n) == 24
     P = cycle7()
     assert imul(P, N) == imul(N, P)
-    assert imul(P, P) != P  # nontrivial cyclic permutation
+    identity7 = tuple(tuple(int(i == j) for j in range(7)) for i in range(7))
+    assert ipow(P, 7) == identity7 and P != identity7
 
     counts = []
     for n in range(6):
@@ -173,7 +182,7 @@ def audit():
                 cur = shift_tail(cur)
             assert cur == digits
 
-    for v in ((1,0,0,0,1,0), (0,1,1,1,0,1), (0,0,0,0,0,1)):
+    for v in product((0, 1), repeat=6):
         x = v
         for _ in range(7):
             x = q6_action(x)
