@@ -45,19 +45,21 @@ A successful software test is not, by itself, a mathematical proof. Record the t
 ```text
 .
 ├── README.md
-├── dossiers/
-│   ├── README.md
-│   ├── D01/
-│   └── ...
-├── sources/
-│   └── README.md
-├── constructions/
-│   └── README.md
+├── audits/
+│   └── D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md
 ├── certificates/
 │   └── README.md
-└── bibliography/
-    └── README.md
+└── dossiers/
+    ├── README.md
+    ├── original-series/
+    │   └── D01–D20 historical files
+    └── author-sources/
+        ├── Baldi source notes
+        ├── Borgi source notes
+        └── Guadagnuolo and B7 source notes
 ```
+
+The `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
 
 ## Dossier format
 
@@ -82,4 +84,15 @@ Each dossier should contain, where applicable:
 
 ## Current status
 
-The historical D01–D20 series, D21, D25, and the individual/common programme dossiers D26–D28 have been imported from the previous BBGN archive. Supplementary primary-source notes for Baldi, Borgi, and Guadagnuolo are maintained separately under `dossiers/author-sources/`. This is a documentary migration, not a blanket re-verification of every imported claim. See `dossiers/README.md` for the catalogue and `dossiers/original-series/README.md` for provenance.
+The historical D01–D20 series and supplementary author/source notes have been imported. The import preserves historical content; it is **not** a blanket re-verification of every claim.
+
+The source-and-certificate audit is now tracked in [`audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md`](audits/D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md). Its initial inventory found that the historical dossiers refer to scripts and certificate outputs from the previous repository that have not yet been re-imported into this repository. Therefore, claims marked `EXACT_CERTIFICATE` in historical notes remain pending artifact recovery and verification here.
+
+Current audit state:
+- D01–D20 inventoried.
+- Source comparison: in progress, dossier by dossier.
+- Certificate recovery and reproduction: in progress.
+- Borgi and Guadagnuolo author-specific dossiers: next phase after the D01–D20 source audit.
+- Inertia work: explicitly deferred until the BBGN dossier phase is complete.
+
+No workflow is required for this documentary audit. No pull request is merged unless explicitly requested.
