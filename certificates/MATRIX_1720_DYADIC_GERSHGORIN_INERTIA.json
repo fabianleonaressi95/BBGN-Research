@@ -1,6 +1,6 @@
 {
   "audit": "MATRIX_1720_DYADIC_GERSHGORIN_INERTIA",
-  "status": "PRELIMINARY_ONLY — prior local 2x2 radii superseded; awaiting global off-block norm recheck",
+  "status": "EXACT_CERTIFICATE (Sylvester dyadic congruence det(U)=1 + global symmetric off-block norm + exact integer Gershgorin/Weyl)",
   "endpoint_negative_counts": [
     7,
     6,
@@ -25,7 +25,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 0,
-          "time_s": 3.917
+          "time_s": 3.917,
+          "global_offblock_row_radius": "11969276307237266988884"
         },
         {
           "dim": 1128,
@@ -34,7 +35,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 2,
-          "time_s": 18.842
+          "time_s": 18.842,
+          "global_offblock_row_radius": "96252322019093208104960"
         }
       ]
     },
@@ -55,7 +57,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 0,
-          "time_s": 3.807
+          "time_s": 3.807,
+          "global_offblock_row_radius": "621370607085557441919930"
         },
         {
           "dim": 1128,
@@ -64,7 +67,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 3,
-          "time_s": 18.784
+          "time_s": 18.784,
+          "global_offblock_row_radius": "4791628121556659310952448"
         }
       ]
     },
@@ -85,7 +89,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 0,
-          "time_s": 3.838
+          "time_s": 3.838,
+          "global_offblock_row_radius": "11969276307237266988884"
         },
         {
           "dim": 1120,
@@ -94,7 +99,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 4,
-          "time_s": 24.16
+          "time_s": 24.16,
+          "global_offblock_row_radius": "40154594066616826200064"
         }
       ]
     },
@@ -115,7 +121,8 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 0,
-          "time_s": 4.494
+          "time_s": 4.494,
+          "global_offblock_row_radius": "621370607085557441919930"
         },
         {
           "dim": 1120,
@@ -124,43 +131,14 @@
           "zero": 0,
           "failed_gershgorin_rows": 0,
           "blocks_2x2": 6,
-          "time_s": 21.519
+          "time_s": 21.519,
+          "global_offblock_row_radius": "2043074076263375100182528"
         }
       ]
     }
   ],
-  "preliminary_local_radius_inertias": [
-    {
-      "label": "A_left",
-      "inertia": {
-        "positive": 1713,
-        "negative": 7,
-        "zero": 0
-      }
-    },
-    {
-      "label": "A_right",
-      "inertia": {
-        "positive": 1714,
-        "negative": 6,
-        "zero": 0
-      }
-    },
-    {
-      "label": "B_left",
-      "inertia": {
-        "positive": 1706,
-        "negative": 6,
-        "zero": 0
-      }
-    },
-    {
-      "label": "B_right",
-      "inertia": {
-        "positive": 1705,
-        "negative": 7,
-        "zero": 0
-      }
-    }
-  ]
+  "block_gershgorin": {
+    "external_row_radius": "global max_i sum_{j outside block(i)} |R_ij| over every row of the component",
+    "proof": "For E=R-blockdiag(D_i), E is symmetric and ||E||_2 <= ||E||_infinity = global radius. Every block eigenvalue has absolute value greater than this radius; Weyl along D+tE preserves inertia."
+  }
 }
