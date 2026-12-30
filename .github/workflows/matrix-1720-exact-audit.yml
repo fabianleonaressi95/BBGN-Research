@@ -23,7 +23,7 @@ concurrency:
 jobs:
   exact-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,4 +56,15 @@ jobs:
         with:
           name: matrix-1720-flint-preflight
           path: certificates/MATRIX_1720_FLINT_INERTIA.json
+          if-no-files-found: error
+      - name: Full exact inertia certification for A_left
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python3 scripts/audits/matrix_1720_flint_inertia.py --label A_left --output certificates/MATRIX_1720_FLINT_A_LEFT.json
+      - name: Upload A_left exact inertia certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-1720-flint-a-left-exact
+          path: certificates/MATRIX_1720_FLINT_A_LEFT.json
           if-no-files-found: error
