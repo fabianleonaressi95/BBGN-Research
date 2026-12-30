@@ -199,7 +199,12 @@
       "Axis-edge fibre dim 1 (192 total) in PR #12 vs dim 3 (576 total) in PR #16",
       "PR #12 includes 960 interior 3-cube triangles, 160 body diagonals, and -mu*G1",
       "PR #16 includes SE(3;Q) transport U_e, torsion M_f, and I_3 metric vs diag(1-eps,1,1)"
-    ]
+    ],
+    "flat_torsion_free_cochain_map_exhaustive_basis_audit": {
+      "edge_fibre_matrix_checks": 1200,
+      "edge_fibre_basis_coordinates_checked": 1440,
+      "mismatches": 0
+    }
   },
   "exact_inertia_endpoints": {
     "epistemic_status": "EXACT_CERTIFICATE",
@@ -227,7 +232,7 @@
             "neg": 0,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 11969276307237266988884,
+            "global_offblock_row_radius": 1.1969276307237266e+22,
             "blocks_2x2": 0,
             "time_s": 3.221
           },
@@ -237,7 +242,7 @@
             "neg": 7,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 96252322019093208104960,
+            "global_offblock_row_radius": 9.62523220190932e+22,
             "blocks_2x2": 2,
             "time_s": 18.246
           }
@@ -260,7 +265,7 @@
             "neg": 0,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 621370607085557441919930,
+            "global_offblock_row_radius": 6.213706070855574e+23,
             "blocks_2x2": 0,
             "time_s": 3.389
           },
@@ -270,7 +275,7 @@
             "neg": 6,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 4791628121556659310952448,
+            "global_offblock_row_radius": 4.7916281215566593e+24,
             "blocks_2x2": 3,
             "time_s": 18.011
           }
@@ -293,7 +298,7 @@
             "neg": 0,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 11969276307237266988884,
+            "global_offblock_row_radius": 1.1969276307237266e+22,
             "blocks_2x2": 0,
             "time_s": 3.225
           },
@@ -303,7 +308,7 @@
             "neg": 6,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 40154594066616826200064,
+            "global_offblock_row_radius": 4.015459406661683e+22,
             "blocks_2x2": 4,
             "time_s": 22.601
           }
@@ -326,7 +331,7 @@
             "neg": 0,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 621370607085557441919930,
+            "global_offblock_row_radius": 6.213706070855574e+23,
             "blocks_2x2": 0,
             "time_s": 2.935
           },
@@ -336,7 +341,7 @@
             "neg": 7,
             "zero": 0,
             "failed_gershgorin_rows": 0,
-            "global_offblock_row_radius": 2043074076263375100182528,
+            "global_offblock_row_radius": 2.043074076263375e+24,
             "blocks_2x2": 6,
             "time_s": 17.193
           }
