@@ -5,20 +5,44 @@ on:
     paths:
       - 'audits/MATRIX_1720_EXACT_INERTIA_AUDIT.md'
       - 'scripts/audits/matrix_1720_exact_audit.py'
+      - 'scripts/audits/matrix_1720_flint_inertia.py'
       - 'tests/test_matrix_1720_exact_audit.py'
+      - 'tests/test_matrix_1720_flint_inertia.py'
       - 'certificates/MATRIX_1720_EXACT_AUDIT.json'
+      - 'requirements-bbgn.txt'
+      - '.github/workflows/matrix-1720-exact-audit.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matrix-1720-exact-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   exact-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run 1720x1720 exact rational audit and unit tests
+          cache: pip
+          cache-dependency-path: requirements-bbgn.txt
+      - name: Install exact arithmetic dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest -r requirements-bbgn.txt
+      - name: Compile audit modules
+        run: |
+          python -m compileall -q scripts/audits tests
+      - name: Run exact structural audit
         run: |
           python3 scripts/audits/matrix_1720_exact_audit.py
-          python3 tests/test_matrix_1720_exact_audit.py
+      - name: Test structural audit and FLINT inertia backend
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python -m pytest -q tests/test_matrix_1720_exact_audit.py tests/test_matrix_1720_flint_inertia.py
