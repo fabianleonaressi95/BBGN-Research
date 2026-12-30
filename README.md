@@ -36,12 +36,12 @@ q=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
 ]
 The left channel is (L=(l_X,l_Y,l_Z)), and the right channel is (R=(r_X,r_Y,r_Z)). Thus the six bits are not an unrelated six-dimensional label: they are the binary coordinates of two channel copies of the three-axis frame.
 
-For a bit (b\in\mathbb F_2), the sign lift is (\epsilon(b)=(-1)^b\). It gives two signed triples
+For a bit (b\in\mathbb F_2), the sign lift is (\epsilon(b)=(-1)^b$. It gives two signed triples
 [
 \epsilon(L)=( (-1)^{l_X},(-1)^{l_Y},(-1)^{l_Z}),\quad
 \epsilon(R)=( (-1)^{r_X},(-1)^{r_Y},(-1)^{r_Z}),
 ]
-and hence a vertex of the six-dimensional sign cube \(\{\pm1\}^6\). The global bit-complement
+and hence a vertex of the six-dimensional sign cube $\{\pm1\}^6$. The global bit-complement
 (J(q)=q+(1,1,1\mid1,1,1)) acts on the sign lift by the antipodal map (x\mapsto -x).
 
 The binary state space has the exact sector decomposition
@@ -50,7 +50,7 @@ The binary state space has the exact sector decomposition
 ]
 ((L,R)=(0,0)), (L\ne0,R=0), (L=0,R\ne0), and (L\ne0,R\ne0), respectively. Each nonzero three-bit vector is a point of the corresponding binary Fano plane. This identifies the two seven-element sectors with the left and right Fano point sets and the 49-element sector with their Cartesian product. Fano incidence is binary incidence data; it must not be called an oriented real incidence structure without a separate orientability construction.
 
-**Basis dependence matters.** The labels (X,Y,Z) specify an ordered basis in each \(\mathbb F_2^3\). The full action of \(GL(3,2)\) changes that basis, so an arbitrary element of \(GL(3,2)\) need not preserve the three named coordinate-axis labels individually. Any claimed geometric covariance must state whether it is covariance of the abstract Fano vector space or preservation of the chosen oriented Cartesian frame.
+**Basis dependence matters.** The labels (X,Y,Z) specify an ordered basis in each $\mathbb F_2^3$. The full action of $GL(3,2)$ changes that basis, so an arbitrary element of $GL(3,2)$ need not preserve the three named coordinate-axis labels individually. Any claimed geometric covariance must state whether it is covariance of the abstract Fano vector space or preservation of the chosen oriented Cartesian frame.
 
 The previously discussed reduction (64\to60), described informally as removing a null-axis contribution, is **OPEN** until the four removed states, the map defining the reduction, and its compatibility with antipodal symmetry and Fano incidence are specified explicitly. The binary zero vector is not automatically a projective point at infinity, and the 60-state set must not be presented as established merely from the count.
 
