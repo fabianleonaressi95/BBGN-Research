@@ -34,3 +34,7 @@ La perturbazione anisotropa $-\varepsilon P_X(\mu)$ lungo l'asse $X$ rompe la si
 ## GEOM-06 — Riformulazione completa di T105 (`EXACT_CERTIFICATE`)
 
 Documentata e certificata in [T105_REFORMULATION_DISCRETE_MIXED_GAUGE_COUPLING.md](T105_REFORMULATION_DISCRETE_MIXED_GAUGE_COUPLING.md).
+
+## GEOM-07 — Covarianza matriciale esatta $\mathcal{L}' = G\mathcal{L}G^\dagger$ (`EXACT_CERTIFICATE`)
+
+Verificata elemento per elemento su tutte le $128\times 128$ entrate di $\mathcal{L}$ in $\mathbb{Q}(i)$ per trasformazioni locali $G = \operatorname{diag}(\chi_-, \chi_+)$ in $S^1(\mathbb{Q})$ (`exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger = True`). Restano `OPEN` i passi `GEOM-08`–`GEOM-11` (accoppiamento parametrico $\mathcal{L}(\kappa, \varepsilon_X, \varepsilon_Y, \varepsilon_Z, \mu)$ e sopravvivenza del modo critico `BRIDGE-04`).

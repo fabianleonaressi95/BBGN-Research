@@ -24,6 +24,7 @@
     },
     "coupled_operator_dim": 128,
     "exact_hermiticity_over_Qi": true,
+    "exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger": true,
     "gauge_invariance_tr1_and_tr2_exact": true,
     "separable_kirchhoff_recovery_exact": true
   },

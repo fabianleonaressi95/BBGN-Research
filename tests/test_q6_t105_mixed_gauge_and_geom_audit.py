@@ -20,6 +20,7 @@ class Q6T105MixedGaugeAndGeomTests(unittest.TestCase):
         self.assertEqual(t105["separable_vertex_lift_nonzero_flux_squares"], 0)
         self.assertEqual(t105["mixed_1form_nonzero_flux_squares"], {"mixed_same_axis": 48})
         self.assertTrue(t105["exact_hermiticity_over_Qi"])
+        self.assertTrue(t105["exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger"])
         self.assertTrue(t105["gauge_invariance_tr1_and_tr2_exact"])
         self.assertTrue(t105["separable_kirchhoff_recovery_exact"])
 

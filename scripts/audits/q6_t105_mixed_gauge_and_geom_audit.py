@@ -227,6 +227,14 @@ def audit_t105_mixed_gauge_coupling():
     K_g = [qi_mul(qi_mul(chi_minus[x], K_diag[x]), qi_conj(chi_plus[x])) for x in VERTICES]
     L_gauged = assemble_block_L(Lm_g, Lp_g, K_g)
 
+    # Verify exact entrywise matrix gauge covariance: L' == G L G^dagger over Q(i)
+    # where G = diag(chi_minus, chi_plus)
+    g_diag = chi_minus + chi_plus
+    for i in range(128):
+        for j in range(128):
+            expected_ij = qi_mul(qi_mul(g_diag[i], L_coupled[i][j]), qi_conj(g_diag[j]))
+            assert L_gauged[i][j] == expected_ij, (i, j, L_gauged[i][j], expected_ij)
+
     # Verify exact spectral invariants Tr(L^k) for k=1,2 over Q(i)
     tr1_orig = trace_qi(L_coupled)
     tr1_gaug = trace_qi(L_gauged)
@@ -249,6 +257,7 @@ def audit_t105_mixed_gauge_coupling():
         "mixed_1form_nonzero_flux_squares": dict(mixed_sq_flux),
         "coupled_operator_dim": 128,
         "exact_hermiticity_over_Qi": True,
+        "exact_matrix_gauge_covariance_L_prime_eq_G_L_G_dagger": True,
         "gauge_invariance_tr1_and_tr2_exact": True,
         "separable_kirchhoff_recovery_exact": True,
     }

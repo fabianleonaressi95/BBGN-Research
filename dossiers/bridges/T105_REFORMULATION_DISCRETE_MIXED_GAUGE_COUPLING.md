@@ -40,7 +40,7 @@ dove $L_A$ è il Laplaciano magnetico covariante $(L_A\psi)(v) = \sum_{w\sim v} 
 
 Verifiche esatte su $\mathbb{Q}(i)$:
 1. **Hermiticità esatta:** $\mathcal{L}^\dagger = \mathcal{L}$ (`True`).
-2. **Covarianza di gauge locale:** sotto $\psi_\pm(v)\mapsto \chi_\pm(v)\psi_\pm(v)$, $U_{vw}\mapsto \chi(v)U_{vw}\overline{\chi(w)}$, $K_{vw}\mapsto \chi_-(v)K_{vw}\overline{\chi_+(w)}$ con $\chi_\pm(v)\in S^1(\mathbb{Q})$, gli invarianti spettrali $\operatorname{Tr}(\mathcal{L})$ e $\operatorname{Tr}(\mathcal{L}^2)$ coincidono esattamente su $\mathbb{Q}(i)$.
+2. **Covarianza di gauge matriciale esatta (`GEOM-07`):** sotto $G = \operatorname{diag}(\chi_-, \chi_+)$ con $\chi_\pm(v) \in S^1(\mathbb{Q})$, vale l'identità matriciale elemento per elemento $\mathcal{L}' = G\,\mathcal{L}\,G^\dagger$ su tutte le $128\times 128$ entrate in $\mathbb{Q}(i)$ (non soltanto su $\operatorname{Tr}(\mathcal{L})$ e $\operatorname{Tr}(\mathcal{L}^2)$).
 3. **Recupero di T105:** per $F_{\text{mixed}} = 0$ ($U_{vw}=1$) e $K = 0$, $\mathcal{L}$ si riduce esattamente a $L_G \oplus L_G$ (`1^\top L_G = 0`).
 
 ---
