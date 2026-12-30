@@ -13,12 +13,12 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - BGTD and Cartan connections
 - Torsion, curvature, and holonomy
 - Q6 constructions when they form part of a documented BBGN dossier
-- Exploratory radial/transverse Q6 coordinates and exact Schur-reduction criteria
+- Exploratory radial/transverse Q6 coordinates, finite Walsh-sector decomposition, and exact inertia criteria
 - Spectral and cohomological analysis
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
-The separate inertia project was **not part of the initial dossier import**. A later exploratory note now records a possible Q6 radial/transverse interface, but it does not identify Q6 states with the 1720-dimensional matrix indices.
+The separate inertia project was **not part of the initial dossier import**. The CRR-6 notes now prove a conditional four-sector Walsh decomposition for Q6 operators with the required radial-translation symmetry. The separate 1720-dimensional matrix still has no verified Q6 index action or block structure.
 
 ## Oriented projective frame and the six-bit Q6 model
 
@@ -86,7 +86,7 @@ A successful software test is not, by itself, a mathematical proof. Record the t
 .
 ├── README.md
 ├── audits/
-│   └── D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md
+│   ├── D01-D20_SOURCE_AND_CERTIFICATE_AUDIT.md\n│   ├── CRR6_RADIAL_TRANSVERSE_AND_SCHUR_INERTIA.md\n│   └── CRR6_ANALYTIC_DECOMPOSITION_AND_INERTIA_THEOREMS.md
 ├── certificates/
 │   └── README.md
 └── dossiers/
@@ -133,7 +133,7 @@ Current audit state:
 - Source comparison: in progress, dossier by dossier.
 - Certificate recovery and reproduction: in progress.
 - Borgi and Guadagnuolo author-specific dossiers: next phase after the D01–D20 source audit.
-- CRR-6 radial/transverse split: finite coordinate construction checked; rotational interpretation and Q6-to-1720 index map OPEN.
-- Inertia bridge: no matrix factorization or inertia certificate claimed.
+- CRR-6: the direct-sum coordinates and conditional four-sector Walsh theorem are formalized; the actual 1720-dimensional action and inertia bridge remain OPEN.
+- The focused workflow tests the exact finite Walsh block algebra; it does not certify the 1720-dimensional matrix.
 
-The focused reproducibility workflow includes the CRR-6 finite coordinate test. It certifies only the finite Q6 partition and subgroup action, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
+The focused reproducibility workflow includes the CRR-6 finite coordinate and Walsh-block tests. They certify finite Q6 algebra only, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
