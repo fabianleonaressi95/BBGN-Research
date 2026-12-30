@@ -108,3 +108,11 @@ The audit enumerates all 64 states, checks the 3+1+60 partition, computes the ex
 | Compatibility with B7 sheaf transport, BGTD/Cartan connection, and BBGN torsion | OPEN |
 
 No B7/Cartan/torsion compatibility is claimed. The next valid step is to supply the intended geometric map that turns the six-bit states into radial/rotational objects, then audit its incidence, orientation, metric, and transport properties. Do not silently replace the established 1+7+7+49 partition by 3+1+60: the latter is only the complement of the explicitly named candidate subset.
+
+## 8. Exact stabilizer of the candidate oriented-axis set
+
+For the candidate diagonal triad A_cand={(e_X,e_X),(e_Y,e_Y),(e_Z,e_Z)}, enumerate GL(3,2) exactly (168 matrices). Under the diagonal action (B,B), preservation of A_cand forces B to permute the three coordinate basis vectors. Therefore the stabilizer is precisely the six permutation matrices, isomorphic to S3. Under independent left/right actions (B_L,B_R), preserving the paired diagonal triad forces B_L=B_R=P with P a coordinate permutation, again giving six elements. Adjoining channel swap doubles the stabilizer to order 12 because swap commutes with diagonal actions and fixes every paired state (e_i,e_i).
+
+The Singer subgroup C7 has trivial intersection with this S3 stabilizer: its order is prime 7 and it is not contained in S3 (indeed its generator does not preserve A_cand). Thus the exact symmetry of this candidate axis triad is smaller than the full Singer symmetry. This is the finite-group stabilizer of the candidate subset, not yet a physical rotational symmetry theorem.
+
+Reproduce with scripts/audits/q6_oriented_axes_stability_audit.py; the JSON certificate records |GL(3,2)|=168, |Stab_diag(A_cand)|=6, and order 12 after adjoining channel swap. The test checks the certificate against a fresh enumeration.
