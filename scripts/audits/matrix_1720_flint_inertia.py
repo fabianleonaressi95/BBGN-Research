@@ -138,7 +138,10 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
             if not pairs:
                 zero += len(active)
                 for i in sorted(active):
-                    blocks.append({"size": 1, "indices": [order[i]], "D": [["0"]]})
+                    zero_block = {"size": 1, "indices": [order[i]], "D": [["0"]]}
+                    blocks.append(zero_block)
+                    ledger_hash.update(json.dumps(zero_block, sort_keys=True).encode("ascii"))
+                    ledger_hash.update(b"\\n")
                 active.clear()
                 break
             p, q = pairs[0]
@@ -186,9 +189,10 @@ def exact_sparse_ldlt_inertia(n, entries, max_pivots=0, verify_reconstruction=Tr
 
         ledger_hash.update(json.dumps(blocks[-1], sort_keys=True).encode("ascii"))
         ledger_hash.update(b"\n")
-        if rows:
-            max_entry_chars = max(max_entry_chars,
-                max((len(str(v)) for row in rows for v in row.values()), default=1))
+        max_entry_chars = max(
+            max_entry_chars,
+            max((len(str(v)) for i in neighbors for v in rows[i].values()), default=1),
+        )
 
     reconstruction_ok = None
     if verify_reconstruction:
