@@ -6,9 +6,12 @@ on:
       - 'audits/MATRIX_1720_EXACT_INERTIA_AUDIT.md'
       - 'scripts/audits/matrix_1720_exact_audit.py'
       - 'scripts/audits/matrix_1720_flint_inertia.py'
+      - 'scripts/audits/matrix_1720_dyadic_gershgorin_inertia.py'
       - 'tests/test_matrix_1720_exact_audit.py'
       - 'tests/test_matrix_1720_flint_inertia.py'
+      - 'tests/test_matrix_1720_dyadic_gershgorin.py'
       - 'certificates/MATRIX_1720_EXACT_AUDIT.json'
+      - 'certificates/MATRIX_1720_DYADIC_GERSHGORIN_INERTIA.json'
       - 'requirements-bbgn.txt'
       - '.github/workflows/matrix-1720-exact-audit.yml'
   workflow_dispatch:
