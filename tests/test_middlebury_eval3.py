@@ -39,7 +39,7 @@ def test_scene_split_requires_three_scenes():
 
 def test_load_scene_decodes_pair_and_masks_invalid_disparity(tmp_path):
     Image = pytest.importorskip("PIL.Image")
-    from src.middlebury_eval3 import load_scene
+    from src.middlebury_eval3 import load_scene, load_scene_with_masks
     folder = tmp_path / "toy"
     folder.mkdir()
     pixels = np.zeros((2, 3, 3), dtype=np.uint8)
@@ -54,4 +54,19 @@ def test_load_scene_decodes_pair_and_masks_invalid_disparity(tmp_path):
     left, right, disparity, valid = load_scene(scene)
     assert left.shape == right.shape == (2, 3, 3)
     assert disparity.shape == valid.shape == (2, 3)
-    assert valid.tolist() == [[True, True, False], [True, False, False]]
+    assert valid.tolist() == [[True, True, False], [True, False, True]]
+    _, _, _, all_valid, nonocc = load_scene_with_masks(scene)
+    assert np.array_equal(all_valid, valid)
+    assert nonocc.tolist() == [[True, True, False], [True, False, False]]
+
+
+def test_discover_scene_finds_calibration_and_vertical_gt(tmp_path):
+    folder = tmp_path / "toy"
+    folder.mkdir()
+    for name in ("im0.png", "im1.png", "disp0GT.pfm", "disp0GTy.pfm", "calib.txt"):
+        (folder / name).write_bytes(b"x")
+    from src.middlebury_eval3 import discover_scenes
+    scenes = discover_scenes(tmp_path)
+    assert len(scenes) == 1
+    assert scenes[0].calibration_path == folder / "calib.txt"
+    assert scenes[0].vertical_disparity_path == folder / "disp0GTy.pfm"
