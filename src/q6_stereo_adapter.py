@@ -60,6 +60,45 @@ def read_middlebury_calibration(path: str | Path) -> MiddleburyCalibration:
     return MiddleburyCalibration(cam0, cam1, **scalars)
 
 
+def middlebury_right_coordinates(
+    left_xy: np.ndarray, disparity: np.ndarray,
+    vertical_disparity: np.ndarray | None = None,
+) -> np.ndarray:
+    """Map left pixels to right pixels using Middlebury's PFM disparity convention.
+
+    The PFM disparity is d = u_L - u_R. Therefore u_R = u_L - d.
+    Likewise, for dy = v_L - v_R, v_R = v_L - dy. The principal-point
+    offset doffs is NOT added to image coordinates; it is used only in
+    Z = baseline * fx / (d + doffs).
+    """
+    xy = np.asarray(left_xy, dtype=float)
+    dx = np.asarray(disparity, dtype=float)
+    if xy.ndim != 2 or xy.shape[1] != 2 or dx.shape != (len(xy),):
+        raise ValueError("left_xy must be (N,2) and disparity must be (N,)")
+    if not np.all(np.isfinite(xy)) or not np.all(np.isfinite(dx)):
+        raise ValueError("coordinates and disparities must be finite")
+    if vertical_disparity is None:
+        dy = np.zeros(len(xy), dtype=float)
+    else:
+        dy = np.asarray(vertical_disparity, dtype=float)
+        if dy.shape != (len(xy),) or not np.all(np.isfinite(dy)):
+            raise ValueError("vertical_disparity must be finite with shape (N,)")
+    return xy - np.column_stack((dx, dy))
+
+
+def middlebury_depth_from_disparity(
+    disparity: np.ndarray, calibration: MiddleburyCalibration,
+) -> np.ndarray:
+    """Convert PFM disparity to depth using Middlebury's d + doffs formula."""
+    d = np.asarray(disparity, dtype=float)
+    if calibration.baseline is None or calibration.doffs is None:
+        raise ValueError("baseline and doffs are required for depth conversion")
+    denominator = d + float(calibration.doffs)
+    if not np.all(np.isfinite(d)) or np.any(denominator <= 0):
+        raise ValueError("disparity + doffs must be finite and positive")
+    return float(calibration.baseline) * float(calibration.cam0[0, 0]) / denominator
+
+
 def pinhole_rays(pixel_xy: np.ndarray, intrinsic: np.ndarray) -> np.ndarray:
     """Map (...,2) pixel coordinates to unit bearing vectors in camera axes."""
     xy = np.asarray(pixel_xy, dtype=float)
