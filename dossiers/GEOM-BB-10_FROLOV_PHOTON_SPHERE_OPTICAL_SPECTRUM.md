@@ -221,6 +221,7 @@ This is a discretization of the intrinsic round photon-sphere geometry. It does 
 Run:
 ```bash
 python certificates/geom_bb_10_frolov_photon_sphere_audit.py
+python certificates/geom_bb_10_icosahedral_link_gap.py
 ```
 The script:
 - constructs the exact symbolic polynomial coefficients from the metric formula (with a symbolic expression documented in comments);
