@@ -1,0 +1,187 @@
+"""Continuous binocular observations lifted softly to the 64 Q6 states.
+
+The six bits are sign sectors of three coordinates in each rectified camera
+frame: q = v | (phi << 3). The right-frame coordinates are lowered to
+covector coordinates with the Euclidean metric only because rectified
+Middlebury camera frames share aligned orthonormal axes. This is NOT a
+coordinate-free identification V ~= V* for arbitrary stereo rigs.
+
+Continuous rays, RGB observations, photometric residuals and candidate
+displacements remain in every state feature. The 64-state assignment is a
+soft partition of unity, not hard binarization of the image data.
+"""
+from __future__ import annotations
+from dataclasses import dataclass
+from pathlib import Path
+import re
+import numpy as np
+
+@dataclass(frozen=True)
+class MiddleburyCalibration:
+    cam0: np.ndarray
+    cam1: np.ndarray
+    doffs: float | None = None
+    baseline: float | None = None
+    width: int | None = None
+    height: int | None = None
+    ndisp: int | None = None
+
+
+def _parse_matrix(text: str, key: str) -> np.ndarray:
+    match = re.search(rf"(?m)^\s*{re.escape(key)}\s*=\s*\[([^\]]+)\]", text)
+    if match is None:
+        raise ValueError(f"missing {key} matrix in calib.txt")
+    rows = []
+    for row in match.group(1).split(";"):
+        values = [float(x) for x in row.split()]
+        if len(values) != 3:
+            raise ValueError(f"{key} must be a 3x3 matrix")
+        rows.append(values)
+    matrix = np.asarray(rows, dtype=float)
+    if matrix.shape != (3, 3) or not np.all(np.isfinite(matrix)):
+        raise ValueError(f"invalid {key} matrix")
+    if abs(np.linalg.det(matrix)) < 1e-12:
+        raise ValueError(f"{key} matrix must be invertible")
+    return matrix
+
+
+def read_middlebury_calibration(path: str | Path) -> MiddleburyCalibration:
+    text = Path(path).read_text(encoding="utf-8")
+    cam0, cam1 = _parse_matrix(text, "cam0"), _parse_matrix(text, "cam1")
+    scalars = {}
+    for key in ("doffs", "baseline", "width", "height", "ndisp"):
+        match = re.search(rf"(?m)^\s*{key}\s*=\s*([-+0-9.eE]+)", text)
+        if match:
+            value = float(match.group(1))
+            scalars[key] = int(value) if key in ("width", "height", "ndisp") else value
+    return MiddleburyCalibration(cam0, cam1, **scalars)
+
+
+def pinhole_rays(pixel_xy: np.ndarray, intrinsic: np.ndarray) -> np.ndarray:
+    """Map (...,2) pixel coordinates to unit bearing vectors in camera axes."""
+    xy = np.asarray(pixel_xy, dtype=float)
+    K = np.asarray(intrinsic, dtype=float)
+    if xy.shape[-1] != 2 or K.shape != (3, 3):
+        raise ValueError("pixel_xy must end in 2 and intrinsic must be 3x3")
+    if not np.all(np.isfinite(xy)) or not np.all(np.isfinite(K)):
+        raise ValueError("pixel coordinates and intrinsics must be finite")
+    homogeneous = np.concatenate((xy, np.ones(xy.shape[:-1] + (1,))), axis=-1)
+    rays = homogeneous @ np.linalg.inv(K).T
+    norms = np.linalg.norm(rays, axis=-1, keepdims=True)
+    if np.any(norms <= 1e-12):
+        raise ValueError("cannot normalize a zero camera ray")
+    return rays / norms
+
+
+def soft_q6_state_probabilities(
+    left_rays: np.ndarray, right_rays_common_frame: np.ndarray, *,
+    temperature: float = 0.08,
+) -> np.ndarray:
+    """Return P(q|rL,rR) with q=v+8*phi, summing to one per pair.
+
+    Each coordinate sign is a Bernoulli bit with sigmoid(x/temperature).
+    The right ray is interpreted as a covector through the common orthonormal
+    rectified frame's Euclidean musical isomorphism.
+    """
+    l = np.asarray(left_rays, dtype=float)
+    r = np.asarray(right_rays_common_frame, dtype=float)
+    if l.shape != r.shape or l.ndim != 2 or l.shape[1] != 3:
+        raise ValueError("left and right rays must both have shape (N,3)")
+    if not np.all(np.isfinite(l)) or not np.all(np.isfinite(r)):
+        raise ValueError("rays must be finite")
+    if not np.isfinite(temperature) or temperature <= 0:
+        raise ValueError("temperature must be finite and positive")
+    # Stable sigmoid; input is clipped only for numerical evaluation.
+    pl = 1.0 / (1.0 + np.exp(-np.clip(l / temperature, -60.0, 60.0)))
+    pr = 1.0 / (1.0 + np.exp(-np.clip(r / temperature, -60.0, 60.0)))
+    probs = np.empty((len(l), 64), dtype=float)
+    for q in range(64):
+        v, phi = q & 7, (q >> 3) & 7
+        weight = np.ones(len(l), dtype=float)
+        for axis in range(3):
+            pv = pl[:, axis]
+            pp = pr[:, axis]
+            weight *= pv if (v >> axis) & 1 else (1.0 - pv)
+            weight *= pp if (phi >> axis) & 1 else (1.0 - pp)
+        probs[:, q] = weight
+    # Correct accumulated floating-point drift while preserving positivity.
+    probs /= probs.sum(axis=1, keepdims=True)
+    return probs
+
+
+def encode_stereo_correspondences(
+    left_rgb: np.ndarray, right_rgb: np.ndarray,
+    left_xy: np.ndarray, right_xy: np.ndarray,
+    calibration: MiddleburyCalibration, *,
+    candidate_scale: float = 200.0, temperature: float = 0.08,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Encode N proposed correspondences as (N,64,18) features and P(q).
+
+    Input RGB arrays are N x 3 uint8/float values in [0,255]. Coordinates are
+    pixel (x,y) pairs. The feature channels are: weighted left RGB (3), right
+    RGB (3), absolute RGB residual (3), left ray (3), right ray (3), candidate
+    displacement dx/dy (2), and state posterior (1).
+    """
+    L, R = np.asarray(left_rgb, dtype=float), np.asarray(right_rgb, dtype=float)
+    lx, rx = np.asarray(left_xy, dtype=float), np.asarray(right_xy, dtype=float)
+    if L.ndim != 2 or L.shape[1] != 3 or R.shape != L.shape:
+        raise ValueError("left_rgb and right_rgb must both have shape (N,3)")
+    if lx.shape != (len(L), 2) or rx.shape != lx.shape:
+        raise ValueError("left_xy and right_xy must both have shape (N,2)")
+    if not np.all(np.isfinite(L)) or not np.all(np.isfinite(R)):
+        raise ValueError("RGB values must be finite")
+    if np.any((L < 0) | (L > 255) | (R < 0) | (R > 255)):
+        raise ValueError("RGB values must lie in [0,255]")
+    left_rays = pinhole_rays(lx, calibration.cam0)
+    right_rays = pinhole_rays(rx, calibration.cam1)
+    posterior = soft_q6_state_probabilities(
+        left_rays, right_rays, temperature=temperature
+    )
+    displacement = (lx - rx) / float(candidate_scale)
+    if not np.isfinite(candidate_scale) or candidate_scale <= 0:
+        raise ValueError("candidate_scale must be finite and positive")
+    descriptor = np.concatenate((
+        L / 255.0, R / 255.0, np.abs(L - R) / 255.0,
+        left_rays, right_rays, displacement,
+    ), axis=1)
+    # 17 descriptor channels plus posterior channel = 18.
+    features = np.concatenate((
+        posterior[:, :, None] * descriptor[:, None, :],
+        posterior[:, :, None],
+    ), axis=2)
+    return features, posterior
+
+
+def decode_q6_scalar(state_values: np.ndarray, posterior: np.ndarray) -> np.ndarray:
+    """Posterior barycentre: (N,64[,C]) -> (N[,C])."""
+    values = np.asarray(state_values, dtype=float)
+    probs = np.asarray(posterior, dtype=float)
+    if values.ndim not in (2, 3) or values.shape[:2] != probs.shape or probs.ndim != 2 or probs.shape[1] != 64:
+        raise ValueError("state_values must be (N,64[,C]) and posterior (N,64)")
+    if not np.all(np.isfinite(values)) or not np.all(np.isfinite(probs)):
+        raise ValueError("values and posterior must be finite")
+    if np.any(probs < 0) or not np.allclose(probs.sum(axis=1), 1.0, atol=1e-8):
+        raise ValueError("posterior rows must be probability distributions")
+    return np.einsum("nq,nq...->n...", probs, values)
+
+
+def candidate_match_targets(
+    gt_dx: np.ndarray, candidate_dx: np.ndarray, *,
+    gt_dy: np.ndarray | None = None, candidate_dy: np.ndarray | None = None,
+    tolerance: float = 1.0,
+) -> np.ndarray:
+    """Binary candidate labels; caller supplies one consistent disparity sign convention."""
+    gx, cx = np.asarray(gt_dx, dtype=float), np.asarray(candidate_dx, dtype=float)
+    if gx.shape != cx.shape or not np.all(np.isfinite(gx)) or not np.all(np.isfinite(cx)):
+        raise ValueError("horizontal GT and candidate disparities must be finite and same-shaped")
+    if tolerance <= 0 or not np.isfinite(tolerance):
+        raise ValueError("tolerance must be finite and positive")
+    error2 = (gx - cx) ** 2
+    if (gt_dy is None) != (candidate_dy is None):
+        raise ValueError("provide both vertical GT and candidate disparity, or neither")
+    if gt_dy is not None:
+        gy, cy = np.asarray(gt_dy, dtype=float), np.asarray(candidate_dy, dtype=float)
+        if gy.shape != gx.shape or cy.shape != gx.shape or not np.all(np.isfinite(gy)) or not np.all(np.isfinite(cy)):
+            raise ValueError("vertical GT and candidate disparities must be finite and same-shaped")
+        error2 += (gy - cy) ** 2
+    return (np.sqrt(error2) <= tolerance).astype(np.float32)
