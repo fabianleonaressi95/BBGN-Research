@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+from src.middlebury_eval3 import discover_scenes, load_scene, scene_level_split
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path("data/middlebury_eval3"))
+    parser.add_argument("--seed", type=int, default=20261231)
+    args = parser.parse_args()
+    scenes = discover_scenes(args.root)
+    if not scenes:
+        raise SystemExit("No complete im0/im1/disp0GT PFM scenes found.")
+    groups = scene_level_split(scenes, seed=args.seed)
+    report = {"dataset": "Middlebury Stereo Evaluation v3 quarter resolution",
+              "seed": args.seed, "scene_count": len(scenes), "splits": {}}
+    for split, members in groups.items():
+        rows = []
+        for scene in members:
+            left, right, disp, valid = load_scene(scene)
+            rows.append({"scene": str(scene.left_path.relative_to(args.root)),
+                         "shape": list(disp.shape), "valid_pixels": int(valid.sum()),
+                         "valid_fraction": float(valid.mean()),
+                         "left_shape": list(left.shape), "right_shape": list(right.shape)})
+        report["splits"][split] = rows
+    names = {k: {r["scene"] for r in v} for k, v in report["splits"].items()}
+    assert names["train"].isdisjoint(names["validation"])
+    assert names["train"].isdisjoint(names["test"])
+    assert names["validation"].isdisjoint(names["test"])
+    print(json.dumps(report, indent=2))
+
+if __name__ == "__main__":
+    main()
