@@ -1,42 +1,33 @@
 # BBGN geometric neural-network prototype
 
-This is an executable first step toward using the paired-axis Q6 geometry as the BBGN network's inductive bias.
-
 ## Canonical representation
-
 \[
 q=(x_L,x_R;\ y_L,y_R;\ z_L,z_R)\in(\mathbb Z_2)^6,
 \]
-with X = East–West, Y = North–South, Z = Zenith–Nadir. L/R are two views of each shared axis, not six unrelated spatial axes.
+where X = East–West, Y = North–South, Z = Zenith–Nadir. L/R are two views of each shared axis, not six independent spatial axes.
 
-The code keeps separate the Q6 parity state (64 vertices), labelled edges (192), square faces (240), candidate pairwise golden physical/internal coordinates, hemisphere exchange, individual channel flip and global antipode.
+The finite Q6 graph has 64 states, 192 labelled edges and 240 square faces. The paired golden physical/internal transform is a candidate embedding, **not** a canonical icosahedral cut-and-project construction. No acceptance window is defined; the 64-to-60 reduction remains unspecified and is not applied.
 
-The golden transform is a candidate paired-axis feature embedding, **not** a canonical icosahedral cut-and-project construction. No acceptance window is defined. The 64-to-60 reduction is not applied because the four removed states and quotient map remain unspecified.
-
-## Files and reproduction
-
-- \`q6_geometry.py\`: deterministic finite graph and geometry.
-- \`train_q6.py\`: optional PyTorch anisotropic/isotropic message passing.
-- \`../tests/test_q6_geometry.py\`: standard-library tests.
-
+## Reproduction
 From repository root:
+\`\`\`sh
+python -m unittest discover -s tests -p 'test_q6_geometry.py' -v
+python -m neural_network.q6_geometry
+pip install torch
+python -m neural_network.train_q6 --model both --epochs 300 --seeds 5
+\`\`\`
 
-    python -m unittest discover -s tests -p 'test_q6_geometry.py' -v
-    python -m neural_network.q6_geometry
-    pip install torch
-    python -m neural_network.train_q6 --model anisotropic --epochs 300 --seed 17
-    python -m neural_network.train_q6 --model isotropic --epochs 300 --seed 17
+## Leakage control
+The 64 states are partitioned into 20/6/6 antipodal orbits (40/12/12 vertices). Each partition is evaluated on its own **induced subgraph**: edges are retained only when both endpoints belong to that partition. No message can cross train/validation/test boundaries. Antipodal partners stay together. Features and projected coordinates are recomputed independently inside each partition after the selected target bit is hidden.
 
-The trainer masks one parity bit per vertex and reconstructs it. Projected coordinates are computed from visible bits only. The task is transductive on a fixed finite graph, not evidence of physical interpretation or out-of-distribution generalisation.
+This removes cross-partition message-passing leakage. It remains a tiny transductive experiment on one fixed graph, not generalisation to unseen graphs or lattice patches.
 
-The split groups antipodal pairs to avoid putting a state and its antipode in different partitions. This is only a first leakage safeguard: message passing on the full fixed graph can propagate information across partitions. Inductive tests must hold out lattice patches/graphs.
-
-## Comparison and limitations
-
-- anisotropic: six edge-label-specific message maps.
-- isotropic: one shared edge message map.
-- Parameter counts are not matched yet; no architectural advantage should be claimed.
-- L/R-equivariant and sheaf/connection layers are future work once their representations and transport maps are fixed.
+## Comparison and epistemic limits
+- Anisotropic: six edge-label-specific message maps.
+- Isotropic: one shared edge message map.
+- Parameter counts are **not matched**; exact counts are reported and the output flags this confound. A score difference cannot establish architectural superiority.
+- Five-seed mean and standard deviation are numerical observations, not proofs.
+- L/R-equivariant and sheaf/connection layers remain future work pending fixed representations and transport maps.
 - Acceptance window, canonical icosahedral projection, 64-to-60 quotient and projective/celestial target maps remain OPEN/CONDITIONAL.
 
-Exact finite combinatorics, floating-point embedding checks and empirical training metrics are reported separately. No physical law or Maxwell/gravity unification is asserted.
+No physical law or Maxwell/gravity unification is asserted.
