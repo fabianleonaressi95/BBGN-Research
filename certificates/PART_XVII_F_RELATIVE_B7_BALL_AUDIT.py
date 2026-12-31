@@ -18,7 +18,7 @@ TETRAHEDRA = {
     (0, 34, 36, 48):  1,
     (0, 36, 40, 48):  1,
 }
-EQUATORIAL = (17, 18, 34, 36, 40, 24, 20)
+EQUATORIAL = (40, 36, 34, 18, 17, 20, 24)  # Part XVII-C/D orientation
 
 def parity(v):
     return v.bit_count() & 1
