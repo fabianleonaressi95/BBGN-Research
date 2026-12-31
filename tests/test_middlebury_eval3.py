@@ -35,3 +35,23 @@ def test_scene_split_is_deterministic_and_disjoint(tmp_path):
 def test_scene_split_requires_three_scenes():
     with pytest.raises(ValueError):
         scene_level_split(())
+
+
+def test_load_scene_decodes_pair_and_masks_invalid_disparity(tmp_path):
+    Image = pytest.importorskip("PIL.Image")
+    from src.middlebury_eval3 import load_scene
+    folder = tmp_path / "toy"
+    folder.mkdir()
+    pixels = np.zeros((2, 3, 3), dtype=np.uint8)
+    Image.fromarray(pixels).save(folder / "im0.png")
+    Image.fromarray(pixels).save(folder / "im1.png")
+    disp = np.asarray([[1.0, 2.0, 0.0], [3.0, np.inf, 4.0]], dtype=np.float32)
+    _write_pfm(folder / "disp0GT.pfm", disp)
+    mask = np.asarray([[255, 255, 255], [255, 255, 0]], dtype=np.uint8)
+    Image.fromarray(mask).save(folder / "mask0nocc.png")
+    scene = StereoScene("toy", folder / "im0.png", folder / "im1.png",
+                        folder / "disp0GT.pfm", folder / "mask0nocc.png")
+    left, right, disparity, valid = load_scene(scene)
+    assert left.shape == right.shape == (2, 3, 3)
+    assert disparity.shape == valid.shape == (2, 3)
+    assert valid.tolist() == [[True, True, False], [True, False, False]]
