@@ -3,13 +3,19 @@
   "status": "NUMERIC_DATASET_AUDIT",
   "date": "2026-12-31",
   "source": "Middlebury Stereo Evaluation v3 quarter-resolution labelled training set",
-  "workflow_run": "https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53048401242",
+  "workflow_run": "https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53048968463",
   "artifact": "q6-middlebury-occupancy",
   "sampled_correspondences_per_mask": 61440,
+  "samples_per_scene_and_mask": 4096,
   "scenes": 15,
   "scene_split": {
     "train": 9,
     "validation": 3,
+    "test": 3
+  },
+  "scene_family_split": {
+    "train": 7,
+    "validation": 2,
     "test": 3
   },
   "vertical_disparity_gt_scenes": 12,
@@ -27,8 +33,8 @@
     "Z_R"
   ],
   "all_valid_gt": {
-    "effective_states_exp_mean_entropy": 32.07999227429235,
-    "pooled_states_mass_gt_1e-3": 56,
+    "effective_states_exp_mean_entropy": 32.075758520879674,
+    "pooled_states_mass_gt_1e_3": 56,
     "hard_argmax_states": [
       48,
       49,
@@ -38,17 +44,17 @@
       63
     ],
     "bit_one_marginals": [
-      0.5192,
-      0.498,
-      0.4997,
-      0.4997,
-      0.873,
-      0.8731
+      0.519892,
+      0.498634,
+      0.499621,
+      0.49962,
+      0.872928,
+      0.873087
     ]
   },
   "non_occluded": {
-    "effective_states_exp_mean_entropy": 32.10501337655671,
-    "pooled_states_mass_gt_1e-3": 54,
+    "effective_states_exp_mean_entropy": 32.10408609274613,
+    "pooled_states_mass_gt_1e_3": 55,
     "hard_argmax_states": [
       48,
       49,
@@ -58,15 +64,15 @@
       63
     ],
     "bit_one_marginals": [
-      0.5279,
-      0.5065,
-      0.4985,
-      0.4985,
-      0.8731,
-      0.8734
+      0.527767,
+      0.506398,
+      0.498581,
+      0.498585,
+      0.873085,
+      0.873401
     ]
   },
-  "interpretation": "Soft posterior retains broad support (about 32 effective states per correspondence; 54-56 pooled states above 1e-3), while hard MAP quantization uses only 6 of 64 states. Keep posterior and continuous coordinates; do not hard-binarize.",
+  "interpretation": "The calibrated soft posterior retains about 32 effective states per correspondence and pooled soft mass spans 56/64 states on all-valid GT and 55/64 on non-occluded GT at threshold 1e-3. Hard MAP uses only six states, all with Z_L=Z_R=1. Preserve the full posterior and continuous rays; do not hard-binarize.",
   "not_claimed": [
     "stereo accuracy improvement",
     "four-way model ablation",
