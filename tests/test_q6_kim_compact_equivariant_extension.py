@@ -14,3 +14,5 @@ def test_compact_gl3_equivariant_extension():
     }
     assert len(result["parity_check_matrix_9x14"]) == 9
     assert len(result["generator_matrix_5x14"]) == 5
+    assert len(result["geometric_generator_matrix_5x14"]) == 5
+    assert "(0,1^7)" in result["structural_description"]
