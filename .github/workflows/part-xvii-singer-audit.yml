@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py"
+      - "certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py"
       - ".github/workflows/part-xvii-singer-audit.yml"
   workflow_dispatch:
 
@@ -20,3 +21,5 @@ jobs:
           python-version: "3.12"
       - name: Run exact GF(2) Singer/Q6 obstruction audit
         run: python certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py
+      - name: Run exact Fano incidence and Q6 point-dual audit
+        run: python certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py
