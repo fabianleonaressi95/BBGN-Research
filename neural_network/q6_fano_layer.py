@@ -97,7 +97,7 @@ try:
 
         def __init__(self) -> None:
             super().__init__()
-            self.orbit_weights = nn.Parameter(torch.zeros(4))
+            self.orbit_weights = nn.Parameter(torch.tensor((1.0, 0.0, 0.0, 0.0)))
             self.bias = nn.Parameter(torch.zeros(()))
 
         def forward(self, value):
