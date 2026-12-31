@@ -281,3 +281,94 @@ Nella costruzione richiesta, la conica deve essere selezionata da una sezione ca
 | Brianchon (duale) | Esagono circoscritto a una conica | Tre diagonali principali concorrenti |
 
 I tre teoremi Pappo–Desargues–Pascal sono ora il nucleo d'incidenza da realizzare nelle sezioni del frame orientato cartesiano. Nessuno dei tre, da solo, dimostra la canonicità della scelta geometrica BBGN.
+
+
+## 12. Esagrammi, piano di Fano, ciclo di Singer e grafo di Heawood
+
+Questa sezione corregge l'ordine logico della costruzione: **i sei vertici della configurazione geometrica devono essere ricavati dalla struttura dei sei tratti dell'esagramma**, non scelti liberamente sul bordo del rettangolo. La realizzazione rettangolo–tre quadrati–sei triangoli è una fase geometrica successiva, che deve conservare le incidenze già definite combinatoriamente.
+
+### 12.1 Esagramma come dato combinatorio a sei posizioni
+
+Un esagramma è rappresentato da una parola binaria ordinata
+\[
+h=(b_0,b_1,b_2,b_3,b_4,b_5)\in\mathbb F_2^6.
+\]
+Le sei posizioni ordinate sono i sei posti strutturali da cui deve partire la costruzione dei sei vertici:
+\[
+v_0,v_1,v_2,v_3,v_4,v_5.
+\]
+La parola non è ancora, da sola, un esagono proiettivo: occorre una regola geometrica esplicita che trasformi le sei posizioni/relazioni dell'esagramma in sei punti o sei rette del piano. In particolare, non si identifica senza prova il ciclo dei sei posti con il ciclo di ordine sette di Singer.
+
+L'insieme dei 64 esagrammi è il cubo binario Q6, con adiacenza data dalla variazione di un solo tratto. Questa struttura fornisce il dominio combinatorio globale; la selezione della particolare configurazione esagonale deve essere descritta da una mappa, non da una scelta grafica a posteriori.
+
+### 12.2 Piano di Fano e differenza ciclica
+
+Si fissa il piano di Fano
+\[
+\mathrm{PG}(2,2),\qquad
+P=\mathbb Z/7\mathbb Z,
+\]
+con le sette rette
+\[
+L_i=\{i,i+1,i+3\}\pmod 7,
+\qquad i\in\mathbb Z/7\mathbb Z.
+\]
+La terna \(D=\{0,1,3\}\) è una differenza ciclica (\(7,3,1\)): ogni coppia distinta di punti appartiene a una e una sola delle sette rette. Ogni punto appartiene a tre rette e ogni retta contiene tre punti.
+
+Questa è la struttura d'incidenza da usare per organizzare le relazioni fra le posizioni/vertici derivati dagli esagrammi. Il piano di Fano ha sette punti, non sei: la configurazione a sei vertici deve quindi essere definita come una selezione/derivazione interna alla struttura a sette punti, con la regola del punto o della direzione esclusa dichiarata esplicitamente. Non si può cancellare un punto arbitrariamente e poi chiamare il risultato piano di Fano.
+
+### 12.3 Azione di Singer
+
+La traslazione
+\[
+S:i\longmapsto i+1\pmod 7
+\]
+agisce transitivamente sui sette punti e sulle sette rette del piano di Fano. È il modello ciclico di un gruppo di Singer di ordine sette. La sua azione conserva l'incidenza perché manda \(L_i\) in \(L_{i+1}\).
+
+Il ciclo di Singer è dunque l'ordinamento ciclico della struttura Fano; non va confuso con la permutazione ciclica di sei posizioni dell'esagramma. La compatibilità fra l'azione di ordine sette e la configurazione a sei vertici è un problema matematico da risolvere mediante una mappa equivarante o una costruzione di fibratura/quotiente esplicita.
+
+### 12.4 Grafo di Heawood
+
+Il grafo di Heawood è il grafo bipartito d'incidenza del piano di Fano:
+- una parte contiene i sette punti;
+- l'altra parte contiene le sette rette;
+- un punto è collegato a una retta se e solo se vi appartiene.
+
+Ne seguono esattamente
+\[
+|V|=14,\qquad |E|=21,\qquad \deg(v)=3
+\]
+per ogni vertice, e la circonferenza minima è 6. Il grafo è connesso e cubico. È il supporto grafico naturale per tenere distinti i nodi-punto dai nodi-retta e per controllare le incidenze senza confondere le due classi.
+
+La configurazione dei sei vertici dell'esagramma dovrà essere rappresentata come sottostruttura o immagine esplicitamente definita in questo sistema d'incidenza. Il solo fatto che Heawood abbia girth 6 non dimostra che un ciclo esagonale scelto nel disegno sia quello richiesto dalla costruzione: occorre specificare quali nodi e quali archi lo determinano.
+
+### 12.5 Realizzazione rettangolo → tre quadrati → sei triangoli
+
+La costruzione metrica viene dopo la definizione combinatoria. Si parte dal rettangolo suddiviso in tre quadrati e si divide ciascun quadrato in due triangoli, ottenendo sei celle triangolari. Queste sei celle realizzano geometricamente le sei posizioni strutturali dell'esagramma secondo la corrispondenza da fissare.
+
+Non si assume che il bordo esterno del rettangolo sia un esagono: la struttura esagonale è quella dei sei vertici/relazioni interni derivati dall'esagramma e dal sistema d'incidenza. La corrispondenza fra i sei triangoli, i sei vertici e gli elementi Fano–Singer–Heawood deve essere fornita da una tabella di incidenza o da una mappa esplicita, preservata dalle simmetrie dichiarate.
+
+### 12.6 Pascal e Brianchon come chiusura proiettiva
+
+Una volta ottenuti canonicamente i sei punti \(P_1,\ldots,P_6\), si verifica se essi giacciono su una conica non degenere. Solo in tal caso si applica Pascal: le tre intersezioni delle coppie di lati opposti sono allineate.
+
+Dualmente, una volta ottenute le sei rette \(r_1,\ldots,r_6\) tangenti a una conica non degenere, i loro sei vertici consecutivi formano un esagono circoscritto e si applica Brianchon: le tre diagonali che uniscono vertici opposti sono concorrenti. Le rette tangenti non possono essere introdotte arbitrariamente per ottenere il risultato: devono essere derivate dalla stessa mappa che realizza i sei triangoli e la struttura Fano–Singer–Heawood.
+
+Pappo e Desargues restano i teoremi di incidenza di supporto; Pascal e Brianchon costituiscono la verifica specifica della configurazione esagonale.
+
+### 12.7 Stato epistemico e obblighi di certificazione
+
+| Passaggio | Stato | Cosa è effettivamente stabilito |
+|---|---|---|
+| Q6 come insieme dei 64 esagrammi | PROVED | Identificazione con \(\mathbb F_2^6\) |
+| Piano di Fano tramite \(D=\{0,1,3\}\) | EXACT_CERTIFICATE (da eseguire nel test dedicato) | Definizione ciclica standard; verificare tutte le 21 incidenze |
+| Azione di Singer di ordine 7 | PROVED | Traslazione ciclica che preserva le rette |
+| Heawood come grafo d'incidenza | PROVED | 14 vertici, 21 archi, 3-regolare, girth 6 |
+| Mappa canonica esagrammi → sei vertici | OPEN | Va definita e certificata |
+| Corrispondenza sei triangoli ↔ incidenze Fano/Heawood | OPEN | Serve tabella/mappa esplicita |
+| Equivarianza rispetto a Singer | OPEN | Il ciclo 7 non coincide automaticamente col ciclo 6 |
+| Conica canonica e sei punti di Pascal | OPEN | Da derivare dalla costruzione, non postulare |
+| Sei tangenti e configurazione di Brianchon | OPEN | Da derivare e certificare |
+| Equivalenza globale fra costruzione combinatoria e geometrica | OPEN | Obiettivo del dossier |
+
+**Regola metodologica:** non dichiarare completato il ponte Fano–Singer–Heawood–esagramma–esagono finché non esiste una mappa esplicita con verifica di iniettività/immagine, incidenza ed equivarianza. I teoremi classici di Pascal e Brianchon sono PROVED; la loro applicazione alla configurazione BBGN resta OPEN fino alla costruzione canonica dei sei punti o delle sei tangenti.
