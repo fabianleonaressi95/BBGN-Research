@@ -34,7 +34,7 @@ def discover_scenes(root: str | Path) -> tuple[StereoScene, ...]:
         disparity = next((p for p in candidates if p.is_file()), None)
         if disparity is None:
             continue
-        masks = (folder / "mask0nocc.png", folder / "mask0.png")
+        masks = (folder / "mask0nocc.png",)
         mask = next((p for p in masks if p.is_file()), None)
         calibration = folder / "calib.txt"
         vertical_candidates = (folder / "disp0GTy.pfm", folder / "disp0y.pfm")
