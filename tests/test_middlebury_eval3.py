@@ -85,3 +85,12 @@ def test_discover_scene_finds_calibration_and_vertical_gt(tmp_path):
     assert len(scenes) == 1
     assert scenes[0].calibration_path == folder / "calib.txt"
     assert scenes[0].vertical_disparity_path == folder / "disp0GTy.pfm"
+
+def test_middlebury_pfm_scale_header_is_endian_not_disparity_multiplier(tmp_path):
+    expected = np.asarray([[12.5, 28.75], [50.0, 63.0]], dtype=np.float32)
+    path = tmp_path / "middlebury_disp.pfm"
+    _write_pfm(path, expected, scale=-0.003922)
+    # Generic PFM mode follows the standard scale multiplier.
+    assert np.allclose(read_pfm(path), expected * 0.003922)
+    # Middlebury Eval3 disparity mode preserves stored pixel disparities.
+    assert np.allclose(read_pfm(path, apply_scale=False), expected)
