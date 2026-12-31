@@ -174,13 +174,22 @@ def run_one(model_name,seed,epochs,graphs_per_epoch):
             best_state={k:v.detach().clone() for k,v in model.state_dict().items()}
     if best_state is not None:
         model.load_state_dict(best_state)
-    # Test graph size is absent from both training and validation.
-    test_rng=random.Random(seed*10000+99991)
-    test=[_sample(test_rng,(4,4,4,4,4,4),cache) for _ in range(6)]
+    # Balanced, deterministic test: 4 coordinate levels x 6 masked axes.
+    # This avoids a noisy six-example baseline estimate on a 4^6 patch.
+    test_shape=(4,4,4,4,4,4)
+    coords,graph=grid_patch(test_shape)
+    graph=_graph_tensors(torch,graph)
+    test=[]
+    for axis in range(6):
+        for level in range(4):
+            point=[(level+i+axis)%4 for i in range(6)]
+            point[axis]=level
+            node=sum(point[i]*math.prod(test_shape[i+1:]) for i in range(6))
+            test.append((coords,graph,node,axis))
     test_rmse,baseline_rmse=_evaluate(model,test,torch,cache)
     return {"model":model_name,"seed":seed,"epochs":epochs,
       "training_shapes":"each side independently 2 or 3",
-      "test_shape":[4,4,4,4,4,4],"test_nodes_per_patch":4096,
+      "test_shape":[4,4,4,4,4,4],"test_nodes_per_patch":4096,"balanced_test_examples":24,
       "parameters":parameter_count(model),"best_validation_rmse":best,
       "test_rmse":test_rmse,"constant_0.5_baseline_rmse":baseline_rmse,
       "status":"NUMERIC_HELD_OUT_PATCH_SIZE"}

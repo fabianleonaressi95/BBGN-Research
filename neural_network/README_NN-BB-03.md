@@ -25,7 +25,7 @@ This is a candidate paired-axis feature map, not a proven canonical icosahedral 
 - Edges are bidirectional and labelled by one of the six paired coordinate directions.
 - Anisotropic message passing uses six edge-specific maps; isotropic message passing shares one map.
 - Widths 33 and 60 give approximately matched parameter budgets (exact counts are emitted by the run).
-- Three seeds, 25 epochs, four independently sampled patches per epoch by default. Report RMSE and compare against a constant-0.5 predictor.
+- Three seeds, 25 epochs, four independently sampled patches per epoch by default. Test uses 24 deterministic target examples, balanced over all six axes and all four coordinate levels, so the constant-0.5 baseline is stable. Report RMSE and compare against that baseline.
 
 ## Reproduction
 
