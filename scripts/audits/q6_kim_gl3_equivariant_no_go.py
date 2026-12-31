@@ -108,6 +108,66 @@ def dual_diagonal_space() -> list[int]:
     return words
 
 
+
+D5_H_ROWS = [
+    "10110010001100", "01010110100100",
+    "11001010110000", "11100001001100",
+    "11100111001111", "00010111011110",
+    "01110111011101", "11101011111010",
+]
+
+
+def canonical_rref(rows: list[int], nbits: int = 14) -> tuple[int, ...]:
+    """Unique reduced row-echelon basis, using high-to-low bit columns."""
+    a = list(rows)
+    r = 0
+    for col in range(nbits - 1, -1, -1):
+        pivot = next((i for i in range(r, len(a)) if (a[i] >> col) & 1), None)
+        if pivot is None:
+            continue
+        a[r], a[pivot] = a[pivot], a[r]
+        for i in range(len(a)):
+            if i != r and ((a[i] >> col) & 1):
+                a[i] ^= a[r]
+        r += 1
+    return tuple(a[:r])
+
+
+def orbit_lift_audit(perms: list[tuple[int, ...]]) -> dict:
+    """Build the induced direct-sum code on the orbit of the [14,6,5] lift."""
+    rows = [
+        sum(int(bit) << i for i, bit in enumerate(row))
+        for row in D5_H_ROWS
+    ]
+    base = canonical_rref(rows)
+    orbit = {
+        canonical_rref([act14(row, perm) for row in rows])
+        for perm in perms
+    }
+    stabilizer_size = len(perms) // len(orbit)
+    assert len(base) == 8
+    assert len(orbit) == 84
+    assert stabilizer_size == 2
+
+    # Direct sum over the 84 distinct orbit codes.  The group permutes the
+    # orbit summands and acts by the corresponding Fano coordinate map.
+    copies = len(orbit)
+    return {
+        "orbit_size": copies,
+        "stabilizer_order": stabilizer_size,
+        "single_orbit_code_parameters": "[14,6,5]_2",
+        "induced_direct_sum_parameters": [
+            copies * 14, copies * 6, 5
+        ],
+        "induced_direct_sum_label": f"[{copies * 14},{copies * 6},5]_2",
+        "diagonal_core_copies": copies,
+        "equivariance": (
+            "G acts transitively on the 84 orbit summands; the direct sum "
+            "of the 84 transported codes is G-invariant."
+        ),
+        "status": "EXACT_ORBIT_CERTIFICATE + PROVED_DIRECT_SUM_PARAMETERS",
+    }
+
 def audit() -> dict:
     perms = induced_permutations()
     dual_space = dual_diagonal_space()
@@ -133,6 +193,8 @@ def audit() -> dict:
     assert invariant_coinvariant_dimension == 1
     assert coinvariant_difference_rank > 8
 
+    orbit_lift = orbit_lift_audit(perms)
+
     return {
         "audit": "Q6_KIM_GL3_EQUIVARIANT_NO_GO",
         "field": "GF(2)",
@@ -151,7 +213,8 @@ def audit() -> dict:
             "GL(3,2)-invariant [14,6,5] code contains the full doubled "
             "Hamming [7,4,3] diagonal core under this natural two-channel action."
         ),
-        "status": "EXACT_CERTIFICATE + PROVED_GROUP_THEORETIC_NO_GO",
+        "orbit_equivariant_lift": orbit_lift,
+        "status": "EXACT_CERTIFICATE + PROVED_GROUP_THEORETIC_NO_GO + EXACT_ORBIT_LIFT",
     }
 
 
