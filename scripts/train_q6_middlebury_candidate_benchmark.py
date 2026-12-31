@@ -231,7 +231,7 @@ def main():
                                   (1-trainY)*np.log(np.clip(1-train_prob,1e-12,1.0))))
         val=[metrics(model,r[feature_key],r,s) for s,r in data["validation"]]
         test=[metrics(model,r[feature_key],r,s) for s,r in data["test"]]
-        prediction_results[name]=[(s,r) for s,r in test]
+        prediction_results[name]=[(scene_name,result) for (scene_name,_),result in zip(data["test"],test)]
         report["feature_diagnostics"][name]=feature_diagnostics(trainX)
         report["models"][name]={"training_log_loss":train_loss,
           "validation_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in val],
