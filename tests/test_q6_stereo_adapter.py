@@ -1,0 +1,76 @@
+import numpy as np
+import pytest
+
+from src.q6_stereo_adapter import (
+    MiddleburyCalibration, candidate_match_targets, decode_q6_scalar,
+    encode_stereo_correspondences, pinhole_rays,
+    read_middlebury_calibration, soft_q6_state_probabilities,
+)
+
+
+def calibration():
+    K0 = np.array([[100.0, 0, 50], [0, 100.0, 40], [0, 0, 1]])
+    K1 = np.array([[100.0, 0, 52], [0, 100.0, 40], [0, 0, 1]])
+    return MiddleburyCalibration(K0, K1, doffs=2.0, baseline=100.0, width=100, height=80, ndisp=32)
+
+
+def test_calib_txt_parser(tmp_path):
+    p = tmp_path / "calib.txt"
+    p.write_text("cam0=[100 0 50; 0 100 40; 0 0 1]\ncam1=[100 0 52; 0 100 40; 0 0 1]\ndoffs=2\nbaseline=100\nwidth=100\nheight=80\nndisp=32\n")
+    c = read_middlebury_calibration(p)
+    assert np.allclose(c.cam0, calibration().cam0)
+    assert np.allclose(c.cam1, calibration().cam1)
+    assert c.ndisp == 32 and c.width == 100
+
+
+def test_pinhole_rays_are_unit_and_centered():
+    c = calibration()
+    rays = pinhole_rays(np.array([[50, 40], [52, 40]]), c.cam0)
+    assert np.allclose(np.linalg.norm(rays, axis=1), 1.0)
+    assert np.allclose(rays[0], [0, 0, 1])
+
+
+def test_soft_q6_probabilities_are_normalized_and_continuous():
+    l = np.array([[0.2, -0.3, 0.9], [0.21, -0.3, 0.9]])
+    r = np.array([[-0.1, 0.4, 0.8], [-0.1, 0.4, 0.8]])
+    p = soft_q6_state_probabilities(l, r, temperature=0.15)
+    assert p.shape == (2, 64)
+    assert np.all(p >= 0)
+    assert np.allclose(p.sum(axis=1), 1.0)
+    assert not np.allclose(p[0], p[1])
+
+
+def test_stereo_adapter_keeps_continuous_ray_and_colour_features():
+    c = calibration()
+    L = np.array([[100, 110, 120], [100, 110, 120]], dtype=float)
+    R = np.array([[98, 109, 119], [98, 109, 119]], dtype=float)
+    lx = np.array([[50, 40], [51, 40]], dtype=float)
+    rx = np.array([[48, 40], [49, 40]], dtype=float)
+    features, p = encode_stereo_correspondences(L, R, lx, rx, c)
+    assert features.shape == (2, 64, 18)
+    assert p.shape == (2, 64)
+    # Sum over states recovers the original unweighted descriptor.
+    assert np.allclose(features[:, :, :17].sum(axis=1)[:, 9:12],
+                       pinhole_rays(lx, c.cam0))
+    assert np.allclose(features[:, :, 17], p)
+
+
+def test_decoder_is_partition_of_unity():
+    p = np.full((3, 64), 1 / 64)
+    values = np.arange(3 * 64, dtype=float).reshape(3, 64)
+    decoded = decode_q6_scalar(values, p)
+    assert np.allclose(decoded, values.mean(axis=1))
+
+
+def test_candidate_targets_support_imperfect_rectification():
+    target = candidate_match_targets(
+        np.array([10.0, 10.0]), np.array([10.0, 11.5]),
+        gt_dy=np.array([0.0, 1.0]), candidate_dy=np.array([0.0, 1.0]),
+        tolerance=1.0,
+    )
+    assert target.tolist() == [1.0, 0.0]
+
+
+def test_rejects_mismatched_vertical_target():
+    with pytest.raises(ValueError):
+        candidate_match_targets(np.array([1.0]), np.array([1.0]), gt_dy=np.array([0.0]))
