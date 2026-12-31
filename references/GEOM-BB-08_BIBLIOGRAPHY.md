@@ -4,9 +4,11 @@ This bibliography supports the mathematical background of the dossier. A citatio
 
 ## A. Archimedean polygon bounds and classical geometry
 
-1. **Archimedes**, *Measurement of a Circle*, Proposition 3; and *On the Sphere and Cylinder*, Book I.  
-   Primary source collection / T. L. Heath translation: https://abel.math.harvard.edu/archive/archimedes09/pdf/Heath_Archimedes_Book_1.pdf  
-   Use: inscribed/circumscribed polygon bounds, exhaustion method, and the historical origin of two-sided geometric estimates. The dossier's n=6,7,8 formulas are modern trigonometric expressions of the same elementary perimeter comparison.
+1. **Archimedes**, *Measurement of a Circle*, Proposition 3 (96-gon upper and lower bounds for pi).  
+   T. L. Heath translation, pp. 91–98: https://people.math.harvard.edu/archive/archimedes09/pdf/Heath-DC.pdf  
+   Also see the critical-text/translation overview: https://geometor.github.io/archimedes/measurement_of_a_circle/index.html  
+   **Archimedes**, *On the Sphere and Cylinder*, Book I, Props. 3–6 (construction of inscribed and circumscribed polygons): https://abel.math.harvard.edu/archive/archimedes09/pdf/Heath_Archimedes_Book_1.pdf  
+   Use: exhaustion, inscribed/circumscribed polygon bounds, and the historical origin of two-sided geometric estimates. The dossier's n=6,7,8 formulas are modern trigonometric expressions of the same perimeter comparison.
 
 2. **OpenStax**, *Contemporary Mathematics*, §10.4, “Polygons, Perimeter, and Circumference”.  
    https://openstax.org/books/contemporary-mathematics/pages/10-4-polygons-perimeter-and-circumference  
