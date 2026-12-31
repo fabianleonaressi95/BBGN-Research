@@ -1,0 +1,37 @@
+from pathlib import Path
+import numpy as np
+import pytest
+from src.middlebury_eval3 import StereoScene, read_pfm, scene_level_split
+
+def _write_pfm(path: Path, array: np.ndarray, *, scale: float = -1.0) -> None:
+    h, w = array.shape
+    endian = "<" if scale < 0 else ">"
+    payload = np.flipud(array).astype(endian + "f4").tobytes()
+    path.write_bytes(f"Pf\n{w} {h}\n{scale}\n".encode("ascii") + payload)
+
+def test_pfm_roundtrip_little_endian_and_vertical_flip(tmp_path):
+    expected = np.asarray([[1.0, 2.0], [3.0, 4.0]], dtype=np.float32)
+    path = tmp_path / "disp.pfm"
+    _write_pfm(path, expected)
+    assert np.array_equal(read_pfm(path), expected)
+
+def test_pfm_rejects_truncated_payload(tmp_path):
+    path = tmp_path / "bad.pfm"
+    path.write_bytes(b"Pf\n2 2\n-1.0\n" + np.zeros(2, dtype="<f4").tobytes())
+    with pytest.raises(ValueError, match="truncated"):
+        read_pfm(path)
+
+def test_scene_split_is_deterministic_and_disjoint(tmp_path):
+    scenes = tuple(StereoScene(f"scene-{i}", tmp_path / f"{i}/im0.png",
+        tmp_path / f"{i}/im1.png", tmp_path / f"{i}/disp0GT.pfm", None) for i in range(15))
+    a, b = scene_level_split(scenes, seed=123), scene_level_split(scenes, seed=123)
+    assert a == b
+    names = {k: {s.name for s in v} for k, v in a.items()}
+    assert names["train"].isdisjoint(names["validation"])
+    assert names["train"].isdisjoint(names["test"])
+    assert names["validation"].isdisjoint(names["test"])
+    assert sum(map(len, a.values())) == 15
+
+def test_scene_split_requires_three_scenes():
+    with pytest.raises(ValueError):
+        scene_level_split(())
