@@ -166,3 +166,15 @@ The next required scientific step is to use Middlebury's supplied vertical-dispa
 Extended `MiddleburyCalibration` to parse optional `dyavg` and `dymax`. The source-data audit now reads each supplied `disp0GTy.pfm`, reports its PFM header and finite-GT quantiles, and records the calibration's vertical rectification statistics. The stereo adapter test now checks the optional calibration fields.
 
 This is a source audit only: no 2D candidate model is claimed yet. The next implementation must use a calibration-bounded vertical candidate set independent of GT, use (d_y) only for candidate labels/evaluation, bilinearly sample at (y_R=y_L-d_y), and assert per-pixel GT coverage before training. If `dymax` is absent, the code must not infer a search range from validation/test GT; it must use a documented fixed bound or stop.
+
+
+### XVII-N8 audit observations
+
+The successful source audit (run [53052842072](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53052842072), artifact [18366051718](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53052842072/artifacts/18366051718)) found vertical GT in 12 of 15 scenes. The other three (ArtL, PlaytableP, Teddy) have no y-GT file and calibration `dyavg=dymax=0), i.e. the perfectly rectified case.
+
+All three held-out test scenes have y-GT:
+- Adirondack: `dymax=0.423`, observed GT range ([-0.423,0.111]).
+- Shelves: `dymax=0.319`, observed range ([-0.319,0.215]).
+- Vintage: `dymax=0.346`, observed range ([-0.277,0.343]).
+
+The largest calibration bound in the 15-scene set is Pipes, `dymax=1.298` Q pixels. A vertical grid with 0.5-pixel spacing and a calibration-rounded bound of ±1.5 pixels would cover all supplied calibration ranges with at most seven vertical candidates. The sign of `disp0GTy` is being checked independently against non-occluded RGB correspondences before 2D training.
