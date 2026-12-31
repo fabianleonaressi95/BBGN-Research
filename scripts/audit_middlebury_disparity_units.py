@@ -5,7 +5,7 @@ import argparse, json, re, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.middlebury_eval3 import discover_scenes, load_scene_with_masks
+from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, load_scene_geometry
 from src.q6_stereo_adapter import read_middlebury_calibration
 
 
@@ -41,7 +41,14 @@ def main():
     for s in scenes:
         left,right,gt,valid,nonocc=load_scene_with_masks(s)
         cal=read_middlebury_calibration(s.calibration_path)
+        _, vertical = load_scene_geometry(s)
         values=gt[valid]
+        vertical_stats = None
+        vertical_header = None
+        if vertical is not None:
+            vmask = np.isfinite(vertical) & valid
+            vertical_stats = stats(vertical[vmask])
+            vertical_header = pfm_header(s.vertical_disparity_path)
         # Diagnostic hypotheses only: do not silently rescale training labels.
         scale_hypotheses={}
         for factor in (0.25,1.0,4.0,256.0,1/256.0):
@@ -58,7 +65,7 @@ def main():
             "pfm_header":pfm_header(s.disparity_path),
             "image_shape":[int(left.shape[0]),int(left.shape[1])],
             "right_shape":[int(right.shape[0]),int(right.shape[1])],
-            "gt_shape":[int(gt.shape[0]),int(gt.shape[1])],
+            "gt_shape":[int(gt.shape[0]),int(gt.shape[1])],\n            "vertical_gt_path":str(s.vertical_disparity_path.relative_to(args.root)) if s.vertical_disparity_path else None,\n            "vertical_pfm_header":vertical_header,\n            "vertical_gt_stats":vertical_stats,
             "valid_pixels":int(valid.sum()),
             "nonoccluded_pixels":int(nonocc.sum()),
             "gt_stats":stats(values),
@@ -67,7 +74,7 @@ def main():
             "expected_correspondence_shift_max":float(np.max(values) + float(cal.doffs or 0.0)),
             "calibration":{
                 "width":cal.width,"height":cal.height,"ndisp":cal.ndisp,
-                "doffs":cal.doffs,"baseline":cal.baseline,
+                "doffs":cal.doffs,"baseline":cal.baseline,"dyavg":cal.dyavg,"dymax":cal.dymax,
                 "fx0":float(cal.cam0[0,0]),"fy0":float(cal.cam0[1,1]),
                 "cx0":float(cal.cam0[0,2]),"cx1":float(cal.cam1[0,2]),
             },
