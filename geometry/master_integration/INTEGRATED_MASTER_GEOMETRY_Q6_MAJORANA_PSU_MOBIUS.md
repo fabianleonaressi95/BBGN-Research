@@ -28,3 +28,14 @@ Part XVII adds the critical literature review and a first exact compatibility ob
 **Key mathematical correction:** the Singer action on the seven nonzero vectors of F2^3 is an action on the Fano point set. It is not automatically an automorphism of the standard cube graph. For the explicit generator S, S e3=e1+e2, so a weight-one vector is sent to a weight-two vector. The finite audit checks this obstruction exactly.
 
 **Status boundary:** Singer/Fano and the real C7 representation are source-established; the finite adjacency obstruction is exact; a canonical Fano-to-Q6 transfer, Singer-derived six-axis metric, curved-cochain complex, physical Majorana structure, unified gauge-fluid-Cartan action, and exact rotating Möbius-Kerr junction remain OPEN or conditional as specified in the Part XVII dossiers.
+
+
+## 4. Part XVII-B — Explicit Fano incidence inside Q6=V⊕V*
+
+- geometry/master_integration/PART_XVII_B_EXPLICIT_FANO_INCIDENCE_Q6_V_DUAL.md defines the two channels as a point module V and its dual V*, with incidence φ(v)=0.
+- certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py checks the exact partition 64=1+7+7+21+28, the Fano incidence matrix N_ij from D={0,1,3}, NN^T=2I+J, det(N)=24, and the full contragredient GL(3,2) pairing action.
+- The 49 mixed states are refined into 21 incident point-line flags and 28 nonincident pairs. Under Singer, these split into three incident and four nonincident relative orbitals, each of size seven.
+- **Important:** the correct linear action on V⊕V* is (v,φ)↦(gv,g^{-T}φ), not (gv,gφ). This preserves the canonical pairing and does not imply preservation of standard Q6 Hamming adjacency.
+- The dual graph of B7 is the 7-prism, whereas the Fano incidence graph is the Heawood graph. They are not isomorphic (the prism is non-bipartite and has 4-cycles; Heawood is bipartite and has no 4-cycles). This rules out the naive face/point-line incidence graph identification, not all possible B7–Q6 chain maps.
+
+The explicit B7→Q6 chain map, transport intertwining, 64→60 reduction, and six-axis anisotropic metric remain OPEN.
