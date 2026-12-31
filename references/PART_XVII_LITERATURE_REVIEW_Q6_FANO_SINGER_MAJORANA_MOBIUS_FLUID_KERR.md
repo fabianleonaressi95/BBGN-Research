@@ -246,3 +246,16 @@ Musgrave–Lake giustifica un confronto nel limite di rotazione lenta; non forni
 - Musgrave, P.; Lake, K. (1996), *Class. Quantum Grav.* 13, 1885, DOI 10.1088/0264-9381/13/7/018.
 - Serre, J.-P. (1977), *Linear Representations of Finite Groups*, Springer GTM 42.
 - Singer, J. (1938), *Trans. AMS* 43, 377–385, DOI 10.1090/S0002-9947-1938-1501951-4.
+
+
+## 12. Hypercube automorphisms and the derived halved-cube carrier
+
+**[Q1]** P. Gregor (lecturer), O. Trunda (scribe), *Hypercube Problems, Lecture 3: Structure of the Automorphism Group* (2012), [course notes PDF](https://kti.mff.cuni.cz/~gregor/hypercube/hypercubes_lec3.pdf). The notes derive
+\[
+\operatorname{Aut}(Q_n)\cong \mathbb F_2^n\rtimes S_n,
+\]
+with translations and coordinate permutations. In particular, for n=6 the group order is \(2^6\cdot6!=46080\), not divisible by 7. Hence the standard Q6 cube graph has no subgroup C7 and no faithful Singer action by graph automorphisms.
+
+This group-theoretic obstruction complements the explicit Hamming-weight counterexample. It does not prevent an abstract C7 action on the 64-state set; it prevents that action from acting by automorphisms of the standard cube graph.
+
+Part XVII-C uses a different carrier: the halved Q6 graph on even-parity vertices with edges at Hamming distance 2, followed by its clique complex. The B7 map there is an exact simplicial embedding but is not claimed to be an embedding into the standard cubical cell complex.
