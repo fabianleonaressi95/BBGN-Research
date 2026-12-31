@@ -47,5 +47,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: q6-middlebury-five-way-diagnostics
-          path: |\n            reports/q6_middlebury_training.json\n            reports/middlebury_disparity_units_audit.json
+          path: |
+            reports/q6_middlebury_training.json
+            reports/middlebury_disparity_units_audit.json
           if-no-files-found: error
