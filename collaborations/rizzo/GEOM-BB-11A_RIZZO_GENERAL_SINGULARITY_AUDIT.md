@@ -1,3 +1,5 @@
+> **Latest correspondence update (13 December 2026):** this document's 2025 axial-torsion/β discussion is historical and secondary. Rizzo's current work is the December 2026 metric General Singularity draft plus a separate first-order tetrad/independent-Lorentz-connection action with auxiliary (F), an Euler 4-form and a perturbative Schwarzschild-exterior vacuum-torsion example. See [GEOM-BB-11B-R](GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md) for his exact requests, equations, corrections and audit order. Do not treat (areta=4/3), 4 meV or 2 TeV as definitive predictions; Rizzo explicitly calls the 4 meV value a calibration and flags the earlier 2 TeV value as incompatible for the same mode.
+
 # GEOM-BB-11A-R — Alessandro Rizzo: General Theory of Singularity audit
 
 **Parent:** GEOM-BB-11 / PR #52  
