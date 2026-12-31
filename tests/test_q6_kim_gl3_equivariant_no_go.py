@@ -9,6 +9,10 @@ class Q6KimGL3EquivarianceNoGoTests(unittest.TestCase):
         self.assertEqual(result["coinvariant_difference_span_rank"], 9)
         self.assertEqual(result["coinvariant_dimension"], 1)
         self.assertIn("NO-GO", result["conclusion"])
+        orbit = result["orbit_equivariant_lift"]
+        self.assertEqual(orbit["orbit_size"], 84)
+        self.assertEqual(orbit["stabilizer_order"], 2)
+        self.assertEqual(orbit["induced_direct_sum_parameters"], [1176, 504, 5])
 
 
 if __name__ == "__main__":
