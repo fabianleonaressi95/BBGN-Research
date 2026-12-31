@@ -7,7 +7,8 @@ from src.q6_stereo_adapter import (
     encode_stereo_correspondences, pinhole_rays, read_middlebury_calibration,
     soft_q6_state_probabilities,
     q6_stereo_model_forward, q6_fano_posterior_features,
-    pool_q6_stereo_fano_features,
+    pool_q6_stereo_fano_features, middlebury_right_coordinates,
+    middlebury_depth_from_disparity,
 )
 
 
@@ -225,3 +226,29 @@ def test_expected_fano_features_intertwine_all_168_diagonal_gl32_actions():
             assert np.allclose(actual, expected, atol=1e-12)
             checked += 1
     assert checked == 336
+
+
+
+def test_middlebury_doffs_is_used_for_depth_not_pixel_correspondence():
+    c = calibration()
+    left_xy = np.array([[100.0, 40.0], [200.0, 80.0]])
+    disparity = np.array([10.0, 25.0])
+    dy = np.array([0.5, -0.25])
+    right_xy = middlebury_right_coordinates(left_xy, disparity, dy)
+    assert np.allclose(right_xy, [[90.0, 39.5], [175.0, 80.25]])
+    # doffs=2 changes depth but must not shift the right-image coordinates.
+    depth = middlebury_depth_from_disparity(disparity, c)
+    assert np.allclose(depth, 100.0 * 100.0 / (disparity + 2.0))
+    c_without_offset = MiddleburyCalibration(c.cam0, c.cam1, doffs=0.0, baseline=100.0)
+    assert np.array_equal(
+        middlebury_right_coordinates(left_xy, disparity, dy),
+        right_xy,
+    )
+    assert not np.allclose(depth, middlebury_depth_from_disparity(disparity, c_without_offset))
+
+
+def test_middlebury_correspondence_rejects_nonfinite_or_mismatched_inputs():
+    with pytest.raises(ValueError):
+        middlebury_right_coordinates(np.zeros((2, 2)), np.zeros(1))
+    with pytest.raises(ValueError):
+        middlebury_right_coordinates(np.zeros((1, 2)), np.array([np.nan]))
