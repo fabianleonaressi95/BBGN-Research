@@ -20,5 +20,8 @@
     "image": "S_7 direct_sum S_7",
     "optimal_kim_code_identification": "NOT_CLAIMED",
     "note": "The canonical Q6 image is [14,6,4]_2 and is not identified with Kim's optimal [14,6,5]_2 extension."
-  }
+  },
+  "full_channel_basis_group_order": 56448,
+  "diagonal_stabilizer_order": 336,
+  "product_intertwining_checks": 43008
 }
