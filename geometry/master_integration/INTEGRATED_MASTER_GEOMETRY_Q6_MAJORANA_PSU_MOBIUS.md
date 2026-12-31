@@ -56,7 +56,7 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - `geometry/master_integration/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6.md` promotes the Part XVII-C vertex map to an explicit integral chain inclusion into the selected image subcomplex of the halved-Q6 clique complex.
 - `certificates/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT.py` checks the 9/21/14 source chain bases, all mapped edges and faces, exact boundary cancellation, boundary ranks 8 and 13, the fundamental 2-cycle, and the Fano (V\oplus V^*) labels of all nine image vertices.
 - The image vertices carry 1 zero, 3 point-only, 3 incident-flag and 2 nonincident-mixed labels; no line-only state occurs. These are annotations, not an incidence-graph morphism.
-- The chain inclusion has zero kernel in degrees 0, 1 and 2. Its source homology is ((1,0,1)). Whether the image fundamental class remains nonzero in the full halved-Q6 clique complex is deliberately left OPEN.
+- The chain inclusion has zero kernel in degrees 0, 1 and 2. Its source homology is ((1,0,1)). The image fundamental class is zero in ambient H2, as shown by XVII-E; its relative survival is resolved in XVII-F.
 - **EXACT OBSTRUCTION:** no injective simplicial map preserving all B7 edges can land in the Heawood incidence graph, because that graph is triangle-free whereas B7 contains triangles.
 
 
@@ -65,4 +65,12 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - `geometry/master_integration/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING.md` records an explicit integral 3-chain supported on seven tetrahedra of the halved-Q6 clique complex.
 - `certificates/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT.py` constructs the mapped B7 fundamental 2-cycle and checks the coefficient-by-coefficient identity `boundary(T) = z` over the integers; it also checks that each tetrahedron is a 4-clique in the halved cube.
 - **Consequence:** the Part XVII-D chain inclusion is injective on the selected chain groups, but the B7 fundamental class maps to zero in the homology of the full halved-Q6 clique complex. The seven-tetrahedron filling is an explicit witness.
-- This does not negate the chain-level embedding and does not rule out other carriers, relative homology, or other B7 maps. A carrier in which the fundamental class survives remains OPEN.
+- This does not negate the chain-level embedding. Part XVII-F identifies the seven tetrahedra as a join 3-ball and gives the corresponding relative carrier.
+
+
+## 8. Part XVII-F — Relative B7 fundamental class in the join 3-ball
+
+- `geometry/master_integration/PART_XVII_F_RELATIVE_B7_BALL_CARRIER.md` identifies the seven-tetrahedron filling as the simplicial join `[0,48]*C7`, a 3-ball whose boundary is exactly the mapped B7.
+- `certificates/PART_XVII_F_RELATIVE_B7_BALL_AUDIT.py` checks the join facets, halved-Q6 clique condition, integral boundary identity, internal-face pairing, f-vector (9,22,21,7), and Euler characteristic 1.
+- **PROVED (standard relative topology):** for the pair (B,∂B), the relative fundamental class generates H3(B,∂B;Z) ≅ Z; the connecting homomorphism sends it to the B7 fundamental class in H2(∂B;Z).
+- Thus the absolute B7 class dies in ambient H2, while its boundary class is retained by the relative pair. Singer-equivariance, Fano-incidence morphism compatibility, and physical transport remain OPEN.
