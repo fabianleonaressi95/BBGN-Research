@@ -464,3 +464,22 @@ These results validate the repository checks on that commit. Any later change to
 ---
 
 **Final scope statement.** The completed result is not “Q6 solves all of Kim's open problems.” The precise result is: the three-axis/two-channel geometry canonically generates the Fano evaluation core; the first \(d=5,m=7\) binary case has an explicit dimension-optimal solution; a full-symmetry single-extension is impossible under the specified natural action; and an exact 84-orbit direct-sum construction restores equivariance at larger length. The remaining generalizations and compact neural realization are explicitly open.
+
+
+## 13. Compact same-length equivariant extension: \\[14,5,6\\]_2
+
+The dimension-six no-go theorem does not prevent a same-length equivariant code of dimension five. Define
+\\[
+W_G=\\langle gx+x:g\\in GL(3,2),\\ x\\in D^\\perp\\rangle.
+\\]
+The exact audit gives \\(\\dim W_G=9\\). Set \\(C_{\\rm inv}=W_G^\\perp\\). Then \\(C_{\\rm inv}\\) has dimension five and is invariant by construction. Exhaustive enumeration of its 32 words gives minimum nonzero weight six. It contains the doubled Hamming core \\(D\\), and its diagonal intersection has exactly 16 words, hence is precisely \\(D\\).
+
+Thus
+\\[
+\\boxed{C_{\\rm inv}=[14,5,6]_2,\\qquad C_{\\rm inv}\\cap\\Delta_7=D.}
+\\]
+This is the compact equivariant extension sought: it retains length 14 and the complete core, while trading one dimension relative to the non-equivariant optimal \\([14,6,5]_2\\) chart. The minimum distance increases from five to six.
+
+The exact parity-check and generator matrices, proof, and audit are in [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md](Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md), with reproducible code at [q6_kim_compact_equivariant_extension.py](../../scripts/audits/q6_kim_compact_equivariant_extension.py) and machine-readable output at [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json](../../certificates/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json).
+
+The orbit-induced \\[1176,504,5\\]_2 construction remains valid, but is no longer the smallest same-length route to full equivariance. Neural performance remains OPEN and must be benchmarked separately.
