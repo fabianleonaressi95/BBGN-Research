@@ -361,7 +361,7 @@ Pappo e Desargues restano i teoremi di incidenza di supporto; Pascal e Brianchon
 | Passaggio | Stato | Cosa è effettivamente stabilito |
 |---|---|---|
 | Q6 come insieme dei 64 esagrammi | PROVED | Identificazione con \(\mathbb F_2^6\) |
-| Piano di Fano tramite \(D=\{0,1,3\}\) | EXACT_CERTIFICATE (da eseguire nel test dedicato) | Definizione ciclica standard; verificare tutte le 21 incidenze |
+| Piano di Fano tramite \(D=\{0,1,3\}\) | PROVED (costruzione standard; audit eseguibile aggiunto) | Definizione ciclica standard; verificare tutte le 21 incidenze |
 | Azione di Singer di ordine 7 | PROVED | Traslazione ciclica che preserva le rette |
 | Heawood come grafo d'incidenza | PROVED | 14 vertici, 21 archi, 3-regolare, girth 6 |
 | Mappa canonica esagrammi → sei vertici | OPEN | Va definita e certificata |
