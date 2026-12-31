@@ -31,6 +31,50 @@ def stats(x):
             "max":float(q[8]),"mean":float(np.mean(x))}
 
 
+
+def patch_vertical_sign_audit(left,right,gt,vertical,nonocc,doffs,seed):
+    radius=2
+    h,w=gt.shape
+    yy,xx=np.where(nonocc & np.isfinite(vertical) &
+                   (np.indices(nonocc.shape)[1]>=radius) &
+                   (np.indices(nonocc.shape)[1]<w-radius) &
+                   (np.indices(nonocc.shape)[0]>=radius) &
+                   (np.indices(nonocc.shape)[0]<h-radius))
+    if not len(xx): return None
+    rng=np.random.default_rng(seed)
+    take=rng.choice(len(xx),size=min(256,len(xx)),replace=False)
+    sx,sy=xx[take].astype(float),yy[take].astype(float)
+    dx=gt[sy.astype(int),sx.astype(int)].astype(float)+float(doffs or 0.0)
+    dy=vertical[sy.astype(int),sx.astype(int)].astype(float)
+    offsets=np.asarray([(ox,oy) for oy in range(-radius,radius+1)
+                        for ox in range(-radius,radius+1)],dtype=float)
+    patch_x=sx[:,None]+offsets[None,:,0]
+    patch_y=sy[:,None]+offsets[None,:,1]
+    left_patch=left[patch_y.astype(int),patch_x.astype(int)].astype(float)
+    coords_minus=np.stack((patch_x-dx[:,None],patch_y-dy[:,None]),axis=-1).reshape(-1,2)
+    coords_plus=np.stack((patch_x-dx[:,None],patch_y+dy[:,None]),axis=-1).reshape(-1,2)
+    right_minus,ok_minus=bilinear_sample_rgb(right,coords_minus)
+    right_plus,ok_plus=bilinear_sample_rgb(right,coords_plus)
+    n_offsets=len(offsets)
+    valid=(ok_minus.reshape(len(sx),n_offsets).all(axis=1) &
+           ok_plus.reshape(len(sx),n_offsets).all(axis=1))
+    if not np.any(valid): return None
+    lm=left_patch[valid]
+    rm=right_minus.reshape(len(sx),n_offsets,3)[valid]
+    rp=right_plus.reshape(len(sx),n_offsets,3)[valid]
+    sad_minus=np.mean(np.abs(lm-rm),axis=(1,2))
+    sad_plus=np.mean(np.abs(lm-rp),axis=(1,2))
+    delta=sad_minus-sad_plus
+    return {
+        "pixels":int(valid.sum()),"patch_size":int(2*radius+1),
+        "mean_rgb_patch_sad_yR_eq_yL_minus_dy":float(sad_minus.mean()),
+        "mean_rgb_patch_sad_yR_eq_yL_plus_dy":float(sad_plus.mean()),
+        "mean_minus_minus_plus_sad":float(delta.mean()),
+        "median_minus_minus_plus_sad":float(np.median(delta)),
+        "fraction_minus_convention_lower_sad":float(np.mean(delta<0)),
+        "lower_sad_convention":"yR=yL-dy" if delta.mean()<0 else "yR=yL+dy",
+    }
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--root",type=Path,default=Path("data/middlebury_eval3"))
@@ -45,11 +89,13 @@ def main():
         values=gt[valid]
         vertical_stats = None
         vertical_header = None
-        vertical_sign_check = None
+        vertical_sign_check = None\n        vertical_patch_sign_check = None
         if vertical is not None:
             vmask = np.isfinite(vertical) & valid
             vertical_stats = stats(vertical[vmask])
             vertical_header = pfm_header(s.vertical_disparity_path)
+            vertical_patch_sign_check = patch_vertical_sign_audit(
+                left,right,gt,vertical,nonocc,cal.doffs,20261231+len(report["scenes"]))
             vy, vx = np.where(nonocc & np.isfinite(vertical))
             if len(vx):
                 rng = np.random.default_rng(20261231 + len(report["scenes"]))
@@ -94,6 +140,7 @@ def main():
             "vertical_pfm_header":vertical_header,
             "vertical_gt_stats":vertical_stats,
             "vertical_sign_check":vertical_sign_check,
+            "vertical_patch_sign_check":vertical_patch_sign_check,
             "valid_pixels":int(valid.sum()),
             "nonoccluded_pixels":int(nonocc.sum()),
             "gt_stats":stats(values),
