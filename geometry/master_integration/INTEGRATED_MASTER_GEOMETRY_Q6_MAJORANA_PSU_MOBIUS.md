@@ -1,0 +1,17 @@
+# INTEGRATED_MASTER_GEOMETRY_Q6_MAJORANA_PSU_MOBIUS
+
+**Branch:** `research/master-q6-majorana-psu-mobius-integration` (based on `geom/mobiusons-polariton-fluids-lorentzian-tetrads` @ `02efbee`)  
+**Cross-Repository Links:**
+- `BBGN-Research` PR #52 (Draft, open) & Issues #53–#56 (`GEOM-BB-12`)
+- `theorem` branch `research/integrated-adiprasito-giesler-kim-pellis-rizzo` @ `d5e54db984410a6ba4fd8e4abc955ce807eea6d6` (Draft PR #2009)
+
+## 1. Inventory & Source Status
+- **Recovered & Verified:** `T072`, `T077`, `T147`, `T148`, `QAT_RGS_KIRCHHOFF_FLUID_GAUGE_AUDIT.md`, `theorem/research/integrated_program/*` (Parts I–XV), `GEOM-BB-12`, `BRIDGE_03` (Kim).
+- **Pending Source Recovery (`PENDING SOURCE RECOVERY`):** `DOUBLE_TORUS_NAVIER_STOKES_MODEL.md`, `INSERTO_MONOGRAFIA_NS_GAUGE.md`, `build_rgs_psu_ns_gauge_bridge.py`, `build_full_double_torus_ns.py`, raw Majorana *Research Notes* PDF pp. 73–80 (transcribed formulas preserved), and Rizzo cap-0/cap-7 $(U_e, E_e)$ tables.
+
+## 2. Core Synthesis Without Unverified Conflation
+1. **$Q_6$ Antipodal Cellular Core (`EXACT_CERTIFICATE`, `MAJORANA_Q6_EXACT_AUDIT.py`):** $c(x) = x \oplus 63$ ($32$ pairs, $0$ fixed points), signed cellular maps $J_0 B_1 = B_1 J_1$ and $J_1 B_2 = B_2 J_2$.
+2. **Triangulation Stabilizer (`EXACT_CERTIFICATE`):** $240$ squares $\to 480$ triangles with exact boundary cancellation; maximal preserving subgroup of $B_6$ ($46,080$) is **$S_6 \times C_2$** ($1,440$, index $32$). No global $B_6$-equivariant diagonal exists.
+3. **Majorana–$Q_6$ Intertwiner (`EXACT_CERTIFICATE`, `MAJORANA_PSU_Q6_INTERTWINER_AUDIT.py`):** Unitary $128\times 128$ map $T(J_{Q_6}\otimes I_2) = (I_{32}\otimes P_{\mathrm{Maj}})T$, natural under $S_6\times C_2$.
+4. **Möbius & Spinor Periodicity (`EXACT_IDENTITY`, `MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT.py`):** $\mathcal{M}_{\mathrm{PSU}}$ with transverse reversal $\ell\mapsto-\ell$ ($\det=-1$) is non-orientable; $\mathrm{Pin}^+$ lifts square to $+I$ (2-loop return), whereas $SU(2)$ central lifts square to $-I$ (4-loop / $4\pi$ spinor return).
+5. **Gauge–Fluid (`EXACT_IDENTITY` / `OPEN`):** $A_0 = (v_++v_-)/2$, $S_{\rm rel} = (v_+-v_-)/2$, $\langle v_+, C_+\rangle + \langle v_-, C_-\rangle = -4\kappa|S_{\rm rel}|^2$; physical NS–gauge action remains `OPEN`.
