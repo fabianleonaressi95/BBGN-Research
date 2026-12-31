@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Leakage-safe five-way Q6/Majorana candidate-reranking benchmark on Middlebury Eval3.
+"""Leakage-safe five-way Q6/Majorana 2D candidate-reranking benchmark on Middlebury Eval3.
 
-This first executable experiment is horizontal-disparity only (dy=0). It uses
-scene-family splits, candidate disparities independent of GT, and identical
-SGD logistic budgets. The optional vertical-GT extension is deliberately not
-silently imputed here.
+It uses scene-family splits, calibration-bounded horizontal and vertical
+candidate grids independent of GT, PFM disparity labels, and matched SGD
+logistic budgets. Both vertical-GT sign conventions are evaluated separately.
 """
 from __future__ import annotations
 import argparse, json, sys
