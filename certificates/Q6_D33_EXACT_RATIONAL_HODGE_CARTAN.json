@@ -1,0 +1,14 @@
+{
+  "audit": "Q6_D33_EXACT_RATIONAL_HODGE_CARTAN",
+  "status": "EXACT_CERTIFICATE over Q (fractions.Fraction, zero floating point)",
+  "rational_so3_edges_verified": 384,
+  "bbgn_tau": "1/2",
+  "nonzero_curvature_squares": 224,
+  "nonzero_bbgn_torsion_squares": 96,
+  "exact_curvature_identity_over_Q": true,
+  "exact_modified_curl_identity_over_Q": true,
+  "rank_R_A_over_Q": 150,
+  "rank_R_A_tau_over_Q": 150,
+  "exact_norm2_D_A1_FL_plus_FR": "43532234263787/27818259185703168",
+  "exact_norm2_D_Atau1_FL_plus_FR": "9973933835495925677/5754373822117814519808"
+}
