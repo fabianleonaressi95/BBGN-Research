@@ -85,7 +85,7 @@ All models must use identical train/validation/test patches and report parameter
 
 Dependency-free algebraic test:
 \`\`\`bash
-python -m unittest tests.test_q6_fano_equivariant_layer -v
+python -m unittest discover -s tests -p 'test_q6_fano_equivariant_layer.py' -v
 \`\`\`
 
 If PyTorch is installed, the same test additionally checks tensor shapes and gradient flow. The repository's optional neural workflow can run it without requiring PyTorch.
