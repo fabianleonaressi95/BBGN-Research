@@ -2,7 +2,9 @@
 from __future__ import annotations
 import argparse
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.middlebury_eval3 import discover_scenes, load_scene, scene_level_split
 
 def main() -> None:
