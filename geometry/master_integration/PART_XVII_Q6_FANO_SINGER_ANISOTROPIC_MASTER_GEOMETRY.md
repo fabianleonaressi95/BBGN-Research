@@ -96,7 +96,7 @@ Fino ad allora l'etichetta corretta è **intertwiner antipodale/di involuzioni**
 
 ## 7. Möbius e PSU–Anti-Twin
 
-Per la retta di Möbius su S1, w1 non è nullo. Un semplice scambio di fogli non basta: bisogna esibire la transizione che inverte la fibra reale e calcolare w1. Distinguere antipodo Q6, scambio delle copie, involuzione combinata Anti-Twin, inversione trasversa del mapping torus, sollevamento Pin e segno centrale SU(2). Questi operatori hanno spazi, domini e leggi di composizione diversi.
+Per la retta di Möbius su S1, w1 non è nullo. Nel mapping torus PSU–Anti-Twin già specificato, la transizione trasversa ell→−ell ha determinante −1 ed è controllata dall'audit esistente. La Parte XVII deve esplicitare il fibrato reale e identificare la corrispondente classe w1, senza generalizzare il risultato al solo scambio di fogli. Distinguere antipodo Q6, scambio delle copie, involuzione combinata Anti-Twin, inversione trasversa, sollevamento Pin e segno centrale SU(2): sono operatori diversi.
 
 ## 8. Gauge–fluidi–Cartan
 
@@ -120,7 +120,7 @@ Per una giunzione rotante a≠0, calcolare prima la metrica indotta e poi il sal
 | XVII-D | Derivare GQ6 da un dato geometrico indipendente | OPEN |
 | XVII-E | Verificare d_{k+1}d_k=0 con i trasporti reali | OPEN |
 | XVII-F | Estendere l'intertwiner a struttura antilineare Clifford-covariante | OPEN |
-| XVII-G | Calcolare w1 del mapping torus PSU–Anti-Twin | OPEN fino alla transizione esplicita |
+| XVII-G | Identificare il fibrato reale e la classe w1 associata alla transizione ell→−ell già verificata con det=−1 | CONDITIONAL / da esplicitare in coomologia |
 | XVII-H | Derivare azione e dissipazione gauge–fluido–Cartan | OPEN |
 | XVII-I | Calcolare matching Kerr rotante e Sij | OPEN |
 
