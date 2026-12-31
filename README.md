@@ -15,6 +15,9 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - Q6 constructions when they form part of a documented BBGN dossier
 - Exploratory radial/transverse Q6 coordinates, finite Walsh-sector decomposition, and exact inertia criteria
 - Spectral and cohomological analysis
+- Dirichlet forms, low/high spectral bands, inertial dynamics and Green–Kubo response
+- Polygonal bipyramids B6/B7/B8, prism/antiprism duality and simplicial transformations
+- Archimedean inner/outer polygon bounds and Mosco graph-to-continuum programme
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
@@ -72,8 +75,9 @@ Evidence status for this bridge:
 | T105-REFORM | T105 discrete mixed-gauge coupling on $Q_6$ ($S^1(\mathbb{Q})$, 144 mixed plaquettes, coupled $\mathcal{L}$, Kirchhoff recovery) | `EXACT_CERTIFICATE` + `PROVED` ($\kappa$-inertia link `OPEN`) |
 | GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06/07/08/09/10`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
+| GEOM-BB-07 | Pappus and Desargues on equatorial bands in the vesica, with triphase labelling | `PROVED` (exact projective identities); `CONDITIONAL` (embedding); `OPEN` (BBGN canonicity) |
+| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
-| GEOM-BB-07 | Pappo e Desargues su fasce equatoriali nella vesica, con etichettatura trifase | `PROVED` (identità proiettive esatte); `CONDITIONAL` (embedding); `OPEN` (canonicità BBGN) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
@@ -108,7 +112,7 @@ A successful software test is not, by itself, a mathematical proof. Record the t
         └── Guadagnuolo and B7 source notes
 ```
 
-The `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
+The `research/q6_poincare_dirichlet_green_kubo/` directory contains the original Q6 Dirichlet/Green–Kubo notes, finite-band and continuum-transfer audits, and imported sampling/energy scripts, with blob-level provenance in `SOURCE_PROVENANCE.md`. The import preserves the source epistemic limits and is not a blanket re-verification.\n\nThe `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
 
 ## Dossier format
 
@@ -147,9 +151,15 @@ Current audit state:
 
 The focused reproducibility workflow includes the CRR-6 finite coordinate and Walsh-block tests. They certify finite Q6 algebra only, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
 
+## GEOM-BB-08 — Dirichlet, spectral bands and polygonal bipyramids
 
-## Esagrammi, Fano, Singer e Heawood
+The new dossier `dossiers/GEOM-BB-08_DIRICHLET_SPECTRAL_BANDS_POLYGONAL_BIPYRAMIDS.md` consolidates the earlier Q6 Dirichlet/Green–Kubo work with the hexagonal, heptagonal and octagonal bipyramids. Its exact finite audit is `certificates/geom_bb_08_bipyramid_exact_audit.py`; the annotated literature review is `references/GEOM-BB-08_BIBLIOGRAPHY.md`. The dossier separates spatial graph frequencies, temporal response frequency and generalized inertial frequencies. The B6→B7→B8 edge-stellar subdivision is combinatorial and topology-preserving, not a metric isometry. Mosco convergence and physical calibration remain OPEN.
 
-Il dossier [GEOM-BB-07](dossiers/GEOM-BB-07_PAPPUS_DESARGUES_VESICA_TRIPHASE.md) ora esplicita il programma combinatorio che precede la realizzazione proiettiva: le sei posizioni dell'esagramma determinano i sei vertici/celle da realizzare; il piano di Fano è descritto mediante la differenza ciclica {0,1,3}; Singer fornisce l'azione ciclica di ordine 7; Heawood è il grafo bipartito d'incidenza (14 vertici, 21 archi, grado 3, girth 6). La realizzazione rettangolo → tre quadrati → sei triangoli deve preservare questa struttura.
 
-La mappa canonica esagrammi → sei vertici, la selezione a sei elementi dalla struttura Fano a sette punti, l'equivarianza rispetto a Singer e la derivazione della conica/sei tangenti per Pascal–Brianchon restano esplicitamente **OPEN**. Il certificato `certificates/geom_bb_07_pappus_desargues.py` contiene ora anche i controlli combinatori esatti per Fano, Singer e Heawood.
+## GEOM-BB-09 — Three-axis secant geometry and vesicae
+
+See `dossiers/GEOM-BB-09_THREE_AXIS_SECANT_VESICA_DISCRETE_CONTINUUM.md`. The dossier parametrises every secant plane by `n·x=t`, with the normal generated in the X–Y–Z frame; it defines polygonal section samples and spherical vesicae, and proves the normalized all-secants identity
+[
+\mathcal Q_{sec}(f)=\frac{\pi}{16}\int_{S^2}|\nabla_{S^2}f|^2dA.
+]
+The dossier proves a sectionwise polygon-to-circle energy estimate for H² data, with explicit O(m⁻²) error. It now also defines a global three-axis mesh: start from the coordinate octahedron ±eX, ±eY, ±eZ and recursively refine/project its faces; every mesh edge is a great-circle secant arc. Exact counts are V_l=4·4^l+2, E_l=12·4^l, F_l=8·4^l. `certificates/geom_bb_09_octahedral_secant_mesh_audit.py` checks these counts and computes NUMERIC surface-FEM diagnostics through level 3. The secant-cycle quadrature script tests m=6,7,8,16,32,64 for x,y,z,xy. Uniform geometric estimates, lifted-form Mosco convergence, vesica boundary operators and inertial convergence remain OPEN.
