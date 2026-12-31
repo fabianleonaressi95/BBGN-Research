@@ -10,7 +10,12 @@ The source is the public repository `fabianleonaressi95/theorem`, default branch
 (committer timestamp 2026-12-31T18:15:28Z).
 
 The files were copied byte-for-byte through GitHub's file API. Their Git blob SHA-1
-identifiers are listed below. No dossier text was rewritten and no issue was closed.
+identifiers are listed below. One imported Python file had an indentation error at
+line 456; its untouched source is preserved at
+`recovery/source-originals/audit_q6_sheaf_gazebasevr.py`, and the working copy was
+repaired by moving two `elif` branches back inside the model loop and removing a
+duplicate metric append. Both source and repaired copies are covered by the blob test.
+No dossier text was rewritten and no issue was closed.
 
 ## Imported paths and Git blob IDs
 
