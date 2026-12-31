@@ -9,12 +9,14 @@
 
 This file concerns Alessandro Rizzo's General Theory of Singularity (GS) programme, not unrelated works by other authors named Rizzo. The central proposal is a torsionful Riemann–Cartan framework with Nieh–Yan topology, a proposed unified geometric field equation, and claims about regularity, gauge couplings and spectral stability.
 
+Related works in the same programme include *On a Unified Geometric Field Equation: The General Theory of Singularity* (February 2025), *The Foundations of the General Theory of Singularity* (revised 2025), *On the Omission of the β-Term in the Field Equation: Consequences and Revised Predictions* (April 2025), *Spacetime Axial Torsion as a Spin-Coupled Vector Field and the Vortex Geometry of General Relativity* (June 2025), and the earlier *On the Vacuum Hydrodynamics of Moving Bodies* (2023). The last title is relevant to the vacuum-fluid/phonon analogy, but it must not be conflated with a demonstrated microscopic photon fluid or with the later torsion action.
+
 The papers are version-sensitive. In particular, the May 2025 *Foundations* manuscript includes a derivative torsion term
 \[
 S_T\supset \frac{1}{2\kappa^2}\int d^4x\sqrt{-g}\,
 \bar\beta M_{\rm Pl}^{-2}(\nabla_aT_b)(\nabla^aT^b),
 \]
-which must not be dropped when reproducing calculations. The earlier omission of this term changes the differential order and spectrum; numerics from the incomplete action cannot be carried forward as verification of the revised model.
+which must not be dropped when reproducing calculations. Rizzo's April 2025 note explicitly states that restoring the omitted term changes the torsion dynamics and voids earlier numerics. This is a source-version correction that the audit must respect, not an independently validated physical result. The omission changes the differential order and spectrum; numerics from the incomplete action cannot be carried forward as verification of the revised model.
 
 ## 2. Objects that must be kept distinct
 
@@ -129,7 +131,16 @@ This provides a natural interface with the tetrad module. A polariton/optical fi
 | Claimed gauge couplings and regular black-hole solution follow | OPEN |
 | Rizzo programme can be compared with BBGN tetrad/torsion constructions | CONDITIONAL; requires common variables/action |
 
-## 11. Collaboration deliverables
+## 11. Source trail
+
+- *On a Unified Geometric Field Equation: The General Theory of Singularity* (February 2025): [author profile/publication listing](https://www.researchgate.net/profile/Alessandro-Rizzo-19).
+- *The Foundations of the General Theory of Singularity* (revised May 2025): [manuscript record](https://www.researchgate.net/publication/387053887_The_Foundations_of_the_General_Theory_of_Singularity).
+- *On the Omission of the β-Term in the Field Equation: Consequences and Revised Predictions* (April 2025): listed in [Rizzo's publication profile](https://www.researchgate.net/profile/Alessandro-Rizzo-19).
+- *A Complete Proof of the Equivalence ζ_T(s)=ζ(s)*: [manuscript record](https://www.researchgate.net/publication/380210765_A_Complete_Proof_of_the_Equivalence_zeta_Ts_zetas_for_the_Validity_of_the_Riemann_Hypothesis).
+
+These are author-uploaded preprints/manuscripts. Their presence is evidence of the programme and its claims, not peer-reviewed validation of those claims.
+
+## 12. Collaboration deliverables
 
 1. Versioned action and exact conventions.
 2. Independent coframe/metric and connection variations.
