@@ -78,3 +78,12 @@ The repository CI workflow now includes this audit as a dedicated step (`Run PAR
 ## 7. Reference for the induced chain map
 
 - J. R. Munkres, *Elements of Algebraic Topology*, §12, “Homomorphisms Induced by Simplicial Maps”: the induced map on oriented simplicial chains sends an oriented simplex to its ordered image when the image vertices are distinct, and to zero in the degenerate case. This is the standard functorial construction used here. See the accessible excerpt at https://people.dm.unipi.it/benedett/MUNKRES-ETA.pdf.
+
+
+## Superseding result — Part XVII-E
+
+The final sentence above (“whether the image fundamental class remains nonzero ... OPEN”) is superseded by **Part XVII-E**. An explicit integral seven-tetrahedron filling has now been added:
+- `geometry/master_integration/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING.md`
+- `certificates/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT.py`
+
+The corrected conclusion is that the B7 fundamental 2-cycle is null-homologous in the full halved-Q6 clique complex. The chain inclusion in this dossier remains an injective chain-level inclusion; it does not induce an injection on ambient (H_2). The coefficient-by-coefficient audit is wired into the master workflow; its GitHub Actions result is pending confirmation.
