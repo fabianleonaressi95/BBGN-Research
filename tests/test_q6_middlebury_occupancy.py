@@ -20,7 +20,7 @@ def test_deterministic_interleaved_state_occupies_correct_vertex():
     assert result["states_with_soft_mass_gt_1e-3"] == 1
     assert result["states_ever_argmax"] == 1
     assert result["mean_state_mass"][2] == 1.0
-    assert result["bit_one_marginals_channel_major_XL_YL_ZL_XR_YR_ZR"] == [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+    assert result["bit_one_marginals_interleaved_XL_XR_YL_YR_ZL_ZR"] == [0.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n    assert result["bit_one_marginals_channel_major_XL_YL_ZL_XR_YR_ZR"] == [0.0, 0.0, 0.0, 1.0, 0.0, 0.0]
 
 
 def test_rejects_non_normalized_posterior():
