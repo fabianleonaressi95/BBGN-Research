@@ -283,7 +283,7 @@ def main():
     names=("isotropic","anisotropic","sheaf","fano","majorana")
     report={"dataset":"Middlebury Eval3 quarter-resolution","seed":args.seed,
       "candidate_step_pfm_disparity":args.candidate_step,"candidate_step_vertical_disparity":args.candidate_dy_step,"pixels_per_scene_cap":args.pixels_per_scene,
-      "candidate_protocol":"calibration-bounded uniform PFM-d grid; image shift is d + doffs; no GT-centred proposals",
+      "candidate_protocol":"calibration-bounded 2D (d,dy) grid; image shifts are (d+doffs,dy); no GT-centred proposals",
       "vertical_disparity":"2D calibrated candidate grid; y_R=y_L-d_y",
       "vertical_gt_sign_hypothesis":args.vertical_gt_sign,
       "training_mask":"non-occluded GT pixels only; test metrics reported on all-valid and non-occluded samples",
@@ -293,7 +293,7 @@ def main():
         feature_key = "base" if name == "isotropic" else name
         trainX=np.concatenate([r[feature_key][r["nonocc"]] for _,r in data["train"]])
         trainY=np.concatenate([r["labels"][r["nonocc"]] for _,r in data["train"]])
-        # Same optimizer, regularization, epochs and random seed for all four feature families.
+        # Same optimizer, regularization, epochs and random seed for all five feature families.
         model=make_pipeline(StandardScaler(),SGDClassifier(loss="log_loss",alpha=1e-4,
             max_iter=1200,tol=1e-5,random_state=args.seed,class_weight="balanced"))
         model.fit(trainX,trainY)
@@ -308,11 +308,15 @@ def main():
           "validation_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in val],
           "test_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in test],
           "validation_scene_mean":{"epe":float(np.mean([x["epe"] for x in val])),
+            "epe_horizontal":float(np.mean([x["epe_horizontal"] for x in val])),
+            "epe_vertical":float(np.mean([x["epe_vertical"] for x in val])),
             "bad1":float(np.mean([x["bad1"] for x in val])),"bad3":float(np.mean([x["bad3"] for x in val])),
             "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in val])),
             "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in val])),
             "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in val]))},
           "test_scene_mean":{"epe":float(np.mean([x["epe"] for x in test])),
+            "epe_horizontal":float(np.mean([x["epe_horizontal"] for x in test])),
+            "epe_vertical":float(np.mean([x["epe_vertical"] for x in test])),
             "bad1":float(np.mean([x["bad1"] for x in test])),"bad3":float(np.mean([x["bad3"] for x in test])),
             "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in test])),
             "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in test])),
