@@ -165,7 +165,7 @@ E\text{ orientabile}\iff w_1(E)=0.
 \]
 Per la retta di Möbius su S1, w1 è il generatore non nullo di H1(S1;Z2).
 
-Uno scambio di fogli tau^2=I, da solo, non dimostra la non orientabilità. Occorre una funzione di transizione che inverta la fibra reale (o una descrizione equivalente) e la verifica che w1 sia non nullo. Le strutture Pin sono sollevamenti del fibrato ortonormale al gruppo Pin appropriato; non vanno identificate con SU(2)→SO(3).
+Uno scambio di fogli tau^2=I, da solo, non dimostra la non orientabilità. Nel modello PSU–Anti-Twin già presente nel repository è specificata l'inversione trasversa ell→−ell e l'audit esistente controlla det=−1 per tale transizione: questo è il dato orientante per il mapping torus considerato. La Parte XVII deve però identificare esplicitamente il fibrato reale e la classe w1 che quella transizione rappresenta; non estendere il risultato a un semplice sheet swap privo di inversione trasversa. Le strutture Pin sono sollevamenti del fibrato ortonormale al gruppo Pin appropriato; non vanno identificate con SU(2)→SO(3).
 
 ## 7. Fluidi geometrici e dissipazione a due fogli
 
