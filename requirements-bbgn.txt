@@ -7,3 +7,6 @@ matplotlib
 networkx
 scipy
 python-flint>=0.8.0
+
+# Optional image decoding for real stereo dataset loaders
+Pillow

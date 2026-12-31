@@ -1,0 +1,30 @@
+name: Q6 real stereo dataset integrity
+
+on:
+  push:
+    branches:
+      - research/q6-real-stereo-middlebury-eval
+    paths:
+      - "src/middlebury_eval3.py"
+      - "tests/test_middlebury_eval3.py"
+      - ".github/workflows/q6-real-stereo-data-audit.yml"
+  pull_request:
+    branches:
+      - geom/mobiusons-polariton-fluids-lorentzian-tetrads
+      - main
+    paths:
+      - "src/middlebury_eval3.py"
+      - "tests/test_middlebury_eval3.py"
+      - ".github/workflows/q6-real-stereo-data-audit.yml"
+
+jobs:
+  data-loader-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install numpy pytest Pillow
+      - run: python -m pytest -q tests/test_middlebury_eval3.py

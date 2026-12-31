@@ -117,3 +117,11 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - Tests: `tests/test_q6_fano_mpnn.py` (incidence identities, S3 axis-permutation equivariance, feature shapes and synthetic task).
 - Benchmark: `scripts/benchmark_q6_fano_mpnn.py` (train/test split before ridge fitting; metric-only vs metric-plus-Fano).
 - Scope: controlled synthetic structural sanity check only; no natural-image advantage or full GL(3,2) equivariance is claimed.
+
+
+## 13. Part XVII-L — Real binocular stereo data and leakage-safe evaluation
+
+- `geometry/master_integration/PART_XVII_L_REAL_STEREO_EVALUATION_PROTOCOL.md` defines the first real-image evaluation using the public Middlebury Stereo Evaluation v3 quarter-resolution labelled training set.
+- `src/middlebury_eval3.py` implements PFM parsing, scene discovery, RGB/GT/mask validation and deterministic **scene-level** splits; `scripts/prepare_middlebury_eval3.py` downloads the official input and left-GT archives; `scripts/audit_middlebury_eval3.py` emits a split/data integrity report.
+- `tests/test_middlebury_eval3.py` tests PFM endianness/row orientation/truncation and split disjointness. CI: `.github/workflows/q6-real-stereo-data-audit.yml`.
+- **PENDING DATA RUN:** the official dataset has not yet been downloaded and audited. **OPEN:** continuous image-to-Q6 adapter, matched four-way model training, per-scene EPE/bad-pixel results and uncertainty. No model-performance claim is made.
