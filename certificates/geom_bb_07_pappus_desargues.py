@@ -73,3 +73,67 @@ pascal_det = sp.factor(sp.det(sp.Matrix.hstack(U, V, W)))
 assert pascal_det == 0, pascal_det
 
 print("PASCAL_DETERMINANT=0")
+
+
+# Fano plane PG(2,2), cyclic difference set D={0,1,3}, and Heawood graph.
+# This is an exact finite combinatorial audit (integer arithmetic only).
+from itertools import combinations
+from collections import deque
+
+FANO_POINTS = tuple(range(7))
+FANO_LINES = tuple(
+    frozenset((i, (i + 1) % 7, (i + 3) % 7))
+    for i in FANO_POINTS
+)
+
+assert len(set(FANO_LINES)) == 7
+assert all(len(line_) == 3 for line_ in FANO_LINES)
+assert all(sum(p in line_ for line_ in FANO_LINES) == 3
+           for p in FANO_POINTS)
+assert all(sum(pair <= line_ for line_ in FANO_LINES) == 1
+           for pair in map(frozenset, combinations(FANO_POINTS, 2)))
+
+# Singer translation i -> i+1 preserves the seven-line family.
+assert {frozenset((p + 1) % 7 for p in line_) for line_ in FANO_LINES} == set(FANO_LINES)
+
+# Heawood incidence graph: point nodes ('p',i), line nodes ('l',j).
+HEAWOOD = {}
+for i in FANO_POINTS:
+    HEAWOOD[("p", i)] = {
+        ("l", j) for j, line_ in enumerate(FANO_LINES) if i in line_
+    }
+for j, line_ in enumerate(FANO_LINES):
+    HEAWOOD[("l", j)] = {("p", i) for i in line_}
+
+assert len(HEAWOOD) == 14
+assert sum(map(len, HEAWOOD.values())) // 2 == 21
+assert all(len(neighbors) == 3 for neighbors in HEAWOOD.values())
+assert all(
+    (u[0] == "p") != (v[0] == "p")
+    for u, neighbors in HEAWOOD.items() for v in neighbors
+)
+
+def graph_girth(graph):
+    best = float("inf")
+    for root in graph:
+        distances = {root: 0}
+        parent = {root: None}
+        queue = deque([root])
+        while queue:
+            u = queue.popleft()
+            for v in graph[u]:
+                if v not in distances:
+                    distances[v] = distances[u] + 1
+                    parent[v] = u
+                    queue.append(v)
+                elif parent[u] != v:
+                    best = min(best, distances[u] + distances[v] + 1)
+    return best
+
+assert graph_girth(HEAWOOD) == 6
+
+print("FANO_POINTS=7")
+print("FANO_LINES=7")
+print("FANO_INCIDENCES=21")
+print("SINGER_ORDER=7; INCIDENCE_PRESERVED=True")
+print("HEAWOOD_VERTICES=14; EDGES=21; DEGREE=3; GIRTH=6")
