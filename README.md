@@ -15,9 +15,6 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - Q6 constructions when they form part of a documented BBGN dossier
 - Exploratory radial/transverse Q6 coordinates, finite Walsh-sector decomposition, and exact inertia criteria
 - Spectral and cohomological analysis
-- Dirichlet forms, low/high spectral bands, inertial dynamics and Green–Kubo response
-- Polygonal bipyramids B6/B7/B8, prism/antiprism duality and simplicial transformations
-- Archimedean inner/outer polygon bounds and Mosco graph-to-continuum programme
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
@@ -70,14 +67,16 @@ Evidence status for this bridge:
 | D21 | Fano fibration of B7; incidence data associated with D = {0, 1, 3} | Imported; full map remains OPEN |
 | BRIDGE-01 | Audit & bridge PR #12 ↔ PR #16 ↔ PR #17 (Freudenthal 240 squares, SE(3;Q) Cartan holonomy, cochain map, Schur complement, `[7,6,6,7]` exact inertia) | `EXACT_CERTIFICATE` (with explicit `OPEN` limits documented) |
 | BRIDGE-02 | Antipodal $J$-symmetry ($564\oplus 564$), $(H(\varepsilon), \mathcal{F}_{\text{vec}})$ anisotropy, and $Q_6$/hexagram correspondence | `CONJECTURAL_BRIDGE` (`[J, M_vec]=0` `EXACT_CERTIFICATE`; causal hexagram link `OPEN`) |
+| BRIDGE-03 | Historical first diagonal-code experiments; superseded by BRIDGE-03A | Historical only; earlier universal claims withdrawn |
 | BRIDGE-03 | Diagonal-coherent codes (Kim 2026) on $Q_6$ and $\mathbb{F}_3$ (`EQC-1`): $q=3$ (`[8,5,3]_3`), $d=4$ (`[8,4,4]_2`), $k=3$ (`[9,4,3]_2`) | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE` for $q$-ary $d=3$, $d=4$, $k\ge 3$; $d\ge 5$ `OPEN`) |
+| BRIDGE-03A | Q6/Fano diagonal coding: dimension-optimal $[14,6,5]_2$ for Kim 6.30 $(m=7)$; threefold line spreads and Fano obstruction for 6.31; q-ary projective-star theorem and ternary obstruction for 6.32. Axis-first lift: [three axes to seven Fano pairs](dossiers/bridges/AXIS_FIRST_FANO_LIFT_TO_KIM_M7.md). | `PROVED` + `EXACT_CERTIFICATE` for stated finite cases; general $d\ge5$, arbitrary $s$, q-ary $d\ge4$ `OPEN` |
 | BRIDGE-04 | Exact $J$-odd ($564\times 564$) critical-mode crossing certification (`A_left` `(563,1,0)` $\to$ `A_right` `(564,0,0)`), simplicity & isolation ($\lambda_2 > 0.0263$) | `CLOSED` (`EXACT_CERTIFICATE` + `PROVED` isolation; Hellmann–Feynman `NUMERIC`) |
 | T105-REFORM | T105 discrete mixed-gauge coupling on $Q_6$ ($S^1(\mathbb{Q})$, 144 mixed plaquettes, coupled $\mathcal{L}$, Kirchhoff recovery) | `EXACT_CERTIFICATE` + `PROVED` ($\kappa$-inertia link `OPEN`) |
 | GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06/07/08/09/10`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
-| GEOM-BB-07 | Pappus and Desargues on equatorial bands in the vesica, with triphase labelling | `PROVED` (exact projective identities); `CONDITIONAL` (embedding); `OPEN` (BBGN canonicity) |
-| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
+| GEOM-BB-07 | Pappo e Desargues su fasce equatoriali nella vesica, con etichettatura trifase | `PROVED` (identità proiettive esatte); `CONDITIONAL` (embedding); `OPEN` (canonicità BBGN) |
+| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
@@ -112,7 +111,7 @@ A successful software test is not, by itself, a mathematical proof. Record the t
         └── Guadagnuolo and B7 source notes
 ```
 
-The `research/q6_poincare_dirichlet_green_kubo/` directory contains the original Q6 Dirichlet/Green–Kubo notes, finite-band and continuum-transfer audits, and imported sampling/energy scripts, with blob-level provenance in `SOURCE_PROVENANCE.md`. The import preserves the source epistemic limits and is not a blanket re-verification.\n\nThe `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
+The `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
 
 ## Dossier format
 
@@ -150,6 +149,34 @@ Current audit state:
 - The focused workflow tests the exact finite Walsh block algebra; it does not certify the 1720-dimensional matrix.
 
 The focused reproducibility workflow includes the CRR-6 finite coordinate and Walsh-block tests. They certify finite Q6 algebra only, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
+
+
+## Esagrammi, Fano, Singer e Heawood
+
+Il dossier [GEOM-BB-07](dossiers/GEOM-BB-07_PAPPUS_DESARGUES_VESICA_TRIPHASE.md) ora esplicita il programma combinatorio che precede la realizzazione proiettiva: le sei posizioni dell'esagramma determinano i sei vertici/celle da realizzare; il piano di Fano è descritto mediante la differenza ciclica {0,1,3}; Singer fornisce l'azione ciclica di ordine 7; Heawood è il grafo bipartito d'incidenza (14 vertici, 21 archi, grado 3, girth 6). La realizzazione rettangolo → tre quadrati → sei triangoli deve preservare questa struttura.
+
+La mappa canonica esagrammi → sei vertici, la selezione a sei elementi dalla struttura Fano a sette punti, l'equivarianza rispetto a Singer e la derivazione della conica/sei tangenti per Pascal–Brianchon restano esplicitamente **OPEN**. Il certificato `certificates/geom_bb_07_pappus_desargues.py` contiene ora anche i controlli combinatori esatti per Fano, Singer e Heawood.
+
+
+## Q6 / Kim — full Fano equivariance obstruction
+
+The seven-point Fano core and the doubled Hamming diagonal remain GL(3,2)-equivariant, but a stronger result now rules out a fully equivariant dimension-six extension containing that entire core under the natural simultaneous action on both channels.
+
+- [No-go theorem and proof](dossiers/bridges/Q6_KIM_GL3_EQUIVARIANT_NO_GO.md)
+- [Exact GF(2) audit](scripts/audits/q6_kim_gl3_equivariant_no_go.py)
+- [Machine-readable certificate](certificates/Q6_KIM_GL3_EQUIVARIANT_NO_GO.json)
+
+**Status:** PROVED group-theoretic implication + EXACT_CERTIFICATE for the rank-nine coinvariant calculation. This is not a failure of Fano symmetry: it proves that the optimal [14,6,5] extension must break some of the natural GL(3,2) symmetry if it retains the full doubled [7,4,3] core. The explicit lift has orbit size 84 (stabilizer order 2); its direct-sum orbit construction is a GL(3,2)-invariant [1176,504,5] code. See the no-go dossier for the construction and exact audit.
+
+
+## Q6 / Fano / Kim — complete updated synthesis
+
+The complete geometric and coding-theoretic synthesis, including the three-axis/two-channel origin of Q6, the canonical Fano evaluation map, Kim's finite cases, the GL(3,2) no-go theorem, the 84-orbit equivariant lift, neural-network implications, evidence labels, and reproducibility map is documented in [Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md](dossiers/bridges/Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md). The single-extension equivariance status is superseded by the no-go/orbit result: [Q6_KIM_GL3_EQUIVARIANT_NO_GO.md](dossiers/bridges/Q6_KIM_GL3_EQUIVARIANT_NO_GO.md).
+
+
+## Compact equivariant Q6/Fano extension
+
+The new dossier [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md](dossiers/bridges/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md) constructs a same-length fully (GL(3,2))-invariant binary ([14,5,6]_2) code containing the complete doubled Hamming ([7,4,3]_2) core. It supersedes the 84-fold orbit direct sum as the compact symmetry-preserving extension. Exact audit, tests, and certificate: `scripts/audits/q6_kim_compact_equivariant_extension.py`, `tests/test_q6_kim_compact_equivariant_extension.py`, and `certificates/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json`.
 
 ## GEOM-BB-08 — Dirichlet, spectral bands and polygonal bipyramids
 

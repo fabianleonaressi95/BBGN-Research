@@ -1,0 +1,48 @@
+{
+  "audit": "Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION",
+  "field": "GF(2)",
+  "group": "GL(3,2), order 168",
+  "action": "same induced Fano-point permutation on both seven-coordinate channels",
+  "diagonal_core": "doubled Hamming [7,4,3], dimension 4, size 16",
+  "D_perp_dimension": 10,
+  "group_difference_span_dimension": 9,
+  "parity_check_matrix_9x14": [
+    "10000010001010",
+    "01000010001100",
+    "00100010001111",
+    "00010010001001",
+    "00001010000101",
+    "00000110000011",
+    "00000001001011",
+    "00000000101101",
+    "00000000011110"
+  ],
+  "generator_matrix_5x14": [
+    "10010110110100",
+    "01010100101010",
+    "00110010011001",
+    "00001110000111",
+    "00000001111111"
+  ],
+  "code_parameters": "[14,5,6]_2",
+  "codeword_count": 32,
+  "nonzero_weight_distribution": {
+    "6": 7,
+    "7": 16,
+    "8": 7,
+    "14": 1
+  },
+  "GL3_2_invariant": true,
+  "contains_full_doubled_Hamming_core": true,
+  "diagonal_intersection_size": 16,
+  "diagonal_intersection": "exactly the doubled [7,4,3] Hamming core",
+  "status": "EXACT_CERTIFICATE + PROVED_GROUP_INVARIANCE + PROVED_DIRECT_PARAMETERS",
+  "geometric_generator_matrix_5x14": [
+    "00001110000111",
+    "00110010011001",
+    "01010100101010",
+    "10010111001011",
+    "00000001111111"
+  ],
+  "structural_description": "D + span{(0,1^7)} = {(u,u+epsilon*1^7): u in H_7, epsilon in GF(2)}"
+}
