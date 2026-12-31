@@ -11,5 +11,19 @@
   "coinvariant_difference_span_rank": 9,
   "coinvariant_dimension": 1,
   "conclusion": "NO-GO: an invariant R would have to contain the 9-dimensional span of all g.x+x in D_perp, but dim(R)=8. Therefore no GL(3,2)-invariant [14,6] code contains the full doubled Hamming [7,4,3] diagonal core under this natural two-channel action.",
-  "status": "EXACT_CERTIFICATE + PROVED_GROUP_THEORETIC_NO_GO"
+  "status": "EXACT_CERTIFICATE + PROVED_GROUP_THEORETIC_NO_GO + EXACT_ORBIT_LIFT",
+  "orbit_equivariant_lift": {
+    "orbit_size": 84,
+    "stabilizer_order": 2,
+    "single_orbit_code_parameters": "[14,6,5]_2",
+    "induced_direct_sum_parameters": [
+      1176,
+      504,
+      5
+    ],
+    "induced_direct_sum_label": "[1176,504,5]_2",
+    "diagonal_core_copies": 84,
+    "equivariance": "GL(3,2) acts transitively on the 84 orbit summands; their direct sum is invariant.",
+    "status": "EXACT_ORBIT_CERTIFICATE + PROVED_DIRECT_SUM_PARAMETERS"
+  }
 }
