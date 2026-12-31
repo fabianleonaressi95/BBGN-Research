@@ -67,6 +67,11 @@ def audit():
     assert len(W)==9
     # C = W-perp, enumerated exactly.
     C=[x for x in range(1<<14) if all(not dot(x,w) for w in W)]
+    # Independent geometric description: doubled Hamming core plus the
+    # one-sided all-ones vector in the right channel.
+    ones=127
+    simple_C={h|(h<<7) for h in H7} | {h|((h^ones)<<7) for h in H7}
+    assert set(C)==simple_C
     assert len(C)==32 and rank(C)==5
     nonzero=[x.bit_count() for x in C if x]
     dmin=min(nonzero)
@@ -90,6 +95,12 @@ def audit():
       "group_difference_span_dimension":len(W),
       "parity_check_matrix_9x14":bits(W),
       "generator_matrix_5x14":bits(G),
+      "geometric_generator_matrix_5x14":[
+        "00001110000111", "00110010011001",
+        "01010100101010", "10010111001011",
+        "00000001111111"
+      ],
+      "structural_description":"D + span{(0,1^7)} = {(u,u+epsilon*1^7): u in H_7, epsilon in GF(2)}",
       "code_parameters":"[14,5,6]_2",
       "codeword_count":len(C),
       "nonzero_weight_distribution":{str(w):nonzero.count(w) for w in sorted(set(nonzero))},
