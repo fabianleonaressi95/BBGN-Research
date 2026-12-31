@@ -4,7 +4,7 @@ Date: 2026-12-31
 
 ## Scope
 
-This recovery branch imports 77 branch-only files into a branch based on `main`.
+This recovery branch imports 85 branch-only files into a branch based on `main`.
 It does not merge or close any existing pull request. Files already represented by
 open PRs #46, #63, and #64 were deliberately excluded to avoid overlapping diffs.
 The Geometric AI prototype in PR #65 was also left untouched.
