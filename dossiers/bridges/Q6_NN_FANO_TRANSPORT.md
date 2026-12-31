@@ -35,7 +35,7 @@ The block applies the previously proved four-orbit Fano intertwiner to
 \[
 f(q)+\lambda(\mathcal L f)(q).
 \]
-The four orbit weights and shared bias are unchanged; \(\lambda\) controls the finite-difference contribution.
+The four orbit weights and shared bias are unchanged; \(\lambda\) controls the finite-difference contribution. The optional PyTorch implementation `Q6FanoTransportBlock` accepts tensors of shape `(...,64,14)`, learns this one shared scalar \(\lambda\), and reuses `FanoEquivariantLinear`; all six edge transports remain fixed identities.
 
 ## 3. Exact symmetry scope
 
@@ -64,4 +64,4 @@ python -m unittest discover -s tests -p 'test_q6_fano_transport.py' -v
 python -m neural_network.q6_fano_transport
 ```
 
-The implementation uses only the Python standard library. Exact equivariance is distinct from empirical predictive utility.
+The algebraic operator and exhaustive audit use only the Python standard library. The differentiable `Q6FanoTransportBlock` additionally requires PyTorch. Its tensor-level equivariance and gradient checks are included in the dedicated CPU-PyTorch workflow. Exact equivariance is distinct from empirical predictive utility.
