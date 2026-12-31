@@ -60,7 +60,7 @@ def audit_subset(scene, left, disparity, valid, nonocc, calibration, vertical,
         "vertical_gt_available": vertical_available,
         "used_vertical_gt": vertical_available,
         "axis_frame": "identity_calibrated_camera_axes",
-        "state_order": ["X_L", "Y_L", "Z_L", "X_R", "Y_R", "Z_R"],
+        "state_order": ["X_L", "X_R", "Y_L", "Y_R", "Z_L", "Z_R"],
     })
     return result
 
@@ -84,7 +84,7 @@ def main():
         "status": "NUMERIC_DATASET_AUDIT",
         "seed": args.seed,
         "sample_cap_per_scene_and_mask": args.max_samples_per_scene,
-        "canonical_state_order": ["X_L", "Y_L", "Z_L", "X_R", "Y_R", "Z_R"],
+        "canonical_state_order": ["X_L", "X_R", "Y_L", "Y_R", "Z_L", "Z_R"],
         "split_counts": {key: len(value) for key, value in splits.items()},
         "splits": {},
     }
