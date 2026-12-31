@@ -25,6 +25,7 @@ From repository root:
     python -m neural_network.q6_geometry
     python -m unittest discover -s tests -p 'test_q6_fano_transport.py' -v
     python -m neural_network.q6_fano_transport
+    python -m scripts.benchmarks.q6_fano_transport_synthetic
     pip install torch
     python -m neural_network.train_q6 --model anisotropic --epochs 300 --seed 17
     python -m neural_network.train_q6 --model isotropic --epochs 300 --seed 17
