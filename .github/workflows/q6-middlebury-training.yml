@@ -30,6 +30,11 @@ jobs:
         run: python -m pip install numpy Pillow scikit-learn
       - name: Download official Middlebury Eval3 quarter-resolution data
         run: python scripts/prepare_middlebury_eval3.py --root data/middlebury_eval3
+      - name: Audit PFM disparity units and calibration before training
+        run: >-
+          python scripts/audit_middlebury_disparity_units.py
+          --root data/middlebury_eval3
+          --output reports/middlebury_disparity_units_audit.json
       - name: Train five matched Q6 candidate scorers (including Majorana torsion) and evaluate held-out scenes
         run: >-
           python scripts/train_q6_middlebury_candidate_benchmark.py
@@ -42,5 +47,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: q6-middlebury-five-way-diagnostics
-          path: reports/q6_middlebury_training.json
+          path: |\n            reports/q6_middlebury_training.json\n            reports/middlebury_disparity_units_audit.json
           if-no-files-found: error
