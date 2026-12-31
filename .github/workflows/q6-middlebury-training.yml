@@ -9,6 +9,7 @@ on:
       - "src/q6_stereo_adapter.py"
       - "src/middlebury_eval3.py"
       - "tests/test_middlebury_eval3.py"
+      - "tests/test_q6_stereo_adapter.py"
       - ".github/workflows/q6-middlebury-training.yml"
   pull_request:
     branches:
@@ -31,7 +32,7 @@ jobs:
       - name: Install reproducible CPU training stack
         run: python -m pip install numpy Pillow scikit-learn pytest
       - name: Test Middlebury PFM and scene loader conventions
-        run: python -m pytest -q tests/test_middlebury_eval3.py
+        run: python -m pytest -q tests/test_middlebury_eval3.py tests/test_q6_stereo_adapter.py
       - name: Download official Middlebury Eval3 quarter-resolution data
         run: python scripts/prepare_middlebury_eval3.py --root data/middlebury_eval3
       - name: Audit PFM disparity units and calibration before training
