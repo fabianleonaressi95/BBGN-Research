@@ -35,12 +35,12 @@ jobs:
           python scripts/train_q6_middlebury_candidate_benchmark.py
           --root data/middlebury_eval3
           --seed 20261231
-          --pixels-per-scene 96
+          --pixels-per-scene 512
           --candidate-step 2
           --output reports/q6_middlebury_training.json
       - name: Upload per-scene training and evaluation report
         uses: actions/upload-artifact@v4
         with:
-          name: q6-middlebury-five-way-training
+          name: q6-middlebury-five-way-diagnostics
           path: reports/q6_middlebury_training.json
           if-no-files-found: error
