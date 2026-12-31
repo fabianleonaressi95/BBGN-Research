@@ -159,3 +159,10 @@ The test candidate grid covers every sampled GT pixel: each group has exactly on
 **Interpretation:** Majorana retains the lowest EPE among the five learned feature variants and beats RGB-SAD on EPE, but RGB-SAD has a slightly better bad-1 rate. Every method still has approximately 99% bad-1 pixels. Training only on non-occluded samples did not improve the previous all-valid-training pilot (Majorana test EPE moved from 23.6167 to 27.6795). Therefore the earlier lower EPE is not yet a robust or practical stereo advantage. EPE and bad-pixel ranking disagree; this is a warning against selecting a winner from one scalar metric.
 
 The next required scientific step is to use Middlebury's supplied vertical-disparity GT and calibrated vertical search range, then report 2D EPE on all-valid and non-occluded masks. The current model remains a linear candidate scorer; a nonlinear Q6/sheaf/Fano/Majorana stereo head is still required for a meaningful neural-network claim.
+
+
+## XVII-N8 — vertical-disparity source audit
+
+Extended `MiddleburyCalibration` to parse optional `dyavg` and `dymax`. The source-data audit now reads each supplied `disp0GTy.pfm`, reports its PFM header and finite-GT quantiles, and records the calibration's vertical rectification statistics. The stereo adapter test now checks the optional calibration fields.
+
+This is a source audit only: no 2D candidate model is claimed yet. The next implementation must use a calibration-bounded vertical candidate set independent of GT, use (d_y) only for candidate labels/evaluation, bilinearly sample at (y_R=y_L-d_y), and assert per-pixel GT coverage before training. If `dymax` is absent, the code must not infer a search range from validation/test GT; it must use a documented fixed bound or stop.
