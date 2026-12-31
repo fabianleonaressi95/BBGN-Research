@@ -328,7 +328,7 @@ def main():
             "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in test])),
             "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in test]))}}
     sad_test=[metrics_from_scores(-r["sad"],r,s) for s,r in data["test"]]
-    report["classical_baselines"]={"rgb_sad":{
+    report["classical_baselines"]={"gray_5x5_patch_sad":{
       "test_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in sad_test],
       "test_scene_mean":{
         "epe":float(np.mean([x["epe"] for x in sad_test])),
@@ -337,6 +337,18 @@ def main():
         "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in sad_test if x["epe_nonoccluded"] is not None])),
         "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in sad_test if x["bad1_nonoccluded"] is not None])),
         "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in sad_test if x["bad3_nonoccluded"] is not None]))}}}
+    census_test=[metrics_from_scores(-r["patch_features"][:,2],r,s) for s,r in data["test"]]
+    zncc_test=[metrics_from_scores(r["patch_features"][:,1],r,s) for s,r in data["test"]]
+    for key, values in (("census_5x5",census_test),("zncc_5x5",zncc_test)):
+        report["classical_baselines"][key]={
+          "test_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in values],
+          "test_scene_mean":{
+            "epe":float(np.mean([x["epe"] for x in values])),
+            "bad1":float(np.mean([x["bad1"] for x in values])),
+            "bad3":float(np.mean([x["bad3"] for x in values])),
+            "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in values if x["epe_nonoccluded"] is not None])),
+            "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in values if x["bad1_nonoccluded"] is not None])),
+            "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in values if x["bad3_nonoccluded"] is not None]))}}
     report["pairwise_diagnostics"]=pairwise_diagnostics(prediction_results)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
