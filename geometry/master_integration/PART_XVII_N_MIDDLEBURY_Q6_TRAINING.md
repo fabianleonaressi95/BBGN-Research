@@ -46,3 +46,18 @@ GitHub Actions workflow: .github/workflows/q6-middlebury-training.yml.
 - **PENDING CI:** official-data download, completed training, uploaded JSON artifact and code/runtime validation.
 - **NOT CLAIMED:** any model wins or improves stereo accuracy before the artifact is inspected.
 - **NEXT:** add vertical disparity using the available disp0GTy.pfm scenes and score 2D EPE; replace the fixed flat sheaf energy with train-only learned rank-two restrictions; then run a nonlinear neural model comparison under the same split and candidate protocol.
+
+
+## Majorana/T386.9 matched ablation (added 2026-12-31)
+
+The benchmark now includes a fifth **Majorana-local-torsion** candidate scorer. It constructs the exact local exterior-fibre operator
+\[
+K_T=\varepsilon(e_{012}-e_{345})+\varepsilon(e_{012}-e_{345})^*
+\]
+on \(\Lambda^*(\mathbb R^6)\), with the same signed exterior block exchange used by the repository certificate. The exact numerical invariants are checked at runtime: self-adjointness, rank 28, \(\mathrm{Tr}(K_T^2)=32\), exchange involution and exchange-oddness.
+
+**Basis convention is explicit:** the stereo posterior uses interleaved Q6 bits \((X_L,X_R,Y_L,Y_R,Z_L,Z_R)\); the exterior certificate uses blocked \((X_L,Y_L,Z_L\mid X_R,Y_R,Z_R)\). The implementation performs the exact 64-state permutation before applying \(K_T\). The Majorana feature vector contains all 64 components of \(K_Tp\) and norms of the exchange-even, exchange-odd and torsion-response components.
+
+This is an **ablation of the certified local Majorana/torsion fibre operator**, not a claim that the full global BBGN Dirac/Majorana dynamics or a learned Majorana network has been trained. The antipodal Q6 intertwiner and the local exterior exchange are kept conceptually distinct. All five models share the same candidate set, scene-family split, sampled pixels and linear logistic training budget.
+
+The initial CI failure was a real unresolved key mismatch: the isotropic feature is stored under `base`, not `isotropic`. The training loop now maps that label explicitly to `base`.
