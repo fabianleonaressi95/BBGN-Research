@@ -164,3 +164,63 @@ def test_pooling_appends_fano_without_losing_continuous_descriptor():
     assert pooled.shape == (2, 31)
     assert np.allclose(pooled[:, :17], descriptor)
     assert np.allclose(pooled[:, 17:], 0.5)
+
+
+def test_expected_fano_features_intertwine_all_168_diagonal_gl32_actions():
+    import itertools
+
+    rng = np.random.default_rng(20261231)
+    posterior = rng.dirichlet(np.ones(64), size=3)
+    source_features = q6_fano_posterior_features(posterior)
+
+    def apply_g(vector, columns):
+        out = 0
+        for axis, column in enumerate(columns):
+            if (vector >> axis) & 1:
+                out ^= column
+        return out
+
+    def transform_state(state, columns, exchange=False):
+        bits = [(state >> i) & 1 for i in range(6)]
+        left = bits[0] | (bits[2] << 1) | (bits[4] << 2)
+        right = bits[1] | (bits[3] << 1) | (bits[5] << 2)
+        new_left = apply_g(left, columns)
+        new_right = apply_g(right, columns)
+        if exchange:
+            new_left, new_right = new_right, new_left
+        out = 0
+        for axis in range(3):
+            out |= ((new_left >> axis) & 1) << (2 * axis)
+            out |= ((new_right >> axis) & 1) << (2 * axis + 1)
+        return out
+
+    checked = 0
+    for columns in itertools.product(range(1, 8), repeat=3):
+        vectors = {
+            (columns[0] if a else 0)
+            ^ (columns[1] if b else 0)
+            ^ (columns[2] if c else 0)
+            for a, b, c in itertools.product((0, 1), repeat=3)
+        }
+        if len(vectors) != 8:
+            continue
+        for exchange in (False, True):
+            transformed = np.zeros_like(posterior)
+            for state in range(64):
+                target = transform_state(state, columns, exchange)
+                transformed[:, target] = posterior[:, state]
+            actual = q6_fano_posterior_features(transformed)
+            expected = np.empty_like(source_features)
+            for channel in range(2):
+                source_channel = channel ^ int(exchange)
+                for covector in range(1, 8):
+                    pulled_back = sum(
+                        ((covector & columns[axis]).bit_count() & 1) << axis
+                        for axis in range(3)
+                    )
+                    expected[:, channel * 7 + covector - 1] = (
+                        source_features[:, source_channel * 7 + pulled_back - 1]
+                    )
+            assert np.allclose(actual, expected, atol=1e-12)
+            checked += 1
+    assert checked == 336
