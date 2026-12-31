@@ -180,3 +180,18 @@ The collaborator programmes are integrated as separate audit tracks, not as esta
 - Shared map: `dossiers/GEOM-BB-11A_RIZZO_PELLIS_INTEGRATION_MAP.md`.
 
 Tracking issue: #53. The GSR convention adopted for shrinking spheres is `R_n=R_0 phi^{-n}`, with characteristic inverse-radius frequency scaling `omega_n proportional to phi^n/R_0`; the source's inconsistent table/prose must be corrected. The interval formula `q pi / Delta R_n` is only a one-dimensional or thin-shell approximation, not the exact 3D spherical-shell spectrum. Rizzo's claims about unique beta=4/3 stability, quantized Nieh–Yan flux, zeta equality and regular black holes remain independently to be verified. No common action or spectral intertwiner is claimed.
+
+
+### GEOM-BB-11B — Latest collaborator correspondence (13–27 December 2026)
+
+The latest emails materially refine the work plan. The exact action documents are:
+- Rizzo, 13 Dec 2026: collaborations/rizzo/GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md. Priority: affine Q6 transport and fixed-point obstruction; actual cap-0/cap-7 matrices and vectors; affine Bianchi identity; GL(4) holonomy metric reconstruction; independent tetrad/connection variation of the December 2026 General Singularity action; perturbative vacuum torsion; conditional Fibonacci-shell no-go; Vesica throat and Nieh–Yan flux; path-orientation and two-loop correlation observables.
+- Pellis, 27 Dec 2026: collaborations/pellis/GEOM-BB-11B_PELLIS_EMAIL_2026-12-27_ACTION_ITEMS.md. Priority: derive the Bergman kernel, metric, invariant measure and rank-two restricted-root density on \(D^{IV}_5\); establish the self-adjoint radial spectral problem; compute the commutator between geometric shell localization and spectral projections; prove Q6 scalar intertwining and settle forward/reverse \(SU(2)\) deck covariance exactly.
+
+The earlier Rizzo 2025 axial-torsion/\(\bar\beta\) material remains in the historical audit, but is no longer the leading current workstream. Rizzo explicitly says the 4 meV value was a calibration and the earlier 2 TeV value is incompatible for the same mode.
+
+The earlier three-dimensional spherical-shell/Bessel analysis is retained as a distinct comparison model. It must not be conflated with Pellis's primary \(D^{IV}_5\) rank-two Bergman spectral programme.
+
+Pellis has welcomed two separate mathematical manuscripts: (1) Cartan IV/Bergman spectral geometry; (2) Q6 operator theory and \(SU(2)\) transport. Preserve original Pellis Functions with provenance and separate all original results, independent corrections and collaborative theorems.
+
+Tracking: Issue #53; all changes remain on the open draft PR #52, unmerged.
