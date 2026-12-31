@@ -13,12 +13,33 @@ from __future__ import annotations
 
 from itertools import permutations
 
-from neural_network.q6_geometry import (
-    N_STATES, antipode, bits_of, exchange_hemispheres, state_of,
-)
-
+N_STATES = 64
 MASK = 0b111
 SINGER_MATRIX = (0b100, 0b101, 0b010)
+
+
+def bits_of(state: int) -> tuple[int, int, int, int, int, int]:
+    if not 0 <= state < N_STATES:
+        raise ValueError("Q6 state must be in [0,63]")
+    return tuple((state >> i) & 1 for i in range(6))
+
+
+def state_of(bits) -> int:
+    b = tuple(bits)
+    if len(b) != 6 or any(x not in (0, 1) for x in b):
+        raise ValueError("expected six binary coordinates")
+    return sum(int(x) << i for i, x in enumerate(b))
+
+
+def antipode(state: int) -> int:
+    if not 0 <= state < N_STATES:
+        raise ValueError("Q6 state must be in [0,63]")
+    return state ^ 0b111111
+
+
+def exchange_hemispheres(state: int) -> int:
+    b = bits_of(state)
+    return state_of((b[1], b[0], b[3], b[2], b[5], b[4]))
 
 
 def _pack(v: int, phi: int) -> int:
