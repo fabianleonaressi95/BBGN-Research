@@ -69,3 +69,6 @@ jobs:
 
       - name: Run PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT
         run: python3 certificates/PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT.py
+
+      - name: Run Q6 interleaved-to-Fano encoding bridge audit
+        run: python3 -m neural_network.q6_fano_bridge
