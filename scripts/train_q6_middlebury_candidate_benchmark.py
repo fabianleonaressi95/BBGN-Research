@@ -18,7 +18,7 @@ from sklearn.pipeline import make_pipeline
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, scene_level_split, scene_family_name
-from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features
+from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features, bilinear_sample_rgb
 
 
 def majorana_operator_and_exchange():
@@ -108,7 +108,9 @@ def make_rows(scene, max_pixels, seed, candidate_step):
     li = np.asarray(Image.open(scene.left_path).convert("RGB"),dtype=np.uint8)
     ri = np.asarray(Image.open(scene.right_path).convert("RGB"),dtype=np.uint8)
     lx = li[yy.astype(int),xx.astype(int)]
-    rx = ri[right_xy[:,1].astype(int),right_xy[:,0].astype(int)]
+    rx, right_in_bounds = bilinear_sample_rgb(ri, right_xy)
+    if not np.all(right_in_bounds):
+        raise AssertionError("calibrated candidate margin admitted out-of-bounds right samples")
     state, posterior = encode_stereo_correspondences(lx,rx,pix,right_xy,calib)
     pooled = pool_q6_stereo_fano_features(state,posterior)
     # Label only from GT after candidates have been fixed.
