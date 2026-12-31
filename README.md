@@ -166,3 +166,8 @@ The seven-point Fano core and the doubled Hamming diagonal remain GL(3,2)-equiva
 - [Machine-readable certificate](certificates/Q6_KIM_GL3_EQUIVARIANT_NO_GO.json)
 
 **Status:** PROVED group-theoretic implication + EXACT_CERTIFICATE for the rank-nine coinvariant calculation. This is not a failure of Fano symmetry: it proves that the optimal [14,6,5] extension must break some of the natural GL(3,2) symmetry if it retains the full doubled [7,4,3] core. The explicit lift has orbit size 84 (stabilizer order 2); its direct-sum orbit construction is a GL(3,2)-invariant [1176,504,5] code. See the no-go dossier for the construction and exact audit.
+
+
+## Q6 / Fano / Kim — complete updated synthesis
+
+The complete geometric and coding-theoretic synthesis, including the three-axis/two-channel origin of Q6, the canonical Fano evaluation map, Kim's finite cases, the GL(3,2) no-go theorem, the 84-orbit equivariant lift, neural-network implications, evidence labels, and reproducibility map is documented in [Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md](dossiers/bridges/Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md). The single-extension equivariance status is superseded by the no-go/orbit result: [Q6_KIM_GL3_EQUIVARIANT_NO_GO.md](dossiers/bridges/Q6_KIM_GL3_EQUIVARIANT_NO_GO.md).
