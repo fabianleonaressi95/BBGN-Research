@@ -29,7 +29,14 @@ r_L = rac{K_L^{-1}(x_L,y_L,1)^T}{|K_L^{-1}(x_L,y_L,1)^T|},qquad
 r_R = rac{K_R^{-1}(x_R,y_R,1)^T}{|K_R^{-1}(x_R,y_R,1)^T|}.
 ]
 
-The first three coordinates are the (X,Y,Z) axes of the left rectified camera frame. The right view supplies the second three coordinates. For Middlebury's rectified camera matrices, whose axes are aligned, the Euclidean metric in this shared orthonormal frame identifies the right ray with covector coefficients. This is an explicit metric-dependent lowering, **not** a coordinate-free identification (V=V^*), and it must not be transferred unchanged to an unrectified arbitrary rig.
+The first three coordinates are the (X,Y,Z) axes of the left view; the second three are dual coordinates for the right view. The right ray is first lowered by the Euclidean metric in Middlebury's shared rectified frame. Given an oriented primal basis matrix (E) (basis vectors as columns), the exact coordinate transforms are
+[
+v=E^{-1}r_L,qquad arphi=E^T r_R,qquad
+arphi^T v=r_R^T r_L.
+]
+Thus the pairing is preserved exactly, even for an oblique frame. The default (E=I) uses the calibrated camera axes. A fixed oblique (E) may be specified to orient the three axes differently; it must be selected without looking at validation/test labels. This remains an explicit metric-dependent lowering, **not** a coordinate-free identification (V=V^*) for arbitrary unrectified rigs.
+
+A camera ray in the forward field has positive optical-axis coordinate. With (E=I), the corresponding sign bit is therefore biased toward (+1); a hard sign partition would underuse half the states. The adapter deliberately uses a soft distribution (default temperature 0.5), and exposes (E) so an oriented projective/oblique frame can be audited. State occupancy must be reported before claiming that all 64 states are effectively used.
 
 For each of the six continuous ray components, use a soft sign probability (p_i=sigma(r_i/T)). The 64 Q6 state probabilities are the product Bernoulli distribution
 
