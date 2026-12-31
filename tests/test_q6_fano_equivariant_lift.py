@@ -44,7 +44,7 @@ class Q6FanoEquivarianceTests(unittest.TestCase):
 
     def test_channel_exchange_and_diagonal_are_distinct_from_antipode(self):
         matrix = (1, 2, 4)
-        q = (1, 0, 1, 0, 1, 0)
+        q = (1, 0, 0, 0, 0, 0)
         swapped = q6_action(q, matrix, True)
         self.assertEqual(swapped, q[3:] + q[:3])
         self.assertNotEqual(swapped, tuple(1 - bit for bit in q))
