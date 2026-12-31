@@ -61,7 +61,10 @@ def main():
             "gt_shape":[int(gt.shape[0]),int(gt.shape[1])],
             "valid_pixels":int(valid.sum()),
             "nonoccluded_pixels":int(nonocc.sum()),
-            "gt_stats":stats(values),\n            "gt_plus_doffs_stats":stats(values + float(cal.doffs or 0.0)),\n            "expected_correspondence_shift_min":float(np.min(values) + float(cal.doffs or 0.0)),\n            "expected_correspondence_shift_max":float(np.max(values) + float(cal.doffs or 0.0)),
+            "gt_stats":stats(values),
+            "gt_plus_doffs_stats":stats(values + float(cal.doffs or 0.0)),
+            "expected_correspondence_shift_min":float(np.min(values) + float(cal.doffs or 0.0)),
+            "expected_correspondence_shift_max":float(np.max(values) + float(cal.doffs or 0.0)),
             "calibration":{
                 "width":cal.width,"height":cal.height,"ndisp":cal.ndisp,
                 "doffs":cal.doffs,"baseline":cal.baseline,
