@@ -45,3 +45,31 @@ assert desargues_det == 0, desargues_det
 print("PAPPUS_DETERMINANT=0")
 print("DESARGUES_DETERMINANT=0")
 print("ARITHMETIC=exact symbolic")
+
+# Pascal: six points on the nonsingular conic X*Z - Y**2 = 0.
+# Rational parametrization P(t)=[1:t:t^2]. The projective point at
+# parameter infinity is [0:0:1]; the generic finite-parameter chart
+# suffices for the polynomial identity, and the homogeneous theorem
+# covers configurations with points/intersections at infinity.
+t1, t2, t3, t4, t5, t6 = sp.symbols("t1 t2 t3 t4 t5 t6")
+
+def conic_point(t):
+    return sp.Matrix([1, t, t**2])
+
+P1, P2, P3, P4, P5, P6 = (
+    conic_point(t) for t in (t1, t2, t3, t4, t5, t6)
+)
+L1 = line(P1, P2)
+L2 = line(P2, P3)
+L3 = line(P3, P4)
+L4 = line(P4, P5)
+L5 = line(P5, P6)
+L6 = line(P6, P1)
+
+U = meet(L1, L4)
+V = meet(L2, L5)
+W = meet(L3, L6)
+pascal_det = sp.factor(sp.det(sp.Matrix.hstack(U, V, W)))
+assert pascal_det == 0, pascal_det
+
+print("PASCAL_DETERMINANT=0")
