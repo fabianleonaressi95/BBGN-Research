@@ -104,6 +104,54 @@ E_{C(n,t)}(f)=\int_{C(n,t)}|\partial_s f|^2\,ds.
 \]
 At \(|t|\to1\), the section degenerates; uniform estimates must therefore either exclude a shrinking polar collar or control it separately.
 
+
+
+### 3.1 A quantitative polygon-to-circle energy lemma
+
+Fix one nondegenerate section circle C of length L=2πρ, and let h=L/m. Parametrize it by arc length s∈[0,L], periodically, and sample f at s_j=jh. Define
+[
+E_m(f)=sum_{j=0}^{m-1}rac{(f(s_{j+1})-f(s_j))^2}{h},
+qquad
+E_C(f)=int_0^L|f'(s)|^2,ds.
+]
+For f∈H²(C), the following estimate is exact:
+[
+oxed{
+0le E_C(f)-E_m(f)
+le rac{h^2}{pi^2}int_0^L|f''(s)|^2,ds
+=rac{4ho^2}{m^2}int_C|f''|^2,ds.
+}
+]
+
+**Proof.** On each interval I_j=[s_j,s_{j+1}], let
+[
+g_j=rac1hint_{I_j}f'(s),ds
+=rac{f(s_{j+1})-f(s_j)}h.
+]
+Then
+[
+E_C(f)-E_m(f)
+=sum_jint_{I_j}|f'(s)-g_j|^2,dsge0.
+]
+The sharp mean-zero Neumann Poincaré inequality on an interval of length h gives
+[
+int_{I_j}|f'-g_j|^2ds
+le rac{h^2}{pi^2}int_{I_j}|f''|^2ds.
+]
+Summing over j proves the estimate.
+
+Thus, for every fixed nondegenerate section, the polygonal cycle energy converges from below at rate O(m^{-2}) for H² data. This is stronger than pointwise convergence and supplies an explicit sectionwise error bound.
+
+For the all-secant average, the same estimate gives
+[
+0le mathcal Q_{sec}(f)-mathcal Q_{sec,m}(f)
+le rac4{m^2}
+int_{S^2}int_{-1}^1
+ho(t)^2left(int_{C(n,t)}|partial_s^2f|^2dsight)d
+u(n,t),
+]
+provided the weighted second-derivative integral on the right is finite. For smooth ambient f this finiteness must be justified with a uniform estimate near the tangent limit |t|=1; it is not silently assumed. This bound concerns the polygonal approximation inside each section. It does not control the separate finite quadrature error in (n,t), nor does it produce a globally assembled graph or a Mosco theorem.
+
 ## 4. Exact continuum identity using all secant planes
 
 Let \(d\sigma(n)\) be ordinary area measure on the normal sphere (total mass \(4\pi\)). Define the probability measure on oriented secant parameters by
