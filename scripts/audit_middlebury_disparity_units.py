@@ -89,7 +89,8 @@ def main():
         values=gt[valid]
         vertical_stats = None
         vertical_header = None
-        vertical_sign_check = None\n        vertical_patch_sign_check = None
+        vertical_sign_check = None
+        vertical_patch_sign_check = None
         if vertical is not None:
             vmask = np.isfinite(vertical) & valid
             vertical_stats = stats(vertical[vmask])
