@@ -108,3 +108,12 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - Exact NN encoding bridge: `neural_network/q6_fano_bridge.py` permutes the existing interleaved `(x_L,x_R,y_L,y_R,z_L,z_R)` encoding to channel-major `(l_X,l_Y,l_Z|r_X,r_Y,r_Z)` as a bijective Hamming isometry; its audit checks all 64 states and all 192 edges.
 - Audit: `certificates/PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT.py`. CI status pending.
 - **OPEN:** common metric/incidence symmetry beyond the exhibited subgroup, B7 compatibility, 64-to-60 reduction, canonical physical realization, and trained-network benchmarks.
+
+
+## Part XVII-K — Fano-aware Q6 neural network
+
+- Dossier: `PART_XVII_K_FANO_AWARE_Q6_NEURAL_NETWORK.md`.
+- Implementation: `src/q6_fano_mpnn.py` (six-direction Q6 metric messages, Fano incident/nonincident messages, shared trainable channel mixing).
+- Tests: `tests/test_q6_fano_mpnn.py` (incidence identities, S3 axis-permutation equivariance, feature shapes and synthetic task).
+- Benchmark: `scripts/benchmark_q6_fano_mpnn.py` (train/test split before ridge fitting; metric-only vs metric-plus-Fano).
+- Scope: controlled synthetic structural sanity check only; no natural-image advantage or full GL(3,2) equivariance is claimed.
