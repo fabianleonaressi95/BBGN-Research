@@ -68,6 +68,10 @@ No dossier text was rewritten and no issue was closed.
   run in this repository and their inputs/dependencies are closed.
 - The imported scripts may depend on modules or data outside this repository.
   Those dependencies must be identified before claiming reproducibility.
+- `audits/Q6_SHEAF_GAZEBASEVR.json` is byte-preserved but fails JSON parsing
+  because its source content contains duplicated/truncated sections. It is marked
+  `INVALID_SOURCE` and excluded from the valid-JSON test; it must not be cited as
+  a verified certificate until the original valid output is recovered.
 - The matrix-1720 test previously compared the first whitespace-delimited token.
   This PR makes the intended schema explicit: `status` must be a string beginning
   with `EXACT_CERTIFICATE`. The focused workflow on PR #66 passed, but that
