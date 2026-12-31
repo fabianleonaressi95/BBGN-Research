@@ -40,8 +40,8 @@ jobs:
           python scripts/train_q6_middlebury_candidate_benchmark.py
           --root data/middlebury_eval3
           --seed 20261231
-          --pixels-per-scene 512
-          --candidate-step 2
+          --pixels-per-scene 128
+          --candidate-step 0.5
           --output reports/q6_middlebury_training.json
       - name: Upload per-scene training and evaluation report
         uses: actions/upload-artifact@v4
