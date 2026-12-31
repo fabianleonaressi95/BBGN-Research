@@ -1,0 +1,58 @@
+name: Master Q6-Majorana-PSU-Mobius Integration Audit
+
+on:
+  push:
+    branches:
+      - "research/master-q6-majorana-psu-mobius-integration"
+    paths:
+      - "geometry/master_integration/**"
+      - "certificates/MAJORANA_*.py"
+      - "certificates/MOBIUS_*.py"
+      - "certificates/PART_XVII_*.py"
+      - ".github/workflows/master-q6-majorana-psu-mobius.yml"
+  pull_request:
+    branches:
+      - "main"
+
+jobs:
+  master-integration-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install sympy numpy mpmath
+
+      - name: Run MAJORANA_Q6_EXACT_AUDIT
+        run: python3 certificates/MAJORANA_Q6_EXACT_AUDIT.py
+
+      - name: Run MAJORANA_PSU_Q6_INTERTWINER_AUDIT
+        run: python3 certificates/MAJORANA_PSU_Q6_INTERTWINER_AUDIT.py
+
+      - name: Run MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT
+        run: python3 certificates/MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT.py
+
+      - name: Run PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT
+        run: python3 certificates/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT.py
+
+      - name: Run PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT
+        run: python3 certificates/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT.py
+
+      - name: Run PART_XVII_F_RELATIVE_B7_BALL_AUDIT
+        run: python3 certificates/PART_XVII_F_RELATIVE_B7_BALL_AUDIT.py
+
+      - name: Run PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT
+        run: python3 certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py
+
+
+      - name: Run PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT
+        run: python3 certificates/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT.py
+
+      - name: Run PART_XVII_I_SINGER_ORBIT_RELATIVE_CARRIER_AUDIT
+        run: python3 certificates/PART_XVII_I_SINGER_ORBIT_RELATIVE_CARRIER_AUDIT.py

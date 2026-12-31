@@ -1,0 +1,61 @@
+{
+  "q6_state_count": 64,
+  "established_fano_sector_sizes": [
+    1,
+    7,
+    7,
+    49
+  ],
+  "candidate_axis_states": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "candidate_centre_state": [
+    0,
+    0
+  ],
+  "candidate_partition_sizes": [
+    3,
+    1,
+    60
+  ],
+  "singer_axis_image": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "singer_preserves_candidate_axis_set": false,
+  "gl32_order": 168,
+  "diagonal_gl32_axis_stabilizer_order": 6,
+  "diagonal_gl32_axis_stabilizer": "coordinate permutation group S3",
+  "independent_gl32_pair_axis_stabilizer_order": 6,
+  "including_channel_swap_stabilizer_order": 12,
+  "channel_swap_preserves_candidate_partition": true,
+  "singer_intersection_with_axis_stabilizer_order": 1,
+  "interpretation": "CONDITIONAL_OPEN",
+  "status": {
+    "finite_group_stabilizer": "EXACT",
+    "candidate_partition_singer_stability": "FALSIFIED",
+    "candidate_partition_channel_swap_stability": "EXACT",
+    "physical_axis_identification": "OPEN"
+  }
+}

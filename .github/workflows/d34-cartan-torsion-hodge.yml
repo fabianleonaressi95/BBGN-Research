@@ -1,0 +1,36 @@
+name: D34 Cartan Torsion Hodge Decomposition
+
+on:
+  pull_request:
+    paths:
+      - 'dossiers/original-series/D34_cartan_torsion_hodge_decomposition.md'
+      - 'scripts/audits/q6_d34_cartan_torsion_hodge.py'
+      - 'tests/test_q6_d34_cartan_torsion_hodge.py'
+      - 'certificates/Q6_D34_CARTAN_TORSION_HODGE.json'
+      - '.github/workflows/d34-cartan-torsion-hodge.yml'
+  workflow_dispatch:
+
+jobs:
+  d34-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install numpy 'python-flint>=0.8.0'
+      - name: Run D34, D33, D32, and D31 tests
+        run: |
+          PYTHONPATH=. python3 -m unittest -v \
+            tests/test_q6_d34_cartan_torsion_hodge.py \
+            tests/test_q6_d33_exact_rational_hodge_cartan.py \
+            tests/test_q6_d32_singer_hodge_cartan.py \
+            tests/test_q6_t171_discrete_hodge_channels.py
+      - name: Upload exact rational D34 certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-d34-exact-rational-hodge-certificate
+          path: certificates/Q6_D34_CARTAN_TORSION_HODGE.json
+          if-no-files-found: error
