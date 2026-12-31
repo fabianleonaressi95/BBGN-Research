@@ -15,6 +15,9 @@ The repository collects, organizes, and audits research dossiers concerning the 
 - Q6 constructions when they form part of a documented BBGN dossier
 - Exploratory radial/transverse Q6 coordinates, finite Walsh-sector decomposition, and exact inertia criteria
 - Spectral and cohomological analysis
+- Dirichlet forms, low/high spectral bands, inertial dynamics and Green–Kubo response
+- Polygonal bipyramids B6/B7/B8, prism/antiprism duality and simplicial transformations
+- Archimedean inner/outer polygon bounds and Mosco graph-to-continuum programme
 - Reproducible computational certificates and audits
 - Research notes, references, and correspondence relevant to these dossiers
 
@@ -72,6 +75,7 @@ Evidence status for this bridge:
 | T105-REFORM | T105 discrete mixed-gauge coupling on $Q_6$ ($S^1(\mathbb{Q})$, 144 mixed plaquettes, coupled $\mathcal{L}$, Kirchhoff recovery) | `EXACT_CERTIFICATE` + `PROVED` ($\kappa$-inertia link `OPEN`) |
 | GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06/07/08/09/10`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
+| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
@@ -145,3 +149,7 @@ Current audit state:
 - The focused workflow tests the exact finite Walsh block algebra; it does not certify the 1720-dimensional matrix.
 
 The focused reproducibility workflow includes the CRR-6 finite coordinate and Walsh-block tests. They certify finite Q6 algebra only, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
+
+## GEOM-BB-08 — Dirichlet, spectral bands and polygonal bipyramids
+
+The new dossier `dossiers/GEOM-BB-08_DIRICHLET_SPECTRAL_BANDS_POLYGONAL_BIPYRAMIDS.md` consolidates the earlier Q6 Dirichlet/Green–Kubo work with the hexagonal, heptagonal and octagonal bipyramids. Its exact finite audit is `certificates/geom_bb_08_bipyramid_exact_audit.py`; the annotated literature review is `references/GEOM-BB-08_BIBLIOGRAPHY.md`. The dossier separates spatial graph frequencies, temporal response frequency and generalized inertial frequencies. The B6→B7→B8 edge-stellar subdivision is combinatorial and topology-preserving, not a metric isometry. Mosco convergence and physical calibration remain OPEN.
