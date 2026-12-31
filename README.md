@@ -146,3 +146,10 @@ Current audit state:
 - The focused workflow tests the exact finite Walsh block algebra; it does not certify the 1720-dimensional matrix.
 
 The focused reproducibility workflow includes the CRR-6 finite coordinate and Walsh-block tests. They certify finite Q6 algebra only, not the 1720-dimensional inertia. No pull request is merged unless explicitly requested.
+
+
+## Esagrammi, Fano, Singer e Heawood
+
+Il dossier [GEOM-BB-07](dossiers/GEOM-BB-07_PAPPUS_DESARGUES_VESICA_TRIPHASE.md) ora esplicita il programma combinatorio che precede la realizzazione proiettiva: le sei posizioni dell'esagramma determinano i sei vertici/celle da realizzare; il piano di Fano è descritto mediante la differenza ciclica {0,1,3}; Singer fornisce l'azione ciclica di ordine 7; Heawood è il grafo bipartito d'incidenza (14 vertici, 21 archi, grado 3, girth 6). La realizzazione rettangolo → tre quadrati → sei triangoli deve preservare questa struttura.
+
+La mappa canonica esagrammi → sei vertici, la selezione a sei elementi dalla struttura Fano a sette punti, l'equivarianza rispetto a Singer e la derivazione della conica/sei tangenti per Pascal–Brianchon restano esplicitamente **OPEN**. Il certificato `certificates/geom_bb_07_pappus_desargues.py` contiene ora anche i controlli combinatori esatti per Fano, Singer e Heawood.
