@@ -167,7 +167,7 @@ def main():
     print("PASS: channel exchange is an isometric involution with 8 fixed states.")
     print("PASS: antipodal complement has 32 pairs and commutes with channel exchange.")
     print("PASS: Fano incidence has 21 flags, 28 nonincidences, row/column degree 3.")
-    print("PASS: NN^T=2I+J and det(N)=24.")
+    print("PASS: NN^T=2I+J and |det(N)|=24.")
     print("PASS: simultaneous S3 axis permutations preserve metric and pairing.")
     print("PASS: Singer preserves Fano pairing but fails to preserve Q6 Hamming adjacency.")
     print("PASS: channel exchange is basis-dependent and not GL(3,2)-equivariant.")
