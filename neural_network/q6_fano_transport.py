@@ -52,10 +52,10 @@ def fano_feature_action(features: Sequence[float], axis_permutation: Sequence[in
     out = [0.0] * FANO_FEATURES
     for channel in range(2):
         source_channel = channel ^ int(exchange_channels)
-        for old_index, phi in enumerate(range(1, 8)):
-            new_index = transform_covector(phi) - 1
-            out[channel * 7 + new_index] = float(
-                features[source_channel * 7 + old_index]
+        for target_phi in range(1, 8):
+            old_phi = transform_covector(target_phi)
+            out[channel * 7 + target_phi - 1] = float(
+                features[source_channel * 7 + old_phi - 1]
             )
     return tuple(out)
 
