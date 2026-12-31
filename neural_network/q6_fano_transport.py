@@ -129,6 +129,45 @@ def transform_q6_signal(signal: Sequence[Sequence[float]],
     return tuple(out)  # type: ignore[return-value]
 
 
+
+try:
+    import torch
+    from torch import nn
+
+    class Q6FanoTransportBlock(nn.Module):
+        """Differentiable (batch,64,14) flat-transport Fano block.
+
+        The only learned transport coefficient is a shared scalar. The edge
+        transport itself remains the exact identity in the fixed global frame.
+        """
+        def __init__(self) -> None:
+            super().__init__()
+            neighbors = torch.tensor(
+                [[state ^ (1 << direction) for direction in range(N_DIRECTIONS)]
+                 for state in range(N_STATES)],
+                dtype=torch.long,
+            )
+            self.register_buffer("neighbor_index", neighbors)
+            self.transport_strength = nn.Parameter(torch.ones(()))
+            from neural_network.q6_fano_layer import FanoEquivariantLinear
+            self.fano = FanoEquivariantLinear()
+
+        def forward(self, signal):
+            if signal.shape[-2:] != (N_STATES, FANO_FEATURES):
+                raise ValueError("expected (...,64,14) Q6 Fano sections")
+            flat_indices = self.neighbor_index.reshape(-1)
+            neighbors = signal.index_select(-2, flat_indices).reshape(
+                *signal.shape[:-2], N_STATES, N_DIRECTIONS, FANO_FEATURES
+            )
+            covariant_difference = (neighbors - signal.unsqueeze(-2)).mean(dim=-2)
+            return self.fano(signal + self.transport_strength * covariant_difference)
+
+except ImportError:  # pragma: no cover - optional PyTorch dependency
+    class Q6FanoTransportBlock:  # type: ignore[no-redef]
+        def __init__(self) -> None:
+            raise ImportError("PyTorch is required for Q6FanoTransportBlock")
+
+
 def audit_named_frame_equivariance() -> dict[str, object]:
     """Exhaust all 12 named-frame symmetries on a deterministic asymmetric signal."""
     signal = tuple(
