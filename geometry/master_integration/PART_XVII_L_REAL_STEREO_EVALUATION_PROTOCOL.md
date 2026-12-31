@@ -41,18 +41,13 @@ The pairing is preserved exactly, including for an oblique frame. The default (E
 ### Canonical Q6 vertex order and soft lift
 
 The repository's canonical neural-network vertex order is interleaved:
-((X_L,X_R,Y_L,Y_R,Z_L,Z_R)). Let (b_{2i}) be the left sign bit and (b_{2i+1}) the right sign bit for axis (iin{0,1,2}). The equivalent channel-major packing is
-(q_{\rm cm}=v_b+8\varphi_b), where
-(v_b=\sum_i b_{2i}2^i) and
-(\varphi_b=\sum_i b_{2i+1}2^i). The actual returned interleaved state index is
+`(X_L,X_R,Y_L,Y_R,Z_L,Z_R)). For axis index `i = 0,1,2`, the left sign bit is `b[2*i]` and the right sign bit is `b[2*i+1]`. The equivalent blocked channel-major packing is `q_cm = v_bits + 8*phi_bits`, where `v_bits = sum_i b[2*i]*2^i` and `phi_bits = sum_i b[2*i+1]*2^i`. The actual returned interleaved state index is
 
 \[
 s_{\rm int}=\sum_{i=0}^{2}\left(b_{2i}2^{2i}+b_{2i+1}2^{2i+1}\right).
 \]
 
-For each continuous coordinate, set
-(p_{L,i}=\sigma(v_i/T)) and
-(p_{R,i}=\sigma(\varphi_i/T)). The posterior at interleaved vertex (s) is the product Bernoulli law
+For each continuous coordinate, set `p_L[i] = sigmoid(v[i]/T)` and `p_R[i] = sigmoid(phi[i]/T)`. The posterior at interleaved vertex `s` is the product Bernoulli law
 
 \[
 P(s\mid r_L,r_R)=
@@ -62,7 +57,7 @@ p_{R,i}^{b_{2i+1}}(1-p_{R,i})^{1-b_{2i+1}},
 \qquad \sum_{s=0}^{63}P(s)=1.
 \]
 
-The implementation uses temperature (T=0.5) by default and returns probabilities in the interleaved order. This is a soft partition of unity, not hard binarization. The forward optical-axis component is usually positive, so hard MAP occupancy is expected to be concentrated; the full posterior must be retained. The Fano relation acts on the canonical discrete state index and does not replace the continuous camera observations.
+The implementation uses temperature `T=0.5` by default and returns probabilities in the interleaved order. This is a soft partition of unity, not hard binarization. The forward optical-axis component is usually positive, so hard MAP occupancy is expected to be concentrated; the full posterior must be retained. The Fano relation acts on the canonical discrete state index and does not replace the continuous camera observations.
 
 ## 3. Implemented code
 
