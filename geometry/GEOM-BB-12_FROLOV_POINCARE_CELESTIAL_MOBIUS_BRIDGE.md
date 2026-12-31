@@ -140,3 +140,176 @@ GEOM-BB-12 is ready for scientific claims only when:
 - all results carry the appropriate epistemic status.
 
 **Repository rule:** keep the working PR open and draft until the user explicitly authorizes otherwise. Never merge automatically.
+
+
+## 9. PSU–Anti-Twin as the organizing principle (not a downstream module)
+
+**Structural correction:** PSU–Anti-Twin is not merely one item after Möbius. It is the proposed two-sheet organizing architecture within which the global Lorentzian, local Poincaré, celestial/projective, Möbius, Vesica, discrete Q6/B7 and Cartan/spectral descriptions must be compared. The dependency graph in §1 is therefore a sequence of interfaces inside a doubled structure, not a one-way chain that introduces Anti-Twin only near its end.
+
+### 9.1 Preserve the user's two-sheet geometric seed
+
+The previously used geometric state is
+[
+X=(x,y,\ell,\theta,s),\qquad s\in\{+1,-1\},
+]
+with sheet exchange
+[
+\tau(x,y,\ell,\theta,s)=(x,y,\ell,\theta,-s),\qquad \tau^2=I.
+]
+The Möbius seam is
+[
+(0,s)\sim(2\pi,-s),\qquad
+M(\theta,s)=(\theta+2\pi,-s),\qquad
+M^2(\theta,s)=(\theta+4\pi,s).
+]
+Thus one circuit exchanges sheets and two circuits restore the sheet label. The even/odd decomposition of a field is
+[
+\Phi_+=\tfrac12(\Phi+\tau^*\Phi),\qquad
+\Phi_-=\tfrac12(\Phi-\tau^*\Phi).
+]
+These are exact algebraic consequences once the involution and field action are defined. They do not, by themselves, establish a physical field equation.
+
+The user's geometric interpretation to preserve is that the two sheets overlap in a Vesica Piscis construction. Keep the two circles/sheets and their overlap as geometric data; do not identify the planar Vesica circle with a spherical spacetime throat without a separate map and regularity proof.
+
+### 9.2 PSU is not yet expanded: do not fabricate its name or meaning
+
+The prior project record uses the label **PSU**, but no authoritative expansion of that acronym was supplied. Preserve the label exactly and mark its formal definition as **OPEN**. In particular, do not silently replace it with a familiar group name or assume that it means a specific unitary/projective group.
+
+The mathematical task is to specify PSU by its actual data:
+- carrier/state space and its geometric variables;
+- action on the two sheets and on orientation/phase/scale variables;
+- composition law and any quotient or projectivization;
+- invariant bilinear/Hermitian form, if one is intended;
+- relation to the Anti-Twin involution;
+- observable algebra and physical interpretation, if any.
+
+Until these are supplied, use “PSU sector” as the user's model name, not as a fully defined standard mathematical object.
+
+### 9.3 Keep three involutions/actions distinct until a theorem identifies them
+
+There are at least three candidate operations in the previous constructions:
+
+1. **Geometric sheet exchange**
+   [
+   \tau_s:(x,y,\ell,\theta,s)\mapsto(x,y,\ell,\theta,-s).
+   ]
+
+2. **Q6 antipodal/complement involution**
+   [
+   J(v)=v+\mathbf1\pmod2=63-v,
+   \qquad v\in(\mathbb Z_2)^6.
+   ]
+   It pairs the 64 vertices into 32 complementary pairs and commutes with the standard Q6 adjacency/Laplacian.
+
+3. **Doubled-space Anti-Twin**
+   [
+   Q_6^{AT}=Q_6\times\{+1,-1\},\qquad
+   \mathsf{AT}(v,s)=(J(v),-s).
+   ]
+   This acts on 128 states and combines complement with sheet exchange.
+
+These maps are compatible candidates, not automatically the same map. Prove their commutation, quotient relations and induced actions on edges, squares, cubes, cochains and transporters. In particular, distinguish the antipodal map on the celestial sphere (n\mapsto-n) from Q6 complement (J), and from the sheet flip (\tau_s). Any identification must be given by an explicit equivariant map.
+
+### 9.4 Doubled operators and parity sectors
+
+For a two-sheet graph/operator model, retain the general block form
+[
+\mathcal L=
+\begin{pmatrix}
+L_+&C\\ C^T&L_-
+\end{pmatrix},\qquad
+S=\begin{pmatrix}0&I\\I&0\end{pmatrix}.
+]
+The symmetric case requires (L_+=L_-) and (C=C^T) (with compatible domain/inner-product conventions), giving ([\mathcal L,S]=0). Then the sheet-even and sheet-odd subspaces reduce the operator, with effective blocks (L+C) and (L-C). In general, if the commutator is nonzero, these are not invariant sectors and must not be used as if they decoupled.
+
+For Q6, define
+[
+P_\pm=\tfrac12(I\pm J),\qquad
+\mathcal H_6=\mathcal H_+\oplus\mathcal H_-.
+]
+For the standard translation-invariant Q6 adjacency/Laplacian, the Walsh characters satisfy
+[
+A\chi_S=(6-2|S|)\chi_S,\qquad
+J\chi_S=(-1)^{|S|}\chi_S.
+]
+This gives a parity decomposition by even/odd (|S|). It is an exact finite combinatorial statement; assigning the names PSU and Anti-Twin to these two parity sectors is a model convention that must be explicitly declared, not inferred from the spectrum.
+
+An earlier candidate polynomial
+[
+f(L)=\tfrac12I+\tfrac1{120}L+\tfrac1{240}L^2
+]
+and its proposed eigenvalue mapping must be retained only as a **candidate certificate to recheck** against the exact operator convention (adjacency versus Laplacian, normalization and spectrum). Do not carry it forward as a proved PSU operator without rerunning the exact calculation.
+
+### 9.5 Relation to celestial Möbius and Lorentz geometry
+
+The common programme must ask whether the two-sheet action lifts equivariantly through the sequence
+[
+\text{observer tetrad}
+\to S^2_{\rm celestial}\simeq\mathbb{CP}^1
+\to PSL(2,\mathbb C)
+\to SL(2,\mathbb C)
+\to SU(2)\text{ rotation lift}.
+]
+At each stage define:
+- the action on the base direction;
+- the action on the spinor/fibre;
+- whether the Anti-Twin reverses sheet, orientation, sign, or all three;
+- which quantities are invariant and which are exchanged;
+- whether the action is unitary, antiunitary, or merely a real-linear involution.
+
+Do not identify a Möbius transformation with the Anti-Twin involution. A Möbius map is an orientation-preserving conformal automorphism of the Riemann sphere; the Anti-Twin may be an additional involution on a lifted/doubled state space. Its precise relation to the antipodal map and to complex conjugation must be calculated, not assumed.
+
+### 9.6 Vesica as the geometric realization of the two-sheet overlap
+
+Use the two sheets (V_+,V_-) and their overlap as the starting data for the Vesica construction. Record the planar circle geometry and its intersection locus explicitly. Then separately construct any 3D/4D embedding, spherical throat, or world-tube. Establish:
+- the embedding and induced metric;
+- the two sheet orientations and seam/gluing map;
+- regularity at the overlap/throat;
+- induced coframe and connection;
+- transport across the seam;
+- boundary and orientation contributions to the Nieh–Yan integral.
+
+A common radius, a √3 relation, or a proposed circle-to-sphere identification remains a hypothesis until derived from the chosen embedding and metric.
+
+### 9.7 Neutrino propagation belongs to the PSU–Anti-Twin information/propagation sector
+
+Preserve the user's explicit requirement that neutrinos enter the PSU–Anti-Twin programme as a propagation/information sector. **Anti-Twin is not an antineutrino.** Do not identify sheet exchange with particle–antiparticle conjugation, CP, or a neutrino flavour transformation.
+
+A previously explored candidate enlarged space was
+[
+\mathcal H=\mathbb C^3_{\rm flavor}\otimes
+\mathbb C^2_{\rm sheets}\otimes\mathbb C^{64}_{Q6},
+\qquad \dim\mathcal H=384,
+]
+with
+[
+H_\nu(E)=\frac1{2E}U_{\rm PMNS}
+\operatorname{diag}(m_1^2,m_2^2,m_3^2)U_{\rm PMNS}^\dagger
+]
+and a candidate sheet/Q6 coupling of the form
+[
+H_{\rm eff}=H_\nu\otimes I_2\otimes I_{64}
++I_3\otimes[\kappa\,\tau_x\otimes P_A+
+\lambda\,I_2\otimes L_{Q6}].
+]
+Here (P_A|v\rangle=|63-v\rangle). This is a proposed model ansatz, not an established neutrino result. Check Hermiticity, dimensions, commutators, propagation probabilities, limiting cases and experimental constraints before interpreting it. Keep established PMNS oscillation physics separate from any new PSU–Anti-Twin coupling hypothesis.
+
+### 9.8 MHD analogy is a comparison, not an identification
+
+The earlier comparison with Elsässer variables (z^\pm=u\pm b/\sqrt{\mu_0\rho}) may be used as a structural analogy for paired sectors, but it does not prove that the two sheets are MHD variables or that a plasma model derives PSU–Anti-Twin. If retained, state the precise map and its limitations.
+
+### 9.9 New work packages — PSU–Anti-Twin first
+
+| ID | Work package | Required output | Status |
+|---|---|---|---|
+| BB12-13 | Define PSU without expanding the acronym by guesswork | State space, action, composition, invariants | OPEN |
+| BB12-14 | Formalize geometric Anti-Twin | Involution, sheet action, field pullback | OPEN |
+| BB12-15 | Relate sheet flip, Q6 complement and celestial antipode | Equivariant maps/commuting diagram or proof of distinction | OPEN |
+| BB12-16 | Prove doubled Q6 operator decomposition | Exact commutators, parity projectors, spectra | OPEN |
+| BB12-17 | Recheck candidate PSU polynomial (f(L)) | Exact symbolic certificate with operator convention | OPEN |
+| BB12-18 | Derive PSU–Anti-Twin Möbius lift | Base/fibre action, spin lift, orientation and phase | OPEN |
+| BB12-19 | Derive two-sheet Vesica embedding and throat matching | Metric, seam, coframe, connection, flux | OPEN |
+| BB12-20 | Specify neutrino propagation sector | Hermitian model, probabilities, limits and constraints | OPEN |
+| BB12-21 | Build common PSU–Anti-Twin interface for Rizzo/Pellis/BBGN | Three-way commuting diagram and tests | OPEN |
+
+**Acceptance condition:** GEOM-BB-12 must be organized around a mathematically defined PSU–Anti-Twin action, with the Frolov, Poincaré, celestial, Möbius, Vesica, Q6/B7/Fano and Cartan descriptions treated as representations or realizations only where explicit intertwining maps have been constructed. Until PSU is fully defined, this is a research architecture with clearly marked OPEN foundations, not a completed unification.
