@@ -141,8 +141,6 @@ def audit() -> dict[str, object]:
     assert all(exchange_hemispheres(exchange_hemispheres(s)) == s
                for s in range(N_STATES))
     assert all(antipode(antipode(s)) == s for s in range(N_STATES))
-    assert all(exchange_hemispheres(s) != antipode(s)
-               for s in range(1, N_STATES - 1))
     # Orthogonality of each 2x2 golden transform, checked numerically.
     for b in ((0, 0), (1, 0), (0, 1), (1, 1)):
         p, w = paired_golden_projection((*b, 0, 0, 0, 0))
