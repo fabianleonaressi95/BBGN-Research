@@ -1,9 +1,10 @@
 """Continuous binocular observations lifted softly to the 64 Q6 states.
 
-The six bits are sign sectors of three coordinates in each rectified camera
-frame: q = v | (phi << 3). The right-frame coordinates are lowered to
-covector coordinates with the Euclidean metric only because rectified
-Middlebury camera frames share aligned orthonormal axes. This is NOT a
+The six bits are sign sectors of three primal and three dual coordinates:
+q = v | (phi << 3). Rectified Middlebury camera rays share aligned axes;
+the right ray is lowered by the Euclidean metric and expressed in the dual
+basis. A configurable oriented primal frame E gives v=E^-1 r_L and
+phi=E^T r_R, preserving the continuous pairing exactly. This is not a
 coordinate-free identification V ~= V* for arbitrary stereo rigs.
 
 Continuous rays, RGB observations, photometric residuals and candidate
@@ -73,22 +74,47 @@ def pinhole_rays(pixel_xy: np.ndarray, intrinsic: np.ndarray) -> np.ndarray:
     return rays / norms
 
 
+def dual_frame_coordinates(
+    left_rays: np.ndarray, right_rays_common_frame: np.ndarray,
+    axis_frame: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return vector coordinates and dual covector coordinates in an oriented frame.
+
+    If E has the primal basis vectors as columns, v=E^{-1}r_L and
+    phi=E^T r_R after Euclidean lowering. Therefore phi^T v = r_R^T r_L
+    exactly. E must be an oriented nonsingular 3x3 frame.
+    """
+    l = np.asarray(left_rays, dtype=float)
+    r = np.asarray(right_rays_common_frame, dtype=float)
+    E = np.eye(3) if axis_frame is None else np.asarray(axis_frame, dtype=float)
+    if l.shape != r.shape or l.ndim != 2 or l.shape[1] != 3:
+        raise ValueError("left and right rays must both have shape (N,3)")
+    if E.shape != (3, 3) or not np.all(np.isfinite(E)):
+        raise ValueError("axis_frame must be a finite 3x3 matrix")
+    det = float(np.linalg.det(E))
+    if det <= 1e-10:
+        raise ValueError("axis_frame must be nonsingular and orientation-preserving")
+    left_coordinates = l @ np.linalg.inv(E).T
+    right_covector_coordinates = r @ E
+    return left_coordinates, right_covector_coordinates
+
+
 def soft_q6_state_probabilities(
     left_rays: np.ndarray, right_rays_common_frame: np.ndarray, *,
-    temperature: float = 0.08,
+    temperature: float = 0.5, axis_frame: np.ndarray | None = None,
 ) -> np.ndarray:
     """Return P(q|rL,rR) with q=v+8*phi, summing to one per pair.
 
     Each coordinate sign is a Bernoulli bit with sigmoid(x/temperature).
-    The right ray is interpreted as a covector through the common orthonormal
-    rectified frame's Euclidean musical isomorphism.
+    The right ray is lowered by the common rectified Euclidean metric, then
+    expressed in the dual basis. For primal basis E, coordinates are
+    v=E^{-1}r_L and phi=E^T r_R; their continuous pairing is exactly preserved.
     """
     l = np.asarray(left_rays, dtype=float)
     r = np.asarray(right_rays_common_frame, dtype=float)
-    if l.shape != r.shape or l.ndim != 2 or l.shape[1] != 3:
-        raise ValueError("left and right rays must both have shape (N,3)")
     if not np.all(np.isfinite(l)) or not np.all(np.isfinite(r)):
         raise ValueError("rays must be finite")
+    l, r = dual_frame_coordinates(l, r, axis_frame)
     if not np.isfinite(temperature) or temperature <= 0:
         raise ValueError("temperature must be finite and positive")
     # Stable sigmoid; input is clipped only for numerical evaluation.
@@ -113,7 +139,8 @@ def encode_stereo_correspondences(
     left_rgb: np.ndarray, right_rgb: np.ndarray,
     left_xy: np.ndarray, right_xy: np.ndarray,
     calibration: MiddleburyCalibration, *,
-    candidate_scale: float = 200.0, temperature: float = 0.08,
+    candidate_scale: float = 200.0, temperature: float = 0.5,
+    axis_frame: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Encode N proposed correspondences as (N,64,18) features and P(q).
 
@@ -134,15 +161,18 @@ def encode_stereo_correspondences(
         raise ValueError("RGB values must lie in [0,255]")
     left_rays = pinhole_rays(lx, calibration.cam0)
     right_rays = pinhole_rays(rx, calibration.cam1)
+    left_coordinates, right_covector_coordinates = dual_frame_coordinates(
+        left_rays, right_rays, axis_frame
+    )
     posterior = soft_q6_state_probabilities(
-        left_rays, right_rays, temperature=temperature
+        left_rays, right_rays, temperature=temperature, axis_frame=axis_frame
     )
     if not np.isfinite(candidate_scale) or candidate_scale <= 0:
         raise ValueError("candidate_scale must be finite and positive")
     displacement = (lx - rx) / float(candidate_scale)
     descriptor = np.concatenate((
         L / 255.0, R / 255.0, np.abs(L - R) / 255.0,
-        left_rays, right_rays, displacement,
+        left_coordinates, right_covector_coordinates, displacement,
     ), axis=1)
     # 17 descriptor channels plus posterior channel = 18.
     features = np.concatenate((
