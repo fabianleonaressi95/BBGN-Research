@@ -1,7 +1,7 @@
 # Part XVII-M1 — Canonical Q6 state indexing and Middlebury occupancy audit
 
 **Branch:** `research/q6-continuous-binocular-lift`  
-**Status:** posterior/state-index alignment is an exact implementation correction; dataset occupancy is a **NUMERIC_DATASET_AUDIT** to be executed against the official archives.
+**Status:** canonical posterior/state-index alignment **PASS**; official data download, scene-family split and GT-correspondence occupancy audit **PASS** as **NUMERIC_DATASET_AUDIT**.
 
 ## 1. Canonical bit order
 
@@ -21,7 +21,7 @@ The posterior array is now indexed directly by the canonical 0–63 Q6 state int
 
 `scripts/audit_q6_middlebury_occupancy.py` downloads no data itself; it consumes the official quarter-resolution training set prepared by `scripts/prepare_middlebury_eval3.py`. It:
 - requires all 15 labelled training scenes;
-- preserves the pre-existing scene-level 9/3/3 split;
+- uses deterministic scene-family-disjoint 9/3/3 scene splits (7/2/3 families); suffix variants E/L/P stay with their base scene whenever that base is present;
 - uses per-scene `calib.txt`, left disparity GT, and `disp0GTy.pfm` where present;
 - forms calibrated left/right rays at GT correspondences, with the adapter's explicit metric-dependent lowering in the shared rectified camera frame;
 - reports both all-valid-GT and non-occluded masks;
@@ -43,26 +43,26 @@ The dedicated GitHub Actions workflow downloads the official quarter-resolution 
 
 ## 4. Observed Middlebury run — 2026-12-31
 
-**GitHub Actions:** [run #53048401242](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53048401242) — tests, official archive download, all-15-scene calibrated correspondence audit and JSON artifact completed successfully. Artifact: `q6-middlebury-occupancy`.
+**GitHub Actions:** [run #53048968463](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53048968463) — unit tests, official archive download, calibrated GT-correspondence occupancy audit and JSON artifact all completed successfully. Artifact: `q6-middlebury-occupancy`. The latest run uses the corrected canonical interleaved posterior index and the leakage-safe scene-family split.
 
-The audit sampled 4096 correspondences per scene and mask (61,440 samples for each mask across 15 scenes). The scene-level split was 9/3/3. Vertical-disparity GT was present in 12/15 scenes; for the remaining three scenes the audit explicitly used \(d_y=0\) and recorded that limitation.
+The audit sampled 4096 correspondences per scene and mask (61,440 samples for each mask across 15 scenes). Scene counts were 9/3/3; independent family counts were 7/2/3. Vertical-disparity GT was present in 12/15 scenes. For the other three scenes (`ArtL`, `Teddy`, `PlaytableP`) the audit used (d_y=0) and recorded that limitation.
 
-| Split | Scenes | Mean effective states \(e^{H}\), all GT | Mean effective states, non-occ. | Hard MAP states, both masks |
+| Split | Scenes / families | Mean effective states (e^{H}), all GT | Mean effective states, non-occ. | Hard MAP states |
 |---|---:|---:|---:|---:|
-| Train | 9 | 32.12 | 32.15 | 6 |
-| Validation | 3 | 32.27 | 32.29 | 6 |
-| Test | 3 | 31.78 | 31.79 | 6 |
-| All | 15 | 32.08 | 32.11 | 6 |
+| Train | 9 / 7 | 31.89 | 31.93 | 6 |
+| Validation | 3 / 2 | 32.41 | 32.41 | 6 |
+| Internal test | 3 / 3 | 32.31 | 32.34 | 6 |
+| All | 15 / 12 | 32.08 | 32.10 | 6 |
 
 Across all 15 scenes:
-- Mean soft posterior mass above \(10^{-3}\): 56/64 states on all-valid GT and 54/64 on non-occluded GT.
-- Hard maximum-posterior assignment occupies only **6/64** states: \(\{48,49,51,60,61,63\}\), in canonical bit order \((X_L,X_R,Y_L,Y_R,Z_L,Z_R)\).
-- The two optical-axis sign bits are positive in about 87.3% of posterior mass each. The two Y marginals are approximately 0.5, and the X marginals are approximately 0.52 and 0.50.
-- The six hard-MAP states all have \(Z_L=Z_R=1\); they also show coupled Y signs and an asymmetric set of X sign pairs.
+- Pooled soft posterior mass above (10^{-3}) occupies 56/64 states on all-valid GT and 55/64 on non-occluded GT.
+- Hard maximum-posterior assignment occupies only **6/64** states: ({48,49,51,60,61,63}), in canonical bit order ((X_L,X_R,Y_L,Y_R,Z_L,Z_R)).
+- The six hard-MAP states all have (Z_L=Z_R=1). The two optical-axis sign marginals are approximately 0.873; the X and Y marginals are near 0.5.
+- Effective soft support is approximately 32 states per correspondence, and the all-valid/non-occluded results are close.
 
-**Interpretation:** the calibrated soft lift does not collapse to six states; its per-correspondence effective support is about 32 and its pooled soft mass spans 54–56 states at the stated threshold. But hard argmax quantization collapses to six states. Therefore the neural input must retain the full posterior and continuous ray coordinates. Replacing the posterior by a 6-bit MAP state would destroy most of the intended Q6 state coverage. This is a dataset geometry finding, not a stereo accuracy result.
+**Interpretation:** hard MAP quantization collapses to six vertices, while the full posterior retains broad soft support across most of Q6. The neural input must therefore retain the full posterior and continuous ray coordinates. This is a dataset geometry finding, not a stereo accuracy result. No oblique frame or temperature was tuned against validation/test labels.
 
-The all-valid and non-occluded summaries are close, so the occupancy bias is not explained only by occlusions. The identity camera-axis frame was used; no oblique frame or temperature was tuned against validation/test labels.
+The updated machine-readable certificate is `certificates/Q6_MIDDLEBURY_SOFT_STATE_OCCUPANCY.json`.
 
 ## 5. Next experimental gate
 
