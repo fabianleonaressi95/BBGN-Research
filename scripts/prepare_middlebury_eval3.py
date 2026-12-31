@@ -6,7 +6,7 @@ from pathlib import Path
 import urllib.request
 import zipfile
 
-BASE = "https://vision.middlebury.edu/stereo/submit3"
+BASE = "https://vision.middlebury.edu/stereo/submit3/zip"
 BUNDLES = {
     "data": f"{BASE}/MiddEval3-data-Q.zip",
     "ground_truth": f"{BASE}/MiddEval3-GT0-Q.zip",
