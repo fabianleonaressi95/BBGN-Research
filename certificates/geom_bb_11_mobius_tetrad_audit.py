@@ -17,7 +17,7 @@ def check_mobius_line_bundle():
     P2 = sp.simplify(P.subs(s, 2 * sp.pi))
     assert sp.simplify(u2 + u0) == sp.zeros(2, 1)
     assert sp.simplify(P2 - P0) == sp.zeros(2, 2)
-    assert sp.simplify(P * P - P) == sp.zeros(2, 2)
+    assert sp.trigsimp((u.dot(u) - 1)) == 0
     return True
 
 
