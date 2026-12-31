@@ -102,3 +102,38 @@ The units audit exposed two coupled coordinate errors. The earlier N3 diagnosis 
 The training workflow now runs the PFM convention regression test, downloads the official Q-resolution images/GT, emits the PFM/calibration audit, then trains the five candidate scorers. The audit reports raw stored GT quantiles, PFM header/endianness, `doffs`, calibration dimensions and the implied correspondence-shift range.
 
 **Evidence boundary:** the earlier five-way pilot and its degenerate zero-disparity predictions are invalid for stereo conclusions because both the GT decoding and image correspondence shift were wrong. The corrected run is pending; no new accuracy or Majorana advantage is claimed until its artifact is inspected.
+
+
+## XVII-N6 — corrected five-way run after PFM/doffs repair
+
+**CI PASS:** run [53052443354](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53052443354), artifact [q6-middlebury-five-way-diagnostics](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53052443354/artifacts/18366211586). The run includes the PFM convention regression test, official Q data download, 15-scene calibration audit and corrected five-way training.
+
+Audit examples:
+- Adirondack: Q image 718×496, `ndisp=73`, `doffs=53.271`, GT median (29.5963), max (63.0448).
+- Shelves: 738×497, `ndisp=60`, `doffs=47.561`, GT median (28.9937), max (50.4530).
+- Vintage: 722×480, `ndisp=190`, `doffs=36.633`, GT median (60.6523), max (161.0311).
+All calibration dimensions match the corresponding Q images. The former apparent subpixel GT range was caused by the erroneous 1/255 multiplication.
+
+Protocol: 9 train / 3 validation / 3 test scenes; 128 sampled pixels per scene; (d)-grid step 0.5 Q pixels; positive-label tolerance 0.25; image shift (d+doffs); bilinear right sampling; horizontal-only (dy=0). The three test scenes are Adirondack, Shelves and Vintage.
+
+| Variant | Validation EPE | Test EPE | Test bad-1 | Test bad-3 |
+|---|---:|---:|---:|---:|
+| Isotropic | 27.1143 | 36.4531 | 99.48% | 96.35% |
+| Anisotropic | 26.5258 | 35.5403 | 99.22% | 95.57% |
+| Sheaf | 26.8157 | 37.7995 | 99.48% | 96.61% |
+| Fano | 24.0654 | 29.6047 | 99.22% | 95.05% |
+| Majorana local torsion | **20.5361** | **23.6167** | **98.18%** | **93.49%** |
+
+Majorana has the lowest EPE on all three test scenes (Adirondack 16.8705, Shelves 21.8596, Vintage 32.1202). Its selected disparities are genuinely different from the other models: agreement with isotropic is 20.31%; mean candidate-score Pearson correlation with isotropic is 0.0791, and with anisotropic is -0.2597.
+
+**Interpretation:** this is a real numeric separation in this one pilot, not a validated performance gain. Every model remains extremely inaccurate: over 98% of sampled test pixels exceed 1 Q-resolution pixel error. The test has only 384 sampled pixels across three scenes, one seed, and no vertical disparity. Therefore Majorana is **NUMERIC / PROMISING PILOT, NOT PROVED**; a statistically meaningful or practical stereo advantage remains OPEN.
+
+The feature matrices still contain constant/redundant channels (Majorana rank 47/84, with 38 zero-variance columns on the training sample). This is an implementation/representation issue to investigate separately from the exact algebraic properties of (K_T).
+
+## XVII-N7 — next diagnostic refinement
+
+The next run changes the training/evaluation protocol in two ways:
+1. Train only on non-occluded GT pixels, while reporting both all-valid and non-occluded test metrics.
+2. Add a non-learned RGB sum-of-absolute-differences (SAD) candidate selector as a classical photometric baseline.
+
+It also reports positive-candidate counts per pixel, so candidate coverage can be distinguished from candidate ranking quality. These are diagnostics, not a replacement for a learned stereo architecture. The workflow adds direct tests of both Middlebury PFM loading and subpixel stereo sampling. The new run is pending.
