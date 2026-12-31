@@ -63,6 +63,10 @@ Evidence status for this bridge:
 
 The exact symmetry/lift audit is documented in `dossiers/bridges/Q6_SYM_01_CANONICAL_FANO_LIFT.md`. It distinguishes the 168-element abstract Fano basis-change group, the 48-element paired-slot partition group, the 12-element global-channel-preserving subgroup, and affine antipodality. The canonical evaluation map sends the six-bit two-channel seed to the paired simplex code `[14,6,4]_2), with an exact `GL(3,2) × C2` intertwining action. It does **not** identify this image with Kim's optimal `[14,6,5]_2` extension.
 
+## Q6 Fano-equivariant neural feature layer
+
+The reusable feature block is in `neural_network/q6_fano_layer.py`, with its exact symmetry statement in `dossiers/bridges/Q6_NN_FANO_EQUIVARIANT_LAYER.md`. It combines the fixed 6-bit-to-14-position Fano evaluation lookup with a four-orbit real linear intertwiner (four weights and one shared bias) for the diagonal (GL(3,2)\times C_2) action. Its algebraic tests are dependency-free; PyTorch tensor/gradient checks run when PyTorch is installed. Predictive utility remains OPEN pending a controlled NN-BB-03 comparison.
+
 ## Dossier index
 
 | ID | Dossier | Status |
