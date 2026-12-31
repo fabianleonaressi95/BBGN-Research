@@ -1,5 +1,7 @@
 """Finite Q6 geometry for the BBGN geometric-learning prototype.
 
+The module intentionally depends only on the Python standard library.
+
 Canonical bit order: (x_L, x_R, y_L, y_R, z_L, z_R).
 Only exact finite combinatorics are asserted here. The cut-and-project
 coordinates are a candidate numerical embedding, not a canonical icosahedral
