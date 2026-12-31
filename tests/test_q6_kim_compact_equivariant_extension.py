@@ -16,3 +16,4 @@ def test_compact_gl3_equivariant_extension():
     assert len(result["generator_matrix_5x14"]) == 5
     assert len(result["geometric_generator_matrix_5x14"]) == 5
     assert "(0,1^7)" in result["structural_description"]
+    assert result["geometric_generator_matrix_5x14"][-1] == "00000001111111"
