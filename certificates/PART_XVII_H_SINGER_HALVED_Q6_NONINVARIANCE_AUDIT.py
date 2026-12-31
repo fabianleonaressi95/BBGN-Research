@@ -63,10 +63,13 @@ def main():
     edges = [(a, b) for i, a in enumerate(even) for b in even[i+1:]
              if hd(a, b) == 2]
     assert len(edges) == 240
+    distance_two_images = [(a, b) for a, b in edges
+                           if hd(act(a), act(b)) == 2]
     preserved_edges = [(a, b) for a, b in edges
                        if act(a) in even and act(b) in even
                        and hd(act(a), act(b)) == 2]
-    assert len(preserved_edges) == 96
+    assert len(distance_two_images) == 96
+    assert len(preserved_edges) == 48
 
     print("PASS: halved Q6 has 32 even vertices and 240 distance-two edges.")
     print("PASS: the Singer action is a bijection of all 64 V direct-sum V* states.")
