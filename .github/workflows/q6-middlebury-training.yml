@@ -1,4 +1,4 @@
-name: Q6 Middlebury four-way training benchmark
+name: Q6 Middlebury five-way training benchmark
 on:
   push:
     branches:
@@ -30,7 +30,7 @@ jobs:
         run: python -m pip install numpy Pillow scikit-learn
       - name: Download official Middlebury Eval3 quarter-resolution data
         run: python scripts/prepare_middlebury_eval3.py --root data/middlebury_eval3
-      - name: Train four matched Q6 candidate scorers and evaluate held-out scenes
+      - name: Train five matched Q6 candidate scorers (including Majorana torsion) and evaluate held-out scenes
         run: >-
           python scripts/train_q6_middlebury_candidate_benchmark.py
           --root data/middlebury_eval3
@@ -41,6 +41,6 @@ jobs:
       - name: Upload per-scene training and evaluation report
         uses: actions/upload-artifact@v4
         with:
-          name: q6-middlebury-four-way-training
+          name: q6-middlebury-five-way-training
           path: reports/q6_middlebury_training.json
           if-no-files-found: error
