@@ -29,5 +29,5 @@ def summarize_q6_posterior(posterior: np.ndarray) -> dict[str, object]:
         "states_ever_argmax": int(np.count_nonzero(hard_counts)),
         "mean_entropy_nats": float(entropy_each.mean()),
         "effective_states_exp_entropy": float(np.exp(entropy_each.mean())),
-        "bit_one_marginals_interleaved_XL_XR_YL_YR_ZL_ZR": bit_marginals,
+        "bit_one_marginals_channel_major_XL_YL_ZL_XR_YR_ZR": bit_marginals,
     }
