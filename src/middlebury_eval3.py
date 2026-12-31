@@ -32,7 +32,7 @@ def discover_scenes(root: str | Path) -> tuple[StereoScene, ...]:
         disparity = next((p for p in candidates if p.is_file()), None)
         if disparity is None:
             continue
-        masks = (folder / "mask0nocc.png", folder / "mask0.png", folder / "disp0-n.png")
+        masks = (folder / "mask0nocc.png", folder / "mask0.png")
         mask = next((p for p in masks if p.is_file()), None)
         scenes.append(StereoScene(folder.name, left, right, disparity, mask))
     return tuple(sorted(scenes, key=lambda s: str(s.left_path)))
