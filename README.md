@@ -75,7 +75,11 @@ Evidence status for this bridge:
 | T105-REFORM | T105 discrete mixed-gauge coupling on $Q_6$ ($S^1(\mathbb{Q})$, 144 mixed plaquettes, coupled $\mathcal{L}$, Kirchhoff recovery) | `EXACT_CERTIFICATE` + `PROVED` ($\kappa$-inertia link `OPEN`) |
 | GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06/07/08/09/10`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
-| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |\n| GEOM-BB-10 | Frolov charged regular black hole: photon sphere, critical impact parameter, intrinsic sphere spectrum and discrete FEM programme | Analytic orbit identities; NUMERIC root audit; FEM/observable bridge OPEN |
+| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
+| GEOM-BB-09 | Three-axis secant geometry, vesicae, octahedral secant mesh and surface FEM | Exact all-secants identity; `PROVED` sectionwise bound; Mosco OPEN |
+| GEOM-BB-10 | Frolov charged regular black hole: photon sphere, critical impact parameter, intrinsic sphere spectrum and discrete FEM programme | Analytic orbit identities; NUMERIC root audit; icosahedral gap `EXACT_CERTIFICATE`; FEM/observable bridge OPEN |
+| GEOM-BB-11 | Möbiusons, polariton fluids, Berry phase and Lorentzian tetrad transport | Toy-algebra `EXACT_CERTIFICATE`; optical holonomy = PSU–Anti-Twin & unified action OPEN |
+| GEOM-BB-12 | Unified Frolov–Poincaré–Celestial–Möbius–PSU–Anti-Twin bridge (Interfaces A–G, `Q6_AT`, neutrino PMNS, Cartan IV $D^{IV}_5$, Rizzo–Pellis–BBGN coordination) | 13-gate `EXACT_CERTIFICATE`/`EXACT_IDENTITY`/`PROVED` (`geom_bb_12_bridge_audit.py`); continuum limits & cap-0/cap-7 $(U_e,E_e)$ OPEN |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
@@ -193,5 +197,9 @@ The earlier Rizzo 2025 axial-torsion/\(\bar\beta\) material remains in the histo
 The earlier three-dimensional spherical-shell/Bessel analysis is retained as a distinct comparison model. It must not be conflated with Pellis's primary \(D^{IV}_5\) rank-two Bergman spectral programme.
 
 Pellis has welcomed two separate mathematical manuscripts: (1) Cartan IV/Bergman spectral geometry; (2) Q6 operator theory and \(SU(2)\) transport. Preserve original Pellis Functions with provenance and separate all original results, independent corrections and collaborative theorems.
+
+## GEOM-BB-12 — Unified Frolov–Poincaré–Celestial–Möbius–PSU–Anti-Twin bridge
+
+See [`geometry/GEOM-BB-12_FROLOV_POINCARE_CELESTIAL_MOBIUS_BRIDGE.md`](geometry/GEOM-BB-12_FROLOV_POINCARE_CELESTIAL_MOBIUS_BRIDGE.md) and [`certificates/geom_bb_12_bridge_audit.py`](certificates/geom_bb_12_bridge_audit.py). It connects all nine geometric/spectral layers (Interfaces A–G) around the **PSU–Anti-Twin** (`Planck Spherical Unit` / two-sheet $\tau^2=I$, $Q_{6,\mathrm{AT}}=Q_6\times\{\pm 1\}$ 128-state) principle, preserves the Rizzo (13 Dec 2026) and Pellis (27 Dec 2026) correspondence tracks, keeps the neutrino 384-dim PMNS limit separate, and certifies 13 finite/symbolic/Lie-algebraic gates (including the $\mathfrak{so}(5,2)$ restricted-root multiplicities for $D^{IV}_5$ and 160-cube affine Bianchi closure) while flagging missing cap-0/cap-7 $(U_e,E_e)$ data and continuum limits as `OPEN`.
 
 Tracking: Issue #53; all changes remain on the open draft PR #52, unmerged.
