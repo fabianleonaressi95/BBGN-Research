@@ -74,3 +74,7 @@ Still OPEN:
 
 
 The repository CI workflow now includes this audit as a dedicated step (`Run PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT`) and watches the `certificates/PART_XVII_*.py` family.
+
+## 7. Reference for the induced chain map
+
+- J. R. Munkres, *Elements of Algebraic Topology*, §12, “Homomorphisms Induced by Simplicial Maps”: the induced map on oriented simplicial chains sends an oriented simplex to its ordered image when the image vertices are distinct, and to zero in the degenerate case. This is the standard functorial construction used here. See the accessible excerpt at https://people.dm.unipi.it/benedett/MUNKRES-ETA.pdf.
