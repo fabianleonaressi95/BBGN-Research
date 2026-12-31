@@ -21,6 +21,11 @@ def summarize_q6_posterior(posterior: np.ndarray) -> dict[str, object]:
         bit_marginals.append(float(mass[((states >> bit) & 1) == 1].sum()))
     argmax = np.argmax(p, axis=1)
     hard_counts = np.bincount(argmax, minlength=64)
+    # Backward-compatible channel-major view (X_L,Y_L,Z_L,X_R,Y_R,Z_R).
+    channel_major = [
+        bit_marginals[0], bit_marginals[2], bit_marginals[4],
+        bit_marginals[1], bit_marginals[3], bit_marginals[5],
+    ]
     return {
         "sample_count": int(len(p)),
         "mean_state_mass": [float(x) for x in mass],
@@ -30,4 +35,5 @@ def summarize_q6_posterior(posterior: np.ndarray) -> dict[str, object]:
         "mean_entropy_nats": float(entropy_each.mean()),
         "effective_states_exp_entropy": float(np.exp(entropy_each.mean())),
         "bit_one_marginals_interleaved_XL_XR_YL_YR_ZL_ZR": bit_marginals,
+        "bit_one_marginals_channel_major_XL_YL_ZL_XR_YR_ZR": channel_major,
     }
