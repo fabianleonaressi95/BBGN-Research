@@ -31,17 +31,19 @@ def patch_match_features(left: np.ndarray, right: np.ndarray,
         raise ValueError("coordinate arrays must both have shape (N,2)")
     n=len(lxy); h0,w0=left.shape[:2]; h1,w1=right.shape[:2]
     lx,ly=lxy[:,0],lxy[:,1]; rx,ry=rxy[:,0],rxy[:,1]
+    safe_lx=np.clip(np.nan_to_num(lx,nan=0.0),0,w0-1).astype(int)
+    safe_ly=np.clip(np.nan_to_num(ly,nan=0.0),0,h0-1).astype(int)
     valid=(np.isfinite(lxy).all(axis=1)&np.isfinite(rxy).all(axis=1)
       &(lx>=radius)&(lx<=w0-1-radius)&(ly>=radius)&(ly<=h0-1-radius)
       &(rx>=radius)&(rx<=w1-1-radius)&(ry>=radius)&(ry<=h1-1-radius))
     if n==0: return np.empty((0,3),dtype=np.float32),valid
-    lg=_gray(left); li_center=lg[np.clip(ly.astype(int),0,h0-1),np.clip(lx.astype(int),0,w0-1)]
+    lg=_gray(left); li_center=lg[safe_ly,safe_lx]
     ri_center,ok=_bilinear_gray(right,rxy); valid &= ok
     sad=np.zeros(n); sl=np.zeros(n); sr=np.zeros(n); sl2=np.zeros(n); sr2=np.zeros(n); slr=np.zeros(n)
     census=np.zeros(n); census_count=0; count=float((2*radius+1)**2)
     for oy in range(-radius,radius+1):
       for ox in range(-radius,radius+1):
-        lv=lg[ly.astype(int)+oy,lx.astype(int)+ox]
+        lv=lg[np.clip(safe_ly+oy,0,h0-1),np.clip(safe_lx+ox,0,w0-1)]
         rv,ok=_bilinear_gray(right,rxy+np.array([ox,oy],dtype=float)); valid &= ok
         sad += np.abs(lv-rv); sl += lv; sr += rv; sl2 += lv*lv; sr2 += rv*rv; slr += lv*rv
         if ox or oy:
