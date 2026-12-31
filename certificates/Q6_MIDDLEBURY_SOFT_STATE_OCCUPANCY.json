@@ -1,0 +1,75 @@
+{
+  "certificate": "Q6_MIDDLEBURY_SOFT_STATE_OCCUPANCY",
+  "status": "NUMERIC_DATASET_AUDIT",
+  "date": "2026-12-31",
+  "source": "Middlebury Stereo Evaluation v3 quarter-resolution labelled training set",
+  "workflow_run": "https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53048401242",
+  "artifact": "q6-middlebury-occupancy",
+  "sampled_correspondences_per_mask": 61440,
+  "scenes": 15,
+  "scene_split": {
+    "train": 9,
+    "validation": 3,
+    "test": 3
+  },
+  "vertical_disparity_gt_scenes": 12,
+  "vertical_disparity_gt_missing_scenes": [
+    "ArtL",
+    "Teddy",
+    "PlaytableP"
+  ],
+  "state_order": [
+    "X_L",
+    "X_R",
+    "Y_L",
+    "Y_R",
+    "Z_L",
+    "Z_R"
+  ],
+  "all_valid_gt": {
+    "effective_states_exp_mean_entropy": 32.07999227429235,
+    "pooled_states_mass_gt_1e-3": 56,
+    "hard_argmax_states": [
+      48,
+      49,
+      51,
+      60,
+      61,
+      63
+    ],
+    "bit_one_marginals": [
+      0.5192,
+      0.498,
+      0.4997,
+      0.4997,
+      0.873,
+      0.8731
+    ]
+  },
+  "non_occluded": {
+    "effective_states_exp_mean_entropy": 32.10501337655671,
+    "pooled_states_mass_gt_1e-3": 54,
+    "hard_argmax_states": [
+      48,
+      49,
+      51,
+      60,
+      61,
+      63
+    ],
+    "bit_one_marginals": [
+      0.5279,
+      0.5065,
+      0.4985,
+      0.4985,
+      0.8731,
+      0.8734
+    ]
+  },
+  "interpretation": "Soft posterior retains broad support (about 32 effective states per correspondence; 54-56 pooled states above 1e-3), while hard MAP quantization uses only 6 of 64 states. Keep posterior and continuous coordinates; do not hard-binarize.",
+  "not_claimed": [
+    "stereo accuracy improvement",
+    "four-way model ablation",
+    "official hidden-test score"
+  ]
+}
