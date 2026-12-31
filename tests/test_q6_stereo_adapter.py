@@ -121,3 +121,14 @@ def test_rejects_non_oriented_or_singular_axis_frame():
         dual_frame_coordinates(rays, rays, np.diag([1.0, 1.0, -1.0]))
     with pytest.raises(ValueError):
         dual_frame_coordinates(rays, rays, np.zeros((3, 3)))
+
+
+def test_soft_posterior_uses_canonical_interleaved_q6_state_order():
+    # One nearly deterministic sign pattern: L=(+,-,+), R=(-,+,-).
+    left = np.array([[0.8, -0.8, 0.8]])
+    right = np.array([[-0.8, 0.8, -0.8]])
+    p = soft_q6_state_probabilities(left, right, temperature=0.01)
+    # Canonical bits are (X_L,X_R,Y_L,Y_R,Z_L,Z_R) = (1,0,0,1,1,0).
+    expected_state = 1 | (1 << 3) | (1 << 4)
+    assert int(np.argmax(p[0])) == expected_state
+    assert p[0, expected_state] > 0.999
