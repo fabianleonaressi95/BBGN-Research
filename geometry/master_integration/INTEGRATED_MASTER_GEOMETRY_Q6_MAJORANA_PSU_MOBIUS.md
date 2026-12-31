@@ -74,3 +74,12 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - `certificates/PART_XVII_F_RELATIVE_B7_BALL_AUDIT.py` checks the join facets, halved-Q6 clique condition, integral boundary identity, internal-face pairing, f-vector (9,22,21,7), and Euler characteristic 1.
 - **PROVED (standard relative topology):** for the pair (B,∂B), the relative fundamental class generates H3(B,∂B;Z) ≅ Z; the connecting homomorphism sends it to the B7 fundamental class in H2(∂B;Z).
 - Thus the absolute B7 class dies in ambient H2, while its boundary class is retained by the relative pair. Singer-equivariance, Fano-incidence morphism compatibility, and physical transport remain OPEN.
+
+
+## 9. Part XVII-G — Exact Singer obstruction for the nine-vertex relative carrier
+
+- `geometry/master_integration/PART_XVII_G_SINGER_INVARIANT_CARRIER_OBSTRUCTION.md` proves that the specified Singer (C_7) action on (V\oplus V^*) has one fixed state and nine free seven-element orbits.
+- Consequently every invariant subset has cardinality (7m) or (1+7m); a nine-vertex set cannot be invariant.
+- The Part XVII-F join ball has nine vertices, so it cannot be setwise Singer-invariant under this action. This strengthens the fixed-apex obstruction: even setwise invariance, without vertexwise equivariance, is impossible.
+- `certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py` checks the order-seven matrix action and fixed-point counts exactly over GF(2); the master workflow runs it.
+- **OPEN:** enlarge the carrier to a union of complete Singer orbits (or change the ambient action) while retaining a relative B7 class. This obstruction does not rule out larger invariant carriers or equivariant chain-level correspondences.
