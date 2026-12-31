@@ -111,7 +111,7 @@ A successful software test is not, by itself, a mathematical proof. Record the t
         └── Guadagnuolo and B7 source notes
 ```
 
-The `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
+The `research/q6_poincare_dirichlet_green_kubo/` directory contains the original Q6 Dirichlet/Green–Kubo notes, finite-band and continuum-transfer audits, and imported sampling/energy scripts, with blob-level provenance in `SOURCE_PROVENANCE.md`. The import preserves the source epistemic limits and is not a blanket re-verification.\n\nThe `audits/` directory records the claim-by-claim verification state. The `certificates/` directory is the destination for reproducible scripts, exact input data, outputs, and provenance; a dossier's historical certificate label is not considered revalidated until those artifacts are present and checked.
 
 ## Dossier format
 
