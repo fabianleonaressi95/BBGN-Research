@@ -143,7 +143,7 @@ def main():
         assert all(hamming(f(x), f(y)) == hamming(x, y) for x, y in edges)
         assert all(dot(f(pack(v, phi)) & MASK,
                        (f(pack(v, phi)) >> 3) & MASK) == dot(v, phi)
-                   for v in states)
+                   for v in range(8) for phi in range(8))
 
     # The full contragredient Singer action preserves the pairing, but not
     # the standard Q6 Hamming graph. The edge 000000--000100 maps to
