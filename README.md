@@ -171,3 +171,8 @@ The seven-point Fano core and the doubled Hamming diagonal remain GL(3,2)-equiva
 ## Q6 / Fano / Kim — complete updated synthesis
 
 The complete geometric and coding-theoretic synthesis, including the three-axis/two-channel origin of Q6, the canonical Fano evaluation map, Kim's finite cases, the GL(3,2) no-go theorem, the 84-orbit equivariant lift, neural-network implications, evidence labels, and reproducibility map is documented in [Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md](dossiers/bridges/Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md). The single-extension equivariance status is superseded by the no-go/orbit result: [Q6_KIM_GL3_EQUIVARIANT_NO_GO.md](dossiers/bridges/Q6_KIM_GL3_EQUIVARIANT_NO_GO.md).
+
+
+## Compact equivariant Q6/Fano extension
+
+The new dossier [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md](dossiers/bridges/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md) constructs a same-length fully (GL(3,2))-invariant binary ([14,5,6]_2) code containing the complete doubled Hamming ([7,4,3]_2) core. It supersedes the 84-fold orbit direct sum as the compact symmetry-preserving extension. Exact audit, tests, and certificate: `scripts/audits/q6_kim_compact_equivariant_extension.py`, `tests/test_q6_kim_compact_equivariant_extension.py`, and `certificates/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json`.
