@@ -161,4 +161,4 @@ See `dossiers/GEOM-BB-09_THREE_AXIS_SECANT_VESICA_DISCRETE_CONTINUUM.md`. The do
 [
 \mathcal Q_{sec}(f)=\frac{\pi}{16}\int_{S^2}|\nabla_{S^2}f|^2dA.
 ]
-The numerical probe `certificates/geom_bb_09_secant_quadrature_audit.py` compares m=6,7,8,16,32,64 polygonal section energies against exact targets for x,y,z,xy; the tested errors decrease with m and the x/y/z spread at m=32 is 5.55e-15 (**NUMERIC**, not an error bound). Global graph assembly, Mosco convergence, vesica boundary operators and the inertial limit remain explicit open proof obligations.
+The dossier also proves a sectionwise polygon-to-circle energy estimate for H² data, with an explicit O(m⁻²) upper error bound. The numerical probe `certificates/geom_bb_09_secant_quadrature_audit.py` compares m=6,7,8,16,32,64 against exact targets for x,y,z,xy; tested errors decrease with m and the x/y/z spread at m=32 is 5.55e-15 (**NUMERIC**, not an error bound). Uniform control near tangent sections, finite secant quadrature, global graph assembly, Mosco convergence, vesica boundary operators and the inertial limit remain OPEN.
