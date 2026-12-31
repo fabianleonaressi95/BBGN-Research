@@ -1,0 +1,22 @@
+name: Part XVII Singer-Q6 compatibility audit
+
+on:
+  pull_request:
+    paths:
+      - "certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py"
+      - ".github/workflows/part-xvii-singer-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-finite-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact GF(2) Singer/Q6 obstruction audit
+        run: python certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py
