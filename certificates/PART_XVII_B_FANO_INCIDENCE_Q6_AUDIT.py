@@ -38,6 +38,40 @@ def hamming(v):
     return sum(v)
 
 
+
+def rank_gf2(M):
+    A = [list(row) for row in M]
+    rows, cols = len(A), len(A[0])
+    r = 0
+    for col in range(cols):
+        pivot = next((i for i in range(r, rows) if A[i][col]), None)
+        if pivot is None:
+            continue
+        A[r], A[pivot] = A[pivot], A[r]
+        for i in range(rows):
+            if i != r and A[i][col]:
+                A[i] = [A[i][j] ^ A[r][j] for j in range(cols)]
+        r += 1
+        if r == rows:
+            break
+    return r
+
+
+def inverse_gf2(M):
+    n = len(M)
+    A = [list(M[i]) + list(eye(n)[i]) for i in range(n)]
+    r = 0
+    for col in range(n):
+        pivot = next((i for i in range(r, n) if A[i][col]), None)
+        assert pivot is not None
+        A[r], A[pivot] = A[pivot], A[r]
+        for i in range(n):
+            if i != r and A[i][col]:
+                A[i] = [A[i][j] ^ A[r][j] for j in range(2 * n)]
+        r += 1
+    return tuple(tuple(A[i][n:]) for i in range(n))
+
+
 def det_bareiss(M):
     A = [list(map(int, row)) for row in M]
     n = len(A)
@@ -130,6 +164,18 @@ def main():
             rhs = sum(v[k] * cov[k] for k in range(3)) % 2
             assert lhs == rhs
 
+    # Exhaust all GL(3,2) matrices: the point/dual pairing is equivariant.
+    gl_count = 0
+    for flat in product((0, 1), repeat=9):
+        g = tuple(tuple(flat[3 * i + j] for j in range(3)) for i in range(3))
+        if rank_gf2(g) != 3:
+            continue
+        gl_count += 1
+        ginv = inverse_gf2(g)
+        gdual = transpose(ginv)
+        assert mat_mul(gdual, transpose(g)) == I
+    assert gl_count == 168
+
     # Seven relative Singer classes, each of size 7; D selects three.
     # Since p_i -> p_{i+1}, phi_j -> phi_{j+1}, i-j is invariant.
     relative_classes = {r: [] for r in range(7)}
@@ -146,12 +192,15 @@ def main():
     Se3 = mat_vec(S, e3)
     assert Se3 == (1, 1, 0) and hamming(Se3) == 2
 
-    # B7 dual graph is the 7-prism: a 4-cycle exists.
+    # B7 dual graph is the 7-prism: it has an explicit 4-cycle and odd 7-cycle.
     # Heawood/Fano incidence graph is bipartite and has no 4-cycle,
     # because every pair of distinct points shares exactly one line.
     prism_4_cycle = [(0, 0), (1, 0), (1, 1), (0, 1)]
-    assert len(prism_4_cycle) == 4  # top_i, top_{i+1}, bottom_{i+1}, bottom_i
-    assert all((prism_4_cycle[k][0] - prism_4_cycle[(k + 1) % 4][0]) % 7 in (0, 1, 6)
+    def prism_adj(a, b):
+        same_layer = a[1] == b[1] and (a[0] - b[0]) % 7 in (1, 6)
+        vertical = a[0] == b[0] and a[1] != b[1]
+        return same_layer or vertical
+    assert all(prism_adj(prism_4_cycle[k], prism_4_cycle[(k + 1) % 4])
                for k in range(4))
     # Bipartite incidence graph has no 4-cycle iff off-diagonal entries of NN^T are 1.
     assert all(gram[i][j] == 1 for i in range(7) for j in range(7) if i != j)
@@ -161,7 +210,7 @@ def main():
     print("Q6 partition 1+7+7+21+28: PASS")
     print("Fano incidence matrix: row/column degree 3: PASS")
     print("N N^T = 2 I + J and det(N)=24: PASS")
-    print("Singer/GL contragredient pairing invariance: PASS")
+    print(f"Full GL(3,2) contragredient pairing invariance ({gl_count} matrices): PASS")
     print("Mixed sector: 3 incident + 4 nonincident Singer orbitals: PASS")
     print("Standard Q6 Hamming adjacency obstruction: PASS")
     print("B7 dual prism != Heawood incidence graph: PASS")
