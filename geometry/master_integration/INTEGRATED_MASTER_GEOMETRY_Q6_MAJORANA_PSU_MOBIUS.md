@@ -15,3 +15,16 @@
 3. **Majorana–$Q_6$ Intertwiner (`EXACT_CERTIFICATE`, `MAJORANA_PSU_Q6_INTERTWINER_AUDIT.py`):** Unitary $128\times 128$ map $T(J_{Q_6}\otimes I_2) = (I_{32}\otimes P_{\mathrm{Maj}})T$, natural under $S_6\times C_2$.
 4. **Möbius & Spinor Periodicity (`EXACT_IDENTITY`, `MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT.py`):** $\mathcal{M}_{\mathrm{PSU}}$ with transverse reversal $\ell\mapsto-\ell$ ($\det=-1$) is non-orientable; $\mathrm{Pin}^+$ lifts square to $+I$ (2-loop return), whereas $SU(2)$ central lifts square to $-I$ (4-loop / $4\pi$ spinor return).
 5. **Gauge–Fluid (`EXACT_IDENTITY` / `OPEN`):** $A_0 = (v_++v_-)/2$, $S_{\rm rel} = (v_+-v_-)/2$, $\langle v_+, C_+\rangle + \langle v_-, C_-\rangle = -4\kappa|S_{\rm rel}|^2$; physical NS–gauge action remains `OPEN`.
+
+
+## 3. Part XVII — Q6–Fano–Singer Literature and Compatibility Audit
+
+Part XVII adds the critical literature review and a first exact compatibility obstruction:
+
+- references/PART_XVII_LITERATURE_REVIEW_Q6_FANO_SINGER_MAJORANA_MOBIUS_FLUID_KERR.md — annotated sources and mathematical transfer limits for Singer/Fano, real representations, weighted Q6 spectra, DEC/FEEC, Majorana/Clifford/Pin, Möbius characteristic classes, geometric fluids, and Israel/Barrabès–Israel junctions.
+- geometry/master_integration/PART_XVII_Q6_FANO_SINGER_ANISOTROPIC_MASTER_GEOMETRY.md — object-by-object architecture, equations, proof obligations, and epistemic registry.
+- certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py — exact GF(2) audit of a Singer generator, its orbit on the seven Fano points, and the obstruction to preserving standard Q3/Q6 Hamming adjacency.
+
+**Key mathematical correction:** the Singer action on the seven nonzero vectors of F2^3 is an action on the Fano point set. It is not automatically an automorphism of the standard cube graph. For the explicit generator S, S e3=e1+e2, so a weight-one vector is sent to a weight-two vector. The finite audit checks this obstruction exactly.
+
+**Status boundary:** Singer/Fano and the real C7 representation are source-established; the finite adjacency obstruction is exact; a canonical Fano-to-Q6 transfer, Singer-derived six-axis metric, curved-cochain complex, physical Majorana structure, unified gauge-fluid-Cartan action, and exact rotating Möbius-Kerr junction remain OPEN or conditional as specified in the Part XVII dossiers.
