@@ -5,6 +5,7 @@ on:
     paths:
       - "certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py"
       - "certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py"
+      - "certificates/PART_XVII_C_B7_HALVED_Q6_EMBEDDING_AUDIT.py"
       - ".github/workflows/part-xvii-singer-audit.yml"
   workflow_dispatch:
 
@@ -23,3 +24,5 @@ jobs:
         run: python certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py
       - name: Run exact Fano incidence and Q6 point-dual audit
         run: python certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py
+      - name: Run exact B7 embedding into halved-Q6 clique complex
+        run: python certificates/PART_XVII_C_B7_HALVED_Q6_EMBEDDING_AUDIT.py
