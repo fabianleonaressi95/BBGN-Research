@@ -75,7 +75,7 @@ def main():
     print("PASS: the Singer action is a bijection of all 64 V direct-sum V* states.")
     print("PASS: only 16 of the 32 even states are sent to even states.")
     print("PASS: explicit edge 000000--000110 maps to 000000--000111 (distance 3).")
-    print("PASS: exactly 96 of the 240 halved-Q6 edges remain halved-Q6 edges.")
+    print("PASS: 96/240 images retain ambient distance two; exactly 48/240 remain halved-Q6 edges.")
     print("EXACT OBSTRUCTION: this Singer action is not an automorphism of the halved-Q6 graph.")
 
 if __name__ == "__main__":
