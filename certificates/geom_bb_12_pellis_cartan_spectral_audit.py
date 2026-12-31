@@ -76,12 +76,28 @@ def check_p2_cartan_iv_d5():
         t2: 3, -t2: 3,
     }
     assert eigs == expected
+    # Maximal polydisk slice: z = (r1, i*r2, 0, 0, 0) with u = r1+r2 = tanh(t1), v = r1-r2 = tanh(t2)
+    # Then phi_D = (1 - u^2)(1 - v^2) = sech^2(t1)*sech^2(t2).
+    # In real coordinates (t1, t2): -5 * log(phi_D) = 10*(log cosh t1 + log cosh t2),
+    # so the Bergman metric restricted to the maximal polydisk is 10*(dt1^2 + dt2^2)
+    # (NOT unit coefficient 1*(dt1^2 + dt2^2)!).
+    t1_p, t2_p = sp.symbols("t1_p t2_p", real=True)
+    r1 = (sp.tanh(t1_p) + sp.tanh(t2_p)) / 2
+    r2 = (sp.tanh(t1_p) - sp.tanh(t2_p)) / 2
+    phi_poly = sp.simplify(1 - 2 * (r1**2 + r2**2) + (r1**2 - r2**2)**2)
+    expected_poly = sp.sech(t1_p)**2 * sp.sech(t2_p)**2
+    assert sp.simplify(phi_poly - expected_poly) == 0
+    g_poly = sp.hessian(-5 * sp.log(phi_poly), (t1_p, t2_p))
+    # d^2/dt^2 (10 log cosh t) = 10 sech^2(t); at t1=t2=0 this is 10*I_2 (Bergman normalization!)
+    assert sp.simplify(g_poly.subs({t1_p: 0, t2_p: 0}) - 10 * sp.eye(2)) == sp.zeros(2, 2)
+
     return {
         "bergman_hessian_origin": "20 * I_10",
+        "maximal_polydisk_metric_origin": "10 * (dt1^2 + dt2^2) (non-unit normalization)",
         "so52_dim": 21,
         "positive_restricted_roots": {"t1-t2": 1, "t1+t2": 1, "t1": 3, "t2": 3},
         "jacobian_J": "sinh(t1-t2)*sinh(t1+t2)*sinh^3(t1)*sinh^3(t2)",
-        "status": "PROVED / EXACT_IDENTITY",
+        "kind": "PROVED / EXACT_IDENTITY",
     }
 
 

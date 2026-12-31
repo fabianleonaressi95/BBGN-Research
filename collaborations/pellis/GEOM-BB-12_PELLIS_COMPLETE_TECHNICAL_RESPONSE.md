@@ -12,8 +12,23 @@
 
 ## 1. Stato delle fonti esaminate
 
-- **Documenti recuperati:** `collaborations/pellis/GEOM-BB-11B_PELLIS_EMAIL_2026-12-27_ACTION_ITEMS.md`, `collaborations/pellis/GEOM-BB-11A_PELLIS_GSR_CORRECTED_EQUATIONS.md`, e in `theorem`: `04_pellis_functions_golden_spheres_resonance.md`, `08_gsr_source_equation_corrections.md`, `audits/pellis_gsr_exact_audit.py`.
-- **Nota sui 3 PDF del 26 dicembre in Gmail:** il connettore Gmail è in attesa di riautenticazione (`PENDING SOURCE RECOVERY` per i file PDF grezzi allegati alla mail), ma tutte le equazioni e correzioni sorgente erano già trascritte nei dossier `GEOM-BB-11A/B` e `theorem/collaborations/pellis/`.
+- **Corrispondenza completa consolidata (5 novembre – 27 dicembre 2026):** 5 novembre, 16 novembre, 3 dicembre, 13 dicembre e 27 dicembre 2026, insieme ai tre PDF del 26 dicembre (*Foundations of Oriented Cartesian Projective Geometry.pdf*, *Appendix A — Mathematical Audit and Proposed Refoundation.pdf*, *Correction and Geometric Reconstruction of the Golden Spheres Resonance.pdf*) e ai dossier in `theorem/collaborations/pellis/` (`01`, `02`, `04`, `06`, `08`, `10`, `12`).
+- **Archivi Q6 recuperati dalla Libreria:** `A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip` (`SHA-256: 7ca0cdfe...`), `RGS_PSU_all_matrices.npz` (`SHA-256: 29b758d5...`), `psu_fibre_connection_matrices.npz` (`SHA-256: d1adc675...`), `q6_rgs_antipodal_su2_deck_audit.py` e `RGS_PSU_Numerical_Verification.py`.
+
+## 1A. Matrice completa delle richieste Pellis (5 novembre – 27 dicembre 2026, A–L)
+
+| Tema | Richiesta / Oggetto | Risultato & Fonte | Esito | Stato |
+|---|---|---|---|---|
+| **A. $2I$ & $S^3/2I$** | Molien $M(t)=\frac{1+t^{30}}{(1-t^{12})(1-t^{20})}$, gradi $12,20,30$, $\lambda_1=168^{(13)}$, semigruppo $R_s=e^{-s\sqrt{A}}$ ($s=2\log\varphi$) | `01_exact_scalar_spectrum_poincare_sphere.md`: spettro $S^3/2I$ certificato; $12,20,30$ non derivano automaticamente negli esponenti $2,3,5$; scelta di $s=2\log\varphi$ `OPEN` | **A / E** | `EXACT_CERTIFICATE` / `OPEN` |
+| **B. PRISM** | $C_{64}\square C_6^3\square C_5$: $69.120$ vertici, grado $10$, $T^5$, Betti $\binom{5}{k}$, gap $2-2\cos(2\pi/64)$, 108 cicli da 640, Krist-All residual | `08_RGS_PSU_PRISM_INTEGRATION.md`: conteggi, $T^5$, spettro e 108 cicli certificati; identità storica dei 108 cicli e Krist-All residual `OPEN` (mancano algoritmo/certificato) | **A / E** | `EXACT_CERTIFICATE` / `OPEN` |
+| **C. GSR & Pellis Functions** | Eq. 156–164, $P_{\mathrm{core}}(\varphi)=\frac{264373-88447\sqrt{5}}{486}$, $(3\varphi)^5=2694.9113$, inverse design $V_{nm}$ | `04_...md`, `08_...md`, `geom_bb_12_pellis_cartan_spectral_audit.py`: originali conservate; aritmetica corretta; derivazione di $360,-2,3^{-5}$ e $\alpha^{-1}$ `OPEN` | **A / E** | `EXACT_IDENTITY` / `OPEN` |
+| **D. Operatori & Pesi** | Hilbert, dominio, autoaggiuntezza, proiezioni, stato che fissa i pesi | Distinzione formale tra pesi geometrici delle shell e pesi spettrali; stato e $F_n$ indipendenti `OPEN` | **D / E** | `CONDITIONAL` / `OPEN` |
+| **E. PSU–Anti-Twin** | Planck Spherical Unit ($\ell<0$), Anti-Twin ($\ell>0$), raccordo ($\ell=0$) | Distinti scambio fogli, complemento $Q_6$, $\mathrm{AT}$, antipodale celeste, deck Möbius e azione $SU(2)$ | **B** | `EXACT_IDENTITY` |
+| **F. $SU(2)$ & A13** | Convenzione $A_{Je}=R^{-1}A_e^\dagger R$ vs $R A_e^\dagger R^{-1}$, $[R^2,A_e]=0$, $R^2=-I$ (ordine 4), audit A13 | `geom_bb_12_su2_deck_covariance.py` + A13: deck-even nativo, legge $\sigma_x$ violata (res. `2.662709`), realizzazione $U(2)$ (160 $\det+1$, 32 $\det-1$), ostacolo $SU(2)$ `NUMERIC / CONDITIONAL` | **A / D** | `NUMERIC` / `CONDITIONAL` |
+| **G. Cartan IV ($D^{IV}_5$)** | $\dim_{\mathbb{R}}=10$, Bergman ($20I_{10}$), polidisk ($10(dt_1^2+dt_2^2)$), radici $\mathfrak{so}(5,2)$, $J(t_1,t_2)$ | `geom_bb_12_pellis_cartan_spectral_audit.py` (`PROVED`); spettro continuo vs troncamento `OPEN` | **A / E** | `PROVED` / `OPEN` |
+| **H. Shell** | $[\Delta_B, \chi]f = (\Delta_B\chi)f + 2\langle\nabla\chi,\nabla f\rangle$ e termini distribuzionali | `check_p4_shell_vs_spectral`: non-commutazione $[P_S, L]\neq 0$ certificata | **B** | `EXACT_CERTIFICATE` |
+| **I. Mosco & 6D/10D** | Divario dimensionale $\dim(Q_6)=6$ vs $\dim_{\mathbb{R}}(D^{IV}_5)=10$ | Un singolo $Q_6$ non discretizza $D^{IV}_5$; occorre decidere se $Q_6$ è fibra interna su base 10D o complesso 10D | **E** | `OPEN` |
+| **L. Green–Kubo & Fluidi** | `RGS_PSU_Numerical_Verification.py`: cross-correlatore `0.149635`, derivata Wilson action $\to 0$ con $\varepsilon$ | `NUMERIC_ARCHIVE_AUDIT`: processo sintetico di strain condiviso — **non** è Green–Kubo fisico né derivazione di Navier–Stokes; $H_{\mathrm{ferm}}, H_{\mathrm{em}}, H_{\mathrm{mix}}$ `OPEN` | **C / E** | `NUMERIC` / `OPEN` |
 
 ---
 

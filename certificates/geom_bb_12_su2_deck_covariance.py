@@ -2,18 +2,20 @@
 """
 GEOM-BB-12 Pellis Q6 Scalar Intertwiner & SU(2) Deck Covariance Audit (P5, P6).
 
-Derives and verifies exactly:
-1. P5: Scalar Q6 intertwiner U: C^64 -> C^128, U^dag U = I_64, tau_sheet U = U P_A,
-       AT U = U, and L_128 U = U L_Q6.
-2. P6: Exact SU(2) covariant Laplacian on Q6:
-       (Delta_A psi)(v) = sum_{i=0}^5 (2 psi(v) - A_i(v) psi(v^e_i) - A_i(v^e_i)^dag psi(v^e_i))
-       (counting each undirected edge once in both directions).
-       With (J_R psi)(v) = R psi(v + 1), derives the exact necessary and sufficient
-       condition for [J_R, Delta_A] = 0:
-         - forward edge term:  A_i(v + 1) = R A_i(v) R^{-1}
-         - reverse edge term:  A_i(v + 1)^dag = R A_i(v)^dag R^{-1}
-       Shows that A_i(v+1) = R A_i(v) R^{-1} makes BOTH forward and reverse edge
-       contributions commute with J_R, whereas R^{-1} A_i(v) R FAILS when R^2 != +-I.
+1. P5: EXACT SymPy algebraic certificate over Q(sqrt(2)) for the scalar Q6
+       intertwiner U: C^64 -> C^128:
+       U^H U = I_64, tau_sheet U = U P_A, AT U = U, and L_128 U = U L_Q6.
+2. P6: Exact SU(2) covariant Laplacian on Q6 with single-orientation link storage
+       (e: v -> w for v_i = 0, reverse edge w -> v carries A_e^dag) and
+       (J_R psi)(v) = R psi(63 - v).
+       Verifies BOTH forward and reverse edge conditions for [J_R, Delta_A] = 0:
+         - forward: A_{Je} = R^{-1} A_e^dag R
+         - reverse: A_{Je} = R A_e^dag R^{-1}
+       which are simultaneously compatible iff [R^2, A_e] = 0 for all edges.
+       Distinguishes:
+         - R^2 = +I (genuine fibre involution, e.g. R = sigma_x, J_R^2 = +I)
+         - R^2 = -I (order-4 central lift on fibre, J_R^2 = -I, NOT an involution)
+         - generic R with R^2 != +-I (fails [J_R, Delta_A] = 0).
 
 Run: python3 certificates/geom_bb_12_su2_deck_covariance.py
 """
@@ -23,40 +25,35 @@ import numpy as np
 import sympy as sp
 
 
-def check_p5_scalar_intertwiner():
-    L_Q6 = np.zeros((64, 64), dtype=float)
-    P_A = np.zeros((64, 64), dtype=float)
+def check_p5_scalar_intertwiner_exact():
+    # Exact SymPy matrices over Q(sqrt(2))
+    L_Q6 = sp.zeros(64, 64)
+    P_A = sp.zeros(64, 64)
     for v in range(64):
-        L_Q6[v, v] = 6.0
-        P_A[v, 63 - v] = 1.0
+        L_Q6[v, v] = 6
+        P_A[v, 63 - v] = 1
         for k in range(6):
-            L_Q6[v, v ^ (1 << k)] = -1.0
+            L_Q6[v, v ^ (1 << k)] = -1
 
-    tau_sheet = np.kron(np.array([[0.0, 1.0], [1.0, 0.0]]), np.eye(64))
-    AT = np.kron(np.array([[0.0, 1.0], [1.0, 0.0]]), P_A)
-    L_128 = np.kron(np.eye(2), L_Q6)
-
-    U = np.zeros((128, 64), dtype=float)
-    s = 1.0 / np.sqrt(2.0)
+    inv_sqrt2 = 1 / sp.sqrt(2)
+    U = sp.zeros(128, 64)
     for v in range(64):
-        U[v, v] = s
-        U[64 + (63 - v), v] = s
+        U[v, v] = inv_sqrt2
+        U[64 + (63 - v), v] = inv_sqrt2
 
-    assert np.allclose(U.T @ U, np.eye(64), atol=1e-12)
-    assert np.allclose(tau_sheet @ U, U @ P_A, atol=1e-12)
-    assert np.allclose(AT @ U, U, atol=1e-12)
-    assert np.allclose(L_128 @ U, U @ L_Q6, atol=1e-12)
-    return {"scalar_intertwiner_exact": True, "status": "EXACT_CERTIFICATE"}
+    tau_x = sp.Matrix([[0, 1], [1, 0]])
+    tau_sheet = sp.kronecker_product(tau_x, sp.eye(64))
+    AT = sp.kronecker_product(tau_x, P_A)
+    L_128 = sp.kronecker_product(sp.eye(2), L_Q6)
+
+    assert U.T * U == sp.eye(64)
+    assert tau_sheet * U == U * P_A
+    assert AT * U == U
+    assert L_128 * U == U * L_Q6
+    return {"scalar_intertwiner_exact_sympy": True, "kind": "EXACT_CERTIFICATE (SymPy Q(sqrt(2)))"}
 
 
-def build_su2_covariant_laplacian(links_fn, n_bits=3):
-    """Build covariant Laplacian on Q_{n_bits} with SU(2) fibre (dim = 2 * 2^n_bits).
-
-    Convention: directed edge v -> v^e_i (where bit i of v is 0) carries A_i(v) in SU(2);
-    reverse edge v^e_i -> v carries A_i(v)^dag.
-    (Delta_A psi)(v) = sum_{i: v_i=0} [psi(v) - A_i(v) psi(v^e_i)]
-                     + sum_{i: v_i=1} [psi(v) - A_i(v^e_i)^dag psi(v^e_i)].
-    """
+def build_su2_covariant_laplacian(links_fn, n_bits=6):
     N = 1 << n_bits
     Delta = np.zeros((2 * N, 2 * N), dtype=complex)
     for v in range(N):
@@ -71,23 +68,13 @@ def build_su2_covariant_laplacian(links_fn, n_bits=3):
 
 
 def check_p6_su2_deck_covariance():
-    # Use Q_3 (8 vertices, 16-dim Hilbert space) for fast exact matrix check,
-    # plus Q_6 (64 vertices, 128-dim) with the same algebraic law.
-    # Choose R in SU(2) with R^2 != +-I (e.g. exp(i * 0.7 * sigma_3) * exp(i * 0.4 * sigma_1))
     s1 = np.array([[0, 1], [1, 0]], dtype=complex)
     s2 = np.array([[0, -1j], [1j, 0]], dtype=complex)
     s3 = np.array([[1, 0], [0, -1]], dtype=complex)
 
     def su2(a, b, c):
-        # unit quaternion -> SU(2)
         n = np.sqrt(1.0 + a*a + b*b + c*c)
         return (np.eye(2) + 1j * (a*s1 + b*s2 + c*s3)) / n
-
-    # 1. Deck involution R = i * sigma_3 in SU(2) (R^2 = -I, so R^{-1} = -R)
-    #    For generic SU(2) links, [J_R, Delta_A] = 0 requires [R^2, A_e] = 0,
-    #    which holds identically when R^2 = +-I!
-    R_deck = 1j * s3
-    R_deck_inv = R_deck.conj().T
 
     rng = np.random.default_rng(42)
     base_links = {}
@@ -96,18 +83,19 @@ def check_p6_su2_deck_covariance():
             if ((v >> i) & 1) == 0:
                 base_links[(v, i)] = su2(*rng.normal(size=3))
 
-    def make_links(R_mat, use_R_conj=True):
+    def make_links(R_mat, mode="reverse"):
         R_i = R_mat.conj().T
         def fn(v, i):
             w = v ^ (1 << i)
             if v < (63 - w):
                 return base_links[(v, i)]
+            A_e = base_links[(63 - w, i)]
+            if mode == "reverse":
+                # A_{Je} = R A_e^dag R^{-1}
+                return R_mat @ A_e.conj().T @ R_i
             else:
-                A_partner = base_links[(63 - w, i)]
-                if use_R_conj:
-                    return R_mat @ A_partner.conj().T @ R_i
-                else:
-                    return R_i @ A_partner.conj().T @ R_mat
+                # A_{Je} = R^{-1} A_e^dag R
+                return R_i @ A_e.conj().T @ R_mat
         return fn
 
     N = 64
@@ -117,32 +105,46 @@ def check_p6_su2_deck_covariance():
             JR[2 * v:2 * v + 2, 2 * (63 - v):2 * (63 - v) + 2] = R_mat
         return JR
 
-    JR_deck = make_JR(R_deck)
-    Delta_deck = build_su2_covariant_laplacian(make_links(R_deck, True), n_bits=6)
-    err_deck = float(np.max(np.abs(JR_deck @ Delta_deck - Delta_deck @ JR_deck)))
-    assert err_deck < 1e-12
-    assert np.allclose(Delta_deck, Delta_deck.conj().T, atol=1e-12)
+    # Case A: R = sigma_x in U(2) (R^2 = +I => genuine involution J_R^2 = +I)
+    JR_inv = make_JR(s1)
+    assert np.allclose(JR_inv @ JR_inv, np.eye(2 * N), atol=1e-12)
+    Delta_inv_rev = build_su2_covariant_laplacian(make_links(s1, "reverse"), 6)
+    Delta_inv_fwd = build_su2_covariant_laplacian(make_links(s1, "forward"), 6)
+    err_inv_rev = float(np.max(np.abs(JR_inv @ Delta_inv_rev - Delta_inv_rev @ JR_inv)))
+    err_inv_fwd = float(np.max(np.abs(JR_inv @ Delta_inv_fwd - Delta_inv_fwd @ JR_inv)))
+    assert err_inv_rev < 1e-12 and err_inv_fwd < 1e-12
 
-    # 2. Generic R in SU(2) with R^2 != +-I: [J_R, Delta_A] != 0 because
-    #    forward and reverse edges require both R A^dag R^{-1} and R^{-1} A^dag R!
+    # Case B: R = i * sigma_3 in SU(2) (R^2 = -I => order-4 central lift J_R^2 = -I, NOT an involution!)
+    R_ord4 = 1j * s3
+    JR_ord4 = make_JR(R_ord4)
+    assert np.allclose(JR_ord4 @ JR_ord4, -np.eye(2 * N), atol=1e-12)
+    Delta_ord4_rev = build_su2_covariant_laplacian(make_links(R_ord4, "reverse"), 6)
+    Delta_ord4_fwd = build_su2_covariant_laplacian(make_links(R_ord4, "forward"), 6)
+    err_ord4_rev = float(np.max(np.abs(JR_ord4 @ Delta_ord4_rev - Delta_ord4_rev @ JR_ord4)))
+    err_ord4_fwd = float(np.max(np.abs(JR_ord4 @ Delta_ord4_fwd - Delta_ord4_fwd @ JR_ord4)))
+    assert err_ord4_rev < 1e-12 and err_ord4_fwd < 1e-12
+
+    # Case C: Generic R in SU(2) with R^2 != +-I => both forward & reverse constructions fail [J_R, Delta_A] = 0
     R_gen = su2(0.4, 0.3, 0.7)
     JR_gen = make_JR(R_gen)
-    Delta_gen = build_su2_covariant_laplacian(make_links(R_gen, True), n_bits=6)
-    err_gen = float(np.max(np.abs(JR_gen @ Delta_gen - Delta_gen @ JR_gen)))
-    assert err_gen > 0.1
+    err_gen_rev = float(np.max(np.abs(JR_gen @ build_su2_covariant_laplacian(make_links(R_gen, "reverse"), 6)
+                                      - build_su2_covariant_laplacian(make_links(R_gen, "reverse"), 6) @ JR_gen)))
+    err_gen_fwd = float(np.max(np.abs(JR_gen @ build_su2_covariant_laplacian(make_links(R_gen, "forward"), 6)
+                                      - build_su2_covariant_laplacian(make_links(R_gen, "forward"), 6) @ JR_gen)))
+    assert err_gen_rev > 0.1 and err_gen_fwd > 0.1
 
     return {
-        "Q6_SU2_dim": 128,
-        "deck_R_i_sigma3_commutator_norm": err_deck,
-        "generic_R_with_R2_neq_pmI_commutator_norm": err_gen,
-        "necessary_and_sufficient": "A(v->w) = R A(J(v)->J(w)) R^{-1} AND [R^2, A_e] = 0 (automatic if R^2 = +-I)",
-        "hermitian": True,
-        "status": "EXACT_CERTIFICATE (numerical float64 precision < 1e-12)",
+        "Q6_dim": 128,
+        "caseA_R_sigma_x_U2_involution_J2_eq_I": {"rev_err": err_inv_rev, "fwd_err": err_inv_fwd},
+        "caseB_R_i_sigma3_SU2_order4_lift_J2_eq_minusI": {"rev_err": err_ord4_rev, "fwd_err": err_ord4_fwd},
+        "caseC_generic_R_R2_neq_pmI_obstruction": {"rev_err": err_gen_rev, "fwd_err": err_gen_fwd},
+        "compatibility_condition": "A_{Je} = R^{-1} A_e^dag R AND A_{Je} = R A_e^dag R^{-1} <=> [R^2, A_e] = 0",
+        "kind": "NUMERIC / CONDITIONAL (float64 < 1e-12)",
     }
 
 
 def main():
-    print("P5 scalar_intertwiner:", check_p5_scalar_intertwiner())
+    print("P5 scalar_intertwiner:", check_p5_scalar_intertwiner_exact())
     print("P6 su2_deck_covariance:", check_p6_su2_deck_covariance())
     print("\nALL GEOM-BB-12 SU(2) DECK COVARIANCE CHECKS PASSED.")
 

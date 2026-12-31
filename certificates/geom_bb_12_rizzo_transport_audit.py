@@ -119,13 +119,17 @@ def check_r1_square_two_transports():
     assert rk_IH == 2 and rk_A == 2 and rk_B == 3
 
     # Independent numerical check with float64
+    # In right-handed (x, y, z) coordinates: b_B = (-sqrt(3)/2, -1, +1/2)
+    expected_b_B = sp.Matrix([-sp.sqrt(3) / 2, -1, sp.Rational(1, 2)])
+    assert sp.simplify(b_B - expected_b_B) == sp.zeros(3, 1)
     return {
         "H_A_eq_H_B_eq_R": True,
         "b_A": [0, 0, 0],
+        "b_B_exact": "(-sqrt(3)/2, -1, +1/2)",
         "b_B": [float(sp.N(v)) for v in b_B],
         "y_dot_b_B": -1,
         "ranks": {"I_minus_R": int(rk_IH), "A": int(rk_A), "B": int(rk_B)},
-        "status": "EXACT_CERTIFICATE",
+        "kind": "EXACT_CERTIFICATE (constructed illustrative example over Q(sqrt(3)))",
     }
 
 
@@ -188,24 +192,60 @@ def check_r4_metric_reconstruction():
         "reducible_nullspace_dim": len(null_red),
         "irreducible_nullspace_dim": len(null_irred),
         "unique_up_to_scale_when_irreducible": True,
-        "status": "EXACT_CERTIFICATE",
+        "kind": "EXACT_CERTIFICATE (illustrative example only; real Q6 129-holonomy reconstruction remains OPEN)",
     }
 
 
 # ---------------------------------------------------------------------------
-# R7: Fibonacci static radial no-go
+# R5: First-order action & trace-torsion J = e_a ^ T^a = 0
+# ---------------------------------------------------------------------------
+def check_r5_first_order_action():
+    # Symbolic check of U(F) = 3(F-1)^2/(2*ell^2) and delta_F S = 0 => R_hat + a G_hat = 3(F-1)/ell^2
+    F_var, ell, a, R_hat, G_hat = sp.symbols("F ell a R_hat G_hat", real=True)
+    U = 3 * (F_var - 1)**2 / (2 * ell**2)
+    L_eff = F_var * (R_hat + a * G_hat) - U
+    dL_dF = sp.simplify(sp.diff(L_eff, F_var))
+    assert sp.simplify(dL_dF - ((R_hat + a * G_hat) - 3 * (F_var - 1) / ell**2)) == 0
+    # When a = 0 AND R_hat = 0 (e.g. Ricci-flat Schwarzschild background), F = 1 solves delta_F S = 0.
+    F_sol_Ricci_flat = sp.solve(dL_dF.subs({a: 0, R_hat: 0}), F_var)
+    assert F_sol_Ricci_flat == [1]
+
+    # Trace torsion T^a = -(1/2) dF ^ e^a => e_a ^ T^a = 0 identically in 4D
+    dF = sp.Matrix(sp.symbols("dF0:4"))
+    eta = sp.diag(-1, 1, 1, 1)
+    for mu, nu, rho in itertools.combinations(range(4), 3):
+        val = sp.Integer(0)
+        for idx in range(4):
+            for p, q, r in itertools.permutations((mu, nu, rho)):
+                sgn = 1 if (p, q, r) in ((mu, nu, rho), (nu, rho, mu), (rho, mu, nu)) else -1
+                val += sgn * eta[idx, idx] * (1 if p == idx else 0) * dF[q] * (1 if r == idx else 0)
+        assert sp.simplify(val) == 0
+    return {
+        "delta_F_eq_verified": True,
+        "F_eq_1_qualified": "Holds for a=0 on Ricci-flat background (R_hat=0), not as universal identity",
+        "trace_torsion_J_zero": True,
+        "kind": "EXACT_IDENTITY",
+    }
+
+
+# ---------------------------------------------------------------------------
+# R7: Fibonacci static radial no-go (general variable mass m_j^2(r) >= 0)
 # ---------------------------------------------------------------------------
 def check_r7_fibonacci_radial_nogo():
-    # Verify integration by parts on [0, L] for u(r) = w(r)/r:
-    # (r^2 u')' = r^2 m^2 u  =>  w'' = m^2 w
-    # For w(0) = 0, w(inf) = 0, m^2 >= 0, integral of (w'^2 + m^2 w^2) dr = [w w']_0^inf = 0
-    r, m = sp.symbols("r m", positive=True)
-    c1, c2 = sp.symbols("c1 c2")
-    w = c1 * sp.exp(-m * r) + c2 * sp.exp(m * r)
-    # Decay at infinity forces c2 = 0; regularity at r=0 (w(0)=0) forces c1 = 0
-    sol = sp.solve([sp.limit(w, r, sp.oo, dir="+") if False else c2, w.subs(r, 0).subs(c2, 0)], [c1, c2])
-    assert sol == {c1: 0, c2: 0}
-    return {"static_source_free_solution": "u(r) == 0", "status": "CONDITIONAL"}
+    # General proof for w = r*u satisfying w'' = m^2(r)*w on (0, inf):
+    # Multiply by w and integrate by parts:
+    # int_0^inf w * w'' dr = [w w']_0^inf - int_0^inf (w')^2 dr
+    # Since w'' = m^2(r) w, we get int_0^inf [(w')^2 + m^2(r) w^2] dr = [w w']_0^inf = 0.
+    # Symbolic verification of the integration-by-parts identity for arbitrary C^2 w(r):
+    r = sp.Symbol("r", positive=True)
+    w = sp.Function("w")(r)
+    integrand = sp.diff(w * sp.diff(w, r), r) - (sp.diff(w, r)**2 + w * sp.diff(w, r, 2))
+    assert sp.simplify(integrand) == 0
+    return {
+        "ibp_identity": "d/dr(w w') = (w')^2 + w w'' = (w')^2 + m^2(r) w^2 >= 0",
+        "static_source_free_solution": "w == 0 => u == 0 (under m_j^2(r)>=0, regularity at 0, decay at inf)",
+        "kind": "PROVED / CONDITIONAL",
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -238,21 +278,23 @@ def check_r8_weber_supergolden():
     assert err_2_sqrt_psi > mp.mpf("0.3")  # Confirms transcript typo '2*sqrt(psi)'
     return {
         "algebraic_identity": "w^3 + w - 1 = -(psi^3 - psi^2 - 1)/psi^3",
+        "original_pdf_p8_formula": "f(i*sqrt(31)) = sqrt(2)*psi (OCR dropped sqrt on 2)",
         "f_i_sqrt31_50d": mp.nstr(mp.re(f_val), 30),
         "sqrt2_psi_50d": mp.nstr(mp.sqrt(2) * psi_num, 30),
         "err_sqrt2_psi": mp.nstr(err_sqrt2_psi, 5),
-        "transcript_typo_2_sqrt_psi_confirmed": True,
-        "status": "EXACT_IDENTITY + NUMERIC (50 digits)",
+        "kind": "EXACT_IDENTITY + NUMERIC (50 digits)",
     }
 
 
 def main():
     r1 = check_r1_square_two_transports()
     r4 = check_r4_metric_reconstruction()
+    r5 = check_r5_first_order_action()
     r7 = check_r7_fibonacci_radial_nogo()
     r8 = check_r8_weber_supergolden()
     print("R1 square_two_transports:", r1)
     print("R4 metric_reconstruction:", r4)
+    print("R5 first_order_action:", r5)
     print("R7 fibonacci_radial_nogo:", r7)
     print("R8 weber_supergolden:", r8)
     print("\nALL GEOM-BB-12 RIZZO AUDIT CHECKS PASSED.")

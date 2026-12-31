@@ -10,9 +10,10 @@
 
 ## 1. Stato delle fonti esaminate
 
-- **Trascritto e rendering PDF recuperati in `theorem`:** `theorem/manuscripts/external_alessandro_rizzo_2026-12-13/text_transcript.md` e `Rizzo_mail_manoscritto_lettera (1) - text rendering.pdf` (lettera pp. 1–8, manoscritto *How can spacetime manifest itself as matter?*).
-- **Dossier di riferimento:** `collaborations/rizzo/GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md`, `collaborations/rizzo/GEOM-BB-11A_RIZZO_GENERAL_SINGULARITY_AUDIT.md`, `theorem/theorems/S009-weber-dedekind-eta-supergolden-class-invariant.md`.
-- **Nota sui PDF originali in Gmail:** gli allegati Gmail grezzi (`Lettera_a_Fabian_Leo_Naressi.pdf`, `gs_matter_from_spacetime.pdf`) sono marcati `PENDING SOURCE RECOVERY` per il connettore Gmail in attesa di riautenticazione; tutti i calcoli di pagina 1–8 sono stati verificati sul trascritto integrale già archiviato in `theorem`.
+- **Fonti originali recuperate (Gmail 13 dicembre 2026):** `Lettera_a_Fabian_Leo_Naressi.pdf` (pp. 1–8; l'immagine del PDF originale prevale sulle trascrizioni OCR) e `gs_matter_from_spacetime.pdf` (*How can spacetime manifest itself as matter?*).
+- **Trascritto e dossier:** `theorem/manuscripts/external_alessandro_rizzo_2026-12-13/text_transcript.md`, `collaborations/rizzo/GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md`, `collaborations/rizzo/GEOM-BB-11A_RIZZO_GENERAL_SINGULARITY_AUDIT.md`, `theorem/theorems/S009-weber-dedekind-eta-supergolden-class-invariant.md`.
+- **Archivi Q6 recuperati dalla Libreria:** `A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip` (`SHA-256: 7ca0cdfe...`), `RGS_PSU_all_matrices.npz` (`SHA-256: 29b758d5...`), `psu_fibre_connection_matrices.npz` (`SHA-256: d1adc675...`), `derive_discrete_torsion.py` (`NUMERIC_ARCHIVE_AUDIT`: 192 archi, 240 quadrati, $B_1B_2=0$, ranghi 63/129, torsione RMS `2.353733`, connessione **$SO(3)$** con 4ª componente singoletto — *non* è una connessione $SO^+(1,3)$ né $\mathrm{Spin}(1,3)$, quindi non sostituisce i cap lorentziani di Rizzo).
+- **Fonte cap-0 / cap-7:** `Vesica_PSU-AntiTwin_Q6-RC_documento_scientifico.pdf`, Sez. 8, pag. 5.
 
 ---
 
@@ -27,8 +28,10 @@
 - **Risultato & Certificato (`EXACT_CERTIFICATE`):** `geom_bb_12_rizzo_transport_audit.py::check_r1_square_two_transports` verifica esattamente su $\mathbb{Q}(\sqrt{3})$ che $H_A = H_B = R$, $\operatorname{rank}(I-R) = 2$, $\operatorname{rank}[I-R\mid b_A] = 2$ (esiste punto fisso affine, il quadrato chiude), mentre $\operatorname{rank}[I-R\mid b_B] = 3$ (ostruzione traslazionale non eliminabile da cambio di riferimento affine). **Esito:** **B (Risposta esatta sotto ipotesi esplicite)**.
 
 ### R2. Dati Q6 cap-0 e cap-7 (`U_e, E_e`)
-- **Fonte:** Issue #54; ricerca esaustiva su `BBGN-Research`, `theorem`, `biverse` references, JSON/CSV/script.
-- **Risultato (`PENDING SOURCE RECOVERY` / `OPEN`):** I valori riassuntivi `1.308`, `2.326` ($6(1.308)^2=10.265184 \approx 10.3$, $6(2.326)^2=32.461656 \approx 32.5$) e la ripartizione `24/74/2` provengono dal PDF *Vesica/Q6-RC*, ma **le matrici $U_e$ e i vettori $E_e$ per singolo spigolo non sono presenti** in nessuno dei due repository e non sono stati ricostruiti arbitrariamente. (In `theorem/scripts/audits/q6_qat_cap_groundstate_throat.py` esiste il distinto modello toy $K_{1,6}$ ai vertici `0` e `63`, non i dati $SE(3)$ di Rizzo). **Esito:** **E (OPEN — dato sorgente mancante; richiesta mirata inclusa nella bozza al Dott. Rizzo)**.
+- **Fonte:** `Vesica_PSU-AntiTwin_Q6-RC_documento_scientifico.pdf`, Sez. 8, pag. 5; Issue #54.
+- **Dati estratti:** $\theta_0=\theta_7=2\pi/3$, $T_0=1.308$, $T_7=2.326$, $E_0=10.3$, $E_7=32.5$, ripartizione `ss/sr/rr = 24/74/2`. Coincidenza numerica verificata: $6T_0^2 = 10.265184$, $6T_7^2 = 32.461656$ (non implica indipendenza delle energie finché l'azione non è definita).
+- **Distinzione critica:** Il valore $T_0=1.308$ delle note sui cap **non** va confuso con il parametro angolare `1.3089969` rad ($=75^\circ$) presente nei CSV dell'archivio A13. Inoltre la connessione in A13 / `derive_discrete_torsion.py` è $SO(3)$, non $SO^+(1,3)$.
+- **Risultato (`OPEN`):** La stessa fonte dichiara che i dati non sono riproducibili perché mancano trasporto $P$, dati per arco e codice. Non sono state inventate matrici arbitrarie: è stata predisposta la richiesta puntuale a Rizzo per $(U_e \in SO^+(1,3), E_e, P, E_{\text{def}}, \text{proiettori } ss/sr/rr, \text{codice})$. **Esito:** **E**.
 
 ### R3. Identità di Bianchi affine
 - **Fonte:** Lettera p. 1 e §Trasporti affini e identità di Bianchi (`text_transcript.md` ll. 170–181).
@@ -43,27 +46,26 @@
   3. **Unicità sotto irriducibilità:** aggiungendo due boost lorentziani in $SO^+(1,3)$, il nucleo scende esattamente a $\dim=1$ e seleziona $\eta = \operatorname{diag}(1,-1,-1,-1)$ a meno di scala e segno globale. **Esito:** **B**.
 
 ### R5. Azione di Rizzo e variazioni indipendenti
-- **Fonte:** §Formulazione tetrade/connessione indipendente (`text_transcript.md` ll. 182–232).
+- **Fonte:** Lettera pp. 5–6 (`Lettera_a_Fabian_Leo_Naressi.pdf`), §Formulazione tetrade/connessione indipendente.
 - **Risultato (`EXACT_IDENTITY` / `CONDITIONAL` / `OPEN`):**
-  - Distinti esplicitamente i settori Palatini ($F \widehat R$), Eulero ($a F \widehat{\mathcal G}$), potenziale ausiliario $U(F)=\frac{3(F-1)^2}{2\ell^2}$.
-  - Per $a=0$ ($\kappa=0$) segue $F=1$ e $T^a=0$ (nessun grado di libertà torsionico indipendente). Per $\kappa\neq 0$, la variazione della connessione $D(F e^a\wedge e^b + 4a F \Omega^{ab})=0$ induce torsione da $dF\wedge\Omega$ anche in assenza di spin materiale.
-  - Sullo sfondo perturbativo di Schwarzschild esterno ($T^a = -\frac{1}{2}ds\wedge\bar e^a$), `geom_bb_12_bridge_audit.py` #8 certifica simbolicamente che $J = e_a \wedge T^a = 0$ identicamente (la torsione di traccia non genera flusso di Nieh–Yan al primo ordine).
-  - **Risposta alla domanda sul doppio conteggio:** usando $\widehat R^a{}_b = R^a{}_b(\omega_{\mathrm{LC}}) + D_{\mathrm{LC}}K^a{}_b + K^a{}_c\wedge K^c{}_b$, le formule del manoscritto metrico in $R^2$ non vanno applicate invariate al caso con torsione; nel modello $F(\widehat R+a\widehat{\mathcal G})-U(F)$ la torsione è determinata algebricamente/differenzialmente da $dF$, mentre il conteggio completo dei gradi di libertà non lineari resta `OPEN`. **Esito:** **D**.
+  - Per $S\sim \int [F(\widehat R + a\widehat{\mathcal G}) - U(F)]\,\mathrm{vol}$ con $U(F)=\frac{3(F-1)^2}{2\ell^2}$, le tre variazioni indipendenti $\delta_e S=0$, $\delta_\omega S=0$, $\delta_F S=0$ sono verificate in `check_r5_first_order_action`.
+  - **Qualificazione su $a=0$:** $F=1$ per $a=0$ vale sullo specifico sfondo **Ricci-piatto** di Schwarzschild ($\widehat R = 0$), **non** come identità generale per ogni configurazione.
+  - Per la torsione di traccia $T^a = -\frac{1}{2}dF\wedge e^a$, vale esattamente $e_a\wedge T^a = 0$; ciò non implica un flusso assiale di Nieh–Yan, che va verificato tramite l'identità completa $d(e_a\wedge T^a)=T_a\wedge T^a - e_a\wedge e_b\wedge\Omega^{ab}$.
+  - L'azione metrica di Levi-Civita del manoscritto va tenuta distinta da quella con connessione indipendente (tramite $\widehat R^a{}_b = R^a{}_b(\omega_{\mathrm{LC}})+D_{\mathrm{LC}}K^a{}_b+K^a{}_c\wedge K^c{}_b$). **Esito:** **D**.
 
 ### R6. Stabilità e gradi di libertà
-- **Risultato (`OPEN`):** Il manoscritto *How can spacetime manifest itself as matter?* riconosce esplicitamente che la stabilità globale del vuoto e il settore fortemente accoppiato restano aperti. Per completare l'analisi servono: sviluppo quadratico completo attorno allo sfondo scelto con fissaggio di gauge, matrice cinetica vincolata (analisi di Dirac/ADM) e relazione di dispersione dei modi scalare/vettoriale/tensoriale. **Esito:** **E**.
+- **Fonte:** `gs_matter_from_spacetime.pdf` (manoscritto metrico) e lettera pp. 5–6 (connessione indipendente).
+- **Risultato (`CONDITIONAL` / `OPEN`):**
+  - Nel **manoscritto metrico** sono già presenti: su Minkowski due polarizzazioni tensoriali + un modo scalare di massa $\mu=1/\ell$; assenza del ghost spin-2 sotto $H^2$ (coefficiente Weyl-squared nullo); formulazione scalare-tensore equivalente con 3 gradi di libertà; sul ramo de Sitter massa efficace scalare negativa ma termine cinetico positivo; nessuna prova di stabilità non lineare globale.
+  - Nella **formulazione con connessione indipendente**, tali risultati non si trasferiscono automaticamente: resta necessaria un'analisi Hamiltoniana/ADM completa dei vincoli. **Esito:** **D / E**.
 
 ### R7. Corone di Fibonacci (No-Go statico)
-- **Fonte:** Lettera p. 7 (`text_transcript.md` ll. 234–243).
-- **Risultato (`CONDITIONAL`):** `geom_bb_12_rizzo_transport_audit.py::check_r7_fibonacci_radial_nogo` verifica l'identità per parti $\sum_j \int [r^2(u')^2 + r^2 m_j^2 u^2]dr = [r^2 u u']_0^\infty = 0$: sotto staticità, $m_j^2 \ge 0$, continuità di $u, u'$ e regolarità al centro/decadimento all'infinito, segue $u \equiv 0$ indipendentemente dall'ordine delle corone. Integrato come vincolo strutturale esplicito. **Esito:** **B**.
+- **Fonte:** Lettera p. 7.
+- **Risultato (`PROVED` / `CONDITIONAL`):** `geom_bb_12_rizzo_transport_audit.py::check_r7_fibonacci_radial_nogo` verifica l'identità generale per $w=ru$ con massa variabile $m_j^2(r)\ge 0$ ($w''=m_j^2(r)w$): $\int_0^\infty [(w')^2 + m_j^2(r)w^2]\,dr = [w w']_0^\infty = 0 \implies w\equiv 0 \implies u\equiv 0$ sotto regolarità al centro, decadimento all'infinito e staticità. **Esito:** **B**.
 
 ### R8. Weber e numero super-aureo ($D = -31$)
-- **Fonte:** Lettera p. 8 (`text_transcript.md` ll. 265–280), `S009-weber-dedekind-eta-supergolden-class-invariant.md`, Yui–Zagier (1997).
-- **Risultato (`EXACT_IDENTITY` + `NUMERIC` 50 cifre):**
-  - Verificato simbolicamente: se $\psi^3-\psi^2-1=0$, allora $w=1/\psi$ soddisfa $w^3+w-1=0$.
-  - Verificato a 50 cifre decimali (`geom_bb_12_rizzo_transport_audit.py::check_r8_weber_supergolden`):
-    $$f(i\sqrt{31}) = 2.07263071274396942630534064541\ldots = \sqrt{2}\,\psi \quad (\text{errore } < 10^{-51}).$$
-  - **Correzione di trascrizione:** nel trascritto p. 8 compare `f(i√31) = 2√ψ` ($=2.4212\dots$), che è un refuso per $\sqrt{2}\,\psi$. La verifica matriciale esatta di $C$ resta `OPEN` in attesa della matrice $C$ effettiva. **Esito:** **B**.
+- **Fonte:** Lettera p. 8 (immagine PDF originale), `S009`, Yui–Zagier (1997).
+- **Risultato (`EXACT_IDENTITY` + `NUMERIC` 50 cifre):** Il PDF originale a pag. 8 riporta correttamente $w = \frac{\sqrt{2}}{f(i\sqrt{31})}$, $w^3+w-1=0$, $f(i\sqrt{31}) = \sqrt{2}\,\psi \approx 2.072630712743969426\ldots$ (errore $<10^{-51}$ in `check_r8_weber_supergolden`). La radice sul $2$ era andata persa nella trascrizione OCR (`2√ψ`), quindi non vi è alcun errore nell'originale di Rizzo. La verifica matriciale di $C$ resta `OPEN`. **Esito:** **B**.
 
 ### R9. Significato fisico di $Q_6$
 - **Risultato (`CONDITIONAL` / `OPEN`):**

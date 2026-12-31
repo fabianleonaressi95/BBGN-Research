@@ -1,43 +1,85 @@
 {
   "dossier": "GEOM-BB-12",
-  "commit_base": "3022a7175fe5e6f97438534934164b31ec1d763f",
   "branch": "geom/mobiusons-polariton-fluids-lorentzian-tetrads",
   "pr": 52,
   "issues": [53, 54, 55, 56],
   "sources_recovered": {
-    "rizzo_2026_12_13": {
-      "transcript": "theorem/manuscripts/external_alessandro_rizzo_2026-12-13/text_transcript.md",
-      "pdf_rendering": "theorem/manuscripts/external_alessandro_rizzo_2026-12-13/Rizzo_mail_manoscritto_lettera (1) - text rendering.pdf",
-      "action_items": "collaborations/rizzo/GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md",
-      "historical_audit": "collaborations/rizzo/GEOM-BB-11A_RIZZO_GENERAL_SINGULARITY_AUDIT.md"
+    "rizzo_2026_12_13_gmail": {
+      "status": "RECOVERED",
+      "attachments": [
+        "Lettera_a_Fabian_Leo_Naressi.pdf (pp. 1-8; original PDF image governs over OCR)",
+        "gs_matter_from_spacetime.pdf (How can spacetime manifest itself as matter?)"
+      ],
+      "local_transcript": "theorem/manuscripts/external_alessandro_rizzo_2026-12-13/text_transcript.md",
+      "action_items": "collaborations/rizzo/GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md"
     },
-    "pellis_2026_12_27": {
-      "action_items": "collaborations/pellis/GEOM-BB-11B_PELLIS_EMAIL_2026-12-27_ACTION_ITEMS.md",
-      "gsr_corrected": "collaborations/pellis/GEOM-BB-11A_PELLIS_GSR_CORRECTED_EQUATIONS.md",
-      "theorem_pellis_doc_c": "theorem/collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md",
-      "theorem_pellis_corrections": "theorem/collaborations/pellis/08_gsr_source_equation_corrections.md",
-      "theorem_pellis_audit_script": "theorem/audits/pellis_gsr_exact_audit.py"
+    "pellis_correspondence_gmail": {
+      "status": "RECOVERED",
+      "dates": ["2026-11-05", "2026-11-16", "2026-12-03", "2026-12-13", "2026-12-27"],
+      "attachments_2026_12_26": [
+        "Foundations of Oriented Cartesian Projective Geometry.pdf",
+        "Appendix A — Mathematical Audit and Proposed Refoundation.pdf",
+        "Correction and Geometric Reconstruction of the Golden Spheres Resonance.pdf"
+      ],
+      "local_records": [
+        "collaborations/pellis/GEOM-BB-11A_PELLIS_GSR_CORRECTED_EQUATIONS.md",
+        "collaborations/pellis/GEOM-BB-11B_PELLIS_EMAIL_2026-12-27_ACTION_ITEMS.md",
+        "theorem/collaborations/pellis/01_exact_scalar_spectrum_poincare_sphere.md",
+        "theorem/collaborations/pellis/04_pellis_functions_golden_spheres_resonance.md",
+        "theorem/collaborations/pellis/06_PELLIS_CORRESPONDENCE.md",
+        "theorem/collaborations/pellis/08_RGS_PSU_PRISM_INTEGRATION.md",
+        "theorem/collaborations/pellis/08_gsr_source_equation_corrections.md",
+        "theorem/collaborations/pellis/10_d5iv_radial_laplacian_shell_reduction.md",
+        "theorem/collaborations/pellis/12_UNIFIED_TWO_REPOSITORY_AUDIT.md"
+      ]
     },
-    "psu_antitwin": {
-      "master_register": "theorem/research/PSU_MASTER_REGISTER_2026-12-07.md",
-      "two_sheet_spec": "theorem/research/PSU_ANTI_TWIN_TWO_SHEET_GEOMETRY_2026-12-07.md",
-      "neutrino_gap_sectors": "theorem/docs/research/PSU_ANTI_TWIN_NEUTRINO_GAP_SECTORS.md"
+    "library_archives_and_scripts": {
+      "status": "RECOVERED (NUMERIC_ARCHIVE_AUDIT)",
+      "archives": [
+        {"name": "A13_RGS_PSU_QLG_KAGGLE_BUNDLE.zip", "sha256": "7ca0cdfeadbe1d693d4f776a5e22d957630b206b842f4b822f3afb578c488922"},
+        {"name": "A14_RGS_PSU_QLG_JACOBIAN_BUNDLE.zip", "sha256": "80442238349cd6ddc720dabae93d083075dea88decba8acf0a78c3ec03e0abcc"},
+        {"name": "RGS_PSU_all_matrices.npz", "sha256": "29b758d56c20ba9eb488d1846d1439c0fc145973762421d03083239ee832bba1"},
+        {"name": "psu_fibre_connection_matrices.npz", "sha256": "d1adc675126af3c9f850adfaf70cebedf80020c67c5bfccd669c2a65e0592015"},
+        {"name": "RGS_PSU_FIBRE_CONNECTION_COMPLETE.zip", "sha256": "Library archive"},
+        {"name": "RGS_QLG_DISCRETE_TORSION_AUDIT.zip", "sha256": "Library archive"},
+        {"name": "RGS_PSU_connection_curvature_reconstruction.zip", "sha256": "Library archive"},
+        {"name": "RGS_PSU_PROJECTOR_CONNECTION_RESOLUTION.zip", "sha256": "Library archive"},
+        {"name": "RGS_PSU_inter_sheet_torsion_derivation.zip", "sha256": "Library archive"},
+        {"name": "Q6_exact_incidence_and_H241.npz", "sha256": "Library archive"}
+      ],
+      "reproduced_audits": {
+        "derive_discrete_torsion.py": {
+          "edges": 192, "squares": 240, "B1B2": 0, "ranks": [63, 129],
+          "raw_coframe_closure": 2.85e-15, "covariant_torsion_rms": 2.353733,
+          "gauge_cov_residual": 8.10e-16, "fourth_component_rms": 0.0,
+          "limit": "SO(3) connection with singlet 4th component; NOT SO+(1,3) or Spin(1,3)"
+        },
+        "q6_rgs_antipodal_su2_deck_audit.py": {
+          "antipodal_pairs": 32, "fixed_vertices": 0, "antipodal_edges": 192,
+          "native_deck_residual": 0.0, "pellis_sigma_x_max_residual": 2.662709,
+          "u2_realization_residual": 0.0, "det_plus_1": 160, "det_minus_1": 32,
+          "sample_holonomy_commutator": 2.138334,
+          "classification": "NUMERIC / CONDITIONAL on numerically verified irreducibility"
+        },
+        "RGS_PSU_Numerical_Verification.py": {
+          "synthetic_shared_strain_cross_correlator": 0.149635,
+          "wilson_action_derivative_to_zero_with_eps": true,
+          "caveat": "Not physical Green-Kubo or derived Navier-Stokes viscosity"
+        }
+      }
     },
-    "weber_supergolden": {
-      "lemma_s9": "theorem/theorems/S009-weber-dedekind-eta-supergolden-class-invariant.md",
-      "yui_zagier_1997_pdf": "theorem/bibliography/special-functions-beta-zeta-bernoulli-veneziano/S0025-5718-97-00854-5.pdf"
+    "vesica_q6_rc_pdf": {
+      "file": "Vesica_PSU-AntiTwin_Q6-RC_documento_scientifico.pdf",
+      "location": "Section 8, page 5",
+      "values": {"theta_0": "2*pi/3", "theta_7": "2*pi/3", "T_0": 1.308, "T_7": 2.326, "E_0": 10.3, "E_7": 32.5, "ss_sr_rr": "24/74/2"},
+      "note": "Source itself states non-reproducibility due to missing transport P, edge data, and code; T_0=1.308 is distinct from A13 CSV angle 1.3089969 rad (75 deg)."
     }
   },
-  "missing_sources_pending_recovery": [
+  "missing_data_open": [
     {
-      "item": "Q6 cap-0 and cap-7 per-edge (U_e, E_e) matrices and vectors (associated with 1.308, 2.326, 24/74/2)",
-      "status": "PENDING SOURCE RECOVERY",
+      "item": "Q6 cap-0 and cap-7 per-edge (U_e in SO+(1,3), E_e), transport P, energy definition, ss/sr/rr projectors, and original code",
+      "status": "OPEN",
       "tracking_issue": 54
-    },
-    {
-      "item": "Raw Gmail attachments (Lettera_a_Fabian_Leo_Naressi.pdf, gs_matter_from_spacetime.pdf, and Pellis 26 Dec 2026 3 PDFs)",
-      "reason": "Gmail connector waiting for user re-authentication; textual/mathematical content recovered via theorem/BBGN-Research transcripts and audit files.",
-      "status": "PENDING SOURCE RECOVERY"
     }
   ]
 }
