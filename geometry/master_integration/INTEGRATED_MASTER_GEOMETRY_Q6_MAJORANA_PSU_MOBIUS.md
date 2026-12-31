@@ -139,7 +139,7 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 ## 14. Part XVII-M — Calibrated continuous binocular lift to Q6
 
 - `src/q6_stereo_adapter.py` reads Middlebury `calib.txt`, maps left/right pixel coordinates to calibrated unit rays, and lifts six continuous ray components to a normalized soft distribution over (q=v+8\varphi).
-- For an oriented primal frame (E), the left vector and right covector coordinates are (v=E^{-1}r_L), (arphi=E^T r_R); the continuous pairing (arphi^Tv=r_R^Tr_L) is preserved exactly. The right view is lowered using the rectified Euclidean metric; this is not a coordinate-free identification for arbitrary rigs.
+- For an oriented primal frame (E), the left vector and right covector coordinates are (v=E^{-1}r_L), (\varphi=E^T r_R); the continuous pairing (\varphi^Tv=r_R^Tr_L) is preserved exactly. The right view is lowered using the rectified Euclidean metric; this is not a coordinate-free identification for arbitrary rigs.
 - The 18-channel state feature retains weighted RGB from both views, photometric residual, both continuous dual-frame coordinates, candidate ((d_x,d_y)), and posterior mass. Bilinear sampling supports subpixel candidates and nonzero vertical disparity.
 - The loader preserves all-valid-GT and non-occluded masks separately and discovers optional `disp0GTy.pfm); the preparation script downloads left and vertical disparity GT.
 - **EXACT/UNIT TESTS:** calibration parsing, pinhole rays, soft normalization, pairing-preserving oblique-frame transform, sampler and candidate labels; CI is the dedicated Q6 stereo workflow. **OPEN:** actual dataset audit, matched four-way training/ablation and real stereo metrics. No empirical improvement is claimed.
