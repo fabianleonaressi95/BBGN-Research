@@ -61,3 +61,39 @@ on \(\Lambda^*(\mathbb R^6)\), with the same signed exterior block exchange used
 This is an **ablation of the certified local Majorana/torsion fibre operator**, not a claim that the full global BBGN Dirac/Majorana dynamics or a learned Majorana network has been trained. The antipodal Q6 intertwiner and the local exterior exchange are kept conceptually distinct. All five models share the same candidate set, scene-family split, sampled pixels and linear logistic training budget.
 
 The initial CI failure was a real unresolved key mismatch: the isotropic feature is stored under `base`, not `isotropic`. The training loop now maps that label explicitly to `base`.
+
+
+## XVII-N1 — first successful run: examination (2026-12-31)
+
+**Run:** [Actions 53051212053](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53051212053), head `667508224a518dca190975b11ba3113a15a33ecd). All workflow steps completed successfully, including official data preparation, five-variant training and artifact upload. Artifact: `q6-middlebury-five-way-training` (847 bytes).
+
+### Numeric results
+
+The report gives exactly the same scene-level metrics for all five feature families:
+
+| Variant | Validation EPE | Test EPE | Test bad-1 | Test bad-3 |
+|---|---:|---:|---:|---:|
+| Isotropic | 0.1335023 | 0.1735838 | 0 | 0 |
+| Anisotropic | 0.1335023 | 0.1735838 | 0 | 0 |
+| Sheaf | 0.1335023 | 0.1735838 | 0 | 0 |
+| Fano | 0.1335023 | 0.1735838 | 0 | 0 |
+| Majorana local torsion | 0.1335023 | 0.1735838 | 0 | 0 |
+
+Held-out test scenes: Adirondack (EPE 0.1181621), Shelves (0.1218996), Vintage (0.2806896); 96 sampled pixels per scene. Validation scenes: Teddy, Motorcycle, MotorcycleE; 96 pixels per scene. Split: 9 train scenes, 3 validation scenes, 3 test scenes. Candidate grid step 2 px; horizontal-only (`dy=0)).
+
+### Interpretation and evidence boundary
+
+- **PASS — execution/reproducibility:** the script completes and the JSON artifact is uploaded.
+- **NUMERIC — pilot measurements:** the five feature families have indistinguishable reported EPE/bad-pixel metrics on this small pilot.
+- **NOT ESTABLISHED:** no measured advantage for anisotropy, sheaf, Fano or Majorana. Equal aggregate metrics do not prove identical candidate rankings; the present report lacks prediction fingerprints and score diagnostics.
+- **LIMITATION:** only 96 pixels per scene and three held-out scenes; `bad1=bad3=0` for every variant, so these thresholds do not discriminate models. The run is horizontal-only and uses a linear SGD logistic candidate scorer, not a deep stereo network or learned global BBGN Majorana dynamics.
+
+### Required next audit before making a performance claim
+
+1. Save per-pixel selected disparity and candidate-score summaries for each model; report pairwise prediction agreement and score/rank correlations.
+2. Report feature variance/rank and train/validation losses, plus candidate-positive counts and disparity-range coverage.
+3. Increase sampled pixels and independent held-out scene families; run multiple fixed seeds and confidence intervals.
+4. Add nonzero vertical-disparity candidates using the available Middlebury vertical GT, then compare on both all-valid and non-occluded masks.
+5. Only after these checks, test a learned Q6/Fano/sheaf/Majorana architecture; the current (K_T) branch is a local torsion-feature ablation, not the complete BBGN neural model.
+
+**Conclusion:** the first five-way run is a successful pipeline execution, but its comparative scientific result is currently **OPEN / NON-DISCRIMINATING**. Do not report a Majorana or geometric-network gain from this run.
