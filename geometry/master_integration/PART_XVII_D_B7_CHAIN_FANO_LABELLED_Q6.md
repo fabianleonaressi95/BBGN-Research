@@ -71,3 +71,6 @@ Still OPEN:
 - **EXACT_CERTIFICATE:** explicit injective chain map B7 → selected image subcomplex of the halved-Q6 clique complex; chain identities over Z; ranks and kernels of F0,F1,F2; source Betti numbers.
 - **EXACT_OBSTRUCTION:** no injective simplicial map of B7's 1-skeleton into the Heawood incidence graph preserving all edges.
 - **OPEN:** H2 injectivity into the full target, Fano-preserving correspondence/sheaf map, Singer equivariance, transport, 64→60 and anisotropic metric.
+
+
+The repository CI workflow now includes this audit as a dedicated step (`Run PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT`) and watches the `certificates/PART_XVII_*.py` family.
