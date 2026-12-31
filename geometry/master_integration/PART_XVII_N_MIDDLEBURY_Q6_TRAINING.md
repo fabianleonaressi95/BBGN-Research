@@ -194,3 +194,33 @@ The next benchmark now builds a Cartesian candidate grid ((d,d_y)):
 Because the sign convention of the distributed `disp0GTy.pfm` is not reliably resolved by the RGB diagnostic, the workflow trains two complete five-way runs: (d_y^{GT}=+disp0GTy) and (d_y^{GT}=-disp0GTy). Choose the sign using validation only; test results are reported for the selected validation convention and the alternate remains a sensitivity check. No test-set choice of sign is permitted.
 
 The official benchmark provides y-disparity GT for the training set and documents imperfect rectification; see [Middlebury Eval3](https://vision.middlebury.edu/stereo/submit3/) and [Scharstein et al., GCPR 2014](https://www.cs.middlebury.edu/~schar/papers/datasets-gcpr2014.pdf). The 2D run is pending CI.
+
+
+## XVII-N10 — first 2D (horizontal + vertical) Q6 pilot
+
+**CI PASS:** run [53053320393](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53053320393), artifact [q6-middlebury-2d-five-way-sign-hypotheses](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53053320393/artifacts/18366860172). Both vertical-GT sign hypotheses trained and evaluated; all sampled pixels have at least one positive 2D candidate.
+
+The validation mean EPE averaged over the five feature families is:
+- (d_y^{GT}=+disp0GTy): 24.3851
+- (d_y^{GT}=-disp0GTy): 24.1978
+
+The difference is only 0.1872 Q pixels, and individual feature families prefer different signs. The sign is therefore **not resolved**; this tiny validation difference is not a reliable convention proof.
+
+| Vertical GT sign | Variant | Validation 2D EPE | Test 2D EPE | Test bad-1 | Test bad-3 |
+|---|---|---:|---:|---:|---:|
+| + | Isotropic | 26.0230 | 36.3339 | 100.00% | 96.88% |
+| + | Anisotropic | 24.4462 | 35.3536 | 98.96% | 95.83% |
+| + | Sheaf | 26.2934 | 36.2960 | 96.88% | 92.71% |
+| + | Fano | 25.5954 | 34.2946 | 98.96% | 95.83% |
+| + | Majorana | **19.5674** | **25.1122** | 98.96% | 95.83% |
+| − | Isotropic | 28.2568 | 40.4234 | 100.00% | 100.00% |
+| − | Anisotropic | 26.4715 | 37.7368 | 100.00% | 100.00% |
+| − | Sheaf | 25.9271 | 32.7758 | 98.96% | 93.75% |
+| − | Fano | 22.3225 | 31.2128 | 97.92% | 91.67% |
+| − | Majorana | **18.0113** | **26.6184** | 97.92% | 94.79% |
+
+For sign (+), classical RGB-SAD test EPE is 27.3436 (bad-1 97.92%, bad-3 93.75%). For sign (−), RGB-SAD is effectively identical at EPE 27.3436. The vertical component of EPE is below 0.6 px on average; horizontal error still dominates. Majorana has the lowest EPE among the learned variants for both signs, but its bad-pixel rates remain extremely high and do not consistently beat SAD.
+
+Protocol: 9/3/3 scene-family split; 32 sampled pixels per scene; (d) and (d_y) candidate steps 0.5 Q pixels; calibration-bounded vertical range rounded outward from `dymax); right-image sampling uses bilinear interpolation at ((x-d-doffs,y-d_y)); training uses non-occluded pixels; test reports all-valid and non-occluded metrics.
+
+**Verdict:** **NUMERIC 2D pilot, no useful stereo performance established.** Only 96 test pixels across three scenes, one seed, and a linear scorer. Both sign hypotheses remain sensitivity analyses; do not select a sign using test metrics. Next: stronger patch-based vertical-sign audit, larger sample and multi-seed study, then a nonlinear three-axis/two-view network.
