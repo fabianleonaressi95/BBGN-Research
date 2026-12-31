@@ -288,7 +288,8 @@ must be studied separately. Do not identify spatial Laplace frequency with tempo
 
 - **EXACT:** parametrisation of all sphere-plane sections; radius formula; polygon chord/arc formulas; coarea identity in §4 with the stated normalization; central-section identity.
 - **EXACT finite geometry:** for each fixed m, the cycle and central bipyramid combinatorics are finite and explicit.
-- **CONDITIONAL:** polygon energies converge to circle energies for smooth functions on fixed nondegenerate sections; uniformity near tangent sections needs a separate estimate.
+- **PROVED:** for each fixed nondegenerate section and f∈H²(C), the polygonal cycle energy is bounded above by the circle energy, with explicit error at most (h²/π²)∫|f''|² = (4ρ²/m²)∫|f''|² (Section 3.1).
+- **CONDITIONAL:** integrating this estimate uniformly over all secant sections requires finiteness/control of the weighted second-derivative integral near |t|=1; finite angular/offset quadrature has a separate error.
 - **OPEN:** a chosen finite secant quadrature and assembled global graph/mesh satisfy Mosco convergence to the spherical Dirichlet form.
 - **OPEN:** vesica Dirichlet-to-Neumann and trace/flux convergence.
 - **OPEN:** mass/damping calibration and generalized inertial spectral convergence.
