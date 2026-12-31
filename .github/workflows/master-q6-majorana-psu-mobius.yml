@@ -46,7 +46,10 @@ jobs:
 
       - name: Run PART_XVII_F_RELATIVE_B7_BALL_AUDIT
         run: python3 certificates/PART_XVII_F_RELATIVE_B7_BALL_AUDIT.py
-\n      - name: Run PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT\n        run: python3 certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py\n
+
+      - name: Run PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT
+        run: python3 certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py
+
 
       - name: Run PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT
         run: python3 certificates/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT.py
