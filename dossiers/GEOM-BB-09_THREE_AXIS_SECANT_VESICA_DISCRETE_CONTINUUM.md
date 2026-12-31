@@ -1,0 +1,262 @@
+# GEOM-BB-09 — Three-Axis Secant Geometry, Vesicae and Discrete-to-Continuum Dirichlet Theory
+
+**Status:** research dossier; exact identities are distinguished from convergence programmes.  
+**Framework:** Baldi–Borgi–Guadagnuolo–Naressi (BBGN).  
+**Coordinates:** X = East–West, Y = North–South, Z = Zenith–Nadir.  
+**Related dossier:** GEOM-BB-08 (B6/B7/B8, graph spectra, Dirichlet bands and inertia).
+
+## 1. Objective
+
+The continuum object is the unit sphere
+\[
+S^2=\{x=(x_X,x_Y,x_Z)\in\mathbb R^3:|x|=1\}.
+\]
+The discrete objects are not merely three isolated bipyramids. They are polygonal samples of the complete family of plane sections of the sphere. The intended bridge is
+
+\[
+(X,Y,Z)\to \text{secant planes}\to \text{section circles}
+\to \text{vesicae and polygons}\to \text{weighted discrete energies}
+\to \text{the spherical Dirichlet form}.
+\]
+
+The three axes fix a Cartesian frame and provide canonical reference sections. Rotating the normal through the whole unit sphere, rather than retaining only the three coordinate normals, restores rotationally invariant geometry.
+
+## 2. Three-axis parametrisation of every secant plane
+
+Let
+\[
+n=(n_X,n_Y,n_Z)\in S^2,\qquad -1<t<1.
+\]
+The plane and its spherical section are
+\[
+\Pi(n,t)=\{x:n\cdot x=t\},\qquad
+C(n,t)=S^2\cap\Pi(n,t).
+\]
+The section is a circle with Euclidean radius
+\[
+\rho(t)=\sqrt{1-t^2}
+\]
+and centre (in the ambient Euclidean space) \(tn\). Its spherical/geodesic radius is \(\arccos t\) from the pole \(n\).
+
+Use spherical coordinates for the normal:
+\[
+n(\vartheta,\varphi)=
+(\sin\vartheta\cos\varphi,\,
+ \sin\vartheta\sin\varphi,\,
+ \cos\vartheta).
+\]
+Thus X,Y,Z are not three privileged directions in the final answer; they are the frame from which every orientation is generated.
+
+The same unoriented plane is represented by \((n,t)\) and \((-n,-t)\). One may either quotient by this equivalence or work on \(S^2\times(-1,1)\) and keep the harmless double counting with a stated normalization.
+
+### 2.1 Coordinate reference sections
+
+The three central coordinate planes give
+\[
+\Pi(e_X,0):x=0,\quad
+\Pi(e_Y,0):y=0,\quad
+\Pi(e_Z,0):z=0.
+\]
+Their intersections with the sphere are the YZ, XZ and XY great circles. Parallel offsets
+\[
+x=t,\quad y=t,\quad z=t
+\]
+give three one-parameter pencils of small circles. These are calibration families, not a substitute for all normals \(n\).
+
+### 2.2 Secant, tangent and limiting cases
+
+- \(|t|<1\): genuine secant plane and nondegenerate circular section.
+- \(t=0\): central secant, hence a great circle.
+- \(|t|\uparrow1\): the circle contracts to a pole.
+- \(|t|=1\): tangent plane, a degenerate limiting section.
+
+This separates secant geometry from tangent geometry without losing the latter as a boundary case.
+
+## 3. Circle parametrisation and polygonal samples
+
+Choose an orthonormal frame \((u,v)\) in \(n^\perp\). For phase \(\alpha\), the regular m-gon on \(C(n,t)\) has vertices
+\[
+x_j=tn+\sqrt{1-t^2}\left[
+u\cos(\alpha+2\pi j/m)+
+v\sin(\alpha+2\pi j/m)\right],
+\quad j=0,\ldots,m-1.
+\]
+The chord length is
+\[
+\ell_m(t)=2\sqrt{1-t^2}\sin(\pi/m),
+\]
+and the arc step is
+\[
+h_m(t)=\frac{2\pi\sqrt{1-t^2}}m.
+\]
+The three initial polygon families are m=6,7,8; m is then allowed to increase. For a fixed nondegenerate section, \(m\to\infty\) makes the polygonal cycle dense in its circle.
+
+A cycle energy consistent with the one-dimensional continuum energy is
+\[
+E_{n,t,m}(f)=
+\sum_{j=0}^{m-1}
+\frac{(f(x_{j+1})-f(x_j))^2}{h_m(t)},
+\qquad x_m=x_0.
+\]
+For smooth f and fixed \((n,t)\), this is a standard periodic finite-difference/Riemann approximation to
+\[
+E_{C(n,t)}(f)=\int_{C(n,t)}|\partial_s f|^2\,ds.
+\]
+At \(|t|\to1\), the section degenerates; uniform estimates must therefore either exclude a shrinking polar collar or control it separately.
+
+## 4. Exact continuum identity using all secant planes
+
+Let \(d\sigma(n)\) be ordinary area measure on the normal sphere (total mass \(4\pi\)). Define the probability measure on oriented secant parameters by
+\[
+d\nu(n,t)=\frac{d\sigma(n)}{4\pi}\,\frac{dt}{2},
+\qquad (n,t)\in S^2\times[-1,1].
+\]
+For \(f\in C^1(S^2)\), define
+\[
+\mathcal Q_{\rm sec}(f)=
+\int_{S^2}\int_{-1}^1
+\left(\int_{C(n,t)}|\partial_s f|^2\,ds\right)
+\frac{dt}{2}\frac{d\sigma(n)}{4\pi}.
+\]
+Then
+\[
+\boxed{
+\mathcal Q_{\rm sec}(f)=
+\frac{\pi}{16}
+\int_{S^2}|\nabla_{S^2}f|^2\,dA.
+}
+\]
+This is an exact identity for the stated normalization, not a numerical conjecture.
+
+**Proof.** Write \(x\in C(n,t)\), so \(t=n\cdot x\). The coarea formula on the sphere gives
+\[
+dA(x)=\frac{ds\,dt}{|\nabla_{S^2}(n\cdot x)|}
+=\frac{ds\,dt}{\sqrt{1-t^2}},
+\]
+hence \(ds\,dt=\sqrt{1-t^2}\,dA\). The unit tangent to the section is
+\[
+\tau(n,x)=\frac{n\times x}{\sqrt{1-(n\cdot x)^2}}.
+\]
+For fixed x, write \(n=tx+\sqrt{1-t^2}\,q(\phi)\), where q runs around the unit tangent circle. Then \(\tau\) is uniformly distributed among unit tangent directions and
+\[
+\int_0^{2\pi}|\langle\nabla f,\tau(\phi)\rangle|^2d\phi
+=\pi|\nabla f|^2,
+\qquad
+\int_{-1}^1\sqrt{1-t^2}\,dt=\frac\pi2.
+\]
+Including the factors \(1/(4\pi)\) and \(1/2\) in \(d\nu\) gives \(\pi/16\). QED.
+
+For central sections only (t=0), with probability measure \(d\sigma(n)/(4\pi)\), the corresponding identity is
+\[
+\int_{S^2}\int_{C(n,0)}|\partial_s f|^2ds\,
+\frac{d\sigma(n)}{4\pi}
+=\frac14\int_{S^2}|\nabla f|^2dA.
+\]
+The all-secants formula is a different averaging procedure and must not be conflated with the great-circle-only formula.
+
+## 5. Vesicae generated by pairs of secant sections
+
+For p in \(S^2\) and geodesic radius r, define the spherical cap
+\[
+D(p,r)=\{x\in S^2:d_{S^2}(x,p)\le r\}.
+\]
+For two centres p,q and a common radius r, define the spherical vesica/lens
+\[
+V(p,q;r)=D(p,r)\cap D(q,r).
+\]
+Its boundary consists of arcs of the two small circles
+\[
+p\cdot x=\cos r,\qquad q\cdot x=\cos r,
+\]
+which are plane sections of the sphere. Thus vesicae are domains assembled from secant-circle boundaries.
+
+The three axis-opposed pairs are
+\[
+(e_X,-e_X),\quad(e_Y,-e_Y),\quad(e_Z,-e_Z).
+\]
+For a nontrivial vesica, use non-antipodal centres with separation \(0<d(p,q)<2r\) and \(r<\pi\); antipodal axis pairs are useful as reference axes but require care because equal caps centred at antipodes have special overlap geometry. Oblique pairs are obtained by rotating the axis pairs.
+
+A second useful construction is the lens between two caps whose centres are selected from different axes, e.g. \(e_X,e_Y\), and then rotated by SO(3). The intersection points of their boundary circles are obtained by solving the two plane equations together with \(|x|=1\). This gives an exact algebraic construction when the data are rational/algebraic.
+
+## 6. Bipyramids as section carriers, not continuum approximants by themselves
+
+For each polygonal section, one may adjoin the two axis poles \(+n,-n\) and cone the polygon to both poles. At t=0 this is the symmetric bipyramid B_m. At t≠0 the two apex-to-ring distances differ:
+\[
+|n-x|=\sqrt{2(1-t)},\qquad
+|-n-x|=\sqrt{2(1+t)}.
+\]
+The resulting object is an asymmetric secant bipyramid. Its combinatorics remains that of a bipyramid, but its metric is no longer symmetric.
+
+The cases m=6,7,8 recover B6/B7/B8 as central-section carriers. These finite objects are useful local models. A genuine approximation of the whole sphere requires a growing, overlapping family of sections and a compatible global discretisation; one bipyramid per m is not enough.
+
+## 7. Discrete-to-continuum programme
+
+Choose finite secant quadrature sets \((n_i,t_i,w_i)_{i=1}^{N_h}\), and on each section choose m_i polygon samples. Define
+\[
+\mathcal Q_h(f_h)=
+\sum_{i=1}^{N_h}w_i
+\sum_{j=0}^{m_i-1}
+\frac{(f_h(x_{i,j+1})-f_h(x_{i,j}))^2}{h_{i}},
+\]
+with weights approximating \(d\nu\). Avoid counting the same geometric edge repeatedly without compensating weights. The discrete data must be assembled into a common global vertex set or related to a common interpolation space; otherwise the sum of independent cycles is only a collection of probes, not yet a graph approximation of \(S^2\).
+
+The proof programme is:
+
+1. **Angular/offset quadrature:** prove convergence of weighted samples \((n_i,t_i)\) to \(d\nu\). Spherical designs can control angular moments, but offset quadrature in t is also required.
+2. **Within-section limit:** prove polygon cycle energies converge to \(E_{C(n,t)}\), uniformly away from the polar degeneracy, with a controlled polar remainder.
+3. **Integrated limit:** combine the two limits and prove \(\mathcal Q_h\to(\pi/16)\mathcal E_{S^2}\) on a core such as \(C^1(S^2)\).
+4. **Common Hilbert spaces:** specify vertex measures, interpolation/restriction maps and convergence to \(L^2(S^2,dA)\).
+5. **Mosco convergence:** establish liminf and recovery sequence for the global forms, not merely pointwise convergence on smooth test functions.
+6. **Operator consequences:** infer strong resolvent and semigroup convergence under the appropriate closed-form hypotheses.
+7. **Boundary and vesica modules:** define discrete Dirichlet-to-Neumann maps on vesica boundaries and prove trace/flux convergence separately.
+
+A key design decision is whether the final discrete object is (a) a weighted family of cycle probes, (b) the union graph of their vertices and edges, or (c) a triangulation/mesh reconstructed from their intersections. These are different models and require different convergence proofs.
+
+## 8. Funk–Radon, secant Radon and integral geometry
+
+The central-circle subfamily t=0 is the classical Funk/spherical Radon transform: it maps a function to its integrals/means over great circles. It is not identical to the energy transform above, which integrates squared tangential derivatives. The energy identity in §4 is proved directly by incidence geometry and coarea.
+
+All secant sections \(C(n,t)\) form a larger family than great circles. Related literature studies:
+- Funk's transform and spherical Radon transforms on great circles;
+- generalized Funk–Radon transforms over hyperplane sections through a common point;
+- spherical Radon transforms and inversion;
+- Crofton/integral-geometric formulas for measures of intersections with families of planes.
+
+These references motivate the geometry but do not by themselves prove the discrete Mosco limit proposed here.
+
+## 9. Spectral, Green and inertial consequences
+
+The limiting form is a constant multiple of the spherical Dirichlet form. Its associated operator is correspondingly a constant multiple of the nonnegative Laplace–Beltrami operator (depending on the sign convention). On the unit sphere the eigenvalues of \(-\Delta_{S^2}\) are \(\ell(\ell+1)\), with multiplicity \(2\ell+1\). The constant \(\pi/16\) scales the operator if the form is used without renormalisation.
+
+Green operators require a zero-mean condition or a Dirichlet boundary condition on a domain; the full sphere Laplacian has constants in its kernel. Vesica domains supply natural test domains for Dirichlet and Neumann boundary-response problems.
+
+Inertia is not determined by the Dirichlet form alone. A mechanical/spectral limit also needs discrete mass forms \(M_h\), and possibly damping forms \(C_h\), with their own convergence. The generalized eigenproblem
+\[
+K_h\phi_h=\omega_h^2M_h\phi_h
+\]
+must be studied separately. Do not identify spatial Laplace frequency with temporal frequency or generalized inertial frequency.
+
+## 10. Exact / conditional / open status
+
+- **EXACT:** parametrisation of all sphere-plane sections; radius formula; polygon chord/arc formulas; coarea identity in §4 with the stated normalization; central-section identity.
+- **EXACT finite geometry:** for each fixed m, the cycle and central bipyramid combinatorics are finite and explicit.
+- **CONDITIONAL:** polygon energies converge to circle energies for smooth functions on fixed nondegenerate sections; uniformity near tangent sections needs a separate estimate.
+- **OPEN:** a chosen finite secant quadrature and assembled global graph/mesh satisfy Mosco convergence to the spherical Dirichlet form.
+- **OPEN:** vesica Dirichlet-to-Neumann and trace/flux convergence.
+- **OPEN:** mass/damping calibration and generalized inertial spectral convergence.
+- **OPEN:** a geometrically canonical bridge from the secant sampling family to the Q6 finite structures; this requires explicit maps and equivariance, not analogy.
+
+## 11. Annotated bibliography
+
+1. **P. Funk (1916),** *Über Flächen mit lauter geschlossenen geodätischen Linien*, Math. Ann. 74, 278–300. Classical origin of the great-circle transform (historical reference; consult original/modern expositions).
+2. **A. Kurusa (1993),** “The Radon transform on half sphere,” Acta Sci. Math. (Szeged) 58, 143–158. Spherical Radon and dual Radon transforms, inversion, range and null spaces. https://acta.hu/download.phtml?id=2136
+3. **X. Guo-Ming (1988),** “Spherical Radon Transform,” Geophysical Journal International 95(2), 361–370. Reconstruction from integrals along great circles. https://doi.org/10.1111/j.1365-246X.1988.tb00474.x
+4. **M. Quellmalz (2020),** “The Funk–Radon transform for hyperplane sections through a common point,” Analysis and Mathematical Physics 10, article 38. Generalizes great-circle data to sphere sections by hyperplanes through a fixed interior point; especially relevant to pencils of secants through the origin. https://doi.org/10.1007/s13324-020-00383-2
+5. **A. Markoe (2006),** *Analytic Tomography*, Cambridge University Press, chapter “Generalizations and Variants of the Radon Transform.” Background on Funk transform, weighted transforms and integration over submanifolds. https://doi.org/10.1017/CBO9780511530012
+6. **D. Hug and R. Schneider (2020),** “Integral geometry of pairs of hyperplanes or lines,” Archiv der Mathematik 115, 339–351. Crofton-type motion-invariant measures for plane/line families. https://doi.org/10.1007/s00013-020-01465-0
+7. **D. Schiefeneder and M. Haltmeier (2017),** “The Radon Transform over Cones with Vertices on the Sphere and Orthogonal Axes,” SIAM J. Appl. Math. Relevant to transforms with spherical vertices and orthogonal axes. https://doi.org/10.1137/16M1079476
+8. **R. Hielscher, D. Potts and M. Quellmalz,** “An SVD in Spherical Surface Wave Tomography.” Discusses Funk–Radon transforms, spherical harmonics and great-circle arcs. https://www-user.tu-chemnitz.de/~potts/paper/SVDSphericalWave.pdf
+
+### Bibliography boundary
+
+The cited Funk/Radon and integral-geometry literature establishes the right transform families and inversion context. It does not automatically establish the specific discrete energy convergence, the vesica boundary operator limit, or the BBGN/Q6 identification. Those remain separate proof obligations.
