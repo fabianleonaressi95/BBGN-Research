@@ -137,9 +137,9 @@ def encode_stereo_correspondences(
     posterior = soft_q6_state_probabilities(
         left_rays, right_rays, temperature=temperature
     )
-    displacement = (lx - rx) / float(candidate_scale)
     if not np.isfinite(candidate_scale) or candidate_scale <= 0:
         raise ValueError("candidate_scale must be finite and positive")
+    displacement = (lx - rx) / float(candidate_scale)
     descriptor = np.concatenate((
         L / 255.0, R / 255.0, np.abs(L - R) / 255.0,
         left_rays, right_rays, displacement,
@@ -185,3 +185,56 @@ def candidate_match_targets(
             raise ValueError("vertical GT and candidate disparities must be finite and same-shaped")
         error2 += (gy - cy) ** 2
     return (np.sqrt(error2) <= tolerance).astype(np.float32)
+
+
+def bilinear_sample_rgb(image: np.ndarray, pixel_xy: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Bilinearly sample an RGB image; return samples and an in-bounds mask."""
+    img = np.asarray(image)
+    xy = np.asarray(pixel_xy, dtype=float)
+    if img.ndim != 3 or img.shape[2] != 3 or xy.ndim != 2 or xy.shape[1] != 2:
+        raise ValueError("image must be HxWx3 and pixel_xy must be Nx2")
+    if not np.all(np.isfinite(xy)):
+        raise ValueError("pixel coordinates must be finite")
+    h, w, _ = img.shape
+    valid = ((xy[:, 0] >= 0) & (xy[:, 0] <= w - 1) &
+             (xy[:, 1] >= 0) & (xy[:, 1] <= h - 1))
+    samples = np.zeros((len(xy), 3), dtype=float)
+    ids = np.flatnonzero(valid)
+    if ids.size:
+        x, y = xy[ids, 0], xy[ids, 1]
+        x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+        x1, y1 = np.minimum(x0 + 1, w - 1), np.minimum(y0 + 1, h - 1)
+        ax, ay = (x - x0)[:, None], (y - y0)[:, None]
+        top = (1 - ax) * img[y0, x0, :] + ax * img[y0, x1, :]
+        bottom = (1 - ax) * img[y1, x0, :] + ax * img[y1, x1, :]
+        samples[ids] = (1 - ay) * top + ay * bottom
+    return samples, valid
+
+
+def build_stereo_candidate_pairs(
+    left_image: np.ndarray, right_image: np.ndarray,
+    left_xy: np.ndarray, candidate_displacements: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Sample candidate correspondences using (dx,dy) = left_pixel - right_pixel.
+
+    This explicitly supports nonzero vertical disparity in imperfectly
+    rectified pairs. Returns only in-bounds samples plus the original-row mask.
+    """
+    points = np.asarray(left_xy, dtype=float)
+    disp = np.asarray(candidate_displacements, dtype=float)
+    if points.ndim != 2 or points.shape[1] != 2 or disp.shape != points.shape:
+        raise ValueError("left_xy and candidate_displacements must both be Nx2")
+    left_rgb, valid_left = bilinear_sample_rgb(left_image, points)
+    right_xy = points - disp
+    right_rgb, valid_right = bilinear_sample_rgb(right_image, right_xy)
+    valid = valid_left & valid_right
+    return left_rgb[valid], right_rgb[valid], points[valid], right_xy[valid], valid
+
+
+def q6_stereo_model_forward(model, state_features: np.ndarray,
+                            posterior: np.ndarray) -> np.ndarray:
+    """Apply a trained Q6 state model and decode its scalar output per pair."""
+    state_output = model.forward(state_features)
+    if state_output.ndim != 3 or state_output.shape[2] != 1:
+        raise ValueError("stereo matching head must return shape (N,64,1)")
+    return decode_q6_scalar(state_output, posterior)
