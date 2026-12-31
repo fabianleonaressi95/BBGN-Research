@@ -39,6 +39,10 @@ jobs:
       - name: Compile imported BBGN modules
         run: |
           python -m compileall -q scripts src tests
+      - name: Run exact Q6 Fano equivariance audit
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python scripts/audits/q6_fano_equivariant_lift.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
