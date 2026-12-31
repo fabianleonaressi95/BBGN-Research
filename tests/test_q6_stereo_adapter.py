@@ -87,7 +87,7 @@ def test_bilinear_sampling_and_nonzero_vertical_candidate():
     assert np.allclose(sample[0], [15, 30, 3])
     L, R, lx, rx, keep = build_stereo_candidate_pairs(
         image, image, np.array([[2.0, 2.0], [0.0, 0.0]]),
-        np.array([[1.0, 1.0], [-1.0, 0.0]])
+        np.array([[1.0, 1.0], [1.0, 0.0]])
     )
     assert keep.tolist() == [True, False]
     assert np.allclose(lx[0] - rx[0], [1.0, 1.0])
