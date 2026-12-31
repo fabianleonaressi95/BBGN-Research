@@ -1,0 +1,10 @@
+from scripts.audits.q6_kim_compact_equivariant_extension import audit
+
+def test_compact_gl3_equivariant_extension():
+    result = audit()
+    assert result["code_parameters"] == "[14,5,6]_2"
+    assert result["GL3_2_invariant"] is True
+    assert result["contains_full_doubled_Hamming_core"] is True
+    assert result["diagonal_intersection_size"] == 16
+    assert result["group_difference_span_dimension"] == 9
+    assert result["codeword_count"] == 32
