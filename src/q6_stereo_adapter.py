@@ -26,6 +26,8 @@ class MiddleburyCalibration:
     width: int | None = None
     height: int | None = None
     ndisp: int | None = None
+    dyavg: float | None = None
+    dymax: float | None = None
 
 
 def _parse_matrix(text: str, key: str) -> np.ndarray:
@@ -50,7 +52,7 @@ def read_middlebury_calibration(path: str | Path) -> MiddleburyCalibration:
     text = Path(path).read_text(encoding="utf-8")
     cam0, cam1 = _parse_matrix(text, "cam0"), _parse_matrix(text, "cam1")
     scalars = {}
-    for key in ("doffs", "baseline", "width", "height", "ndisp"):
+    for key in ("doffs", "baseline", "width", "height", "ndisp", "dyavg", "dymax"):
         match = re.search(rf"(?m)^\s*{key}\s*=\s*([-+0-9.eE]+)", text)
         if match:
             value = float(match.group(1))
