@@ -39,3 +39,13 @@ Part XVII adds the critical literature review and a first exact compatibility ob
 - The dual graph of B7 is the 7-prism, whereas the Fano incidence graph is the Heawood graph. They are not isomorphic (the prism is non-bipartite and has 4-cycles; Heawood is bipartite and has no 4-cycles). This rules out the naive face/point-line incidence graph identification, not all possible B7–Q6 chain maps.
 
 The explicit B7→Q6 chain map, transport intertwining, 64→60 reduction, and six-axis anisotropic metric remain OPEN.
+
+
+## 5. Part XVII-C — Exact B7 embedding in the halved-Q6 clique complex
+
+- geometry/master_integration/PART_XVII_C_B7_HALVED_Q6_SIMPLICIAL_EMBEDDING.md gives an explicit injective vertex map from B7 into the clique complex of the halved 6-cube (even-parity states, edges at Hamming distance 2).
+- certificates/PART_XVII_C_B7_HALVED_Q6_EMBEDDING_AUDIT.py checks 9 distinct even vertices, all 21 B7 edges, all 14 triangular faces, and cancellation of the oriented fundamental 2-cycle.
+- This is an exact simplicial embedding into a derived diagonal/clique complex. It is not an embedding into the standard Q6 cube graph or the unmodified cubical cell complex.
+- The specified natural Singer action on V⊕V* has one fixed state, while the standard C7 rotation of B7 fixes both apices. Hence no injective C7-equivariant vertex map exists for that action.
+
+The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are not yet intertwined. Their compatibility remains OPEN.
