@@ -1,0 +1,42 @@
+name: GEOM-BB-12 Rizzo-Pellis-Bridge Audit
+
+on:
+  push:
+    branches:
+      - "geom/mobiusons-polariton-fluids-lorentzian-tetrads"
+    paths:
+      - "geometry/GEOM-BB-12_*"
+      - "collaborations/rizzo/GEOM-BB-12_*"
+      - "collaborations/pellis/GEOM-BB-12_*"
+      - "certificates/geom_bb_12_*"
+      - ".github/workflows/geom-bb-12-audit.yml"
+  pull_request:
+    branches:
+      - "main"
+
+jobs:
+  geom-bb-12-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install sympy numpy mpmath
+
+      - name: Run GEOM-BB-12 bridge audit
+        run: python3 certificates/geom_bb_12_bridge_audit.py
+
+      - name: Run Rizzo transport & action audit
+        run: python3 certificates/geom_bb_12_rizzo_transport_audit.py
+
+      - name: Run Pellis Cartan IV & spectral audit
+        run: python3 certificates/geom_bb_12_pellis_cartan_spectral_audit.py
+
+      - name: Run SU(2) deck covariance audit
+        run: python3 certificates/geom_bb_12_su2_deck_covariance.py
