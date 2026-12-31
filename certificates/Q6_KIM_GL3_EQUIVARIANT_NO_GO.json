@@ -1,0 +1,15 @@
+{
+  "audit": "Q6_KIM_GL3_EQUIVARIANT_NO_GO",
+  "field": "GF(2)",
+  "group": "GL(3,2) ~= PSL(2,7), order 168, simple",
+  "action": "same induced Fano-point permutation on each of the two 7-coordinate channels",
+  "diagonal_core": "D=iota(H_7), H_7=[7,4,3]",
+  "dual_space": "D_perp, dimension 10",
+  "candidate_code": "[14,6], so R=C_perp would have dimension 8",
+  "required_quotient": "D_perp/R, dimension 2",
+  "group_action_on_quotient": "necessarily trivial, since GL(2,2) has order 6 and GL(3,2) is simple of order 168",
+  "coinvariant_difference_span_rank": 9,
+  "coinvariant_dimension": 1,
+  "conclusion": "NO-GO: an invariant R would have to contain the 9-dimensional span of all g.x+x in D_perp, but dim(R)=8. Therefore no GL(3,2)-invariant [14,6] code contains the full doubled Hamming [7,4,3] diagonal core under this natural two-channel action.",
+  "status": "EXACT_CERTIFICATE + PROVED_GROUP_THEORETIC_NO_GO"
+}
