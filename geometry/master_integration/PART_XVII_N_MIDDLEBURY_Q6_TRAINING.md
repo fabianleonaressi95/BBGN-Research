@@ -88,3 +88,17 @@ Added `scripts/audit_middlebury_disparity_units.py` and inserted it before train
 The audit is required because the prior run's GT quantiles (0.041–0.515) are incompatible with a 2-pixel candidate step if interpreted as ordinary quarter-resolution pixel disparities. Official Eval3 documentation specifies Q-resolution GT and calibration ranges (up to 750×500 and ndisp up to 200), and describes PFM disparities in pixel units; the SDK also scales quarter-resolution output by four when evaluating at full resolution. The exact downloaded files and calibration values must decide whether the mismatch is a loader/selection problem or a convention mismatch; no scale factor is assumed.
 
 **Status:** audit code and workflow step committed; inspect the new Actions artifact before changing candidate generation. Do not treat any rescaled diagnostic hypothesis as ground truth without agreement with the official SDK/file convention.
+
+
+## XVII-N5 — root-cause correction: Middlebury PFM convention and doffs
+
+The units audit exposed two coupled coordinate errors. The earlier N3 diagnosis that the GT/candidate scale was unresolved is superseded by this source-level finding.
+
+1. The official Q archive uses PFM headers such as `scale=-0.003922`. The repository's generic PFM reader multiplied the stored disparity samples by `abs(scale)`, reducing pixel disparities by about 255. Established RAFT-family Middlebury readers use the sign to determine byte order and preserve the stored disparity samples; the Middlebury loader now calls `read_pfm(..., apply_scale=False)`. Generic PFM reads retain standards-style scaling by default. A regression test locks both behaviours.
+2. Middlebury calibration defines `doffs=cx1-cx0`; PFM disparity is (d), while the right-image sample coordinate is (x_R=x_L-(d+doffs)). The candidate labels and reported disparity remain in PFM (d)-units; only the image correspondence uses (d+doffs).
+3. The candidate search is now subpixel: (d=0,0.5,1.0,\ldots,ndisp-1), with a 0.25-pixel matching tolerance. Right-image candidates are bilinearly sampled. Calibration dimensions must match Q image dimensions; otherwise the run stops rather than silently rescaling.
+4. The per-scene pixel cap is reduced from 512 to 128 to keep the candidate-row budget approximately comparable after the fourfold denser disparity grid.
+
+The training workflow now runs the PFM convention regression test, downloads the official Q-resolution images/GT, emits the PFM/calibration audit, then trains the five candidate scorers. The audit reports raw stored GT quantiles, PFM header/endianness, `doffs`, calibration dimensions and the implied correspondence-shift range.
+
+**Evidence boundary:** the earlier five-way pilot and its degenerate zero-disparity predictions are invalid for stereo conclusions because both the GT decoding and image correspondence shift were wrong. The corrected run is pending; no new accuracy or Majorana advantage is claimed until its artifact is inspected.
