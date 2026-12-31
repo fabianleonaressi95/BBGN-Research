@@ -301,6 +301,7 @@ The proof and exact rank certificate are in [Q6_KIM_GL3_EQUIVARIANT_NO_GO.md](Q6
 Therefore the correct status is:
 - **PROVED:** no fully GL(3,2)-invariant [14,6] extension containing the full doubled Hamming core under the natural simultaneous two-channel action;
 - **EXACT_CERTIFICATE:** rank-nine coinvariant calculation over GF(2);
-- **OPEN:** equivariant alternatives with a smaller diagonal core, more channels, or a larger orbit/induced ambient representation.
+- **EXACT_CERTIFICATE + PROVED:** the specific optimal lift has an 84-element GL(3,2) orbit (stabilizer order 2); the direct sum over that orbit is an invariant [1176,504,5] code.
+- **OPEN:** smaller equivariant ambient realizations, a more efficient orbit aggregation, or extensions with a smaller diagonal core and different distance/dimension trade-offs.
 
 The Fano core itself remains equivariant. It is the optimal six-dimensional distance-five extension that necessarily breaks some of the full Fano symmetry.
