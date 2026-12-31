@@ -32,6 +32,21 @@ def test_scene_split_is_deterministic_and_disjoint(tmp_path):
     assert names["validation"].isdisjoint(names["test"])
     assert sum(map(len, a.values())) == 15
 
+def test_scene_variants_stay_in_same_split():
+    names = ("Adirondack", "ArtL", "Jadeplant", "Motorcycle", "MotorcycleE",
+             "Piano", "PianoL", "Pipes", "Playroom", "Playtable",
+             "PlaytableP", "Recycle", "Shelves", "Teddy", "Vintage")
+    scenes = tuple(StereoScene(name, Path(name) / "im0.png",
+        Path(name) / "im1.png", Path(name) / "disp0GT.pfm", None) for name in names)
+    groups = scene_level_split(scenes, seed=20261231)
+    assignment = {scene.name: split for split, members in groups.items()
+                  for scene in members}
+    assert assignment["Motorcycle"] == assignment["MotorcycleE"]
+    assert assignment["Piano"] == assignment["PianoL"]
+    assert assignment["Playtable"] == assignment["PlaytableP"]
+    assert sum(map(len, groups.values())) == len(scenes)
+
+
 def test_scene_split_requires_three_scenes():
     with pytest.raises(ValueError):
         scene_level_split(())
