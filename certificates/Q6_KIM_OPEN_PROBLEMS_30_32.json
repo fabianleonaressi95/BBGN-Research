@@ -1,0 +1,115 @@
+{
+  "audit": "Q6_KIM_OPEN_PROBLEMS_30_32",
+  "arithmetic": "exact GF(2), GF(3), GF(4) finite-field construction",
+  "problem_6_30_d5_m7": {
+    "length": 14,
+    "copies": 2,
+    "block_length": 7,
+    "parity_check_rank": 8,
+    "dimension": 6,
+    "code_size": 64,
+    "minimum_distance": 5,
+    "diagonal_intersection_size": 16,
+    "column_count": 14,
+    "distinct_nonzero_columns": true,
+    "fano_pair_sum_identity": "A+B=U*P over GF(2)",
+    "U_rank": 3,
+    "P_columns": "all seven nonzero vectors of GF(2)^3",
+    "zero_column_dependencies_by_size_1_to_5": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 12
+    },
+    "weight_5_dependency_witness_one_based": [
+      1,
+      2,
+      3,
+      4,
+      11
+    ],
+    "diagonal_subcode": "iota(H_7), where H_7=ker(P) is [7,4,3]",
+    "dimension_optimality": "Residual [9,k-1,>=3] plus Hamming bound: 2^(k-1)*10<=2^9, hence k<=6."
+  },
+  "problem_6_31_s3": {
+    "optimal_redundancy_cases": {
+      "3": {
+        "length": 9,
+        "copies": 3,
+        "block_length": 3,
+        "parity_check_rank": 4,
+        "dimension": 5,
+        "code_size": 32,
+        "minimum_distance": 3,
+        "diagonal_intersection_size": 8,
+        "column_count": 9,
+        "distinct_nonzero_columns": true
+      },
+      "4": {
+        "length": 12,
+        "copies": 3,
+        "block_length": 4,
+        "parity_check_rank": 4,
+        "dimension": 8,
+        "code_size": 256,
+        "minimum_distance": 3,
+        "diagonal_intersection_size": 16,
+        "column_count": 12,
+        "distinct_nonzero_columns": true
+      },
+      "5": {
+        "length": 15,
+        "copies": 3,
+        "block_length": 5,
+        "parity_check_rank": 4,
+        "dimension": 11,
+        "code_size": 2048,
+        "minimum_distance": 3,
+        "diagonal_intersection_size": 32,
+        "column_count": 15,
+        "distinct_nonzero_columns": true
+      }
+    },
+    "s3_m2_obstruction": {
+      "optimal_redundancy": 3,
+      "projective_plane": "PG(2,2), the Fano plane",
+      "number_of_lines": 7,
+      "every_two_lines_intersect_in_one_point": true,
+      "conclusion": "No two disjoint zero-sum triples; no [6,3,3] code contains the full triple diagonal."
+    }
+  },
+  "problem_6_32_q3": {
+    "q3_m4_diagonal_coherent": {
+      "length": 8,
+      "field_order": 3,
+      "parity_check_rank": 3,
+      "dimension": 5,
+      "code_size": 243,
+      "minimum_distance": 3,
+      "diagonal_intersection_size": 27
+    },
+    "q3_m5_unrestricted": {
+      "length": 10,
+      "field_order": 3,
+      "parity_check_rank": 3,
+      "dimension": 7,
+      "code_size": 2187,
+      "minimum_distance": 3,
+      "diagonal_intersection_size": 9
+    },
+    "q3_m5_star_capacity_obstruction": {
+      "redundancy": 3,
+      "projective_lines_through_common_point": 4,
+      "pairs_per_line_maximum": 1,
+      "maximum_diagonal_pairs": 4,
+      "required_pairs": 5,
+      "conclusion": "No ternary [10,7,3] code can contain a maximal 5-coordinate diagonal hyperplane."
+    }
+  },
+  "status": {
+    "6.30": "PROVED for the first open case (m=7,d=5); general m,d OPEN",
+    "6.31": "PROVED for s=3,m=3,4,5; counterexample to universal no-loss at s=3,m=2; general classification OPEN",
+    "6.32": "PROVED projective characterization for q-ary d=3; no-loss fails at q=3,m=5; q-ary d>=4 OPEN"
+  }
+}
