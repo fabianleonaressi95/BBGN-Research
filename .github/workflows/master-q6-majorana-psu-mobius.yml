@@ -10,6 +10,7 @@ on:
       - "certificates/MAJORANA_*.py"
       - "certificates/MOBIUS_*.py"
       - "certificates/PART_XVII_*.py"
+      - "neural_network/q6_fano_bridge.py"
       - ".github/workflows/master-q6-majorana-psu-mobius.yml"
   pull_request:
     branches:
