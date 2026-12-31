@@ -450,9 +450,6 @@ def run(zip_path, n_subjects, seed, out_path):
                 acc_l = acc_v
             elif nm == "learned_shared":
                 acc_ls = acc_v
-        # paired per-subject differences vs base CE
-        m5_diff.append(acc_l - acc_b2)
-        m5_diff_shared.append(acc_ls - acc_b2)
             elif nm == "learned_bochner":
                 acc_b = acc_v
             elif nm == "learned_forman":
