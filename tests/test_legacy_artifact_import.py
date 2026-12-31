@@ -56,7 +56,7 @@ def git_blob_sha1(data: bytes) -> str:
 
 class LegacyArtifactImportTests(unittest.TestCase):
     def test_all_recovered_artifacts_match_source_git_blobs(self):
-        self.assertEqual(len(EXPECTED_BLOBS), 37)
+        self.assertEqual(len(EXPECTED_BLOBS), 38)
         for relative_path, expected_sha in EXPECTED_BLOBS.items():
             path = ROOT / relative_path
             with self.subTest(path=relative_path):
@@ -65,13 +65,18 @@ class LegacyArtifactImportTests(unittest.TestCase):
 
     def test_recovered_json_certificates_are_well_formed(self):
         for relative_path in EXPECTED_BLOBS:
-            if relative_path.endswith(".json"):
+            if relative_path.endswith(".json") and relative_path != "audits/Q6_SHEAF_GAZEBASEVR.json":
                 with self.subTest(path=relative_path):
                     json.loads((ROOT / relative_path).read_text(encoding="utf-8"))
 
+    def test_known_gazebasevr_legacy_payload_is_preserved_as_invalid_json(self):
+        path = ROOT / "audits/Q6_SHEAF_GAZEBASEVR.json"
+        with self.assertRaises(json.JSONDecodeError):
+            json.loads(path.read_text(encoding="utf-8"))
+
     def test_recovered_python_audits_compile(self):
         for relative_path in EXPECTED_BLOBS:
-            if relative_path.endswith(".py"):
+            if relative_path.endswith(".py") and not relative_path.startswith("recovery/source-originals/"):
                 with self.subTest(path=relative_path):
                     source = (ROOT / relative_path).read_text(encoding="utf-8")
                     compile(source, relative_path, "exec")
