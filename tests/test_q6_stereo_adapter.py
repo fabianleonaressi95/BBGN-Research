@@ -23,7 +23,8 @@ def test_calib_txt_parser(tmp_path):
     c = read_middlebury_calibration(p)
     assert np.allclose(c.cam0, calibration().cam0)
     assert np.allclose(c.cam1, calibration().cam1)
-    assert c.ndisp == 32 and c.width == 100\n    assert c.dyavg == 0.25 and c.dymax == 1.5
+    assert c.ndisp == 32 and c.width == 100
+    assert c.dyavg == 0.25 and c.dymax == 1.5
 
 
 def test_pinhole_rays_are_unit_and_centered():
