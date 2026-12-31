@@ -43,7 +43,7 @@ The pooled descriptor retains RGB from both views, photometric residual, both ca
 - `FanoOrbitLinear`: differentiable PyTorch version with four orbit weights and one shared bias;
 - `Q6FanoStereoHead`: a candidate correspondence scorer consuming the 31 pooled features.
 
-The four orbit classes are same channel/same Fano point, same channel/different point, opposite channel/same point, and opposite channel/different point. The core commutes with every common permutation of the seven Fano point labels and global channel exchange; this includes the diagonal Fano/\(GL(3,2)\) action. The final ordered-view readout is task-specific and is not claimed to be channel-exchange invariant.
+The four orbit classes are same channel/same Fano point, same channel/different point, opposite channel/same point, and opposite channel/different point. The core commutes with every common permutation of the seven Fano point labels and global channel exchange; this includes the diagonal Fano/\(GL(3,2)\) action. The posterior-to-Fano feature extractor is separately tested against all 168 diagonal \\(GL(3,2)\\) matrices and global channel exchange (336 exact intertwining cases). The final ordered-view readout is task-specific and is not claimed to be channel-exchange invariant.
 
 An exhaustive pure-Python test checks all \(7!\times2=10080\) point-permutation/channel-exchange cases. The CPU-PyTorch workflow checks output shapes and gradients.
 
