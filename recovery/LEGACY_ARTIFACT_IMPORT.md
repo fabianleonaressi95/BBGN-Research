@@ -63,11 +63,11 @@ identifiers are listed below. No dossier text was rewritten and no issue was clo
   run in this repository and their inputs/dependencies are closed.
 - The imported scripts may depend on modules or data outside this repository.
   Those dependencies must be identified before claiming reproducibility.
-- The matrix-1720 test was not modified: the current main test compares the
-  textual status prefix with `EXACT_CERTIFICATE`, and the saved certificate
-  stores that status as text. The focused reproducibility workflow on PR #66
-  passed. The earlier reported failure is therefore not reproduced by current
-  evidence; do not make a speculative test change.
+- The matrix-1720 test previously compared the first whitespace-delimited token.
+  This PR makes the intended schema explicit: `status` must be a string beginning
+  with `EXACT_CERTIFICATE`. The focused workflow on PR #66 passed, but that
+  workflow does not execute this matrix-1720 test; this PR changes the test path
+  to trigger the dedicated matrix workflow. Its result is pending.
 
 ## Issue #26
 
