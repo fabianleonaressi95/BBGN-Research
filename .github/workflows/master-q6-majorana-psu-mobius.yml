@@ -8,6 +8,7 @@ on:
       - "geometry/master_integration/**"
       - "certificates/MAJORANA_*.py"
       - "certificates/MOBIUS_*.py"
+      - "certificates/PART_XVII_*.py"
       - ".github/workflows/master-q6-majorana-psu-mobius.yml"
   pull_request:
     branches:
@@ -36,3 +37,6 @@ jobs:
 
       - name: Run MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT
         run: python3 certificates/MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT.py
+
+      - name: Run PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT
+        run: python3 certificates/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT.py
