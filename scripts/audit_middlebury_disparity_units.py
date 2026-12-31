@@ -32,7 +32,7 @@ def stats(x):
 
 
 
-def patch_vertical_sign_audit(left,right,gt,vertical,nonocc,doffs,seed):
+def patch_vertical_sign_audit(left,right,gt,vertical,nonocc,seed):
     radius=2
     h,w=gt.shape
     yy,xx=np.where(nonocc & np.isfinite(vertical) &
@@ -44,7 +44,7 @@ def patch_vertical_sign_audit(left,right,gt,vertical,nonocc,doffs,seed):
     rng=np.random.default_rng(seed)
     take=rng.choice(len(xx),size=min(256,len(xx)),replace=False)
     sx,sy=xx[take].astype(float),yy[take].astype(float)
-    dx=gt[sy.astype(int),sx.astype(int)].astype(float)+float(doffs or 0.0)
+    dx=gt[sy.astype(int),sx.astype(int)].astype(float)
     dy=vertical[sy.astype(int),sx.astype(int)].astype(float)
     offsets=np.asarray([(ox,oy) for oy in range(-radius,radius+1)
                         for ox in range(-radius,radius+1)],dtype=float)
@@ -96,13 +96,13 @@ def main():
             vertical_stats = stats(vertical[vmask])
             vertical_header = pfm_header(s.vertical_disparity_path)
             vertical_patch_sign_check = patch_vertical_sign_audit(
-                left,right,gt,vertical,nonocc,cal.doffs,20261231+len(report["scenes"]))
+                left,right,gt,vertical,nonocc,20261231+len(report["scenes"]))
             vy, vx = np.where(nonocc & np.isfinite(vertical))
             if len(vx):
                 rng = np.random.default_rng(20261231 + len(report["scenes"]))
                 take = rng.choice(len(vx), size=min(256,len(vx)), replace=False)
                 sx, sy = vx[take].astype(float), vy[take].astype(float)
-                dx = gt[sy.astype(int),sx.astype(int)].astype(float) + float(cal.doffs or 0.0)
+                dx = gt[sy.astype(int),sx.astype(int)].astype(float)
                 dy = vertical[sy.astype(int),sx.astype(int)].astype(float)
                 left_rgb = left[sy.astype(int),sx.astype(int)].astype(float)
                 right_minus, ok_minus = bilinear_sample_rgb(
@@ -145,9 +145,8 @@ def main():
             "valid_pixels":int(valid.sum()),
             "nonoccluded_pixels":int(nonocc.sum()),
             "gt_stats":stats(values),
-            "gt_plus_doffs_stats":stats(values + float(cal.doffs or 0.0)),
-            "expected_correspondence_shift_min":float(np.min(values) + float(cal.doffs or 0.0)),
-            "expected_correspondence_shift_max":float(np.max(values) + float(cal.doffs or 0.0)),
+            "correspondence_shift_stats":stats(values),
+            "depth_disparity_d_plus_doffs_stats":stats(values + float(cal.doffs or 0.0)),
             "calibration":{
                 "width":cal.width,"height":cal.height,"ndisp":cal.ndisp,
                 "doffs":cal.doffs,"baseline":cal.baseline,"dyavg":cal.dyavg,"dymax":cal.dymax,
