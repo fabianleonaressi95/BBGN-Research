@@ -19,9 +19,7 @@ Q_6=E_L\oplus E_R,\qquad E\cong\mathbb F_2^3,
 \]
 where the three generators represent the axes East–West, North–South, and Zenith–Nadir, and the two copies represent the two channels/views. The agreement locus is the diagonal kernel of the channel-mismatch map. The seven nonzero dual measurements of the three-axis frame label the points of the Fano plane and provide a canonical evaluation map to seven paired coordinate positions.
 
-This geometric lift yields an explicit, dimension-optimal binary \([14,6,5]_2\) code containing the doubled Hamming \([7,4,3]_2\) diagonal core, settling the first \(d=5\) case \(m=7\) of Kim Problem 6.30. A subsequent group-theoretic obstruction proves that **no** six-dimensional code containing that complete diagonal core can be invariant under the natural simultaneous \(GL(3,2)\) action on the two Fano-labelled channels. The obstruction is not a defect of the Fano core: it concerns the requested single optimal extension.
-
-The explicit \([14,6,5]_2\) code has a \(GL(3,2)\)-orbit of size 84 and stabilizer of order 2. Taking the direct sum over that orbit gives an exactly equivariant \([1176,504,5]_2\) code. This is an exact symmetry-restored construction, not a length-optimal code. It supplies a rigorous starting point for an orbit-indexed geometric neural architecture.
+This geometric lift yields an explicit, dimension-optimal binary \\[14,6,5\\]_2 code containing the doubled Hamming \\[7,4,3\\]_2 diagonal core, settling the first \\(d=5\\) case \\(m=7\\) of Kim Problem 6.30. A group-theoretic obstruction proves that no six-dimensional extension containing the full core is invariant under the natural simultaneous \\(GL(3,2)\\) action. However, the obstruction has a sharp compact boundary: the group-difference space produces a same-length invariant code \\[14,5,6\\]_2 containing the same full diagonal core. The 84-orbit \\[1176,504,5\\]_2 direct sum is retained as an alternative induced construction, not as the only symmetry-restored solution.
 
 The note also records the finite results for Kim Problems 6.31 and 6.32, the limits of the current proofs, reproducibility artifacts, and the next research questions.
 
@@ -463,8 +461,7 @@ These results validate the repository checks on that commit. Any later change to
 
 ---
 
-**Final scope statement.** The completed result is not “Q6 solves all of Kim's open problems.” The precise result is: the three-axis/two-channel geometry canonically generates the Fano evaluation core; the first \(d=5,m=7\) binary case has an explicit dimension-optimal solution; a full-symmetry single-extension is impossible under the specified natural action; and an exact 84-orbit direct-sum construction restores equivariance at larger length. The remaining generalizations and compact neural realization are explicitly open.
-
+**Final scope statement.** The completed result is not “Q6 solves all of Kim's open problems.” The precise result is: the three-axis/two-channel geometry canonically generates the Fano evaluation core; the first \\(d=5,m=7\\) binary case has an explicit dimension-optimal \\[14,6,5\\]_2 solution; no invariant dimension-six extension can contain the full core; and a compact same-length invariant \\[14,5,6\\]_2 extension does exist. The 84-orbit lift is an additional induced construction. General Kim classifications and neural performance remain open.
 
 ## 13. Compact same-length equivariant extension: \\[14,5,6\\]_2
 
@@ -478,7 +475,7 @@ Thus
 \\[
 \\boxed{C_{\\rm inv}=[14,5,6]_2,\\qquad C_{\\rm inv}\\cap\\Delta_7=D.}
 \\]
-This is the compact equivariant extension sought: it retains length 14 and the complete core, while trading one dimension relative to the non-equivariant optimal \\([14,6,5]_2\\) chart. The minimum distance increases from five to six.
+This is the compact equivariant extension sought: it retains length 14 and the complete core, while trading one dimension relative to the non-equivariant optimal \\[14,6,5\\]_2 chart. The minimum distance increases from five to six.
 
 The exact parity-check and generator matrices, proof, and audit are in [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md](Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md), with reproducible code at [q6_kim_compact_equivariant_extension.py](../../scripts/audits/q6_kim_compact_equivariant_extension.py) and machine-readable output at [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json](../../certificates/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json).
 
