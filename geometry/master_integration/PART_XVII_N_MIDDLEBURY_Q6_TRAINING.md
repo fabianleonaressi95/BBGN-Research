@@ -224,3 +224,8 @@ For sign (+), classical RGB-SAD test EPE is 27.3436 (bad-1 97.92%, bad-3 93.75%)
 Protocol: 9/3/3 scene-family split; 32 sampled pixels per scene; (d) and (d_y) candidate steps 0.5 Q pixels; calibration-bounded vertical range rounded outward from `dymax); right-image sampling uses bilinear interpolation at ((x-d-doffs,y-d_y)); training uses non-occluded pixels; test reports all-valid and non-occluded metrics.
 
 **Verdict:** **NUMERIC 2D pilot, no useful stereo performance established.** Only 96 test pixels across three scenes, one seed, and a linear scorer. Both sign hypotheses remain sensitivity analyses; do not select a sign using test metrics. Next: stronger patch-based vertical-sign audit, larger sample and multi-seed study, then a nonlinear three-axis/two-view network.
+
+
+### XVII-N11 — sign selection guard
+
+Added `scripts/select_middlebury_vertical_sign.py`. It reads only `validation_scene_mean.epe` for the five model families from the two sign-hypothesis reports. It does not read or inspect test metrics. It selects a sign only if the validation mean-EPE margin is at least 0.5 Q pixels; otherwise it emits `INCONCLUSIVE`. The current pilot's 0.1872 margin would therefore remain inconclusive. The workflow uploads this selection record beside both 2D reports and the calibration audit.
