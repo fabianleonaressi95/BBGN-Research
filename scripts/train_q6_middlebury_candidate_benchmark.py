@@ -20,6 +20,61 @@ sys.path.insert(0, str(ROOT))
 from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, scene_level_split, scene_family_name
 from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features
 
+
+def majorana_operator_and_exchange():
+    """Build the certified local K_T on Lambda*(R^6), in blocked L|R basis."""
+    K = np.zeros((64,64), dtype=float)
+    triples=((0,1,2,1.0),(3,4,5,-1.0))
+    def parity(seq):
+        inv=sum(1 for i in range(len(seq)) for j in range(i+1,len(seq)) if seq[i]>seq[j])
+        return -1.0 if inv%2 else 1.0
+    for mask in range(64):
+        occupied=[i for i in range(6) if mask&(1<<i)]
+        for triple in triples:
+            indices=triple[:3]
+            if any(mask&(1<<i) for i in indices): continue
+            seq=list(indices)+occupied
+            target=sum(1<<i for i in sorted(seq))
+            K[target,mask]+=triple[3]*parity(seq)
+    K=K+K.T
+    S=np.zeros((64,64),dtype=float)
+    perm={i:(i+3)%6 for i in range(6)}
+    for mask in range(64):
+        src=[i for i in range(6) if mask&(1<<i)]
+        mapped=[perm[i] for i in src]
+        target=sum(1<<i for i in mapped)
+        S[target,mask]=parity(mapped)
+    assert np.allclose(K,K.T)
+    assert np.linalg.matrix_rank(K)==28
+    assert np.isclose(np.trace(K@K),32.0)
+    assert np.allclose(S@S,np.eye(64))
+    assert np.allclose(S@K@S.T,-K)
+    return K,S
+
+
+def majorana_stereo_features(posterior):
+    """Apply local K_T after exact interleaved-to-(L_X,L_Y,L_Z|R_X,R_Y,R_Z) permutation."""
+    p=np.asarray(posterior,dtype=float)
+    if p.ndim!=2 or p.shape[1]!=64 or not np.allclose(p.sum(axis=1),1.0):
+        raise ValueError("posterior must be a normalized (N,64) Q6 distribution")
+    # Canonical Q6 bits are interleaved (LX,RX,LY,RY,LZ,RZ);
+    # the exterior torsion certificate uses blocked (LX,LY,LZ,RX,RY,RZ).
+    to_blocked=np.empty(64,dtype=int)
+    for q in range(64):
+        b=[(q>>i)&1 for i in range(6)]
+        qb=b[0]|(b[2]<<1)|(b[4]<<2)|(b[1]<<3)|(b[3]<<4)|(b[5]<<5)
+        to_blocked[q]=qb
+    pb=np.zeros_like(p)
+    pb[:,to_blocked]=p
+    K,S=majorana_operator_and_exchange()
+    kp=pb@K.T
+    pe=0.5*(pb+pb@S.T)
+    po=0.5*(pb-pb@S.T)
+    # Features preserve the full local K_T response and the two exchange sectors.
+    return np.column_stack((kp, np.linalg.norm(pe,axis=1),
+                            np.linalg.norm(po,axis=1),
+                            np.linalg.norm(kp,axis=1)))
+
 def make_rows(scene, max_pixels, seed, candidate_step):
     left, right, gt, valid, nonocc = load_scene_with_masks(scene)
     calib = read_middlebury_calibration(scene.calibration_path)
@@ -62,9 +117,11 @@ def make_rows(scene, max_pixels, seed, candidate_step):
     # Group id preserves pixel candidates for winner-takes-all evaluation.
     group = np.repeat(np.arange(len(x)),len(disparities))
     target = np.repeat(gt_d,len(disparities))
+    majorana = majorana_stereo_features(posterior)
     return {"base":base,"anisotropic":np.column_stack((base,directional)),
             "sheaf":np.column_stack((base,sheaf)),
             "fano":np.column_stack((base,fano)),
+            "majorana":np.column_stack((base,majorana)),
             "labels":labels,"group":group,"gt":target,"disp":dd,
             "nonocc":np.repeat(nonocc[y.astype(int),x.astype(int)],len(disparities))}
 
@@ -96,21 +153,22 @@ def main():
         for i,s in enumerate(members):
             rows=make_rows(s,args.pixels_per_scene,args.seed+1009*i,args.candidate_step)
             data[part].append((s.name,rows))
-    names=("isotropic","anisotropic","sheaf","fano")
+    names=("isotropic","anisotropic","sheaf","fano","majorana")
     report={"dataset":"Middlebury Eval3 quarter-resolution","seed":args.seed,
       "candidate_step_px":args.candidate_step,"pixels_per_scene_cap":args.pixels_per_scene,
       "candidate_protocol":"calibration-bounded uniform disparity grid; no GT-centred proposals",
       "vertical_disparity":"not used in this first horizontal-only run; dy=0",
       "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"models":{}}
     for name in names:
-        trainX=np.concatenate([r[name] for _,r in data["train"]])
+        feature_key = "base" if name == "isotropic" else name
+        trainX=np.concatenate([r[feature_key] for _,r in data["train"]])
         trainY=np.concatenate([r["labels"] for _,r in data["train"]])
         # Same optimizer, regularization, epochs and random seed for all four feature families.
         model=make_pipeline(StandardScaler(),SGDClassifier(loss="log_loss",alpha=1e-4,
             max_iter=1200,tol=1e-5,random_state=args.seed,class_weight="balanced"))
         model.fit(trainX,trainY)
-        val=[metrics(model,r[name],r,s) for s,r in data["validation"]]
-        test=[metrics(model,r[name],r,s) for s,r in data["test"]]
+        val=[metrics(model,r[feature_key],r,s) for s,r in data["validation"]]
+        test=[metrics(model,r[feature_key],r,s) for s,r in data["test"]]
         report["models"][name]={"validation_per_scene":val,"test_per_scene":test,
           "validation_scene_mean":{"epe":float(np.mean([x["epe"] for x in val])),
             "bad1":float(np.mean([x["bad1"] for x in val])),"bad3":float(np.mean([x["bad3"] for x in val]))},
