@@ -290,3 +290,17 @@ The audit checks:
 1. J.-L. Kim, *Extremal diagonal-coherent binary codes: shortened Hamming cores, deep holes, and the 64 I-Ching hexagrams*, arXiv:2610.33676v1 (2026), especially Proposition 6.2 and Problems 6.30–6.32: https://arxiv.org/abs/2610.33676
 2. M. Grassl, *Bounds on the minimum distance of linear codes and quantum codes*, code tables: https://www.codetables.de/
 3. W. C. Huffman and V. Pless, *Fundamentals of Error-Correcting Codes*, Cambridge University Press, 2003.
+
+
+## 7. Full GL(3,2) equivariance: a no-go theorem
+
+The open question about making the dimension-optimal [14,6,5] lift fully GL(3,2)-equivariant has now been resolved negatively for the natural action that applies the same Fano-point permutation to both seven-coordinate channels. In fact, no invariant six-dimensional binary code containing the complete doubled Hamming [7,4,3] diagonal core exists, irrespective of its minimum distance.
+
+The proof and exact rank certificate are in [Q6_KIM_GL3_EQUIVARIANT_NO_GO.md](Q6_KIM_GL3_EQUIVARIANT_NO_GO.md). The audit enumerates all 168 elements of GL(3,2), all 1024 vectors in D-perp, and verifies that the span of gx+x has dimension 9. But the dual R=C-perp of a hypothetical [14,6] code would have dimension 8. Simplicity of GL(3,2) forces its action on the two-dimensional quotient D-perp/R to be trivial, which would force that nine-dimensional span into R: contradiction.
+
+Therefore the correct status is:
+- **PROVED:** no fully GL(3,2)-invariant [14,6] extension containing the full doubled Hamming core under the natural simultaneous two-channel action;
+- **EXACT_CERTIFICATE:** rank-nine coinvariant calculation over GF(2);
+- **OPEN:** equivariant alternatives with a smaller diagonal core, more channels, or a larger orbit/induced ambient representation.
+
+The Fano core itself remains equivariant. It is the optimal six-dimensional distance-five extension that necessarily breaks some of the full Fano symmetry.
