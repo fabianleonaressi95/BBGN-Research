@@ -168,9 +168,7 @@ def d5_fano_audit() -> dict:
             for x in subset:
                 total ^= x
             dependencies[size] += total == 0
-    witness = next(
-        [i + 1 for i in range(14) if False], None
-    )
+    witness = None
     for subset_indices in itertools.combinations(range(14), 5):
         total = 0
         for i in subset_indices:
