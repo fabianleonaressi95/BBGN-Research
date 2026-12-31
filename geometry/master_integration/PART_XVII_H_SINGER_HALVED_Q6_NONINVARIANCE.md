@@ -37,7 +37,7 @@ The image of \\(y\\) has odd parity, and the image pair has Hamming distance thr
 The companion standard-library audit checks all 32 even states and all 240 halved-Q6 edges:
 
 - only 16 of the 32 even states are sent to even states;
-- exactly 96 of the 240 halved-Q6 edges are sent to edges of the halved graph;
+- 96 of the 240 edges retain Hamming distance two in the ambient cube, but only 48 have both image endpoints even and therefore remain edges of the halved graph;
 - the explicit edge above already disproves graph invariance.
 
 The counts are for the fixed coordinate encoding and the specified contragredient Singer generator; they are not claims about every possible encoding or every alternative ambient action.
