@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/train_q6_middlebury_candidate_benchmark.py"
       - "scripts/audit_middlebury_disparity_units.py"
+      - "scripts/select_middlebury_vertical_sign.py"
       - "src/q6_stereo_adapter.py"
       - "src/middlebury_eval3.py"
       - "tests/test_middlebury_eval3.py"
@@ -58,6 +59,13 @@ jobs:
             --candidate-dy-step 0.5 \
             --vertical-gt-sign -1 \
             --output reports/q6_middlebury_2d_gt_sign_minus.json
+      - name: Select vertical-GT sign using validation only
+        run: >-
+          python scripts/select_middlebury_vertical_sign.py
+          --plus reports/q6_middlebury_2d_gt_sign_plus.json
+          --minus reports/q6_middlebury_2d_gt_sign_minus.json
+          --minimum-margin 0.5
+          --output reports/middlebury_vertical_sign_selection.json
       - name: Upload per-scene training and evaluation report
         uses: actions/upload-artifact@v4
         with:
@@ -66,4 +74,5 @@ jobs:
             reports/q6_middlebury_2d_gt_sign_plus.json
             reports/q6_middlebury_2d_gt_sign_minus.json
             reports/middlebury_disparity_units_audit.json
+            reports/middlebury_vertical_sign_selection.json
           if-no-files-found: error
