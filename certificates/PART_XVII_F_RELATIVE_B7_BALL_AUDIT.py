@@ -57,7 +57,7 @@ def main():
     # The equatorial graph is exactly one connected 7-cycle.
     assert len(set(CYCLE)) == 7
     cycle_edges = {
-        tuple(sorted((CYCLE[i], CYCLE[(i + 1) % 7]))
+        tuple(sorted((CYCLE[i], CYCLE[(i + 1) % 7])))
         for i in range(7)
     }
     assert len(cycle_edges) == 7
