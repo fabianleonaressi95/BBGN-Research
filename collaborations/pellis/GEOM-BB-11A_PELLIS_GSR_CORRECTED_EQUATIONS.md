@@ -1,3 +1,5 @@
+> **Latest correspondence update (27 December 2026):** the principal Pellis direction is the rank-two Cartan domain (D^{IV}_5), its Bergman kernel/metric/invariant measure, restricted-root radial density, self-adjoint spectral problem, shell-localization versus spectral projections, and exact Q6/SU(2) covariance. The spherical Bessel-shell material below is retained as a separate comparison problem, not as the main GSR spectral model. See [GEOM-BB-11B-P](GEOM-BB-11B_PELLIS_EMAIL_2026-12-27_ACTION_ITEMS.md) for the accepted work plan and explicit mathematical requests.
+
 # GEOM-BB-11A-P — Stergios Pellis: Golden Spheres Resonance audit and corrected equations
 
 **Parent:** GEOM-BB-11 / PR #52  
