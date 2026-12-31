@@ -209,3 +209,75 @@ La dimostrazione precedente su due fasce normalizzate resta un lemma locale di i
 6. Rifare i certificati di Pappo e Desargues nella rappresentazione omogenea orientata, includendo i casi all'infinito e i segni.
 7. Solo dopo, verificare se esiste una scelta canonica dei parametri e una compatibilità con Fano/B7/Q6.
 
+
+
+## 11. Pascal: esagono inscritto in una conica
+
+Il teorema di Pascal entra come terzo teorema fondamentale della costruzione. Non basta parlare genericamente di «coniche»: occorre specificare una conica proiettiva non degenere, sei punti distinti su di essa e l'ordine ciclico dell'esagono.
+
+### 11.1 Conica e parametrizzazione razionale
+
+Nel piano proiettivo della sezione cartesiana consideriamo la conica standard
+\[
+\mathcal C_0:\ XZ-Y^2=0.
+\]
+Una parametrizzazione omogenea è
+\[
+P(t)=[1:t:t^2],\qquad t\in\mathbb R,
+\]
+con il punto corrispondente al parametro infinito
+\[
+P(\infty)=[0:0:1].
+\]
+Una conica reale generale non degenere è ottenuta da questa mediante una trasformazione proiettiva invertibile; equivalentemente può essere scritta
+\[
+\mathcal C_Q:\ \mathbf x^TQ\mathbf x=0,\qquad Q=Q^T,\quad \det Q\ne0.
+\]
+La forma standard è dunque sufficiente per un certificato universale: la proprietà di collinearità è invariante per trasformazioni proiettive.
+
+### 11.2 Configurazione di Pascal
+
+Siano \(P_i=P(t_i)\), per \(i=1,\ldots,6\), sei punti distinti della conica, disposti nell'ordine dell'esagono. Poniamo gli indici ciclici e definiamo i sei lati
+\[
+L_i=P_i\times P_{i+1},\qquad P_7=P_1.
+\]
+I tre punti d'intersezione delle coppie di lati opposti sono
+\[
+U=L_1\times L_4,\qquad
+V=L_2\times L_5,\qquad
+W=L_3\times L_6.
+\]
+Il teorema di Pascal afferma che
+\[
+\det\begin{pmatrix}U^T\\V^T\\W^T\end{pmatrix}=0.
+\]
+Quindi i tre punti sono allineati: la retta è la **retta di Pascal** dell'esagono inscritto. La formulazione omogenea include senza eccezioni concettuali anche intersezioni all'infinito; vanno esclusi soltanto i casi degeneri in cui la configurazione non definisce i lati o i punti richiesti.
+
+### 11.3 Certificato esatto
+
+Il certificato Python allegato usa la parametrizzazione razionale \([1:t:t^2]\), costruisce i sei lati con prodotti vettoriali e calcola il determinante dei tre punti opposti. L'identità si annulla esattamente nel campo delle funzioni razionali:
+\[
+\det(U,V,W)\equiv0.
+\]
+Questo certifica Pascal per la conica standard parametrizzata; per ogni conica non degenere la conclusione segue dal trasporto tramite una trasformazione proiettiva invertibile.
+
+**Stato:** EXACT_CERTIFICATE per l'identità simbolica sulla conica standard; PROVED per il trasferimento proiettivo alle coniche non degeneri. La scelta canonica di una particolare conica nella geometria globale orientata cartesiana resta OPEN.
+
+### 11.4 Orientazione, dualità e ruolo nella costruzione globale
+
+L'orientazione cartesiana distingue i rappresentanti direzionali antipodali sulla sfera celeste, ma non modifica il teorema d'incidenza di Pascal nel piano proiettivo della sezione. Si deve quindi conservare il segno/orientazione nel dato di sollevamento e applicare Pascal dopo la proiettivizzazione dichiarata.
+
+La dualità proiettiva associa alla configurazione di Pascal la configurazione duale di Brianchon: per un esagono circoscritto a una conica, le tre diagonali che congiungono vertici opposti sono concorrenti. Brianchon va mantenuto come risultato duale distinto, non confuso con Pascal.
+
+Nella costruzione richiesta, la conica deve essere selezionata da una sezione cartesiana esplicita del frame XYZ (o da una sua trasformazione proiettiva canonica). La sfera celeste \(S^2\), il bordo ideale e i modelli di Poincaré/Klein forniscono strutture coordinate nello stesso ambiente, ma non autorizzano a identificare automaticamente una geodetica iperbolica con la conica di Pascal. La compatibilità fra conica, vesica, trifase e disco di Klein resta da costruire e certificare.
+
+### 11.5 Quadro dei teoremi
+
+| Teorema | Configurazione | Conclusione |
+|---|---|---|
+| Pappo | Due terne su due rette | Tre intersezioni collineari |
+| Desargues | Due triangoli prospettici | Tre intersezioni dei lati corrispondenti collineari |
+| Pascal | Esagono inscritto in una conica | Tre intersezioni dei lati opposti collineari |
+| Brianchon (duale) | Esagono circoscritto a una conica | Tre diagonali principali concorrenti |
+
+I tre teoremi Pappo–Desargues–Pascal sono ora il nucleo d'incidenza da realizzare nelle sezioni del frame orientato cartesiano. Nessuno dei tre, da solo, dimostra la canonicità della scelta geometrica BBGN.
