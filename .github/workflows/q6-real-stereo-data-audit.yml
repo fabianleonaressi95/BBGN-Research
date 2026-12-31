@@ -16,7 +16,9 @@ on:
       - main
     paths:
       - "src/middlebury_eval3.py"
+      - "src/q6_stereo_adapter.py"
       - "tests/test_middlebury_eval3.py"
+      - "tests/test_q6_stereo_adapter.py"
       - ".github/workflows/q6-real-stereo-data-audit.yml"
 
 jobs:
