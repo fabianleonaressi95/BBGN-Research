@@ -44,6 +44,9 @@ class FanoEquivariantLayerTests(unittest.TestCase):
 
         encoder = Q6FanoEncoder()
         layer = FanoEquivariantLinear()
+        with torch.no_grad():
+            layer.orbit_weights.copy_(torch.tensor((0.3, -0.2, 0.7, 0.11)))
+            layer.bias.fill_(0.05)
         states = torch.tensor(
             [[(state >> i) & 1 for i in range(6)] for state in range(64)],
             dtype=torch.float32,
@@ -51,6 +54,24 @@ class FanoEquivariantLayerTests(unittest.TestCase):
         encoded = encoder(states)
         self.assertEqual(tuple(encoded.shape), (64, 14))
         self.assertEqual(tuple(layer(encoded).shape), (64, 14))
+
+        # Verify the actual tensor layer, not only its scalar reference
+        # implementation, against every diagonal GL(3,2) element and swap.
+        sample = torch.arange(14, dtype=torch.float32) / 7.0
+        transformed_output = layer(sample)
+        for matrix in gl3_matrices():
+            for swap in (False, True):
+                transformed_input = torch.tensor(
+                    fano14_action(tuple(sample.tolist()), matrix, swap),
+                    dtype=torch.float32,
+                )
+                expected = torch.tensor(
+                    fano14_action(tuple(transformed_output.tolist()), matrix, swap),
+                    dtype=torch.float32,
+                )
+                torch.testing.assert_close(layer(transformed_input), expected)
+
         loss = layer(encoded).square().mean()
         loss.backward()
         self.assertIsNotNone(layer.orbit_weights.grad)
+        self.assertTrue(torch.any(layer.orbit_weights.grad != 0))
