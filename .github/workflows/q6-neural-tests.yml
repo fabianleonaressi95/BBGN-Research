@@ -1,0 +1,26 @@
+name: Q6 geometric neural prototype tests
+
+on:
+  push:
+    paths:
+      - "neural_network/**"
+      - "tests/test_q6_geometry.py"
+      - ".github/workflows/q6-neural-tests.yml"
+  pull_request:
+    paths:
+      - "neural_network/**"
+      - "tests/test_q6_geometry.py"
+      - ".github/workflows/q6-neural-tests.yml"
+
+jobs:
+  finite-geometry-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact finite geometry unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run geometry audit
+        run: python -m neural_network.q6_geometry
