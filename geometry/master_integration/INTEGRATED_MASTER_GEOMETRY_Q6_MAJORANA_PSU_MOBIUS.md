@@ -88,7 +88,7 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 ## 10. Part XVII-H — Singer action does not preserve the halved-Q6 carrier
 
 - `geometry/master_integration/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE.md` records an exact counterexample to invariance of the 32 even-parity vertices and 240 distance-two edges under the specified contragredient Singer action on `V direct-sum V*`.
-- `certificates/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT.py` checks all even states and all halved-Q6 edges. Only 16 of 32 even states remain even; exactly 96 of 240 edges remain edges of the halved graph.
+- `certificates/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT.py` checks all even states and all halved-Q6 edges. Only 16 of 32 even states remain even; exactly 48 of 240 edges remain edges of the halved graph.
 - Explicitly, `000000--000110` is a halved-Q6 edge, but its Singer image is `000000--000111`, whose second endpoint has odd parity and whose Hamming distance is 3.
 - **EXACT_CERTIFICATE:** the specified Singer action is not an automorphism of the halved-Q6 graph or its clique complex. Hence orbit-closing the current seven tetrahedra does not automatically produce a simplicial Singer-invariant carrier.
 - **OPEN:** a different Singer-invariant simplicial carrier/action, or a chain-level equivariant correspondence, with survival of the B7 relative class.
@@ -102,3 +102,13 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - **PROVED:** (N) defines a nonzero Singer-invariant class in (H_3(K,A;\mathbb Z)), since it is a nonzero relative 3-cycle and (C_4(K,A)=0).
 - **LIMITATION:** (K) is an abstract orbit complex, not a subcomplex of the halved-Q6 Hamming clique complex; its manifold/ball structure and metric/Fano/physical compatibility remain OPEN.
 - Audit: `certificates/PART_XVII_I_SINGER_ORBIT_RELATIVE_CARRIER_AUDIT.py`.
+
+
+## 12. Part XVII-J — Three axes, two channel views, metric/Fano split
+
+- `geometry/master_integration/PART_XVII_J_THREE_AXES_TWO_VIEWS_METRIC_FANO_GNN.md` fixes (q=(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z)\in V\oplus V^*), with six typed cube directions and two vector/covector channel views.
+- It separates the 64-state, 192-edge Hamming metric from the 7-by-7 Fano incidence operator (N). The exact identities (NN^T=2I+J), (det N=24), and the (21+28) mixed-state split are audited.
+- **EXACT OBSTRUCTION:** the Singer generator preserves the Fano pairing but sends the cube edge (000000-000100) to a pair at Hamming distance two. The basis-dependent channel swap is not (GL(3,2))-equivariant in general.
+- Neural-network design: six typed Q6 metric channels, a 14-node Heawood/Fano incidence branch, and separate incident/nonincident mixed-state relations. Full (GL(3,2))-equivariance of the combined metric network is not claimed.
+- Audit: `certificates/PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT.py`. CI status pending.
+- **OPEN:** common metric/incidence symmetry beyond the exhibited subgroup, B7 compatibility, 64-to-60 reduction, canonical physical realization, and trained-network benchmarks.
