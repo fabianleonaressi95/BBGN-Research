@@ -79,19 +79,32 @@ def make_rows(scene, max_pixels, seed, candidate_step):
     left, right, gt, valid, nonocc = load_scene_with_masks(scene)
     calib = read_middlebury_calibration(scene.calibration_path)
     h,w = gt.shape
-    # Keep a margin large enough for the largest candidate disparity.
-    max_disp = min(int(calib.ndisp or 192), w-2)
-    ys, xs = np.where(valid & (np.indices(valid.shape)[1] >= max_disp + 1))
+    if calib.width is not None and (calib.width != w or calib.height != h):
+        raise ValueError(
+            f"{scene.name}: calibration dimensions {calib.width}x{calib.height} "
+            f"do not match Q images {w}x{h}; refusing implicit rescaling"
+        )
+    # Middlebury PFM stores d; the image-coordinate shift is d + doffs.
+    doffs = float(calib.doffs or 0.0)
+    max_disp = min(int(calib.ndisp or 192)-1, w-2)
+    disparities = np.arange(0.0, max_disp + candidate_step*0.5, candidate_step, dtype=float)
+    candidate_dx = disparities + doffs
+    # Retain only pixels for which every calibrated candidate lands in the right image.
+    min_x = max(0, int(np.ceil(np.max(candidate_dx))))
+    max_x = min(w-1, int(np.floor(w-1 + np.min(candidate_dx))))
+    ys, xs = np.where(valid & (np.indices(valid.shape)[1] >= min_x) &
+                      (np.indices(valid.shape)[1] <= max_x))
     if len(xs) == 0: raise ValueError(f"no usable pixels in {scene.name}")
     rng = np.random.default_rng(seed)
     take = rng.choice(len(xs), size=min(max_pixels,len(xs)), replace=False)
     x, y = xs[take].astype(float), ys[take].astype(float)
     gt_d = gt[y.astype(int),x.astype(int)].astype(float)
-    disparities = np.arange(0, max_disp+1, candidate_step, dtype=float)
-    # Candidate set is fixed from calibration/range, never centred on ground truth.
+    # Candidate set is calibration-bounded and GT-independent.
     xx = np.repeat(x, len(disparities)); yy = np.repeat(y, len(disparities))
     dd = np.tile(disparities, len(x))
-    pix = np.column_stack((xx,yy)); right_xy = pix - np.column_stack((dd,np.zeros_like(dd)))
+    dx = np.tile(candidate_dx, len(x))
+    pix = np.column_stack((xx,yy))
+    right_xy = pix - np.column_stack((dx,np.zeros_like(dx)))
     li = np.asarray(Image.open(scene.left_path).convert("RGB"),dtype=np.uint8)
     ri = np.asarray(Image.open(scene.right_path).convert("RGB"),dtype=np.uint8)
     lx = li[yy.astype(int),xx.astype(int)]
@@ -197,7 +210,7 @@ def main():
     ap.add_argument("--root",type=Path,default=Path("data/middlebury_eval3"))
     ap.add_argument("--seed",type=int,default=20261231)
     ap.add_argument("--pixels-per-scene",type=int,default=512)
-    ap.add_argument("--candidate-step",type=int,default=2)
+    ap.add_argument("--candidate-step",type=float,default=0.5)
     ap.add_argument("--output",type=Path,default=Path("reports/q6_middlebury_training.json"))
     args=ap.parse_args()
     scenes=discover_scenes(args.root)
@@ -213,8 +226,8 @@ def main():
             data[part].append((s.name,rows))
     names=("isotropic","anisotropic","sheaf","fano","majorana")
     report={"dataset":"Middlebury Eval3 quarter-resolution","seed":args.seed,
-      "candidate_step_px":args.candidate_step,"pixels_per_scene_cap":args.pixels_per_scene,
-      "candidate_protocol":"calibration-bounded uniform disparity grid; no GT-centred proposals",
+      "candidate_step_pfm_disparity":args.candidate_step,"pixels_per_scene_cap":args.pixels_per_scene,
+      "candidate_protocol":"calibration-bounded uniform PFM-d grid; image shift is d + doffs; no GT-centred proposals",
       "vertical_disparity":"not used in this first horizontal-only run; dy=0",
       "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"models":{},"feature_diagnostics":{},"pairwise_diagnostics":{}}
     prediction_results={}
