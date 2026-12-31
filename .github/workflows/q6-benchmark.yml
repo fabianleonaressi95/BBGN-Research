@@ -6,7 +6,6 @@ on:
       - "neural_network/**"
       - ".github/workflows/q6-benchmark.yml"
   push:
-    branches: [main]
     paths:
       - "neural_network/**"
       - ".github/workflows/q6-benchmark.yml"
