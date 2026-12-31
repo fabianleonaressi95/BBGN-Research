@@ -272,3 +272,54 @@ def q6_stereo_model_forward(model, state_features: np.ndarray,
     if state_output.ndim != 3 or state_output.shape[2] != 1:
         raise ValueError("stereo matching head must return shape (N,64,1)")
     return decode_q6_scalar(state_output, posterior)
+
+
+def q6_fano_posterior_features(posterior: np.ndarray) -> np.ndarray:
+    """Map a soft canonical Q6 posterior to 14 expected Fano evaluations.
+
+    Output order is seven nonzero covectors on L, followed by seven on R.
+    For each covector phi, the feature is P(phi(u)=1) under the posterior.
+    This is the exact linear expectation of the Fano simplex evaluation map;
+    it does not replace the posterior by a hard state.
+    """
+    probs = np.asarray(posterior, dtype=float)
+    if probs.ndim != 2 or probs.shape[1] != 64:
+        raise ValueError("posterior must have shape (N,64)")
+    if not np.all(np.isfinite(probs)) or np.any(probs < 0):
+        raise ValueError("posterior must be finite and nonnegative")
+    if not np.allclose(probs.sum(axis=1), 1.0, atol=1e-8):
+        raise ValueError("posterior rows must sum to one")
+    states = np.arange(64, dtype=np.int64)
+    result = np.empty((len(probs), 14), dtype=float)
+    for channel in range(2):
+        for covector in range(1, 8):
+            parity = np.zeros(64, dtype=np.int8)
+            for axis in range(3):
+                if (covector >> axis) & 1:
+                    parity ^= ((states >> (2 * axis + channel)) & 1).astype(np.int8)
+            result[:, channel * 7 + covector - 1] = probs[:, parity == 1].sum(axis=1)
+    return result
+
+
+def pool_q6_stereo_fano_features(
+    state_features: np.ndarray, posterior: np.ndarray
+) -> np.ndarray:
+    """Pool (N,64,18) stereo observations and append 14 soft Fano features.
+
+    The first 17 channels are posterior-weighted descriptors, so summing over
+    states recovers the continuous observation descriptor. The final state
+    channel is the posterior itself and is deliberately not pooled as a feature.
+    Output shape is (N,31): 17 continuous binocular descriptors + 14 Fano
+    evaluation probabilities.
+    """
+    features = np.asarray(state_features, dtype=float)
+    probs = np.asarray(posterior, dtype=float)
+    if features.ndim != 3 or features.shape[1:] != (64, 18):
+        raise ValueError("state_features must have shape (N,64,18)")
+    if probs.shape != features.shape[:2]:
+        raise ValueError("posterior must have shape (N,64)")
+    if not np.all(np.isfinite(features)):
+        raise ValueError("state_features must be finite")
+    descriptor = features[:, :, :17].sum(axis=1)
+    fano = q6_fano_posterior_features(probs)
+    return np.concatenate((descriptor, fano), axis=1)
