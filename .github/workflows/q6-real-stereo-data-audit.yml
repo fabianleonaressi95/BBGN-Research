@@ -11,6 +11,7 @@ on:
       - "tests/test_middlebury_eval3.py"
       - "tests/test_q6_stereo_adapter.py"
       - "scripts/audit_q6_state_occupancy.py"
+      - "scripts/audit_middlebury_eval3.py"
       - "scripts/prepare_middlebury_eval3.py"
       - ".github/workflows/q6-real-stereo-data-audit.yml"
   pull_request:
