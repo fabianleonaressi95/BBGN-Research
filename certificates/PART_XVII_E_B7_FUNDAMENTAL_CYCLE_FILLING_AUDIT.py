@@ -73,8 +73,6 @@ def tetrahedron_boundary():
 def main():
     assert len(set(VERTICES)) == 9
     assert all(parity(v) == 0 for v in VERTICES)
-    assert all(hamming(u, v) == 2 for u, v in combinations(VERTICES, 2)
-               if any(hamming(u, v) == 2 for _ in (0,)))
     z = b7_fundamental_cycle()
     dT = tetrahedron_boundary()
     assert len(z) == 14, ("expected 14 B7 faces", len(z))
