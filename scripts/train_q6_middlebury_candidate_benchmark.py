@@ -131,14 +131,72 @@ def metrics(model, X, rows, scene):
     chosen = np.asarray([np.flatnonzero(groups==g)[np.argmax(scores[groups==g])] for g in unique])
     pred, gt = rows["disp"][chosen], rows["gt"][chosen]
     epe = np.abs(pred-gt)
-    return {"scene":scene,"pixels":int(len(epe)),"epe":float(epe.mean()),
-            "bad1":float(np.mean(epe>1.0)),"bad3":float(np.mean(epe>3.0))}
+    return {
+        "scene":scene,"pixels":int(len(epe)),
+        "epe":float(epe.mean()),"bad1":float(np.mean(epe>1.0)),
+        "bad3":float(np.mean(epe>3.0)),
+        "predicted_disparity":pred.tolist(),
+        "ground_truth_disparity":gt.tolist(),
+        "_candidate_scores":scores,
+        "_selected_index":chosen,
+    }
+
+
+def feature_diagnostics(X):
+    X=np.asarray(X,dtype=float)
+    variances=np.var(X,axis=0)
+    # Numerical rank is computed after centering; standardized columns with
+    # zero variance are excluded by the scale-aware tolerance.
+    centered=X-X.mean(axis=0,keepdims=True)
+    singular=np.linalg.svd(centered,compute_uv=False)
+    tol=(singular[0] if len(singular) else 0.0)*max(centered.shape)*np.finfo(float).eps
+    rank=int(np.sum(singular>tol))
+    return {
+        "rows":int(X.shape[0]),"columns":int(X.shape[1]),
+        "numerical_rank":rank,
+        "zero_variance_columns":np.flatnonzero(variances<=1e-14).astype(int).tolist(),
+        "column_variance_min":float(variances.min()),
+        "column_variance_median":float(np.median(variances)),
+        "column_variance_max":float(variances.max()),
+    }
+
+
+def pairwise_diagnostics(results):
+    names=list(results)
+    out={}
+    for i,a in enumerate(names):
+        for b in names[i+1:]:
+            per_scene={}
+            agreements=[]; correlations=[]
+            for (scene_a,ra),(scene_b,rb) in zip(results[a],results[b]):
+                if scene_a!=scene_b:
+                    raise AssertionError("model scene ordering diverged")
+                pa=np.asarray(ra["predicted_disparity"])
+                pb=np.asarray(rb["predicted_disparity"])
+                agreements.extend((pa==pb).tolist())
+                sa=ra["_candidate_scores"]; sb=rb["_candidate_scores"]
+                if np.std(sa)>0 and np.std(sb)>0:
+                    corr=float(np.corrcoef(sa,sb)[0,1])
+                else:
+                    corr=None
+                correlations.append(corr)
+                per_scene[scene_a]={
+                    "selected_disparity_agreement":float(np.mean(pa==pb)),
+                    "candidate_score_pearson":corr,
+                }
+            valid_corr=[x for x in correlations if x is not None]
+            out[f"{a}__vs__{b}"]={
+                "selected_disparity_agreement":float(np.mean(agreements)),
+                "candidate_score_pearson_mean":float(np.mean(valid_corr)) if valid_corr else None,
+                "per_scene":per_scene,
+            }
+    return out
 
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--root",type=Path,default=Path("data/middlebury_eval3"))
     ap.add_argument("--seed",type=int,default=20261231)
-    ap.add_argument("--pixels-per-scene",type=int,default=96)
+    ap.add_argument("--pixels-per-scene",type=int,default=512)
     ap.add_argument("--candidate-step",type=int,default=2)
     ap.add_argument("--output",type=Path,default=Path("reports/q6_middlebury_training.json"))
     args=ap.parse_args()
@@ -158,7 +216,8 @@ def main():
       "candidate_step_px":args.candidate_step,"pixels_per_scene_cap":args.pixels_per_scene,
       "candidate_protocol":"calibration-bounded uniform disparity grid; no GT-centred proposals",
       "vertical_disparity":"not used in this first horizontal-only run; dy=0",
-      "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"models":{}}
+      "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"models":{},"feature_diagnostics":{},"pairwise_diagnostics":{}}
+    prediction_results={}
     for name in names:
         feature_key = "base" if name == "isotropic" else name
         trainX=np.concatenate([r[feature_key] for _,r in data["train"]])
@@ -167,13 +226,21 @@ def main():
         model=make_pipeline(StandardScaler(),SGDClassifier(loss="log_loss",alpha=1e-4,
             max_iter=1200,tol=1e-5,random_state=args.seed,class_weight="balanced"))
         model.fit(trainX,trainY)
+        train_prob=model.predict_proba(trainX)[:,1]
+        train_loss=float(-np.mean(trainY*np.log(np.clip(train_prob,1e-12,1.0))+
+                                  (1-trainY)*np.log(np.clip(1-train_prob,1e-12,1.0))))
         val=[metrics(model,r[feature_key],r,s) for s,r in data["validation"]]
         test=[metrics(model,r[feature_key],r,s) for s,r in data["test"]]
-        report["models"][name]={"validation_per_scene":val,"test_per_scene":test,
+        prediction_results[name]=[(s,r) for s,r in test]
+        report["feature_diagnostics"][name]=feature_diagnostics(trainX)
+        report["models"][name]={"training_log_loss":train_loss,
+          "validation_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in val],
+          "test_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in test],
           "validation_scene_mean":{"epe":float(np.mean([x["epe"] for x in val])),
             "bad1":float(np.mean([x["bad1"] for x in val])),"bad3":float(np.mean([x["bad3"] for x in val]))},
           "test_scene_mean":{"epe":float(np.mean([x["epe"] for x in test])),
             "bad1":float(np.mean([x["bad1"] for x in test])),"bad3":float(np.mean([x["bad3"] for x in test]))}}
+    report["pairwise_diagnostics"]=pairwise_diagnostics(prediction_results)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
