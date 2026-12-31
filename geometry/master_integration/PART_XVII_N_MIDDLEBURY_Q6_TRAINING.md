@@ -178,3 +178,19 @@ All three held-out test scenes have y-GT:
 - Vintage: `dymax=0.346`, observed range ([-0.277,0.343]).
 
 The largest calibration bound in the 15-scene set is Pipes, `dymax=1.298` Q pixels. A vertical grid with 0.5-pixel spacing and a calibration-rounded bound of ±1.5 pixels would cover all supplied calibration ranges with at most seven vertical candidates. The sign of `disp0GTy` is being checked independently against non-occluded RGB correspondences before 2D training.
+
+
+## XVII-N9 — 2D candidate experiment with sign controlled by validation
+
+The RGB sign check is inconclusive: its preferred vertical sign varies across scenes and the SAD differences are small. It is not used to select the sign.
+
+The next benchmark now builds a Cartesian candidate grid ((d,d_y)):
+- horizontal (d) step 0.5 Q pixels, with right-image (x_R=x_L-(d+doffs));
+- vertical (d_y) step 0.5 Q pixels, with right-image (y_R=y_L-d_y);
+- vertical search bounds rounded outward from each scene's calibration `dymax`;
+- candidate labels require each coordinate to lie within half a grid step of GT;
+- 32 sampled pixels per scene to bound memory while the candidate product is expanded.
+
+Because the sign convention of the distributed `disp0GTy.pfm` is not reliably resolved by the RGB diagnostic, the workflow trains two complete five-way runs: (d_y^{GT}=+disp0GTy) and (d_y^{GT}=-disp0GTy). Choose the sign using validation only; test results are reported for the selected validation convention and the alternate remains a sensitivity check. No test-set choice of sign is permitted.
+
+The official benchmark provides y-disparity GT for the training set and documents imperfect rectification; see [Middlebury Eval3](https://vision.middlebury.edu/stereo/submit3/) and [Scharstein et al., GCPR 2014](https://www.cs.middlebury.edu/~schar/papers/datasets-gcpr2014.pdf). The 2D run is pending CI.
