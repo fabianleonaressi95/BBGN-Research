@@ -140,17 +140,49 @@ def q6_action(
     return bits3(left_new) + bits3(right_new)
 
 
+def q6_product_action(
+    q: Iterable[int],
+    left_matrix: tuple[int, int, int],
+    right_matrix: tuple[int, int, int],
+    swap_channels: bool = False,
+) -> tuple[int, ...]:
+    """Act by independent basis changes in L and R, then optionally exchange."""
+    values = tuple(q)
+    if len(values) != 6 or any(bit not in (0, 1) for bit in values):
+        raise ValueError("Q6 input must contain six binary bits")
+    left = sum(values[i] << i for i in range(3))
+    right = sum(values[i + 3] << i for i in range(3))
+    left_new = apply_matrix(left_matrix, left)
+    right_new = apply_matrix(right_matrix, right)
+    if swap_channels:
+        left_new, right_new = right_new, left_new
+    return bits3(left_new) + bits3(right_new)
+
+
 def fano14_action(
     word: Iterable[int],
     matrix: tuple[int, int, int],
     swap_channels: bool = False,
 ) -> tuple[int, ...]:
+    return fano14_product_action(word, matrix, matrix, swap_channels)
+
+
+def fano14_product_action(
+    word: Iterable[int],
+    left_matrix: tuple[int, int, int],
+    right_matrix: tuple[int, int, int],
+    swap_channels: bool = False,
+) -> tuple[int, ...]:
+    """Induced independent contragredient actions on the two Fano blocks."""
     values = tuple(word)
     if len(values) != 14:
         raise ValueError("paired Fano word must have length fourteen")
-    permutation = fano_covector_permutation(matrix)
-    left = fano_permute_word(values[:7], permutation)
-    right = fano_permute_word(values[7:], permutation)
+    left = fano_permute_word(
+        values[:7], fano_covector_permutation(left_matrix)
+    )
+    right = fano_permute_word(
+        values[7:], fano_covector_permutation(right_matrix)
+    )
     return right + left if swap_channels else left + right
 
 
@@ -224,7 +256,7 @@ def audit() -> dict[str, object]:
     assert all(sum(word) in (0, 4) for word in simplex_words)
     assert all(simplex_syndrome(word) == 0 for word in simplex_words)
 
-    # Exhaust all 64 Q6 states against all 168 basis changes and channel swap.
+    # Exhaust all 64 states for the diagonal GL action and channel exchange.
     intertwining_checks = 0
     for matrix in group:
         for q_int in range(64):
@@ -234,6 +266,31 @@ def audit() -> dict[str, object]:
                 rhs = q6_to_fano(q6_action(q, matrix, swap))
                 assert lhs == rhs
                 intertwining_checks += 1
+
+    # Verify the independent left/right GL factors separately.  Since the
+    # representation is blockwise, these two exhaustive factor checks imply
+    # equivariance for every element of GL x GL and its channel-swap extension.
+    product_intertwining_checks = 0
+    identity = (1, 2, 4)
+    for matrix in group:
+        for q_int in range(64):
+            q = bits3(q_int & 7) + bits3((q_int >> 3) & 7)
+            for swap in (False, True):
+                lhs_left = fano14_product_action(
+                    q6_to_fano(q), matrix, identity, swap
+                )
+                rhs_left = q6_to_fano(
+                    q6_product_action(q, matrix, identity, swap)
+                )
+                assert lhs_left == rhs_left
+                lhs_right = fano14_product_action(
+                    q6_to_fano(q), identity, matrix, swap
+                )
+                rhs_right = q6_to_fano(
+                    q6_product_action(q, identity, matrix, swap)
+                )
+                assert lhs_right == rhs_right
+                product_intertwining_checks += 2
 
     # The diagonal Q6 subspace maps into the doubled simplex subcode,
     # which is contained in the doubled Hamming core.
@@ -260,6 +317,8 @@ def audit() -> dict[str, object]:
         "paired_slot_partition_group_order": 48,
         "global_LR_channel_preserving_subgroup_order": 12,
         "frame_axis_permutation_subgroup_order": 6,
+        "full_channel_basis_group_order": 168 * 168 * 2,
+        "diagonal_stabilizer_order": 336,
         "q6_action_order_including_channel_exchange": 336,
         "canonical_lift_rank": 6,
         "simplex_code_parameters": "[7,3,4]_2",
@@ -267,6 +326,7 @@ def audit() -> dict[str, object]:
         "diagonal_lift": "doubled simplex [14,3,8]_2 inside doubled Hamming core",
         "simplex_contained_in_hamming": True,
         "intertwining_checks": intertwining_checks,
+        "product_intertwining_checks": product_intertwining_checks,
         "diagonal_checks": diagonal_checks,
         "global_antipode_is_affine_translation": True,
         "global_antipode_central_under_GL3": False,
