@@ -64,22 +64,33 @@ of dimension three. Channel exchange \(\tau(u_L,u_R)=(u_R,u_L)\) fixes \(\Delta\
 
 ## 2. Three different symmetry groups
 
-### 2.1 Full abstract Fano covariance
+### 2.1 Independent channel basis changes and the diagonal stabilizer
 
-A basis change \(g\in GL(E)\cong GL(3,2)\) acts diagonally:
+Before imposing a coupling condition, the two channels admit independent basis changes:
 \[
-(u_L,u_R)\longmapsto(gu_L,gu_R).
+(g_L,g_R)\in GL(E_L)\times GL(E_R).
 \]
-The group has order
+Adding channel exchange gives the wreath-product action
 \[
-|GL(3,2)|=(8-1)(8-2)(8-4)=168.
+G_Q=(GL(3,2)\times GL(3,2))\rtimes C_2,
+\qquad |G_Q|=168^2\cdot2=56,448.
 \]
-Channel exchange commutes with this diagonal action. Thus the abstract two-channel action is
+The exchange interchanges the two GL factors.
+
+The agreement diagonal
 \[
-G_{\mathrm{Fano}}=GL(3,2)\times C_2,
-\qquad |G_{\mathrm{Fano}}|=336.
+\Delta=\{(u,u):u\in E\}
 \]
-This is covariance of the abstract three-dimensional binary vector space and its dual Fano plane. A general \(GL(3,2)\) element changes the named Cartesian basis; it does not preserve each named X, Y, Z axis separately.
+is preserved by \((g_L,g_R)\) exactly when \(g_L=g_R\). Its stabilizer in \(G_Q\) is therefore
+\[
+G_\Delta=\operatorname{diag}(GL(3,2))\times C_2,
+\qquad |G_\Delta|=168\cdot2=336.
+\]
+This is the group relevant to the doubled Hamming diagonal core: independent changes of basis in the two blocks preserve \(H_7\oplus H_7\), but generally do not preserve the equality condition defining \(D\).
+
+The canonical evaluation lift is in fact equivariant under the **full** product group, because each Fano block can transform under its own contragredient permutation. The doubled Hamming core is preserved only by the diagonal stabilizer above.
+
+A general \(GL(3,2)\) element changes the named Cartesian basis; it does not preserve each named X, Y, Z axis separately.
 
 ### 2.2 Symmetries preserving the paired Cartesian slots
 
@@ -171,7 +182,7 @@ Applying the same permutation to both channels and allowing channel exchange giv
 \]
 for every \(g\in GL(3,2)\) and \(\epsilon\in\{0,1\}\), with \(\tau\) the channel swap.
 
-The audit checks this identity for all 168 group elements, all 64 Q6 states, and both channel-swap choices: 21,504 exact intertwining checks.
+The audit checks the diagonal-stabilizer identity for all 168 group elements, all 64 Q6 states, and both channel-swap choices: 21,504 exact intertwining checks. It also checks each independent GL factor against all states and both swap choices (with the other factor fixed to the identity): 43,008 further checks. Since the representation is blockwise, these two factor checks establish the product-group identity for every pair \((g_L,g_R)\).
 
 ## 5. What this says — and does not say — about Kim's \([14,6,5]\) code
 
@@ -219,8 +230,9 @@ The standard-library audit verifies:
 - the six frame-axis permutations;
 - injectivity and the \([7,3,4]_2\) simplex weight spectrum;
 - containment of the simplex code in the Hamming code;
-- the 336-element diagonal \(GL(3,2)\) plus channel-exchange action;
-- all 21,504 intertwining identities;
+- the 56,448-element abstract product group order and its 336-element diagonal stabilizer;
+- all 21,504 diagonal-stabilizer intertwining identities;
+- 43,008 factorwise intertwining identities establishing independent-channel covariance;
 - the distinction between channel exchange and antipodality.
 
 Run:
