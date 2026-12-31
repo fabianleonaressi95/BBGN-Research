@@ -40,3 +40,6 @@ jobs:
 
       - name: Run PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT
         run: python3 certificates/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT.py
+
+      - name: Run PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT
+        run: python3 certificates/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT.py
