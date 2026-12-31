@@ -59,6 +59,10 @@ Evidence status for this bridge:
 - **EXACT**: the vector-space decomposition, the (1+7+7+49) partition, the sign-cube lift, and the antipodal action follow directly from the definitions.
 - **CONDITIONAL/OPEN**: interpretation as an oriented projective geometry, the geometric meaning of the two channels, the (64\to60) reduction, and compatibility with the B7/BBGN transport and torsion constructions require additional maps and proofs.
 
+## Q6 symmetry and canonical Fano lift
+
+The exact symmetry/lift audit is documented in `dossiers/bridges/Q6_SYM_01_CANONICAL_FANO_LIFT.md`. It distinguishes the 168-element abstract Fano basis-change group, the 48-element paired-slot partition group, the 12-element global-channel-preserving subgroup, and affine antipodality. The canonical evaluation map sends the six-bit two-channel seed to the paired simplex code `[14,6,4]_2), with an exact `GL(3,2) × C2` intertwining action. It does **not** identify this image with Kim's optimal `[14,6,5]_2` extension.
+
 ## Dossier index
 
 | ID | Dossier | Status |
