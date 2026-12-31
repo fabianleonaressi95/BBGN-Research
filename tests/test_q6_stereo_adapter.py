@@ -3,8 +3,9 @@ import pytest
 
 from src.q6_stereo_adapter import (
     MiddleburyCalibration, bilinear_sample_rgb, build_stereo_candidate_pairs,
-    candidate_match_targets, decode_q6_scalar, encode_stereo_correspondences,
-    pinhole_rays, read_middlebury_calibration, soft_q6_state_probabilities,
+    candidate_match_targets, decode_q6_scalar, dual_frame_coordinates,
+    encode_stereo_correspondences, pinhole_rays, read_middlebury_calibration,
+    soft_q6_state_probabilities,
     q6_stereo_model_forward,
 )
 
@@ -100,3 +101,23 @@ def test_model_forward_decodes_q6_state_scalar():
     posterior = np.full((2, 64), 1 / 64)
     features = np.zeros((2, 64, 18))
     assert np.allclose(q6_stereo_model_forward(ConstantModel(), features, posterior), 3.5)
+
+
+def test_primal_dual_oblique_frame_preserves_pairing_exactly():
+    E = np.array([[1.0, 0.0, -1.0],
+                  [0.0, 1.0, -1.0],
+                  [0.2, 0.2, 0.6]])
+    left = np.array([[0.1, -0.2, 0.97], [-0.3, 0.1, 0.95]])
+    right = np.array([[0.2, 0.1, 0.97], [0.1, -0.2, 0.97]])
+    v, phi = dual_frame_coordinates(left, right, E)
+    assert np.allclose(np.sum(v * phi, axis=1), np.sum(left * right, axis=1))
+    posterior = soft_q6_state_probabilities(left, right, axis_frame=E)
+    assert np.allclose(posterior.sum(axis=1), 1.0)
+
+
+def test_rejects_non_oriented_or_singular_axis_frame():
+    rays = np.array([[0.0, 0.0, 1.0]])
+    with pytest.raises(ValueError):
+        dual_frame_coordinates(rays, rays, np.diag([1.0, 1.0, -1.0]))
+    with pytest.raises(ValueError):
+        dual_frame_coordinates(rays, rays, np.zeros((3, 3)))
