@@ -246,6 +246,32 @@ must be studied separately. Do not identify spatial Laplace frequency with tempo
 - **OPEN:** mass/damping calibration and generalized inertial spectral convergence.
 - **OPEN:** a geometrically canonical bridge from the secant sampling family to the Q6 finite structures; this requires explicit maps and equivariance, not analogy.
 
+## 10.1 Reproducible polygonal secant quadrature experiment
+
+The numerical script `certificates/geom_bb_09_secant_quadrature_audit.py` approximates the all-secants functional using:
+- Gauss–Legendre nodes for the normal latitude and the section offset;
+- uniform angular sampling for the normal longitude;
+- regular m-gons on each section circle;
+- arc-length normalization of each polygonal cycle energy.
+
+It tests `f=x,y,z`, whose exact continuum target is `π²/6), and `f=xy`, whose target is `π²/10). The latter follows from
+`∫_{S²}|∇_{S²}(xy)|²dA=8π/5).
+
+With quadrature parameters `n_mu=16, n_phi=32, n_offset=16`, the results include:
+
+| m | approximation for x | absolute error | approximation for xy | absolute error |
+|---:|---:|---:|---:|---:|
+| 6 | 1.500175697126 | 1.44758e-1 | 0.731355732702 | 2.55605e-1 |
+| 7 | 1.537596722200 | 1.07337e-1 | 0.792316340948 | 1.94644e-1 |
+| 8 | 1.562280137660 | 8.26539e-2 | 0.834424549256 | 1.52536e-1 |
+| 16 | 1.624093516522 | 2.08406e-2 | 0.946643398996 | 4.03170e-2 |
+| 32 | 1.639848127497 | 5.08594e-3 | 0.976820145082 | 1.01403e-2 |
+| 64 | 1.643805814645 | 1.12825e-3 | 0.984502741470 | 2.45770e-3 |
+
+The x/y/z values at m=32 have spread `5.55e-15` for this product quadrature. This is a useful numerical axis-covariance check. The errors decrease as m increases in these tested cases, consistent with polygonal cycle energies approaching their circle energies.
+
+**Epistemic label: NUMERIC.** These data do not prove a uniform estimate for all sections, do not certify the offset/angular quadrature error independently, do not assemble the cycles into a global graph, and do not establish Mosco convergence. In particular, this experiment tests the polygonal section probes only; the global discrete-to-continuum theorem remains OPEN.
+
 ## 11. Annotated bibliography
 
 1. **P. Funk (1916),** *Über Flächen mit lauter geschlossenen geodätischen Linien*, Math. Ann. 74, 278–300. Classical origin of the great-circle transform (historical reference; consult original/modern expositions).
