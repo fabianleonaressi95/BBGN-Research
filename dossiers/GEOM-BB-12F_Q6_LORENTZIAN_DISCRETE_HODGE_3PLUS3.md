@@ -1,120 +1,141 @@
-# GEOM-BB-12F — Q6 Lorentzian discrete Hodge: 3+3 split, dual cells, and exact obligations
+# GEOM-BB-12F — Q6: three common axes, two hemispheric visions, and Lorentzian discrete Hodge
 
 **Repository:** `fabianleonaressi95/BBGN-Research`  
 **Branch:** `geom/mobiusons-polariton-fluids-lorentzian-tetrads`  
-**Status:** **FORMAL SETUP / OPEN IMPLEMENTATION**  
+**Status:** **GEOMETRIC MODEL CORRECTED / DISCRETE HODGE IMPLEMENTATION OPEN**  
 **Depends on:** GEOM-BB-12D, GEOM-BB-12E, issue #58.
 
-## 1. Purpose and epistemic boundary
+## 1. Geometric starting point: three axes seen from two hemispheres
 
-This dossier specifies the mathematically correct target for transferring a Lorentzian Hodge operator to the Q6 cubical setting. It does **not** claim that the transfer has already been constructed or certified.
+The Q6 construction is not six unrelated spatial directions to be partitioned arbitrarily into two triples. It is built from **three common geometric axes, each represented in two hemispheric visions/channels**:
 
-The existing Q6 object used by the repository is the 3-skeleton of the 6-cube:
+- (X): Est–Ovest;
+- (Y): Nord–Sud;
+- (Z): Zenit–Nadir;
+- (L) and (R): the two hemispheric visions (left/right), each carrying its representation of the same three axes.
+
+Accordingly, the six binary coordinates are ordered as
+[
+q=(x_L,y_L,z_Lmid x_R,y_R,z_R)in(mathbb Z_2)^6,
+]
+and the 64 Q6 states are the paired states of the two three-axis visions. The two triples are not two independently invented sets of axes: they are the left/right representations of one shared tri-axial geometry.
+
+This is the geometric meaning of the (3+3) organization. It is **not** a declaration that one of six coordinates is time and the other five are space. Nor does it license an arbitrary choice such as (L=\{e^1,e^2,e^3\}), (R=\{e^4,e^5,e^0\}).
+
+The common axes, their orientation conventions, and the map relating the two hemispheric visions must be explicit in every subsequent construction. The hemispheric exchange (L\leftrightarrow R), axis reversals, and any antipodal identification are distinct operations and must not be conflated.
+
+## 2. Q6 combinatorics and the null-axis issue
+
+The binary state space is
+[
+Q_6=T\times T=(\mathbb Z_2)^3\times(\mathbb Z_2)^3,
+]
+with 64 states. The three coordinates in each factor encode the same three axis labels as seen in the corresponding hemisphere.
+
+The previously used geometric picture also distinguishes the two hemispheric channels from a **removed null-axis state/direction** (the 64-to-60 construction). That deletion must be represented by its actual declared subset and incidence effect; it must not be silently interpreted as deleting a time coordinate or as a generic boundary condition. The 64-state cubical complex and any 60-state reduced object must be kept separate until an explicit chain map or quotient is supplied.
+
+The current cubical 3-skeleton has cell counts
 [
 (f_0,f_1,f_2,f_3)=(64,192,240,160).
 ]
-It contains 240 primal square 2-cells, but no primal 4-cells. Consequently, the existing 3-skeleton alone does not provide a codomain of 240 dual 4-cells. A dual cell complex, boundary treatment, and incidence pairing must be supplied before a discrete Hodge map can be defined.
+It contains 240 primal square 2-cells, but no primal 4-cells. Thus it does not, by itself, provide a 240-dimensional dual 4-cell cochain space.
 
-## 2. Continuum sign check
+## 3. What Lorentzian structure is actually being requested
 
-Let (V) be an oriented six-dimensional real vector space with Lorentzian signature ((1,5)), using one timelike direction and five spacelike directions. For the Hodge operator on (k)-forms,
+The Lorentzian metric must be introduced on the **shared geometric three-axis structure together with the hemispheric relation**, not by choosing one of the six binary coordinates as an arbitrary time bit.
+
+A physical Maxwell (3+3) decomposition in four dimensions is the split of the six-dimensional real space of bivectors into electric and magnetic three-vectors relative to a chosen observer/timelike direction:
 [
-star^2ig|_{Lambda^k V^*}=(-1)^{k(6-k)+1}I.
+\Lambda^2(\mathbb R^{1,3})^*\cong\mathbb R^3_E\oplus\mathbb R^3_B.
 ]
-At degree (k=2),
+This six-component bivector space is not identical, without a specified representation map, to the six binary Q6 coordinates ((x_L,y_L,z_L\mid x_R,y_R,z_R)). The model must state how the two hemispheric visions encode or represent the electric/magnetic or chiral channels, if that is the intended physical identification. It must not assume the identification.
+
+For an oriented Lorentzian four-dimensional spacetime, the Maxwell Hodge star maps 2-forms to 2-forms and obeys
 [
-star:Lambda^2V^*longrightarrowLambda^4V^*,
-qquad
-star:Lambda^4V^*longrightarrowLambda^2V^*,
-qquad
-star_4star_2=-I_{Lambda^2}.
+\star_4^2=-I_{\Lambda^2}.
 ]
-Thus the six-dimensional Lorentzian Hodge operator is **not** a (6\times6) matrix on a 3-vector channel, nor a square operator on (Lambda^2) alone: it exchanges degrees 2 and 4. The sign is (-1).
-
-This is distinct from the physical four-dimensional Maxwell Hodge star, which maps 2-forms to 2-forms and satisfies (star_4^2=-I) for Lorentzian signature.
-
-## 3. Explicit 3+3 splitting: a choice, not an invariant of Q6
-
-Choose an ordered orthonormal coframe
+In six-dimensional Lorentzian geometry, by contrast,
 [
-(e^0,e^1,e^2,e^3,e^4,e^5)
+\star_6:\Lambda^2\to\Lambda^4,\qquad
+\star_6:\Lambda^4\to\Lambda^2,qquad
+\star_6^{(4)}\star_6^{(2)}=-I
 ]
-with (e^0) timelike and (e^1,ldots,e^5) spacelike. This is a declared tetrad/coframe choice. The cubical Q6 data by themselves have six combinatorial axes but do not distinguish one of them as time.
+for signature with one timelike direction. The two constructions are not interchangeable.
 
-For a channel-oriented 3+3 bookkeeping, one may further choose
+## 4. Correct Q6 dual-Hodge typing
+
+For a six-dimensional oriented primal cell complex (K) and a specified dual complex (K^*), the degree-two discrete Hodge map has type
 [
-L=\operatorname{span}(e^1,e^2,e^3),\qquad
-R=\operatorname{span}(e^4,e^5,e^0),
+H_2:C^2(K;\mathbb R)\longrightarrow C^4(K^*;\mathbb R),
 ]
-or another explicitly stated partition. Such a split is additional structure; it must not be presented as canonical under the full hyperoctahedral symmetry (B_6). The Lorentzian metric and orientation reduce the allowed symmetry to the subgroup preserving the chosen time axis, metric, and orientation.
-
-The induced decomposition of 2-forms is
-[
-\Lambda^2V^*=
-\Lambda^2L^*\oplus(L^*\wedge R^*)\oplus\Lambda^2R^*,
-]
-with dimensions (3+9+3=15). This is not a six-dimensional real 3+3 representation. In particular, the physical electromagnetic (3+3) split belongs to (Lambda^2(\mathbb R^{1,3})^*), of dimension six, and requires a separate four-dimensional subspace/tetrad.
-
-## 4. Required discrete duality data
-
-Let (K) be a finite, oriented, six-dimensional cell complex with a specified dual cell complex (K^*), and assume a genuine primal/dual cell correspondence. A discrete degree-two Hodge map has type
-[
-H_2:C^2(K;\mathbb R)\longrightarrow C^4(K^*;\mathbb R).
-]
-The reverse-degree map has type
+and its reverse-degree partner has type
 [
 H_4:C^4(K^*;\mathbb R)\longrightarrow C^2(K;\mathbb R).
 ]
-For a Lorentzian metric and compatible orientations, the target identity is
+The Lorentzian target identity is
 [
 H_4H_2=-I_{C^2(K)}.
 ]
-If both spaces have dimension 240, the matrices are (240\times240), but their equality of dimensions is a consequence of the chosen dual cell correspondence, not of the existing Q6 3-skeleton alone.
+A 240-by-240 realization is possible only after the 240 primal squares have been paired with 240 actual dual 4-cells in a geometrically defined dual complex. Equal matrix dimensions alone do not make a map a Hodge star.
 
-A metric-dependent discrete Hodge generally includes primal/dual cell measures (or a circumcentric/barycentric dual prescription), orientation signs, and Lorentzian causal/signature weights. A bare permutation or an arbitrary (240\times240) matrix is not a geometric Hodge operator.
-
-## 5. What the current Q6 complex does and does not provide
-
-The repository's Q6 3-skeleton supplies the primal coboundaries
+The existing Q6 3-skeleton supplies
 [
 D_0:C^0\to C^1,quad D_1:C^1\to C^2,quad D_2:C^2\to C^3
 ]
-with dimensions (192\times64), (240\times192), and (160\times240), respectively. These are incidence/coboundary operators. They do not by themselves define a six-dimensional dual complex or a degree-two Hodge map.
+with dimensions (192\times64), (240\times192), and (160\times240). These are primal incidence/coboundary maps. They do not define (C^4(K^*)), its dual boundary maps, or the metric-dependent Hodge pairing.
 
-The 60 ordinary primal 4-faces of the single 6-cube are not the 240 dual 4-cells required to pair with its 240 square 2-cells. Confusing these counts would be a category error. A proposed doubling, boundary completion, or other closed-manifold construction must be specified at the level of cells, orientations, and incidence matrices before any Hodge matrix is computed.
+The 60 ordinary primal 4-faces of one 6-cube are not the 240 dual 4-cells needed to pair with the 240 square 2-cells. A closed/relative completion or other dual construction must be specified cell by cell, with orientations and boundary treatment.
+
+## 5. Hemispheric exchange and antipodal structure
+
+The model must retain separate maps for:
+
+1. **Axis reversal:** reversal of one of the shared (X,Y,Z) directions, with its induced action in both hemispheres.
+2. **Hemispheric exchange:** (L\leftrightarrow R), swapping the two visions while preserving the common axis labels.
+3. **Antipodal map:** the explicitly defined transformation taking a state to its antipode; it is not automatically identical to hemispheric exchange.
+4. **Null-axis removal/reduction:** the separately specified 64-to-60 operation, with its own induced chain/cochain maps.
+
+Before building the Hodge operator, the implementation must record the action of these maps on vertices, oriented edges, square faces, and the proposed dual cells. It must test whether the chosen metric, orientation, and dualization are equivariant under each map or only under a subgroup. No full (B_6)-equivariance should be claimed after extra geometric structure has been chosen unless verified.
 
 ## 6. Exact obligations for a future certificate
 
 A complete implementation must provide, in order:
 
-1. **Geometric input:** the finite oriented 6D primal complex, its dual complex, boundary conditions or closed completion, and the primal/dual correspondence.
-2. **Metric input:** an explicit Lorentzian metric, orientation, and a declared timelike axis; document the symmetry subgroup preserved by these choices.
-3. **Discrete Hodge:** construct (H_2) and (H_4) from cell measures and orientation/causal signs, not by fitting the desired identity.
-4. **Type and dimension checks:** verify that (H_2) and (H_4) have the declared domains/codomains and that both dimensions are 240 if that is the chosen model.
-5. **Exact involution check:** over rational or exact algebraic coefficients where possible, verify (H_4H_2=-I_{240}). Also report the reverse composition on the dual 4-cochains.
-6. **Compatibility checks:** state and test the discrete Stokes/duality identities linking primal coboundaries to dual boundary operators. Do not infer Maxwell's (d\star F=0) from (dF=0).
-7. **BBGN coupling:** only after the geometric Hodge is fixed, define how the BBGN coframe/torsion modifies the metric or constitutive operator. Keep the unmodified Hodge certificate separate from any torsion-deformed operator.
+1. **Shared tri-axial geometry:** explicit oriented (X,Y,Z) axes and the two hemispheric coordinate charts/visions ((X_L,Y_L,Z_L)) and ((X_R,Y_R,Z_R)).
+2. **Inter-hemisphere maps:** exact definitions of hemispheric exchange, antipodal action, axis reversals, and the removed-null-axis reduction; include induced signed actions on cells.
+3. **Spacetime/metric data:** specify whether the target is (a) the physical four-dimensional Maxwell Hodge on a 3+3 bivector space, or (b) a six-dimensional Lorentzian Hodge exchanging degrees 2 and 4. State the metric, orientation, and observer/timelike direction in the shared geometry. Do not select one of the six Q6 bits as time by fiat.
+4. **Dual complex:** construct the oriented dual cells and boundary prescription, with a genuine pairing between the 240 primal squares and 240 dual 4-cells if that is the chosen model.
+5. **Discrete Hodge:** derive (H_2,H_4) from cell measures, metric, orientations, and Lorentzian causal/signature factors. No fitted matrix or arbitrary identification.
+6. **Exact checks:** verify dimensions, incidence/duality identities, and (H_4H_2=-I_{240}) over exact coefficients; also test the reverse composition on dual 4-cochains.
+7. **BBGN coupling:** only after the geometric Hodge is fixed, introduce the BBGN coframe/torsion modification and test its covariance under the two-hemisphere and antipodal actions.
 
-## 7. Literature basis and implementation conventions
+## 7. Literature basis
 
-The standard discrete-exterior-calculus construction distinguishes primal cochains from dual cochains and uses a metric-dependent primal-to-dual Hodge map. The Lorentzian case requires causal/signature information; the Euclidean circumcentric formula cannot simply be copied with all-positive weights. Relevant starting references include:
+Discrete exterior calculus distinguishes primal cochains from dual cochains and defines a metric-dependent primal-to-dual Hodge map. In Lorentzian settings, causal/signature information must be included; a Euclidean circumcentric formula cannot simply be reused with all-positive weights.
+
+Starting references for the literature audit:
 
 - M. Desbrun, A. N. Hirani, M. Leok, J. E. Marsden, *Discrete Exterior Calculus* (2003), including the Lorentzian prismal-complex discussion and causal factor.
-- The DEC literature on circumcentric duals and primal-to-dual discrete Hodge stars (including the IOP discrete-exterior-calculus treatment and the DGtal DEC overview).
+- DEC literature on circumcentric duals and primal-to-dual discrete Hodge stars, including the IOP discrete-exterior-calculus treatment and the DGtal DEC overview.
 
-Bibliographic metadata and precise page/equation extraction should be completed in the central literature register before publication. This dossier records the mathematical requirements, not a claim that those sources have been exhaustively audited.
+The exact bibliographic metadata, page references, and equation-level comparison remain to be completed in the central literature register. This dossier records the mathematical requirements, not an exhaustive literature review.
 
 ## 8. Status ledger
 
 | Claim | Status | Reason |
 |---|---|---|
-| Continuum Lorentzian 6D identity \(\star_4\star_2=-I\) | **PROVED (standard sign formula)** | (k=2,n=6,q=1) gives exponent (9). |
-| Q6 3-skeleton has 64, 192, 240, 160 cells in degrees 0–3 | **EXACT DATA IN REPOSITORY** | Existing Q6 enumeration. |
-| Existing Q6 3-skeleton alone defines (C^4(K^*)) with 240 dual cells | **NOT ESTABLISHED** | No dual cell complex supplied by these data. |
-| A canonical timelike axis is selected by Q6 | **OPEN / NOT ASSUMED** | The six combinatorial axes are symmetric absent extra structure. |
-| A geometrically derived (H_2,H_4) pair with (H_4H_2=-I_{240}) exists for the chosen Q6 completion | **OPEN** | Requires construction and exact tests. |
-| BBGN torsion-deformed Lorentzian Hodge is geometrically canonical | **OPEN** | Must follow, not precede, the metric/dual construction. |
+| Q6 has two three-coordinate hemispheric visions over the shared (X,Y,Z) axes | **GEOMETRIC MODEL / ESTABLISHED PROJECT CONVENTION** | Coordinates are ordered ((x_L,y_L,z_L\mid x_R,y_R,z_R)). |
+| The two triples are six unrelated axes, or one arbitrary triple contains time | **REJECTED** | This loses the common-axis/two-vision construction. |
+| Continuum 6D Lorentzian identity \(\star_6^{(4)}\star_6^{(2)}=-I\) | **PROVED (standard sign formula)** | (k=2,n=6,q=1) gives exponent (9). |
+| Continuum 4D Lorentzian Maxwell identity \(\star_4^2=-I\) on 2-forms | **PROVED (standard sign formula)** | Four-dimensional Lorentzian 2-form Hodge star. |
+| Existing Q6 3-skeleton has 64, 192, 240, 160 primal cells in degrees 0–3 | **EXACT DATA IN REPOSITORY** | Existing cubical enumeration. |
+| Existing Q6 3-skeleton alone defines 240 dual 4-cells | **NOT ESTABLISHED** | No dual cell complex is supplied by the primal 3-skeleton. |
+| The 64-to-60 null-axis reduction is identical to a time-coordinate deletion | **REJECTED / NOT ASSUMED** | It is a distinct geometric reduction requiring its own map. |
+| A geometrically derived dual Hodge pair with (H_4H_2=-I_{240}) exists for the intended hemispheric Q6 completion | **OPEN** | Requires explicit dual cells, metric, orientation, and exact tests. |
+| BBGN torsion-deformed Hodge is canonical and equivariant under all hemispheric/antipodal maps | **OPEN** | Must be derived and tested after the base Hodge construction. |
 
 ## 9. Decision
 
-GEOM-BB-12F is a specification and a guard against false identification. It deliberately does not report a PASS, numerical spectrum, or exact certificate for a discrete Lorentzian Hodge operator. The next valid milestone is a fully specified closed/relative six-dimensional primal-dual cell model; only then can code and exact tests certify the 240-dimensional maps.
+This corrected dossier restores the intended geometric starting point: **three common axes, two hemispheric visions, and their explicitly distinguished exchange/antipodal operations**. The earlier arbitrary 3+3 assignment and arbitrary time-bit interpretation are withdrawn.
+
+The next valid milestone is not to guess a Hodge matrix. It is to formalize the hemispheric charts and their exact maps on the Q6 cell structure, then choose and construct the appropriate four- or six-dimensional Lorentzian duality model. Until those steps are implemented and tested, the discrete Hodge identity remains **OPEN**; no computational PASS is claimed.
