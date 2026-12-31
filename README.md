@@ -76,6 +76,10 @@ Evidence status for this bridge:
 | GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06/07/08/09/10`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
 | GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
+| GEOM-BB-09 | Three-axis secant geometry, vesicae, octahedral secant mesh and surface FEM | Exact all-secants identity; `PROVED` sectionwise bound; Mosco OPEN |
+| GEOM-BB-10 | Frolov charged regular black hole: photon sphere, critical impact parameter, intrinsic sphere spectrum and discrete FEM programme | Analytic orbit identities; NUMERIC root audit; icosahedral gap `EXACT_CERTIFICATE`; FEM/observable bridge OPEN |
+| GEOM-BB-11 | Möbiusons, polariton fluids, Berry phase and Lorentzian tetrad transport | Toy-algebra `EXACT_CERTIFICATE`; optical holonomy = PSU–Anti-Twin & unified action OPEN |
+| GEOM-BB-12 | Unified Frolov–Poincaré–Celestial–Möbius–PSU–Anti-Twin bridge (Interfaces A–G, `Q6_AT`, neutrino PMNS, Cartan IV $D^{IV}_5$, Rizzo–Pellis–BBGN coordination) | 13-gate `EXACT_CERTIFICATE`/`EXACT_IDENTITY`/`PROVED` (`geom_bb_12_bridge_audit.py`); continuum limits & cap-0/cap-7 $(U_e,E_e)$ OPEN |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
@@ -162,3 +166,40 @@ See `dossiers/GEOM-BB-09_THREE_AXIS_SECANT_VESICA_DISCRETE_CONTINUUM.md`. The do
 \mathcal Q_{sec}(f)=\frac{\pi}{16}\int_{S^2}|\nabla_{S^2}f|^2dA.
 ]
 The dossier proves a sectionwise polygon-to-circle energy estimate for H² data, with explicit O(m⁻²) error. It now also defines a global three-axis mesh: start from the coordinate octahedron ±eX, ±eY, ±eZ and recursively refine/project its faces; every mesh edge is a great-circle secant arc. Exact counts are V_l=4·4^l+2, E_l=12·4^l, F_l=8·4^l. `certificates/geom_bb_09_octahedral_secant_mesh_audit.py` checks these counts and computes NUMERIC surface-FEM diagnostics through level 3. The secant-cycle quadrature script tests m=6,7,8,16,32,64 for x,y,z,xy. Uniform geometric estimates, lifted-form Mosco convergence, vesica boundary operators and inertial convergence remain OPEN.
+\n\n## GEOM-BB-10 — Frolov regular black holes and photon spheres\n\nSee `dossiers/GEOM-BB-10_FROLOV_PHOTON_SPHERE_OPTICAL_SPECTRUM.md`, with the reproducible numerical root audit in `certificates/geom_bb_10_frolov_photon_sphere_audit.py` and source notes in `references/GEOM-BB-10_FROLOV_BIBLIOGRAPHY.md`. The dossier derives the circular-null-orbit condition `r A'(r) - 2 A(r) = 0`, the critical impact parameter `b_sh = r_ph/sqrt(A(r_ph))`, and the degree-eight polynomial obtained after clearing denominators. It distinguishes the event-horizon quartic from photon-orbit roots and the intrinsic round-sphere Laplacian from optical and four-dimensional perturbation operators. The root script is NUMERIC; interval/Sturm certification, FEM convergence and any link to lensing/QNM/EHT observables remain OPEN.\n
+
+The GEOM-BB-10 dossier also imports the earlier T154/T159/T160 Extended Jitterbug audit (octahedron → icosahedron → cuboctahedron → snub cube → rhombicuboctahedron), while explicitly leaving the global articulated kinematics OPEN. The 600-cell vertex link is the icosahedral graph; `certificates/geom_bb_10_icosahedral_link_gap.py` now exactly certifies its adjacency polynomial and Laplacian gap `5 - sqrt(5)`. The separate previously reported global gap `9 - 3 sqrt(5)` remains pending recovery of its defining operator and original certificate. The icosahedral link can be scaled to the Frolov photon sphere at `r_ph`; this is an intrinsic-sphere mesh construction, not an identification of Jitterbug dynamics with black-hole radial evolution.
+
+
+## GEOM-BB-11 — Möbiusons, polariton fluids and Lorentzian tetrad transport
+
+See `dossiers/GEOM-BB-11_MOBIUSONS_POLARITON_FLUIDS_LORENTZIAN_TETRADS.md`, the exact toy-algebra audit `certificates/geom_bb_11_mobius_tetrad_audit.py`, and `references/GEOM-BB-11_MOBIUS_POLARITON_TETRAD_BIBLIOGRAPHY.md`. This dossier separates material Möbiusons, optical polarization Möbius strips, Möbius-cavity Berry phases, exciton-polaritons, photon fluids, vacuum-photon four-momentum and Lorentzian tetrad transport. The certificate checks an abstract Möbius line-bundle monodromy, Lorentz norm invariance, a diagonal vierbein and an abstract Anti-Twin sign exchange; it is not a physical field-equation proof. Optical holonomy = PSU–Anti-Twin, a unified Maxwell/polariton/Einstein–Cartan action, and a rotating Frolov solution remain OPEN.
+
+
+### GEOM-BB-11A — Rizzo and Pellis programme integration
+
+The collaborator programmes are integrated as separate audit tracks, not as established components of a unified theory:
+- Rizzo: `collaborations/rizzo/GEOM-BB-11A_RIZZO_GENERAL_SINGULARITY_AUDIT.md` — Riemann–Cartan variables, contorsion bookkeeping, Nieh–Yan term, variational equations, stability and spectral/zeta claims.
+- Pellis: `collaborations/pellis/GEOM-BB-11A_PELLIS_GSR_CORRECTED_EQUATIONS.md` — corrected shrinking-radius convention, surface/ball/shell separation, spherical Bessel boundary spectra, Pellis Function/Golden Resonance Operator and Green–Kubo audit.
+- Shared map: `dossiers/GEOM-BB-11A_RIZZO_PELLIS_INTEGRATION_MAP.md`.
+
+Tracking issue: #53. The GSR convention adopted for shrinking spheres is `R_n=R_0 phi^{-n}`, with characteristic inverse-radius frequency scaling `omega_n proportional to phi^n/R_0`; the source's inconsistent table/prose must be corrected. The interval formula `q pi / Delta R_n` is only a one-dimensional or thin-shell approximation, not the exact 3D spherical-shell spectrum. Rizzo's claims about unique beta=4/3 stability, quantized Nieh–Yan flux, zeta equality and regular black holes remain independently to be verified. No common action or spectral intertwiner is claimed.
+
+
+### GEOM-BB-11B — Latest collaborator correspondence (13–27 December 2026)
+
+The latest emails materially refine the work plan. The exact action documents are:
+- Rizzo, 13 Dec 2026: collaborations/rizzo/GEOM-BB-11B_RIZZO_EMAIL_2026-12-13_ACTION_ITEMS.md. Priority: affine Q6 transport and fixed-point obstruction; actual cap-0/cap-7 matrices and vectors; affine Bianchi identity; GL(4) holonomy metric reconstruction; independent tetrad/connection variation of the December 2026 General Singularity action; perturbative vacuum torsion; conditional Fibonacci-shell no-go; Vesica throat and Nieh–Yan flux; path-orientation and two-loop correlation observables.
+- Pellis, 27 Dec 2026: collaborations/pellis/GEOM-BB-11B_PELLIS_EMAIL_2026-12-27_ACTION_ITEMS.md. Priority: derive the Bergman kernel, metric, invariant measure and rank-two restricted-root density on \(D^{IV}_5\); establish the self-adjoint radial spectral problem; compute the commutator between geometric shell localization and spectral projections; prove Q6 scalar intertwining and settle forward/reverse \(SU(2)\) deck covariance exactly.
+
+The earlier Rizzo 2025 axial-torsion/\(\bar\beta\) material remains in the historical audit, but is no longer the leading current workstream. Rizzo explicitly says the 4 meV value was a calibration and the earlier 2 TeV value is incompatible for the same mode.
+
+The earlier three-dimensional spherical-shell/Bessel analysis is retained as a distinct comparison model. It must not be conflated with Pellis's primary \(D^{IV}_5\) rank-two Bergman spectral programme.
+
+Pellis has welcomed two separate mathematical manuscripts: (1) Cartan IV/Bergman spectral geometry; (2) Q6 operator theory and \(SU(2)\) transport. Preserve original Pellis Functions with provenance and separate all original results, independent corrections and collaborative theorems.
+
+## GEOM-BB-12 — Unified Frolov–Poincaré–Celestial–Möbius–PSU–Anti-Twin bridge
+
+See [`geometry/GEOM-BB-12_FROLOV_POINCARE_CELESTIAL_MOBIUS_BRIDGE.md`](geometry/GEOM-BB-12_FROLOV_POINCARE_CELESTIAL_MOBIUS_BRIDGE.md) and [`certificates/geom_bb_12_bridge_audit.py`](certificates/geom_bb_12_bridge_audit.py). It connects all nine geometric/spectral layers (Interfaces A–G) around the **PSU–Anti-Twin** (`Planck Spherical Unit` / two-sheet $\tau^2=I$, $Q_{6,\mathrm{AT}}=Q_6\times\{\pm 1\}$ 128-state) principle, preserves the Rizzo (13 Dec 2026) and Pellis (27 Dec 2026) correspondence tracks, keeps the neutrino 384-dim PMNS limit separate, and certifies 13 finite/symbolic/Lie-algebraic gates (including the $\mathfrak{so}(5,2)$ restricted-root multiplicities for $D^{IV}_5$ and 160-cube affine Bianchi closure) while flagging missing cap-0/cap-7 $(U_e,E_e)$ data and continuum limits as `OPEN`.
+
+Tracking: Issue #53; all changes remain on the open draft PR #52, unmerged.
