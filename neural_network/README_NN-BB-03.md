@@ -41,3 +41,7 @@ The benchmark writes JSON to \`q6_patch_generalization_results.json\` and prints
 ## Interpretation
 
 This tests **size extrapolation within one synthetic six-axis grid family**. It does not test transfer to unrelated graph topologies, canonical cut-and-project model sets, physical observables, or unseen real-world data. A lower RMSE than the baseline is only a numerical observation; an anisotropic/isotropic difference is not a theorem.
+
+
+## Recorded results
+See [NN-BB-03 benchmark results](RESULTS_NN-BB-03.md) for the three-seed held-out-size evaluation and its negative result.
