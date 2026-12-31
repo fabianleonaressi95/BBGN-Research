@@ -465,11 +465,12 @@ These results validate the repository checks on that commit. Any later change to
 
 ## 13. Compact same-length equivariant extension: \\[14,5,6\\]_2
 
-The dimension-six no-go theorem does not prevent a same-length equivariant code of dimension five. Define
+The dimension-six no-go theorem does not prevent a same-length equivariant code of dimension five. In fact, it has a simple geometric form. Let \\(\\mathbf 1=(1,1,1,1,1,1,1)\\). Since the sum of all seven nonzero Fano vectors is zero, \\(\\mathbf 1\\in H_7\\). Then
 \\[
-W_G=\\langle gx+x:g\\in GL(3,2),\\ x\\in D^\\perp\\rangle.
+C_{\\rm inv}=D+\\langle(0,\\mathbf 1)\\rangle
+=\\{(u,u+\\varepsilon\\mathbf 1):u\\in H_7,\\ \varepsilon\\in\\mathbb F_2\\}.
 \\]
-The exact audit gives \\(\\dim W_G=9\\). Set \\(C_{\\rm inv}=W_G^\\perp\\). Then \\(C_{\\rm inv}\\) has dimension five and is invariant by construction. Exhaustive enumeration of its 32 words gives minimum nonzero weight six. It contains the doubled Hamming core \\(D\\), and its diagonal intersection has exactly 16 words, hence is precisely \\(D\\).
+Every Fano permutation preserves \\(H_7\\) and fixes \\(\\mathbf 1\\), so this extension is fully equivariant. It adds one dimension to the doubled Hamming core. Words in the original diagonal summand have weight at least six; words in the new coset have weight exactly seven because the two blocks are complementary. The diagonal intersection remains exactly \\(D\\). The independent group-difference audit also recovers this code as \\(W_G^\\perp\\), with \\(\\dim W_G=9\\).
 
 Thus
 \\[
