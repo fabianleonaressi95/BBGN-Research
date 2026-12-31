@@ -51,6 +51,7 @@ jobs:
             tests/test_q6_kim_open_problems_30_32.py \
             tests/test_q6_kim_compact_equivariant_extension.py \
             tests/test_q6_fano_equivariant_lift.py \
+            tests/test_q6_fano_equivariant_layer.py \
             tests/test_q6_bgn_minimal_fano_extension.py \
             tests/test_q6_bgn_sheaf_descent_audit.py \
             tests/test_q6_fano_heawood_cellular_sheaf_bridge.py \
