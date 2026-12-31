@@ -125,7 +125,7 @@ def main():
             for i in range(7)]
     assert all(gram[i][j] == (3 if i == j else 1)
                for i in range(7) for j in range(7))
-    assert determinant_integer(incidence) == 24
+    assert abs(determinant_integer(incidence)) == 24
 
     # The 49 mixed states split into 21 incident flags and 28 nonincident pairs.
     incident = [(v, phi) for v in points for phi in covectors
