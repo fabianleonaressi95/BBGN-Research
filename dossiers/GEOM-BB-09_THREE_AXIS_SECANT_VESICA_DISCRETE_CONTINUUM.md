@@ -321,6 +321,97 @@ The x/y/z values at m=32 have spread `5.55e-15` for this product quadrature. Thi
 
 **Epistemic label: NUMERIC.** These data do not prove a uniform estimate for all sections, do not certify the offset/angular quadrature error independently, do not assemble the cycles into a global graph, and do not establish Mosco convergence. In particular, this experiment tests the polygonal section probes only; the global discrete-to-continuum theorem remains OPEN.
 
+
+
+## 10.2 A global three-axis mesh: octahedron, great-circle arcs and surface FEM
+
+The independent secant cycles are now supplemented by a genuine global mesh. The canonical macro-mesh is the coordinate octahedron
+[
+V_0=\{\pm e_X,\pm e_Y,\pm e_Z\}\subset S^2,
+]
+with its eight triangular faces
+[
+(\epsilon_Xe_X,\epsilon_Ye_Y,\epsilon_Ze_Z),
+\qquad \epsilon_X,\epsilon_Y,\epsilon_Z\in\{\pm1\}.
+]
+It is the three-axis analogue of the six-vertex/eight-triangle spherical macro-triangulation used in the surface finite-element literature.
+
+### 10.2.1 Refine and project
+
+For every edge with endpoints u,v on the unit sphere, introduce its normalized midpoint
+[
+m(u,v)=\frac{u+v}{\lVert u+v\rVert}.
+]
+Split each planar triangular face into four triangles using its three edge midpoints, then project each new midpoint radially onto S². Repeat.
+
+Every edge joins two points of S² and its radial image is the shorter great-circle arc between them. The edge therefore lies on a central secant plane
+[
+\Pi(n,0)=\{x:n\cdot x=0\},
+\qquad n=\frac{u\times v}{\lVert u\times v\rVert}.
+]
+Thus the global mesh is assembled entirely from arcs belonging to the central-secant family. The three coordinate axes determine the initial six vertices; oblique great circles arise automatically under refinement. Offset sections n·x=t remain available for the all-secants energy probes and for vesica boundaries.
+
+The exact combinatorial counts at refinement level l are
+[
+F_l=8\,4^l,\qquad E_l=12\,4^l,\qquad V_l=4\,4^l+2,
+\qquad V_l-E_l+F_l=2.
+]
+Indeed each triangular face produces four children, each old edge receives one new midpoint, and Euler's relation is preserved. These counts are **EXACT**.
+
+### 10.2.2 Discrete energy and mass
+
+Let P_l be the inscribed polyhedral surface and S_l its triangulation. Let X_l be the continuous, facewise affine finite-element space. For v_l∈X_l define
+[
+\mathcal E_l(v_l)=\sum_{T\in S_l}\int_T
+|\nabla_{P_l}v_l|^2\,dA_l,
+\qquad
+\mathcal M_l(v_l)=\sum_{T\in S_l}\int_T|v_l|^2\,dA_l.
+]
+The stiffness matrix is the usual surface-FEM matrix
+[
+K^{(l)}_{ij}=\sum_{T\in S_l}\int_T
+\nabla_{P_l}\phi_i\cdot\nabla_{P_l}\phi_j\,dA_l,
+]
+and the mass matrix is
+[
+M^{(l)}_{ij}=\sum_{T\in S_l}\int_T\phi_i\phi_j\,dA_l.
+]
+A lumped diagonal mass is useful computationally, but the consistent mass above is the variational reference. The nonnegative discrete Laplacian is defined by
+[
+K^{(l)}u=\lambda_l M^{(l)}u.
+]
+
+Use radial projection p_l:P_l→S² to lift functions and compare all levels in the common space L²(S²,dA). Extend the lifted form by +∞ outside the lifted finite-element space. This is the correct framework in which to formulate Mosco convergence; comparing raw matrices of different sizes is not.
+
+### 10.2.3 What is established and what remains
+
+The refinement rule and the counts above are exact. The new script
+`certificates/geom_bb_09_octahedral_secant_mesh_audit.py` constructs levels 0–3 and checks:
+- exact counts and Euler characteristic;
+- nondegeneracy of every planar triangle;
+- maximum geodesic edge length and minimum/maximum face areas;
+- surface-FEM energies of the coordinate functions x,y,z;
+- the first eight positive generalized eigenvalues using a lumped mass diagnostic.
+
+The continuum targets on the unit sphere are
+[
+\int_{S^2}|\nabla_{S^2}x|^2dA
+=\int_{S^2}|\nabla_{S^2}y|^2dA
+=\int_{S^2}|\nabla_{S^2}z|^2dA=\frac{8\pi}{3},
+]
+and
+[
+\operatorname{Spec}(-\Delta_{S^2})
+=0,\ 2\ (\text{multiplicity }3),\ 6\ (\text{multiplicity }5),\ldots
+]
+The script's computed values are **NUMERIC**, not interval-certified.
+
+For a Mosco theorem one must still give a uniform shape-regularity proof for this projected refinement, establish the radial-lift metric/measure estimates, and prove the liminf and recovery-sequence statements for the lifted forms. The surface-FEM theory of Dziuk and Elliott supplies the established analytic framework for triangulated-surface PDEs and refine-and-project constructions; it does not remove the need to verify the hypotheses for this exact BBGN mesh and to state the Mosco transfer carefully. Once those geometric estimates are in place, standard surface-FEM convergence results can be invoked for resolvents and elliptic problems. The dossier therefore labels the global Mosco conclusion **OPEN / CONDITIONAL**, not PROVED.
+
+### 10.2.4 Vesicae on the global mesh
+
+A spherical vesica V(p,q;r)=D(p,r)∩D(q,r) is now a subdomain of the same global sphere mesh, not a separate graph. Its boundary arcs lie on offset secant circles p·x=cos r and q·x=cos r. For a boundary-fitted discretisation, refine/intersect the mesh with these two small circles and triangulate the clipped cells. Alternatively, use an unfitted cut-surface FEM with a consistent treatment of cut cells and boundary traces. The convergence of the resulting Dirichlet-to-Neumann maps remains a separate **OPEN** task; it is not implied by the closed-sphere mesh convergence.
+
 ## 11. Annotated bibliography
 
 1. **P. Funk (1916),** *Über Flächen mit lauter geschlossenen geodätischen Linien*, Math. Ann. 74, 278–300. Classical origin of the great-circle transform (historical reference; consult original/modern expositions).
