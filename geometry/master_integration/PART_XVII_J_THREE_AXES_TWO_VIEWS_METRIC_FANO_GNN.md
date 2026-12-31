@@ -57,7 +57,7 @@ N_{v,\varphi}=1\iff\varphi(v)=0.
 This is the Fano point-line incidence matrix, with seven rows and seven columns. The exact identities are
 [
 N\mathbf1=3\mathbf1,\qquad N^T\mathbf1=3\mathbf1,
-\qquad NN^T=N^TN=2I+J,\qquad\det N=24.
+\qquad NN^T=N^TN=2I+J,\qquad\lvert\det N\rvert=24.
 ]
 Consequently the 49 mixed states split into 21 incident flags and 28 nonincident pairs:
 [
@@ -128,7 +128,7 @@ Audit: `certificates/PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT.py`.
 The standard-library audit checks:
 - 64 states, 192 Hamming edges, and six direction classes of 32;
 - channel exchange and antipodal involutions, including their commutation;
-- the 7-by-7 incidence matrix, row/column degree 3, (NN^T=2I+J), and determinant 24;
+- the 7-by-7 incidence matrix, row/column degree 3, (NN^T=2I+J), and absolute determinant 24;
 - the 21/28 mixed-state split;
 - all six simultaneous axis permutations;
 - exact Singer preservation of the pairing and an explicit failure of Hamming-edge preservation;
