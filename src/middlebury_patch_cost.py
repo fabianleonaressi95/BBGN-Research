@@ -22,7 +22,7 @@ def _bilinear_gray(image: np.ndarray, xy: np.ndarray):
 def patch_match_features(left: np.ndarray, right: np.ndarray,
                          left_xy: np.ndarray, right_xy: np.ndarray,
                          *, radius: int=2):
-    """Return normalized RGB SAD, grayscale ZNCC and census Hamming per pair."""
+    """Return normalized grayscale patch SAD, grayscale ZNCC and census Hamming per pair."""
     left=np.asarray(left); right=np.asarray(right)
     lxy=np.asarray(left_xy,dtype=float); rxy=np.asarray(right_xy,dtype=float)
     if left.ndim!=3 or right.ndim!=3 or left.shape[2]!=3 or right.shape[2]!=3:
@@ -49,6 +49,6 @@ def patch_match_features(left: np.ndarray, right: np.ndarray,
     cov=slr-sl*sr/count
     denom=np.sqrt(np.maximum(sl2-sl*sl/count,0)*np.maximum(sr2-sr*sr/count,0))
     zncc=np.divide(cov,denom,out=np.zeros_like(cov),where=denom>1e-8)
-    out=np.column_stack((sad/(count*255.0*3.0),np.clip(zncc,-1,1),census/max(census_count,1))).astype(np.float32)
+    out=np.column_stack((sad/(count*255.0),np.clip(zncc,-1,1),census/max(census_count,1))).astype(np.float32)
     out[~valid]=0
     return out,valid
