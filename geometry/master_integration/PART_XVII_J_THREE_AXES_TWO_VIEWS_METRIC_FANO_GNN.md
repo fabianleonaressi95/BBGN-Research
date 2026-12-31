@@ -22,6 +22,27 @@ The canonical pairing is
 = l_Xr_X+l_Yr_Y+l_Zr_Z\pmod2.
 ]
 
+## 1a. Exact adapter to the existing Q6 neural-network encoding
+
+The existing `neural_network/q6_geometry.py` stores bits in interleaved order
+[
+(x_L,x_R,y_L,y_R,z_L,z_R).
+]
+The present (V\oplus V^*) convention is channel-major:
+[
+(l_X,l_Y,l_Z\mid r_X,r_Y,r_Z).
+]
+The coordinate permutation
+[
+\pi(x_L,x_R,y_L,y_R,z_L,z_R)
+=(x_L,y_L,z_L\mid x_R,y_R,z_R)
+]
+is an exact bijection and a Hamming isometry. It also intertwines the existing binocular exchange with the basis-dependent channel swap (\tau), and it carries the existing antipode to six-bit complement.
+
+The adapter is implemented in `neural_network/q6_fano_bridge.py`. Its standard-library audit verifies all 64 round trips, all 192 cube edges, the (1+7+7+21+28) Fano sector partition, the Singer pairing action, and the explicit failure of Singer to preserve Hamming adjacency.
+
+This is the discrete coordinate bridge to the existing anisotropic Q6 prototype. It does **not** certify the golden-coordinate projection in `q6_geometry.py` as a canonical cut-and-project construction or define an acceptance window.
+
 ## 2. Metric layer: the six-axis cube
 
 The standard metric is Hamming distance
