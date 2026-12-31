@@ -115,22 +115,67 @@ def load_scene_geometry(scene: StereoScene):
                 raise ValueError(f"vertical GT/calibration shape mismatch in {scene.name}")
     return calibration, vertical
 
+def scene_family_name(scene: StereoScene, available_names: set[str]) -> str:
+    """Group exposure/rectification variants with their base scene when present."""
+    name = scene.name
+    if len(name) > 1 and name[-1] in {"E", "L", "P"} and name[:-1] in available_names:
+        return name[:-1]
+    return name
+
+
+def _choose_group_subset(groups, target: int, max_groups: int, rng):
+    """Choose a near-target scene count without splitting any family."""
+    order = rng.permutation(len(groups))
+    ordered = [groups[int(i)] for i in order]
+    states = {0: ()}
+    for index, group in enumerate(ordered):
+        additions = {}
+        for total, chosen in states.items():
+            if len(chosen) < max_groups:
+                new_total = total + len(group)
+                additions.setdefault(new_total, chosen + (index,))
+        for total, chosen in additions.items():
+            states.setdefault(total, chosen)
+    feasible = [(total, chosen) for total, chosen in states.items()
+                if 1 <= len(chosen) <= max_groups]
+    if not feasible:
+        raise ValueError("unable to allocate scene families to nonempty splits")
+    best_total, chosen = min(feasible, key=lambda item: (abs(item[0] - target),
+                                                          item[0] > target))
+    selected = {ordered[i][0] for i in chosen}
+    picked = [group for group in ordered if group[0] in selected]
+    remaining = [group for group in ordered if group[0] not in selected]
+    return picked, remaining
+
+
 def scene_level_split(scenes: Iterable[StereoScene], *, seed: int = 20261231,
                       train_fraction: float = 0.6, validation_fraction: float = 0.2):
-    """Deterministic scene-level split; no pixel/patch-level leakage."""
+    """Deterministic scene-family split; variants never cross train/validation/test."""
     items = tuple(scenes)
     if len(items) < 3:
         raise ValueError("at least three scenes are required for a held-out split")
     if not (0 < train_fraction < 1 and 0 < validation_fraction < 1
             and train_fraction + validation_fraction < 1):
         raise ValueError("split fractions must be positive and sum to less than one")
-    order = np.random.default_rng(seed).permutation(len(items))
-    n_train = max(1, int(np.floor(len(items) * train_fraction)))
-    n_val = max(1, int(np.floor(len(items) * validation_fraction)))
-    if n_train + n_val >= len(items):
-        n_train, n_val = len(items) - 2, 1
-    groups = {"train": [], "validation": [], "test": []}
-    for rank, idx in enumerate(order):
-        key = "train" if rank < n_train else ("validation" if rank < n_train + n_val else "test")
-        groups[key].append(items[int(idx)])
-    return {key: tuple(value) for key, value in groups.items()}
+    rng = np.random.default_rng(seed)
+    names = {scene.name for scene in items}
+    families = {}
+    for scene in items:
+        families.setdefault(scene_family_name(scene, names), []).append(scene)
+    groups = list(families.values())
+    if len(groups) < 3:
+        raise ValueError("at least three independent scene families are required")
+    target_train = max(1, int(np.floor(len(items) * train_fraction)))
+    target_val = max(1, int(np.floor(len(items) * validation_fraction)))
+    train_groups, remaining = _choose_group_subset(
+        groups, target_train, max_groups=len(groups) - 2, rng=rng
+    )
+    val_groups, test_groups = _choose_group_subset(
+        remaining, target_val, max_groups=len(remaining) - 1, rng=rng
+    )
+    flatten = lambda selected: tuple(scene for group in selected for scene in group)
+    return {
+        "train": flatten(train_groups),
+        "validation": flatten(val_groups),
+        "test": flatten(test_groups),
+    }
