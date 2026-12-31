@@ -6,7 +6,8 @@ from src.q6_stereo_adapter import (
     candidate_match_targets, decode_q6_scalar, dual_frame_coordinates,
     encode_stereo_correspondences, pinhole_rays, read_middlebury_calibration,
     soft_q6_state_probabilities,
-    q6_stereo_model_forward,
+    q6_stereo_model_forward, q6_fano_posterior_features,
+    pool_q6_stereo_fano_features,
 )
 
 
@@ -132,3 +133,34 @@ def test_soft_posterior_uses_canonical_interleaved_q6_state_order():
     expected_state = 1 | (1 << 3) | (1 << 4)
     assert int(np.argmax(p[0])) == expected_state
     assert p[0, expected_state] > 0.999
+
+
+def test_soft_q6_posterior_maps_to_fourteen_fano_expectations():
+    uniform = np.full((2, 64), 1 / 64)
+    features = q6_fano_posterior_features(uniform)
+    assert features.shape == (2, 14)
+    assert np.allclose(features, 0.5)
+
+    deterministic = np.zeros((1, 64))
+    deterministic[0, 25] = 1.0  # (X_L,X_R,Y_L,Y_R,Z_L,Z_R)=(1,0,0,1,1,0)
+    fano = q6_fano_posterior_features(deterministic)
+    expected = []
+    left_bits, right_bits = (1, 0, 1), (0, 1, 0)
+    for bits in (left_bits, right_bits):
+        expected.extend([
+            sum(((phi >> axis) & 1) * bits[axis] for axis in range(3)) % 2
+            for phi in range(1, 8)
+        ])
+    assert np.array_equal(fano[0], np.asarray(expected, dtype=float))
+
+
+def test_pooling_appends_fano_without_losing_continuous_descriptor():
+    posterior = np.full((2, 64), 1 / 64)
+    descriptor = np.arange(2 * 17, dtype=float).reshape(2, 17)
+    state_features = np.zeros((2, 64, 18))
+    state_features[:, :, :17] = posterior[:, :, None] * descriptor[:, None, :]
+    state_features[:, :, 17] = posterior
+    pooled = pool_q6_stereo_fano_features(state_features, posterior)
+    assert pooled.shape == (2, 31)
+    assert np.allclose(pooled[:, :17], descriptor)
+    assert np.allclose(pooled[:, 17:], 0.5)
