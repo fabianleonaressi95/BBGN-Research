@@ -50,7 +50,8 @@ The assertion is coefficient-by-coefficient, not a floating-point rank test.
 - **Still exact:** the nine-vertex map remains injective and preserves the B7 simplices in the selected image subcomplex.
 - **Not implied:** this does not invalidate the chain-level embedding. It shows that the ambient complex has additional 3-simplices that kill the source fundamental class.
 - **Not proved:** no general statement about all B7 embeddings, other carriers, other coefficient rings, or a Singer-equivariant construction follows.
-- **OPEN:** a carrier or relative-pair construction in which the B7 fundamental class survives; compatibility with the Fano incidence model and any physical transport interpretation.
+- **RESOLVED IN PART XVII-F:** the seven tetrahedra form the join 3-ball `[0,48]*C7`; the B7 cycle is its boundary and represents the image of the relative fundamental class in `H_3(B,∂B;Z)`. See `geometry/master_integration/PART_XVII_F_RELATIVE_B7_BALL_CARRIER.md`.
+- **OPEN:** Singer-equivariance, compatibility with the Fano incidence model as a morphism, and any physical transport interpretation.
 
 ## Consequence for Part XVII-D
 
