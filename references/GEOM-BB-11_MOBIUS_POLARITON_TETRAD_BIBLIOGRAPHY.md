@@ -26,7 +26,7 @@
 
 10. I. Carusotto and C. Ciuti, “Quantum fluids of light,” *Reviews of Modern Physics* **85**, 299 (2013). DOI: [10.1103/RevModPhys.85.299](https://doi.org/10.1103/RevModPhys.85.299). Foundational review of nonlinear optical fluids and polariton fluids.
 
-11. C. N. J. et al., “Polariton fluids for analogue gravity physics,” *New Journal of Physics* (2020). Open access: [PMC7422884](https://pmc.ncbi.nlm.nih.gov/articles/PMC7422884/). Polariton flows, Bogoliubov modes, analogue horizons and rotating vortex flow. Use the paper's own author metadata when preparing a formal bibliography export.
+11. M. J. Jacquet et al., “Polariton fluids for analogue gravity physics,” *Philosophical Transactions of the Royal Society A* **378**(2177), 20190225 (2020). DOI: [10.1098/rsta.2019.0225](https://doi.org/10.1098/rsta.2019.0225). Experimental polariton flows, Bogoliubov modes, analogue horizons and a rotating vortex-flow geometry. Use the paper's own author metadata when preparing a formal bibliography export.
 
 12. Wouters and Carusotto (2007), “Excitations in a nonequilibrium Bose-Einstein condensate of exciton polaritons,” *Physical Review Letters* **99**, 140402. DOI: [10.1103/PhysRevLett.99.140402](https://doi.org/10.1103/PhysRevLett.99.140402). Open-dissipative condensate modelling.
 
@@ -36,10 +36,8 @@
 
 14. F. W. Hehl et al., “General relativity with spin and torsion: Foundations and prospects,” *Reviews of Modern Physics* **48**, 393 (1976). DOI: [10.1103/RevModPhys.48.393](https://doi.org/10.1103/RevModPhys.48.393). Einstein–Cartan theory and torsion.
 
-15. M. Blagojević and F. W. Hehl (eds.), *既* [formal reference to be completed]. The standard tetrad/spin-connection formalism should be cross-checked against a primary GR/Cartan reference before publication.
-
 16. “Spin tensor and pseudo-gauges: from nuclear collisions to gravitational physics,” *European Physical Journal A* **57**, 155 (2021). DOI: [10.1140/epja/s10050-021-00455-2](https://doi.org/10.1140/epja/s10050-021-00455-2). Review containing a useful tetrad/spinor and torsion discussion; not a substitute for the original Einstein–Cartan sources.
 
 ## Bibliographic quality note
 
-The online sources above were checked for titles and core claims on 2026-12-31. Entries 11 and 15 need full metadata cleanup before submission or citation in a paper. Do not cite this working bibliography as a fully normalized BibTeX file.
+The online sources above were checked for titles and core claims on 2026-12-31. This is a working bibliography, not yet a fully normalized BibTeX file; add a standard Cartan/tetrad textbook citation before journal submission.
