@@ -143,3 +143,69 @@ La permutazione ciclica (k\mapsto k+1\pmod 3) agisce sulle etichette. L'equivari
 - Coordinate omogenee e dualità punto-retta: algebra lineare su (K^3).
 
 **Nota epistemica:** la verifica simbolica certifica le identità inserite nello script; non certifica la canonicità della costruzione vesica-trifase né un'identificazione con i dossier B7/Q6.
+
+
+## 10. Correzione del quadro: geometria proiettiva orientata cartesiana
+
+La costruzione non va formulata come una geometria euclidea piana a cui si aggiungono etichette trifase. Il quadro di riferimento è la **geometria proiettiva orientata cartesiana**, con i tre assi orientati del programma:
+- (X): Est–Ovest;
+- (Y): Nord–Sud;
+- (Z): Zenit–Nadir.
+
+Le due direzioni opposte su ciascun asse restano distinte. La scelta di passare al quoziente proiettivo ordinario identifica invece direzioni antipodali e perde questa informazione. Perciò ogni passaggio al modello non orientato deve essere dichiarato e, quando necessario, deve essere conservato il doppio rivestimento orientato.
+
+### 10.1 Coordinate omogenee orientate e sfera celeste
+
+Nel chart affine cartesiano si usano coordinate ((x,y,z)), con omogeneizzazione ([X:Y:Z:W]). I punti ideali sono quelli con (W=0). Le direzioni orientate nello spazio sono rappresentate dai versori
+[
+mathbf n=(n_X,n_Y,n_Z)in S^2,qquad
+n_X^2+n_Y^2+n_Z^2=1.
+]
+La sfera (S^2) è la **sfera celeste orientata**: (mathbf n) e (-mathbf n) sono direzioni opposte e non vanno identificati. Il piano proiettivo ordinario all'infinito è il quoziente antipodale (S^2/(mathbf nsim-mathbf n)=mathbb{RP}^2). Questa distinzione impedisce di confondere la sfera celeste con il piano proiettivo non orientato.
+
+La vesica va quindi costruita in sezioni cartesiane determinate dagli assi e dai piani equatoriali, e poi letta nel chart omogeneo tridimensionale. Le fasce equatoriali non sono rette astratte scollegate dallo spazio: sono sezioni orientate, con coordinate e orientazione riferite al frame (X,Y,Z).
+
+### 10.2 Disco di Poincaré e modello di Klein
+
+Il disco di Poincaré non è, da solo, un piano proiettivo: le sue geodetiche sono archi circolari ortogonali al bordo e la sua metrica è iperbolica conforme. Per includerlo senza alterare l'incidenza proiettiva, si distingue:
+- il disco di Poincaré (D_P={pinmathbb R^2:|p|<1}), con metrica iperbolica conforme;
+- il disco di Klein (D_K={kinmathbb R^2:|k|<1}), nel quale le geodetiche iperboliche sono corde e quindi segmenti proiettivi.
+
+La corrispondenza radiale standard è
+[
+k=\frac{2p}{1+|p|^2},\qquad
+p=\frac{k}{1+\sqrt{1-|k|^2}}.
+]
+Essa manda il bordo ideale nel bordo ideale e conserva le geodetiche come insiemi, ma non è una trasformazione proiettiva euclidea globale: trasferisce la struttura iperbolica da un modello all'altro. Le incidenze proiettive vanno verificate nel modello di Klein; angoli e conformità vanno letti nel modello di Poincaré.
+
+### 10.3 Un unico ambiente, strutture distinte
+
+La sfera celeste e il disco di Poincaré entrano nella costruzione attraverso il medesimo frame cartesiano orientato, ma non sono identificati:
+1. (S^2) registra le direzioni orientate e la struttura celeste all'infinito;
+2. la carta proiettiva omogenea registra punti, rette, piani e incidenze;
+3. (D_K) fornisce la realizzazione a corde della geometria iperbolica in un disco;
+4. (D_P) fornisce la realizzazione conforme della stessa geometria iperbolica;
+5. la vesica e le fasce trifase sono sezioni/regioni geometriche del frame, da collegare a questi modelli mediante mappe esplicite.
+
+Non si deve affermare che il disco di Poincaré sia una sfera celeste o che la mappa Poincaré–Klein sia proiettiva. La tesi corretta è che tutte queste strutture possono essere coordinate nello stesso ambiente cartesiano-proiettivo orientato, mantenendo distinti i rispettivi invarianti.
+
+### 10.4 Conseguenze per Pappo e Desargues
+
+Pappo e Desargues sono teoremi di incidenza. La loro prova va formulata in coordinate omogenee nel piano proiettivo associato a una sezione cartesiana, e poi sollevata alla struttura orientata tenendo traccia del segno delle direzioni e delle scelte di rappresentante. Il passaggio al quoziente non orientato deve essere esplicito.
+
+La dimostrazione precedente su due fasce normalizzate resta un lemma locale di incidenza, non la costruzione globale richiesta. Il dossier viene quindi riclassificato:
+- **PROVED:** identità proiettive locali di Pappo e Desargues, una volta verificate dal certificato;
+- **CONDITIONAL:** collocazione delle due fasce in una sezione della vesica;
+- **OPEN:** costruzione globale nel frame proiettivo orientato cartesiano;
+- **OPEN:** mappa canonica che colleghi vesica, tre fasi, sfera celeste, disco di Klein/Poincaré e struttura BBGN.
+
+### 10.5 Obblighi per la prossima fase
+
+1. Definire le coordinate omogenee orientate ([X:Y:Z:W]_+) e la regola di equivalenza, esplicitando quali rappresentanti antipodali restano distinti.
+2. Specificare i piani equatoriali e le sezioni della vesica nel frame (X,Y,Z), senza ridurre prematuramente il problema a due rette arbitrarie.
+3. Definire l'azione trifase di ordine tre come trasformazione cartesiana esplicita, per esempio una rotazione attorno all'asse (Z), e verificare come agisce su fasce, punti e rette.
+4. Definire il bordo celeste (W=0) e il suo doppio rivestimento (S^2	o\mathbb{RP}^2).
+5. Inserire il disco di Klein come chart iperbolico proiettivo e il disco di Poincaré tramite la mappa radiale precedente, tenendo distinta la metrica.
+6. Rifare i certificati di Pappo e Desargues nella rappresentazione omogenea orientata, includendo i casi all'infinito e i segni.
+7. Solo dopo, verificare se esiste una scelta canonica dei parametri e una compatibilità con Fano/B7/Q6.
+
