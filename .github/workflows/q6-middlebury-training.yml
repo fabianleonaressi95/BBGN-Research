@@ -40,19 +40,30 @@ jobs:
           python scripts/audit_middlebury_disparity_units.py
           --root data/middlebury_eval3
           --output reports/middlebury_disparity_units_audit.json
-      - name: Train five matched Q6 candidate scorers (including Majorana torsion) and evaluate held-out scenes
-        run: >-
-          python scripts/train_q6_middlebury_candidate_benchmark.py
-          --root data/middlebury_eval3
-          --seed 20261231
-          --pixels-per-scene 128
-          --candidate-step 0.5
-          --output reports/q6_middlebury_training.json
+      - name: Train five matched 2D Q6 candidate scorers under both vertical-GT sign hypotheses
+        run: |
+          python scripts/train_q6_middlebury_candidate_benchmark.py \
+            --root data/middlebury_eval3 \
+            --seed 20261231 \
+            --pixels-per-scene 32 \
+            --candidate-step 0.5 \
+            --candidate-dy-step 0.5 \
+            --vertical-gt-sign 1 \
+            --output reports/q6_middlebury_2d_gt_sign_plus.json
+          python scripts/train_q6_middlebury_candidate_benchmark.py \
+            --root data/middlebury_eval3 \
+            --seed 20261231 \
+            --pixels-per-scene 32 \
+            --candidate-step 0.5 \
+            --candidate-dy-step 0.5 \
+            --vertical-gt-sign -1 \
+            --output reports/q6_middlebury_2d_gt_sign_minus.json
       - name: Upload per-scene training and evaluation report
         uses: actions/upload-artifact@v4
         with:
-          name: q6-middlebury-five-way-diagnostics
+          name: q6-middlebury-2d-five-way-sign-hypotheses
           path: |
-            reports/q6_middlebury_training.json
+            reports/q6_middlebury_2d_gt_sign_plus.json
+            reports/q6_middlebury_2d_gt_sign_minus.json
             reports/middlebury_disparity_units_audit.json
           if-no-files-found: error
