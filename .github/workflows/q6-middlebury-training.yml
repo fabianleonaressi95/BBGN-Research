@@ -1,0 +1,46 @@
+name: Q6 Middlebury four-way training benchmark
+on:
+  push:
+    branches:
+      - research/q6-continuous-binocular-lift
+    paths:
+      - "scripts/train_q6_middlebury_candidate_benchmark.py"
+      - "src/q6_stereo_adapter.py"
+      - "src/middlebury_eval3.py"
+      - ".github/workflows/q6-middlebury-training.yml"
+  pull_request:
+    branches:
+      - geom/mobiusons-polariton-fluids-lorentzian-tetrads
+    paths:
+      - "scripts/train_q6_middlebury_candidate_benchmark.py"
+      - "src/q6_stereo_adapter.py"
+      - "src/middlebury_eval3.py"
+      - ".github/workflows/q6-middlebury-training.yml"
+  workflow_dispatch:
+jobs:
+  train-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install reproducible CPU training stack
+        run: python -m pip install numpy Pillow scikit-learn
+      - name: Download official Middlebury Eval3 quarter-resolution data
+        run: python scripts/prepare_middlebury_eval3.py --root data/middlebury_eval3
+      - name: Train four matched Q6 candidate scorers and evaluate held-out scenes
+        run: >-
+          python scripts/train_q6_middlebury_candidate_benchmark.py
+          --root data/middlebury_eval3
+          --seed 20261231
+          --pixels-per-scene 96
+          --candidate-step 2
+          --output reports/q6_middlebury_training.json
+      - name: Upload per-scene training and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-middlebury-four-way-training
+          path: reports/q6_middlebury_training.json
+          if-no-files-found: error
