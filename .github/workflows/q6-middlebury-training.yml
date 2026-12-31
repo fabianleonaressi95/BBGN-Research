@@ -5,6 +5,7 @@ on:
       - research/q6-continuous-binocular-lift
     paths:
       - "scripts/train_q6_middlebury_candidate_benchmark.py"
+      - "scripts/audit_middlebury_disparity_units.py"
       - "src/q6_stereo_adapter.py"
       - "src/middlebury_eval3.py"
       - ".github/workflows/q6-middlebury-training.yml"
