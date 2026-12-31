@@ -151,8 +151,9 @@ def main():
     assert singer(0) == 0
     assert singer(0b000100) == 0b000011
     assert hamming(singer(0), singer(0b000100)) == 2
-    assert dot(split(singer(pack(5, 3)))[0],
-               split(singer(pack(5, 3)))[1]) == dot(5, 3)
+    assert all(dot(split(singer(pack(v, phi)))[0],
+                   split(singer(pack(v, phi)))[1]) == dot(v, phi)
+               for v in range(8) for phi in range(8))
 
     # The basis-dependent view swap is not GL(3,2)-equivariant in general.
     noncommuting = any(view_swap(singer(x)) != singer(view_swap(x))
