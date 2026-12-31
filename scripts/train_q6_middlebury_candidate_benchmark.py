@@ -17,7 +17,7 @@ from sklearn.pipeline import make_pipeline
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, load_scene_geometry, scene_level_split, scene_family_name
-from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features, bilinear_sample_rgb
+from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features, bilinear_sample_rgb, middlebury_right_coordinates
 from src.middlebury_patch_cost import patch_match_features
 
 
@@ -86,7 +86,6 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
         )
     if not np.isfinite(candidate_dy_step) or candidate_dy_step <= 0:
         raise ValueError("candidate_dy_step must be finite and positive")
-    doffs = float(calib.doffs or 0.0)
     dymax = calib.dymax
     if dymax is None or not np.isfinite(dymax) or dymax < 0:
         raise ValueError(f"{scene.name}: a finite nonnegative calibration dymax is required")
@@ -103,7 +102,7 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
             raise ValueError(f"{scene.name}: vertical GT exceeds calibrated dymax")
     max_disp = min(int(calib.ndisp or 192)-1, w-2)
     disparities = np.arange(0.0, max_disp + candidate_step*0.5, candidate_step, dtype=float)
-    candidate_dx = disparities + doffs
+    candidate_dx = disparities
     dy_bound = np.ceil(dymax/candidate_dy_step - 1e-12)*candidate_dy_step
     dy_grid = (np.arange(-dy_bound,dy_bound+candidate_dy_step*0.5,candidate_dy_step,dtype=float)
                if dy_bound > 0 else np.asarray([0.0]))
@@ -129,9 +128,8 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
     per_pixel = len(pair_d)
     xx = np.repeat(x,per_pixel); yy = np.repeat(y,per_pixel)
     dd = np.tile(pair_d,len(x)); ddy = np.tile(pair_dy,len(x))
-    dx = dd + doffs
     pix = np.column_stack((xx,yy))
-    right_xy = pix - np.column_stack((dx,ddy))
+    right_xy = middlebury_right_coordinates(pix,dd,ddy)
     li = np.asarray(Image.open(scene.left_path).convert("RGB"),dtype=np.uint8)
     ri = np.asarray(Image.open(scene.right_path).convert("RGB"),dtype=np.uint8)
     lx = li[yy.astype(int),xx.astype(int)]
@@ -288,7 +286,7 @@ def main():
     names=("isotropic","anisotropic","sheaf","fano","majorana")
     report={"dataset":"Middlebury Eval3 quarter-resolution","seed":args.seed,
       "candidate_step_pfm_disparity":args.candidate_step,"candidate_step_vertical_disparity":args.candidate_dy_step,"pixels_per_scene_cap":args.pixels_per_scene,
-      "candidate_protocol":"calibration-bounded 2D (d,dy) grid; image shifts are (d+doffs,dy); no GT-centred proposals; full 5x5 patches",
+      "candidate_protocol":"calibration-bounded 2D (d,dy) grid; PFM disparity d=uL-uR so image shifts are (d,dy); doffs is used only for depth conversion; no GT-centred proposals; full 5x5 patches",
       "photometric_features":"normalized RGB 5x5 SAD, grayscale 5x5 ZNCC, and 5x5 census Hamming; right patches bilinearly sampled",
       "vertical_disparity":"2D calibrated candidate grid; y_R=y_L-d_y",
       "vertical_gt_sign_hypothesis":args.vertical_gt_sign,
