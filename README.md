@@ -165,4 +165,4 @@ The seven-point Fano core and the doubled Hamming diagonal remain GL(3,2)-equiva
 - [Exact GF(2) audit](scripts/audits/q6_kim_gl3_equivariant_no_go.py)
 - [Machine-readable certificate](certificates/Q6_KIM_GL3_EQUIVARIANT_NO_GO.json)
 
-**Status:** PROVED group-theoretic implication + EXACT_CERTIFICATE for the rank-nine coinvariant calculation. This is not a failure of Fano symmetry: it proves that the optimal [14,6,5] extension must break some of the natural GL(3,2) symmetry if it retains the full doubled [7,4,3] core. Orbit/induced constructions remain possible at larger ambient dimension.
+**Status:** PROVED group-theoretic implication + EXACT_CERTIFICATE for the rank-nine coinvariant calculation. This is not a failure of Fano symmetry: it proves that the optimal [14,6,5] extension must break some of the natural GL(3,2) symmetry if it retains the full doubled [7,4,3] core. The explicit lift has orbit size 84 (stabilizer order 2); its direct-sum orbit construction is a GL(3,2)-invariant [1176,504,5] code. See the no-go dossier for the construction and exact audit.
