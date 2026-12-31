@@ -137,3 +137,25 @@ The next run changes the training/evaluation protocol in two ways:
 2. Add a non-learned RGB sum-of-absolute-differences (SAD) candidate selector as a classical photometric baseline.
 
 It also reports positive-candidate counts per pixel, so candidate coverage can be distinguished from candidate ranking quality. These are diagnostics, not a replacement for a learned stereo architecture. The workflow adds direct tests of both Middlebury PFM loading and subpixel stereo sampling. The new run is pending.
+
+
+### XVII-N7 result — non-occluded training and RGB-SAD control
+
+**CI PASS:** run [53052661574](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53052661574), artifact [q6-middlebury-five-way-diagnostics](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53052661574/artifacts/18366740011). The run passed both `test_middlebury_eval3.py` and `test_q6_stereo_adapter.py`.
+
+Training used non-occluded GT pixels only; evaluation reports all-valid and non-occluded metrics.
+
+| Variant | Test EPE, all-valid | Test bad-1 | Test EPE, non-occluded | Test bad-1, non-occluded |
+|---|---:|---:|---:|---:|
+| Isotropic | 42.4704 | 99.48% | 42.7123 | 99.44% |
+| Anisotropic | 38.1295 | 98.96% | 38.5259 | 99.16% |
+| Sheaf | 37.6550 | 98.96% | 38.0208 | 99.16% |
+| Fano | 35.1964 | 99.74% | 35.4309 | 100.00% |
+| Majorana local torsion | **27.6795** | 99.48% | **27.6933** | 99.72% |
+| Classical RGB-SAD | 29.9229 | **98.96%** | 29.8602 | **98.88%** |
+
+The test candidate grid covers every sampled GT pixel: each group has exactly one positive candidate; candidate counts per pixel are 145 (Adirondack), 119 (Shelves) and 379 (Vintage).
+
+**Interpretation:** Majorana retains the lowest EPE among the five learned feature variants and beats RGB-SAD on EPE, but RGB-SAD has a slightly better bad-1 rate. Every method still has approximately 99% bad-1 pixels. Training only on non-occluded samples did not improve the previous all-valid-training pilot (Majorana test EPE moved from 23.6167 to 27.6795). Therefore the earlier lower EPE is not yet a robust or practical stereo advantage. EPE and bad-pixel ranking disagree; this is a warning against selecting a winner from one scalar metric.
+
+The next required scientific step is to use Middlebury's supplied vertical-disparity GT and calibrated vertical search range, then report 2D EPE on all-valid and non-occluded masks. The current model remains a linear candidate scorer; a nonlinear Q6/sheaf/Fano/Majorana stereo head is still required for a meaningful neural-network claim.
