@@ -109,6 +109,10 @@ def load_scene_geometry(scene: StereoScene):
         vertical = read_pfm(scene.vertical_disparity_path)
         if vertical.ndim == 3:
             vertical = vertical[..., 0]
+        if calibration.width is not None and calibration.height is not None:
+            expected = (calibration.height, calibration.width)
+            if vertical.shape != expected:
+                raise ValueError(f"vertical GT/calibration shape mismatch in {scene.name}")
     return calibration, vertical
 
 def scene_level_split(scenes: Iterable[StereoScene], *, seed: int = 20261231,
