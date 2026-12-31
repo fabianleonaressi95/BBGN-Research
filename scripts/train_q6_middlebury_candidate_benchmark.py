@@ -17,7 +17,7 @@ from sklearn.pipeline import make_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, scene_level_split, scene_family_name
+from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, load_scene_geometry, scene_level_split, scene_family_name
 from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features, bilinear_sample_rgb
 
 
@@ -75,71 +75,104 @@ def majorana_stereo_features(posterior):
                             np.linalg.norm(po,axis=1),
                             np.linalg.norm(kp,axis=1)))
 
-def make_rows(scene, max_pixels, seed, candidate_step):
+def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertical_gt_sign):
     left, right, gt, valid, nonocc = load_scene_with_masks(scene)
-    calib = read_middlebury_calibration(scene.calibration_path)
+    calib, vertical = load_scene_geometry(scene)
     h,w = gt.shape
     if calib.width is not None and (calib.width != w or calib.height != h):
         raise ValueError(
             f"{scene.name}: calibration dimensions {calib.width}x{calib.height} "
             f"do not match Q images {w}x{h}; refusing implicit rescaling"
         )
-    # Middlebury PFM stores d; the image-coordinate shift is d + doffs.
+    if not np.isfinite(candidate_dy_step) or candidate_dy_step <= 0:
+        raise ValueError("candidate_dy_step must be finite and positive")
     doffs = float(calib.doffs or 0.0)
+    dymax = calib.dymax
+    if dymax is None or not np.isfinite(dymax) or dymax < 0:
+        raise ValueError(f"{scene.name}: a finite nonnegative calibration dymax is required")
+    if vertical is None:
+        if dymax > 1e-8:
+            raise ValueError(f"{scene.name}: dymax={dymax} but disp0GTy.pfm is missing")
+        gt_dy = np.zeros_like(gt,dtype=float)
+    else:
+        gt_dy = np.asarray(vertical,dtype=float) * int(vertical_gt_sign)
+        if gt_dy.shape != gt.shape:
+            raise ValueError(f"{scene.name}: vertical GT shape mismatch")
+        valid &= np.isfinite(gt_dy)
+        if np.max(np.abs(gt_dy[valid])) > dymax + 1e-3:
+            raise ValueError(f"{scene.name}: vertical GT exceeds calibrated dymax")
     max_disp = min(int(calib.ndisp or 192)-1, w-2)
     disparities = np.arange(0.0, max_disp + candidate_step*0.5, candidate_step, dtype=float)
     candidate_dx = disparities + doffs
-    # Retain only pixels for which every calibrated candidate lands in the right image.
+    dy_bound = np.ceil(dymax/candidate_dy_step - 1e-12)*candidate_dy_step
+    dy_grid = (np.arange(-dy_bound,dy_bound+candidate_dy_step*0.5,candidate_dy_step,dtype=float)
+               if dy_bound > 0 else np.asarray([0.0]))
     min_x = max(0, int(np.ceil(np.max(candidate_dx))))
     max_x = min(w-1, int(np.floor(w-1 + np.min(candidate_dx))))
-    ys, xs = np.where(valid & (np.indices(valid.shape)[1] >= min_x) &
-                      (np.indices(valid.shape)[1] <= max_x))
-    if len(xs) == 0: raise ValueError(f"no usable pixels in {scene.name}")
+    min_y = max(0, int(np.ceil(np.max(dy_grid))))
+    max_y = min(h-1, int(np.floor(h-1 + np.min(dy_grid))))
+    yy_all, xx_all = np.indices(valid.shape)
+    keep = valid & (xx_all >= min_x) & (xx_all <= max_x) & (yy_all >= min_y) & (yy_all <= max_y)
+    ys, xs = np.where(keep)
+    if len(xs) == 0:
+        raise ValueError(f"no usable pixels in {scene.name}")
     rng = np.random.default_rng(seed)
     take = rng.choice(len(xs), size=min(max_pixels,len(xs)), replace=False)
     x, y = xs[take].astype(float), ys[take].astype(float)
     gt_d = gt[y.astype(int),x.astype(int)].astype(float)
-    # Candidate set is calibration-bounded and GT-independent.
-    xx = np.repeat(x, len(disparities)); yy = np.repeat(y, len(disparities))
-    dd = np.tile(disparities, len(x))
-    dx = np.tile(candidate_dx, len(x))
+    gt_dy_selected = gt_dy[y.astype(int),x.astype(int)].astype(float)
+    # Candidate Cartesian product is calibration-bounded and GT-independent.
+    dm, dym = np.meshgrid(disparities,dy_grid,indexing="ij")
+    pair_d, pair_dy = dm.ravel(), dym.ravel()
+    per_pixel = len(pair_d)
+    xx = np.repeat(x,per_pixel); yy = np.repeat(y,per_pixel)
+    dd = np.tile(pair_d,len(x)); ddy = np.tile(pair_dy,len(x))
+    dx = dd + doffs
     pix = np.column_stack((xx,yy))
-    right_xy = pix - np.column_stack((dx,np.zeros_like(dx)))
+    right_xy = pix - np.column_stack((dx,ddy))
     li = np.asarray(Image.open(scene.left_path).convert("RGB"),dtype=np.uint8)
     ri = np.asarray(Image.open(scene.right_path).convert("RGB"),dtype=np.uint8)
     lx = li[yy.astype(int),xx.astype(int)]
-    rx, right_in_bounds = bilinear_sample_rgb(ri, right_xy)
+    rx, right_in_bounds = bilinear_sample_rgb(ri,right_xy)
     if not np.all(right_in_bounds):
-        raise AssertionError("calibrated candidate margin admitted out-of-bounds right samples")
+        raise AssertionError("calibrated 2D candidate margin admitted out-of-bounds right samples")
     state, posterior = encode_stereo_correspondences(lx,rx,pix,right_xy,calib)
     pooled = pool_q6_stereo_fano_features(state,posterior)
-    # Label only from GT after candidates have been fixed.
-    labels = (np.abs(np.repeat(gt_d,len(disparities))-dd) <= candidate_step/2 + 1e-8).astype(int)
-    # Ensure each pixel has a positive candidate: nearest grid point is within step/2.
-    if np.any(np.bincount(np.repeat(np.arange(len(x)),len(disparities)),weights=labels,minlength=len(x)) < 1):
-        raise AssertionError("candidate grid failed to cover a GT disparity")
-    # Six typed Q6 direction energies for the metric and flat rank-two sheaf branches.
-    p = posterior
-    directional = np.column_stack([
-        np.mean(np.abs(p - p[:,np.arange(64) ^ (1<<k)]),axis=1) for k in range(6)
+    gt_d_rep=np.repeat(gt_d,per_pixel)
+    gt_dy_rep=np.repeat(gt_dy_selected,per_pixel)
+    labels=((np.abs(gt_d_rep-dd)<=candidate_step/2+1e-8) &
+            (np.abs(gt_dy_rep-ddy)<=candidate_dy_step/2+1e-8)).astype(int)
+    group=np.repeat(np.arange(len(x)),per_pixel)
+    positive_counts=np.bincount(group,weights=labels,minlength=len(x))
+    if np.any(positive_counts < 1):
+        raise AssertionError("2D candidate grid failed to cover a GT correspondence")
+    p=posterior
+    directional=np.column_stack([
+        np.mean(np.abs(p-p[:,np.arange(64)^(1<<k)]),axis=1) for k in range(6)
     ])
-    sheaf = np.column_stack([
-        np.mean((p-p[:,np.arange(64) ^ (1<<k)])**2,axis=1) for k in range(6)
+    sheaf=np.column_stack([
+        np.mean((p-p[:,np.arange(64)^(1<<k)])**2,axis=1) for k in range(6)
     ])
-    # Shared 17 continuous binocular descriptors, 14 soft Fano evaluations.
-    base = pooled[:,:17]
-    fano = pooled[:,17:31]
-    # Group id preserves pixel candidates for winner-takes-all evaluation.
-    group = np.repeat(np.arange(len(x)),len(disparities))
-    target = np.repeat(gt_d,len(disparities))
-    majorana = majorana_stereo_features(posterior)
+    base=pooled[:,:17]
+    fano=pooled[:,17:31]
+    majorana=majorana_stereo_features(posterior)
     return {"base":base,"anisotropic":np.column_stack((base,directional)),
             "sheaf":np.column_stack((base,sheaf)),
             "fano":np.column_stack((base,fano)),
             "majorana":np.column_stack((base,majorana)),
-            "labels":labels,"group":group,"gt":target,"disp":dd,
-            "nonocc":np.repeat(nonocc[y.astype(int),x.astype(int)],len(disparities)),
-            "sad":np.mean(np.abs(lx-rx),axis=1)}
+            "labels":labels,"group":group,"gt":gt_d_rep,"disp":dd,
+            "gt_dy":gt_dy_rep,"dy":ddy,
+            "nonocc":np.repeat(nonocc[y.astype(int),x.astype(int)],per_pixel),
+            "sad":np.mean(np.abs(lx-rx),axis=1),
+            "candidate_diagnostics":{
+                "pixels":int(len(x)),"candidate_count_per_pixel":int(per_pixel),
+                "positive_candidates_min":int(positive_counts.min()),
+                "positive_candidates_max":int(positive_counts.max()),
+                "horizontal_candidate_count":int(len(disparities)),
+                "vertical_candidate_count":int(len(dy_grid)),
+                "vertical_grid_min":float(dy_grid.min()),"vertical_grid_max":float(dy_grid.max()),
+                "calibration_dymax":float(dymax),"vertical_gt_sign_hypothesis":int(vertical_gt_sign),
+            }}
 
 def metrics_from_scores(scores, rows, scene):
     scores=np.asarray(scores,dtype=float)
@@ -147,7 +180,10 @@ def metrics_from_scores(scores, rows, scene):
     chosen=np.asarray([np.flatnonzero(groups==g)[np.argmax(scores[groups==g])] for g in unique])
     first=np.asarray([np.flatnonzero(groups==g)[0] for g in unique])
     pred, gt = rows["disp"][chosen], rows["gt"][chosen]
-    epe=np.abs(pred-gt)
+    pred_y, gt_y = rows["dy"][chosen], rows["gt_dy"][chosen]
+    err_x=pred-gt; err_y=pred_y-gt_y
+    epe_x=np.abs(err_x); epe_y=np.abs(err_y)
+    epe=np.sqrt(err_x**2+err_y**2)
     nonocc=rows["nonocc"][first].astype(bool)
     epe_noc=epe[nonocc]
     counts=np.bincount(groups,weights=rows["labels"],minlength=len(unique))
@@ -155,22 +191,24 @@ def metrics_from_scores(scores, rows, scene):
         "scene":scene,"pixels":int(len(epe)),
         "epe":float(epe.mean()),"bad1":float(np.mean(epe>1.0)),
         "bad3":float(np.mean(epe>3.0)),
+        "epe_horizontal":float(epe_x.mean()),"epe_vertical":float(epe_y.mean()),
         "nonoccluded_pixels":int(nonocc.sum()),
         "epe_nonoccluded":float(epe_noc.mean()) if len(epe_noc) else None,
         "bad1_nonoccluded":float(np.mean(epe_noc>1.0)) if len(epe_noc) else None,
         "bad3_nonoccluded":float(np.mean(epe_noc>3.0)) if len(epe_noc) else None,
-        "candidate_count_per_pixel":int(len(scores)//len(unique)),
+        "candidate_count_per_pixel":int(rows["candidate_diagnostics"]["candidate_count_per_pixel"]),
         "positive_candidates_min":int(counts.min()),
         "positive_candidates_max":int(counts.max()),
-        "predicted_disparity":pred.tolist(),
-        "ground_truth_disparity":gt.tolist(),
-        "_candidate_scores":scores,
-        "_selected_index":chosen,
+        "predicted_disparity":pred.tolist(),"ground_truth_disparity":gt.tolist(),
+        "predicted_vertical_disparity":pred_y.tolist(),
+        "ground_truth_vertical_disparity":gt_y.tolist(),
+        "_candidate_scores":scores,"_selected_index":chosen,
     }
 
 
 def metrics(model, X, rows, scene):
     return metrics_from_scores(model.predict_proba(X)[:,1],rows,scene)
+
 
 def feature_diagnostics(X):
     X=np.asarray(X,dtype=float)
@@ -192,42 +230,43 @@ def feature_diagnostics(X):
 
 
 def pairwise_diagnostics(results):
-    names=list(results)
-    out={}
+    names=list(results); out={}
     for i,a in enumerate(names):
         for b in names[i+1:]:
-            per_scene={}
-            agreements=[]; correlations=[]
+            per_scene={}; joint=[]; horizontal=[]; vertical=[]; correlations=[]
             for (scene_a,ra),(scene_b,rb) in zip(results[a],results[b]):
-                if scene_a!=scene_b:
-                    raise AssertionError("model scene ordering diverged")
-                pa=np.asarray(ra["predicted_disparity"])
-                pb=np.asarray(rb["predicted_disparity"])
-                agreements.extend((pa==pb).tolist())
+                if scene_a!=scene_b: raise AssertionError("model scene ordering diverged")
+                pa=np.asarray(ra["predicted_disparity"]); pb=np.asarray(rb["predicted_disparity"])
+                ya=np.asarray(ra["predicted_vertical_disparity"]); yb=np.asarray(rb["predicted_vertical_disparity"])
+                hx=pa==pb; vy=ya==yb; agree=hx&vy
+                horizontal.extend(hx.tolist()); vertical.extend(vy.tolist()); joint.extend(agree.tolist())
                 sa=ra["_candidate_scores"]; sb=rb["_candidate_scores"]
-                if np.std(sa)>0 and np.std(sb)>0:
-                    corr=float(np.corrcoef(sa,sb)[0,1])
-                else:
-                    corr=None
-                correlations.append(corr)
+                corr=float(np.corrcoef(sa,sb)[0,1]) if np.std(sa)>0 and np.std(sb)>0 else None
+                if corr is not None: correlations.append(corr)
                 per_scene[scene_a]={
-                    "selected_disparity_agreement":float(np.mean(pa==pb)),
+                    "selected_2d_disparity_agreement":float(np.mean(agree)),
+                    "selected_horizontal_agreement":float(np.mean(hx)),
+                    "selected_vertical_agreement":float(np.mean(vy)),
                     "candidate_score_pearson":corr,
                 }
-            valid_corr=[x for x in correlations if x is not None]
             out[f"{a}__vs__{b}"]={
-                "selected_disparity_agreement":float(np.mean(agreements)),
-                "candidate_score_pearson_mean":float(np.mean(valid_corr)) if valid_corr else None,
+                "selected_2d_disparity_agreement":float(np.mean(joint)),
+                "selected_horizontal_agreement":float(np.mean(horizontal)),
+                "selected_vertical_agreement":float(np.mean(vertical)),
+                "candidate_score_pearson_mean":float(np.mean(correlations)) if correlations else None,
                 "per_scene":per_scene,
             }
     return out
+
 
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--root",type=Path,default=Path("data/middlebury_eval3"))
     ap.add_argument("--seed",type=int,default=20261231)
-    ap.add_argument("--pixels-per-scene",type=int,default=512)
+    ap.add_argument("--pixels-per-scene",type=int,default=32)
     ap.add_argument("--candidate-step",type=float,default=0.5)
+    ap.add_argument("--candidate-dy-step",type=float,default=0.5)
+    ap.add_argument("--vertical-gt-sign",type=int,choices=(-1,1),default=1)
     ap.add_argument("--output",type=Path,default=Path("reports/q6_middlebury_training.json"))
     args=ap.parse_args()
     scenes=discover_scenes(args.root)
@@ -239,15 +278,16 @@ def main():
     for part,members in split.items():
         data[part]=[]
         for i,s in enumerate(members):
-            rows=make_rows(s,args.pixels_per_scene,args.seed+1009*i,args.candidate_step)
+            rows=make_rows(s,args.pixels_per_scene,args.seed+1009*i,args.candidate_step,args.candidate_dy_step,args.vertical_gt_sign)
             data[part].append((s.name,rows))
     names=("isotropic","anisotropic","sheaf","fano","majorana")
     report={"dataset":"Middlebury Eval3 quarter-resolution","seed":args.seed,
-      "candidate_step_pfm_disparity":args.candidate_step,"pixels_per_scene_cap":args.pixels_per_scene,
+      "candidate_step_pfm_disparity":args.candidate_step,"candidate_step_vertical_disparity":args.candidate_dy_step,"pixels_per_scene_cap":args.pixels_per_scene,
       "candidate_protocol":"calibration-bounded uniform PFM-d grid; image shift is d + doffs; no GT-centred proposals",
-      "vertical_disparity":"not used in this first horizontal-only run; dy=0",
+      "vertical_disparity":"2D calibrated candidate grid; y_R=y_L-d_y",
+      "vertical_gt_sign_hypothesis":args.vertical_gt_sign,
       "training_mask":"non-occluded GT pixels only; test metrics reported on all-valid and non-occluded samples",
-      "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"models":{},"feature_diagnostics":{},"pairwise_diagnostics":{}}
+      "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"candidate_diagnostics":{part:{s:r["candidate_diagnostics"] for s,r in members} for part,members in data.items()},"models":{},"feature_diagnostics":{},"pairwise_diagnostics":{}}
     prediction_results={}
     for name in names:
         feature_key = "base" if name == "isotropic" else name
