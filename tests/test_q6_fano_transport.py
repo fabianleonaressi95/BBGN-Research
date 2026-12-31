@@ -54,6 +54,36 @@ class Q6FanoTransportTests(unittest.TestCase):
                     for a, b in zip(left, right):
                         self.assertAlmostEqual(a, b, places=10)
 
+
+    def test_torch_block_equivariance_and_gradient(self):
+        try:
+            import torch
+            from neural_network.q6_fano_transport import Q6FanoTransportBlock
+        except ImportError:
+            self.skipTest("PyTorch not installed")
+        model = Q6FanoTransportBlock()
+        signal = torch.tensor(self.signal, dtype=torch.float32).unsqueeze(0)
+        output = model(signal)
+        self.assertEqual(tuple(output.shape), (1, N_STATES, FANO_FEATURES))
+        output.square().mean().backward()
+        self.assertIsNotNone(model.transport_strength.grad)
+        self.assertTrue(torch.isfinite(model.transport_strength.grad))
+        self.assertIsNotNone(model.fano.orbit_weights.grad)
+        # Tensor-level equivariance for the complete named-frame group.
+        with torch.no_grad():
+            for perm in permutations(range(3)):
+                for exchange in (False, True):
+                    transformed = torch.tensor(
+                        transform_q6_signal(self.signal, perm, exchange),
+                        dtype=torch.float32,
+                    ).unsqueeze(0)
+                    lhs = model(transformed)
+                    rhs = torch.tensor(
+                        transform_q6_signal(model(signal)[0].tolist(), perm, exchange),
+                        dtype=torch.float32,
+                    ).unsqueeze(0)
+                    self.assertTrue(torch.allclose(lhs, rhs, atol=2e-5, rtol=2e-5))
+
     def test_exact_audit(self):
         result = audit_named_frame_equivariance()
         self.assertEqual(result["group_order"], 12)
