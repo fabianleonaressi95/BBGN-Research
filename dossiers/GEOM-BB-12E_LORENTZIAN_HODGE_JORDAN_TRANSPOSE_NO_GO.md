@@ -175,9 +175,9 @@ g=\eta_{IJ}e^I\otimes e^J,\qquad
 \]
 These data determine \(\star_e\) on bivectors. A field-strength two-form can then be expanded as
 \[
-F=\sum_{i=1}^3(E_i E^i+B_i B^i),
+F=\sum_{i=1}^3(\mathsf E_i\,\mathcal E_i+\mathsf B_i\,\mathcal B_i),
 \]
-where \(E^i,B^i\) here denote the coframe bivector basis from §3 (not independent assumptions about the AJM coefficients). The action of \(\star_e\) is the explicit six-by-six matrix already computed.
+where \(\mathcal E_i=e^0\wedge e^i\), \(\mathcal B_1=e^2\wedge e^3\), \(\mathcal B_2=e^3\wedge e^1\), \(\mathcal B_3=e^1\wedge e^2\), and the coefficients \(\mathsf E_i,\mathsf B_i\) are the six real field components. This notation keeps the basis bivectors distinct from their coefficients. The action of \(\star_e\) is the explicit six-by-six matrix already computed.
 
 Only after this construction should one ask whether the BBGN/Q6 data provide:
 - a six-dimensional real coefficient module carrying the bivector representation;
