@@ -10,10 +10,10 @@ class Q6KimOpenProblemsTests(unittest.TestCase):
         self.assertEqual(result["dimension"], 6)
         self.assertEqual(result["minimum_distance"], 5)
         self.assertEqual(result["diagonal_intersection_size"], 16)
-        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"]["1"], 0)
-        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"]["2"], 0)
-        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"]["3"], 0)
-        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"]["4"], 0)
+        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"][1], 0)
+        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"][2], 0)
+        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"][3], 0)
+        self.assertEqual(result["zero_column_dependencies_by_size_1_to_5"][4], 0)
 
     def test_problem_631_threefold_spread_and_fano_obstruction(self):
         result = audit()["problem_6_31_s3"]
