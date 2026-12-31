@@ -45,9 +45,9 @@ The dedicated GitHub Actions workflow downloads the official quarter-resolution 
 
 **GitHub Actions:** [run #53048968463](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53048968463) — unit tests, official archive download, calibrated GT-correspondence occupancy audit and JSON artifact all completed successfully. Artifact: `q6-middlebury-occupancy`. The latest run uses the corrected canonical interleaved posterior index and the leakage-safe scene-family split.
 
-The audit sampled 4096 correspondences per scene and mask (61,440 samples for each mask across 15 scenes). Scene counts were 9/3/3; independent family counts were 7/2/3. Vertical-disparity GT was present in 12/15 scenes. For the other three scenes (`ArtL`, `Teddy`, `PlaytableP`) the audit used (d_y=0) and recorded that limitation.
+The audit sampled 4096 correspondences per scene and mask (61,440 samples for each mask across 15 scenes). Scene counts were 9/3/3; independent family counts were 7/2/3. Vertical-disparity GT was present in 12/15 scenes. For the other three scenes (`ArtL`, `Teddy`, `PlaytableP`) the audit used `dy = 0` and recorded that limitation.
 
-| Split | Scenes / families | Mean effective states (e^{H}), all GT | Mean effective states, non-occ. | Hard MAP states |
+| Split | Scenes / families | Mean effective states `exp(mean entropy)`, all GT | Mean effective states, non-occ. | Hard MAP states |
 |---|---:|---:|---:|---:|
 | Train | 9 / 7 | 31.89 | 31.93 | 6 |
 | Validation | 3 / 2 | 32.41 | 32.41 | 6 |
@@ -55,9 +55,9 @@ The audit sampled 4096 correspondences per scene and mask (61,440 samples for ea
 | All | 15 / 12 | 32.08 | 32.10 | 6 |
 
 Across all 15 scenes:
-- Pooled soft posterior mass above (10^{-3}) occupies 56/64 states on all-valid GT and 55/64 on non-occluded GT.
-- Hard maximum-posterior assignment occupies only **6/64** states: ({48,49,51,60,61,63}), in canonical bit order ((X_L,X_R,Y_L,Y_R,Z_L,Z_R)).
-- The six hard-MAP states all have (Z_L=Z_R=1). The two optical-axis sign marginals are approximately 0.873; the X and Y marginals are near 0.5.
+- Pooled soft posterior mass above `1e-3` occupies 56/64 states on all-valid GT and 55/64 on non-occluded GT.
+- Hard maximum-posterior assignment occupies only **6/64** states: `{48,49,51,60,61,63}`, in canonical bit order `(X_L,X_R,Y_L,Y_R,Z_L,Z_R)`.
+- The six hard-MAP states all have `Z_L=Z_R=1`. The two optical-axis sign marginals are approximately 0.873; the X and Y marginals are near 0.5.
 - Effective soft support is approximately 32 states per correspondence, and the all-valid/non-occluded results are close.
 
 **Interpretation:** hard MAP quantization collapses to six vertices, while the full posterior retains broad soft support across most of Q6. The neural input must therefore retain the full posterior and continuous ray coordinates. This is a dataset geometry finding, not a stereo accuracy result. No oblique frame or temperature was tuned against validation/test labels.
