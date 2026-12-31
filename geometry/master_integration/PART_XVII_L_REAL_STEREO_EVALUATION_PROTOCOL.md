@@ -25,14 +25,14 @@ The preparation script downloads input, left-view GT, and vertical-disparity GT.
 For a candidate correspondence, let (p_L=(x_L,y_L)) and (p_R=(x_R,y_R)) be pixel coordinates. Parse the two calibrated pinhole matrices (K_L,K_R) from `calib.txt) and compute unit bearing vectors
 
 [
-r_L = rac{K_L^{-1}(x_L,y_L,1)^T}{|K_L^{-1}(x_L,y_L,1)^T|},qquad
-r_R = rac{K_R^{-1}(x_R,y_R,1)^T}{|K_R^{-1}(x_R,y_R,1)^T|}.
+r_L = \fracrac{K_L^{-1}(x_L,y_L,1)^T}{|K_L^{-1}(x_L,y_L,1)^T|},qquad
+r_R = \fracrac{K_R^{-1}(x_R,y_R,1)^T}{|K_R^{-1}(x_R,y_R,1)^T|}.
 ]
 
 The first three coordinates are the (X,Y,Z) axes of the left view; the second three are dual coordinates for the right view. The right ray is first lowered by the Euclidean metric in Middlebury's shared rectified frame. Given an oriented primal basis matrix (E) (basis vectors as columns), the exact coordinate transforms are
 [
-v=E^{-1}r_L,qquad arphi=E^T r_R,qquad
-arphi^T v=r_R^T r_L.
+v=E^{-1}r_L,qquad \varphi=E^T r_R,qquad
+\varphi^T v=r_R^T r_L.
 ]
 Thus the pairing is preserved exactly, even for an oblique frame. The default (E=I) uses the calibrated camera axes. A fixed oblique (E) may be specified to orient the three axes differently; it must be selected without looking at validation/test labels. This remains an explicit metric-dependent lowering, **not** a coordinate-free identification (V=V^*) for arbitrary unrectified rigs.
 
@@ -41,13 +41,13 @@ A camera ray in the forward field has positive optical-axis coordinate. With (E=
 For each of the six continuous ray components, use a soft sign probability (p_i=sigma(r_i/T)). The 64 Q6 state probabilities are the product Bernoulli distribution
 
 [
-P(v,arphimid r_L,r_R)=
+P(v,\varphimid r_L,r_R)=
 prod_{i=1}^{3}p_{L,i}^{v_i}(1-p_{L,i})^{1-v_i}
-prod_{i=1}^{3}p_{R,i}^{arphi_i}(1-p_{R,i})^{1-arphi_i},
-quad q=v+8arphi.
+prod_{i=1}^{3}p_{R,i}^{\varphi_i}(1-p_{R,i})^{1-\varphi_i},
+quad q=v+8\varphi.
 ]
 
-Thus (sum_{q=0}^{63}P(q)=1). This is a soft partition of unity over sign sectors, not hard quantization. Every state feature retains weighted continuous left/right rays, RGB values, absolute photometric residual, candidate ((d_x,d_y)), and its posterior. The Fano relation (arphi(v)=0) acts on the discrete state index; it does not replace the continuous camera observations.
+Thus (sum_{q=0}^{63}P(q)=1). This is a soft partition of unity over sign sectors, not hard quantization. Every state feature retains weighted continuous left/right rays, RGB values, absolute photometric residual, candidate ((d_x,d_y)), and its posterior. The Fano relation (\varphi(v)=0) acts on the discrete state index; it does not replace the continuous camera observations.
 
 Candidate displacement convention in the sampler is explicitly ((d_x,d_y)=p_L-p_R). Both components are retained, so imperfect rectification is not silently forced to (d_y=0). Ground-truth candidate labels compare both components when vertical GT is present.
 
