@@ -12,7 +12,8 @@ EXPECTED_BLOBS = {
     "docs/Q6_CELLULAR_SHEAF_BOCHNER_FORMAN_BRIDGE.md": "df4cbcbef7ceda063b88c4935e4bce8e785823be",
     "scripts/benchmark_q6_sheaf_synthetic.py": "6d1fecf2a3d0c77c7b38b97fb22d2f325bf16aa8",
     "audits/Q6_SHEAF_SYNTHETIC.json": "ffc45767a2136589a95713c5884d1fef0490ff5c",
-    "scripts/audit_q6_sheaf_gazebasevr.py": "4e297ec08275d1406568b27e41b0eec45577af8a",
+    "scripts/audit_q6_sheaf_gazebasevr.py": "0af7693d9d96be50ee9e4a627f241f8380d3d28c",
+    "recovery/source-originals/audit_q6_sheaf_gazebasevr.py": "4e297ec08275d1406568b27e41b0eec45577af8a",
     "research/vesica_spacetime_audit/53_gazebasevr_sheaf_network.md": "c16341acf80c6dc86b7cf1cc2df2b7ee5e4ac4ad",
     "scripts/audits/q6_bbgn_fano_sheaf_ablation_bench.py": "e0cf5eaa5628c67bdeb51b55ca937a85043f855e",
     "audits/Q6_BBGN_FANO_SHEAF_BENCHMARK.json": "98f11967cf508c39d720470b434585d540c576ae",
@@ -55,7 +56,7 @@ def git_blob_sha1(data: bytes) -> str:
 
 class LegacyArtifactImportTests(unittest.TestCase):
     def test_all_recovered_artifacts_match_source_git_blobs(self):
-        self.assertEqual(len(EXPECTED_BLOBS), 36)
+        self.assertEqual(len(EXPECTED_BLOBS), 37)
         for relative_path, expected_sha in EXPECTED_BLOBS.items():
             path = ROOT / relative_path
             with self.subTest(path=relative_path):
