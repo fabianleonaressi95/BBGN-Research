@@ -19,11 +19,11 @@ def calibration():
 
 def test_calib_txt_parser(tmp_path):
     p = tmp_path / "calib.txt"
-    p.write_text("cam0=[100 0 50; 0 100 40; 0 0 1]\ncam1=[100 0 52; 0 100 40; 0 0 1]\ndoffs=2\nbaseline=100\nwidth=100\nheight=80\nndisp=32\n")
+    p.write_text("cam0=[100 0 50; 0 100 40; 0 0 1]\ncam1=[100 0 52; 0 100 40; 0 0 1]\ndoffs=2\nbaseline=100\nwidth=100\nheight=80\nndisp=32\ndyavg=0.25\ndymax=1.5\n")
     c = read_middlebury_calibration(p)
     assert np.allclose(c.cam0, calibration().cam0)
     assert np.allclose(c.cam1, calibration().cam1)
-    assert c.ndisp == 32 and c.width == 100
+    assert c.ndisp == 32 and c.width == 100\n    assert c.dyavg == 0.25 and c.dymax == 1.5
 
 
 def test_pinhole_rays_are_unit_and_centered():
