@@ -17,6 +17,8 @@ class StereoScene:
     right_path: Path
     disparity_path: Path
     mask_path: Path | None
+    calibration_path: Path | None = None
+    vertical_disparity_path: Path | None = None
 
 def discover_scenes(root: str | Path) -> tuple[StereoScene, ...]:
     base = Path(root)
@@ -32,9 +34,13 @@ def discover_scenes(root: str | Path) -> tuple[StereoScene, ...]:
         disparity = next((p for p in candidates if p.is_file()), None)
         if disparity is None:
             continue
-        masks = (folder / "mask0nocc.png", folder / "mask0.png")
+        masks = (folder / "mask0nocc.png",)
         mask = next((p for p in masks if p.is_file()), None)
-        scenes.append(StereoScene(folder.name, left, right, disparity, mask))
+        calibration = folder / "calib.txt"
+        vertical_candidates = (folder / "disp0GTy.pfm", folder / "disp0y.pfm")
+        vertical = next((p for p in vertical_candidates if p.is_file()), None)
+        scenes.append(StereoScene(folder.name, left, right, disparity, mask,
+                                  calibration if calibration.is_file() else None, vertical))
     return tuple(sorted(scenes, key=lambda s: str(s.left_path)))
 
 def read_pfm(path: str | Path) -> np.ndarray:
@@ -76,13 +82,38 @@ def load_scene(scene: StereoScene):
     if left.shape[:2] != right.shape[:2] or left.shape[:2] != disparity.shape:
         raise ValueError(f"image/GT shape mismatch in {scene.name}")
     valid = np.isfinite(disparity) & (disparity > 0)
+    return left, right, disparity, valid
+
+
+def load_scene_with_masks(scene: StereoScene):
+    """Return images, disparity, all-GT validity, and non-occluded mask separately."""
+    left, right, disparity, valid = load_scene(scene)
+    nonoccluded = valid.copy()
     if scene.mask_path is not None:
         from PIL import Image
-        mask = np.asarray(Image.open(scene.mask_path).convert("L")) > 0
+        mask = np.asarray(Image.open(scene.mask_path).convert("L"))
         if mask.shape != valid.shape:
             raise ValueError(f"mask/GT shape mismatch in {scene.name}")
-        valid &= mask
-    return left, right, disparity, valid
+        nonoccluded &= mask >= 255
+    return left, right, disparity, valid, nonoccluded
+
+
+def load_scene_geometry(scene: StereoScene):
+    """Load calibrated geometry and optional vertical GT without guessing conventions."""
+    if scene.calibration_path is None:
+        raise FileNotFoundError(f"calib.txt missing for scene {scene.name}")
+    from src.q6_stereo_adapter import read_middlebury_calibration
+    calibration = read_middlebury_calibration(scene.calibration_path)
+    vertical = None
+    if scene.vertical_disparity_path is not None:
+        vertical = read_pfm(scene.vertical_disparity_path)
+        if vertical.ndim == 3:
+            vertical = vertical[..., 0]
+        if calibration.width is not None and calibration.height is not None:
+            expected = (calibration.height, calibration.width)
+            if vertical.shape != expected:
+                raise ValueError(f"vertical GT/calibration shape mismatch in {scene.name}")
+    return calibration, vertical
 
 def scene_level_split(scenes: Iterable[StereoScene], *, seed: int = 20261231,
                       train_fraction: float = 0.6, validation_fraction: float = 0.2):
