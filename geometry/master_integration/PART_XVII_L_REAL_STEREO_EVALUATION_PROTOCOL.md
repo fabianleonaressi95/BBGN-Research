@@ -20,7 +20,7 @@ python scripts/prepare_middlebury_eval3.py --root data/middlebury_eval3
 python scripts/audit_middlebury_eval3.py --root data/middlebury_eval3
 ```
 
-The loader expects scene folders containing `im0.png`, `im1.png`, and `disp0GT.pfm` (it also accepts `disp0.pfm`). It optionally uses `mask0nocc.png`, `mask0.png`, or `disp0-n.png`. PFM parsing handles endian sign, scale magnitude, and bottom-to-top row order.
+The loader expects scene folders containing `im0.png`, `im1.png`, and `disp0GT.pfm` (it also accepts `disp0.pfm`). It optionally uses `mask0nocc.png` or `mask0.png`. PFM parsing handles endian sign, scale magnitude, and bottom-to-top row order.
 
 No dataset images or labels are committed to Git. The preparation script downloads only the official quarter-resolution data and left-view ground-truth archives.
 
