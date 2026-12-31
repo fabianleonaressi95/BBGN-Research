@@ -2,9 +2,10 @@ import numpy as np
 import pytest
 
 from src.q6_stereo_adapter import (
-    MiddleburyCalibration, candidate_match_targets, decode_q6_scalar,
-    encode_stereo_correspondences, pinhole_rays,
-    read_middlebury_calibration, soft_q6_state_probabilities,
+    MiddleburyCalibration, bilinear_sample_rgb, build_stereo_candidate_pairs,
+    candidate_match_targets, decode_q6_scalar, encode_stereo_correspondences,
+    pinhole_rays, read_middlebury_calibration, soft_q6_state_probabilities,
+    q6_stereo_model_forward,
 )
 
 
@@ -74,3 +75,28 @@ def test_candidate_targets_support_imperfect_rectification():
 def test_rejects_mismatched_vertical_target():
     with pytest.raises(ValueError):
         candidate_match_targets(np.array([1.0]), np.array([1.0]), gt_dy=np.array([0.0]))
+
+
+def test_bilinear_sampling_and_nonzero_vertical_candidate():
+    image = np.zeros((4, 5, 3), dtype=np.uint8)
+    for y in range(4):
+        for x in range(5):
+            image[y, x] = [x * 10, y * 20, x + y]
+    sample, valid = bilinear_sample_rgb(image, np.array([[1.5, 1.5], [8, 2]]))
+    assert valid.tolist() == [True, False]
+    assert np.allclose(sample[0], [15, 30, 3])
+    L, R, lx, rx, keep = build_stereo_candidate_pairs(
+        image, image, np.array([[2.0, 2.0], [0.0, 0.0]]),
+        np.array([[1.0, 1.0], [-1.0, 0.0]])
+    )
+    assert keep.tolist() == [True, False]
+    assert np.allclose(lx[0] - rx[0], [1.0, 1.0])
+
+
+def test_model_forward_decodes_q6_state_scalar():
+    class ConstantModel:
+        def forward(self, x):
+            return np.ones((x.shape[0], 64, 1), dtype=float) * 3.5
+    posterior = np.full((2, 64), 1 / 64)
+    features = np.zeros((2, 64, 18))
+    assert np.allclose(q6_stereo_model_forward(ConstantModel(), features, posterior), 3.5)
