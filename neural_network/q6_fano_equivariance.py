@@ -9,6 +9,7 @@ All finite-field operations are exact over GF(2).
 from __future__ import annotations
 
 from itertools import permutations, product
+from functools import lru_cache
 from typing import Iterable
 
 FANO_LABELS = tuple(range(1, 8))
@@ -70,6 +71,7 @@ def matrix_product(
     )
 
 
+@lru_cache(maxsize=1)
 def gl3_matrices() -> tuple[tuple[int, int, int], ...]:
     matrices = []
     for rows in product(range(8), repeat=3):
@@ -78,6 +80,7 @@ def gl3_matrices() -> tuple[tuple[int, int, int], ...]:
     return tuple(matrices)
 
 
+@lru_cache(maxsize=168)
 def inverse_matrix(matrix: tuple[int, int, int]) -> tuple[int, int, int]:
     identity = (1, 2, 4)
     for candidate in gl3_matrices():
