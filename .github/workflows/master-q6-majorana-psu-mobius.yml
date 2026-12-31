@@ -43,3 +43,6 @@ jobs:
 
       - name: Run PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT
         run: python3 certificates/PART_XVII_E_B7_FUNDAMENTAL_CYCLE_FILLING_AUDIT.py
+
+      - name: Run PART_XVII_F_RELATIVE_B7_BALL_AUDIT
+        run: python3 certificates/PART_XVII_F_RELATIVE_B7_BALL_AUDIT.py
