@@ -1,0 +1,27 @@
+{
+  "gl3_order": 168,
+  "paired_slot_partition_group_order": 48,
+  "global_LR_channel_preserving_subgroup_order": 12,
+  "frame_axis_permutation_subgroup_order": 6,
+  "q6_action_order_including_channel_exchange": 336,
+  "canonical_lift_rank": 6,
+  "simplex_code_parameters": "[7,3,4]_2",
+  "two_channel_lift_parameters": "[14,6,4]_2",
+  "diagonal_lift": "doubled simplex [14,3,8]_2 inside doubled Hamming core",
+  "simplex_contained_in_hamming": true,
+  "intertwining_checks": 21504,
+  "diagonal_checks": 8,
+  "global_antipode_is_affine_translation": true,
+  "global_antipode_central_under_GL3": false,
+  "status": "EXACT_CERTIFICATE",
+  "interpretation": {
+    "q6_to_fano": "J(u_L,u_R)=(sigma(u_L),sigma(u_R))",
+    "sigma": "sigma(u)_phi=phi(u), phi in F_2^3* minus {0}",
+    "image": "S_7 direct_sum S_7",
+    "optimal_kim_code_identification": "NOT_CLAIMED",
+    "note": "The canonical Q6 image is [14,6,4]_2 and is not identified with Kim's optimal [14,6,5]_2 extension."
+  },
+  "full_channel_basis_group_order": 56448,
+  "diagonal_stabilizer_order": 336,
+  "product_intertwining_checks": 43008
+}

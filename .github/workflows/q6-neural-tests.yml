@@ -22,5 +22,7 @@ jobs:
           python-version: "3.11"
       - name: Run Q6 dependency-free unit tests
         run: python -m unittest discover -s tests -p 'test_q6_geometry.py' -v
+      - name: Run exact Fano-equivariant layer tests
+        run: python -m unittest discover -s tests -p 'test_q6_fano_equivariant_layer.py' -v
       - name: Run geometry audit
         run: python -m neural_network.q6_geometry
