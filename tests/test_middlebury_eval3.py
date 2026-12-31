@@ -61,7 +61,7 @@ def test_load_scene_decodes_pair_and_masks_invalid_disparity(tmp_path):
     Image.fromarray(pixels).save(folder / "im0.png")
     Image.fromarray(pixels).save(folder / "im1.png")
     disp = np.asarray([[1.0, 2.0, 0.0], [3.0, np.inf, 4.0]], dtype=np.float32)
-    _write_pfm(folder / "disp0GT.pfm", disp)
+    _write_pfm(folder / "disp0GT.pfm", disp, scale=-0.003922)
     mask = np.asarray([[255, 255, 255], [255, 255, 0]], dtype=np.uint8)
     Image.fromarray(mask).save(folder / "mask0nocc.png")
     scene = StereoScene("toy", folder / "im0.png", folder / "im1.png",
