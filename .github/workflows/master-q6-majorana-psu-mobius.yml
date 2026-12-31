@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "research/master-q6-majorana-psu-mobius-integration"
+      - "research/part-xvii-j-metric-fano-three-axis"
     paths:
       - "geometry/master_integration/**"
       - "certificates/MAJORANA_*.py"
@@ -12,6 +13,7 @@ on:
       - ".github/workflows/master-q6-majorana-psu-mobius.yml"
   pull_request:
     branches:
+      - "geom/mobiusons-polariton-fluids-lorentzian-tetrads"
       - "main"
 
 jobs:
@@ -38,6 +40,15 @@ jobs:
       - name: Run MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT
         run: python3 certificates/MOBIUS_PSU_ANTITWIN_ORIENTABILITY_AUDIT.py
 
+      - name: Run PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT
+        run: python3 certificates/PART_XVII_SINGER_Q6_COMPATIBILITY_AUDIT.py
+
+      - name: Run PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT
+        run: python3 certificates/PART_XVII_B_FANO_INCIDENCE_Q6_AUDIT.py
+
+      - name: Run PART_XVII_C_B7_HALVED_Q6_EMBEDDING_AUDIT
+        run: python3 certificates/PART_XVII_C_B7_HALVED_Q6_EMBEDDING_AUDIT.py
+
       - name: Run PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT
         run: python3 certificates/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT.py
 
@@ -46,4 +57,15 @@ jobs:
 
       - name: Run PART_XVII_F_RELATIVE_B7_BALL_AUDIT
         run: python3 certificates/PART_XVII_F_RELATIVE_B7_BALL_AUDIT.py
-\n      - name: Run PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT\n        run: python3 certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py\n
+
+      - name: Run PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT
+        run: python3 certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py
+
+      - name: Run PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT
+        run: python3 certificates/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT.py
+
+      - name: Run PART_XVII_I_SINGER_ORBIT_RELATIVE_CARRIER_AUDIT
+        run: python3 certificates/PART_XVII_I_SINGER_ORBIT_RELATIVE_CARRIER_AUDIT.py
+
+      - name: Run PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT
+        run: python3 certificates/PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT.py
