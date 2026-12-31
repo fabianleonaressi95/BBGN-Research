@@ -36,7 +36,9 @@ class DyadicGershgorinInertiaTests(unittest.TestCase):
 
     def test_four_endpoint_certificate_exists_and_matches_7_6_6_7(self):
         data = json.loads(Path(OUT_JSON).read_text(encoding="utf-8"))
-        self.assertEqual(data["status"].split()[0], "EXACT_CERTIFICATE")
+        status = data.get("status")
+        self.assertIsInstance(status, str)
+        self.assertTrue(status.startswith("EXACT_CERTIFICATE"), status)
         self.assertEqual(data["endpoint_negative_counts"], [7, 6, 6, 7])
         self.assertIn("global max_i", data["block_gershgorin"]["external_row_radius"])
         for ep in data["endpoints"]:
