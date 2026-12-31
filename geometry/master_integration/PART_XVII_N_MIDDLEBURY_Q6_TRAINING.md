@@ -58,3 +58,24 @@ This determines whether identical coarse metrics arise from identical prediction
 Next stages after diagnostic review: multiple fixed seeds and broader held-out sampling; add nonzero vertical disparity using Middlebury vertical GT and report 2D EPE on all-valid and non-occluded masks; then train a nonlinear architecture with explicit three-axis/two-view and Majorana structure.
 
 No merge is requested.
+
+
+## XVII-N3 — 512-pixel diagnostic result: candidate/GT scale failure
+
+**CI PASS:** run [53051726731](https://github.com/fabianleonaressi95/BBGN-Research/actions/runs/53051726731), artifact `q6-middlebury-five-way-diagnostics` (139,035 bytes).
+
+The report records 512 test pixels in each of Adirondack, Shelves and Vintage. However, the selected disparity is exactly **0 for every test pixel in every one of the five variants**. The ground-truth values in those sampled test pixels range only from 0.0414 to 0.5149 (mean 0.1717). Since the candidate grid advances in 2-pixel steps and labels candidates within 1 pixel of GT, zero is the sole positive candidate for all reported test pixels. Consequently the reported EPE is simply the mean GT disparity for each scene, not evidence of successful stereo matching.
+
+| Test scene | EPE (all five variants) | bad-1 | bad-3 |
+|---|---:|---:|---:|
+| Adirondack | 0.1148927 | 0 | 0 |
+| Shelves | 0.1219431 | 0 | 0 |
+| Vintage | 0.2783398 | 0 | 0 |
+
+All five variants have exactly 100% selected-disparity agreement. Mean pairwise candidate-score Pearson correlations range from 0.99699 (isotropic/Majorana) to 0.99999 (anisotropic/sheaf). Training log loss differs (isotropic 0.06462; anisotropic 0.05952; sheaf 0.05934; Fano 0.05581; Majorana 0.05468), but this does not rescue the evaluation: winner-takes-all predictions are degenerate at zero.
+
+Feature diagnostics show nonzero structural differences, but also constant columns: isotropic rank 16/17; anisotropic 22/23; sheaf 22/23; Fano 30/31; Majorana 47/84. The Majorana response has 38 zero-variance columns in this sampled training matrix, in addition to the shared constant base column. This is a material feature-utilization warning, not evidence that the underlying exact operator is wrong.
+
+**Corrected verdict:** pipeline and artifact **PASS**; predictive stereo result **INVALID / NOT ESTABLISHED** because GT/candidate disparity scale is inconsistent with the 2-pixel candidate step (or the selected GT source/units need correction). Earlier EPE/bad-pixel numbers must not be presented as a meaningful stereo score.
+
+**Required next action before any performance claim:** audit the exact Eval3 archive file selected for each scene, PFM units/scale, calibration `ndisp`, image resolution and any quarter-resolution disparity conversion. Add assertions and report GT quantiles, candidate-grid min/max/count, positive-candidate counts, and nonzero-GT coverage per scene. Then rebuild the candidate grid in the same pixel units as GT and rerun. Keep the current report as a failed/diagnostic pilot; do not overwrite its evidence history.
