@@ -60,7 +60,7 @@ class Q6Net(nn.Module):
 
 def evaluate(model,states,graph):
     model.eval(); src,dst,axis=graph
-    masks=torch.tensor([s%6 for s in states],dtype=torch.long)
+    masks=torch.zeros(len(states),dtype=torch.long)
     x,target=make_features(states,masks); rows=torch.arange(len(states))
     with torch.no_grad():
         logits=model(x,src,dst,axis)
@@ -74,7 +74,7 @@ def run_one(name,seed,epochs,lr):
     model=Q6Net(name=="anisotropic"); optimizer=torch.optim.Adam(model.parameters(),lr=lr)
     train=split["train"]; src,dst,axis=graphs["train"]; best=-1.0; best_state=None
     for epoch in range(epochs):
-        masks=torch.tensor([(s+epoch)%6 for s in train],dtype=torch.long)
+        masks=torch.full((len(train),),epoch%6,dtype=torch.long)
         x,target=make_features(train,masks); rows=torch.arange(len(train))
         model.train(); optimizer.zero_grad(); logits=model(x,src,dst,axis)
         loss=F.binary_cross_entropy_with_logits(logits[rows,masks],target[rows,masks])
