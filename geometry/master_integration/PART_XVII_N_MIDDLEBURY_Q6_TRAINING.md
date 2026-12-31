@@ -79,3 +79,12 @@ Feature diagnostics show nonzero structural differences, but also constant colum
 **Corrected verdict:** pipeline and artifact **PASS**; predictive stereo result **INVALID / NOT ESTABLISHED** because GT/candidate disparity scale is inconsistent with the 2-pixel candidate step (or the selected GT source/units need correction). Earlier EPE/bad-pixel numbers must not be presented as a meaningful stereo score.
 
 **Required next action before any performance claim:** audit the exact Eval3 archive file selected for each scene, PFM units/scale, calibration `ndisp`, image resolution and any quarter-resolution disparity conversion. Add assertions and report GT quantiles, candidate-grid min/max/count, positive-candidate counts, and nonzero-GT coverage per scene. Then rebuild the candidate grid in the same pixel units as GT and rerun. Keep the current report as a failed/diagnostic pilot; do not overwrite its evidence history.
+
+
+## XVII-N4 — source-data units audit
+
+Added `scripts/audit_middlebury_disparity_units.py` and inserted it before training in the Actions workflow. It records, per scene, the exact selected GT PFM path and header (magic, dimensions, signed scale/endian), raw loaded GT quantiles, image/GT shapes, calibration width/height/ndisp, focal lengths and principal-point offset, plus diagnostic scale hypotheses (0.25, 1, 4, 256 and 1/256). These hypotheses are diagnostic only; the training labels are not rescaled automatically.
+
+The audit is required because the prior run's GT quantiles (0.041–0.515) are incompatible with a 2-pixel candidate step if interpreted as ordinary quarter-resolution pixel disparities. Official Eval3 documentation specifies Q-resolution GT and calibration ranges (up to 750×500 and ndisp up to 200), and describes PFM disparities in pixel units; the SDK also scales quarter-resolution output by four when evaluating at full resolution. The exact downloaded files and calibration values must decide whether the mismatch is a loader/selection problem or a convention mismatch; no scale factor is assumed.
+
+**Status:** audit code and workflow step committed; inspect the new Actions artifact before changing candidate generation. Do not treat any rescaled diagnostic hypothesis as ground truth without agreement with the official SDK/file convention.
