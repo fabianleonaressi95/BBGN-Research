@@ -170,3 +170,13 @@ The GEOM-BB-10 dossier also imports the earlier T154/T159/T160 Extended Jitterbu
 ## GEOM-BB-11 — Möbiusons, polariton fluids and Lorentzian tetrad transport
 
 See `dossiers/GEOM-BB-11_MOBIUSONS_POLARITON_FLUIDS_LORENTZIAN_TETRADS.md`, the exact toy-algebra audit `certificates/geom_bb_11_mobius_tetrad_audit.py`, and `references/GEOM-BB-11_MOBIUS_POLARITON_TETRAD_BIBLIOGRAPHY.md`. This dossier separates material Möbiusons, optical polarization Möbius strips, Möbius-cavity Berry phases, exciton-polaritons, photon fluids, vacuum-photon four-momentum and Lorentzian tetrad transport. The certificate checks an abstract Möbius line-bundle monodromy, Lorentz norm invariance, a diagonal vierbein and an abstract Anti-Twin sign exchange; it is not a physical field-equation proof. Optical holonomy = PSU–Anti-Twin, a unified Maxwell/polariton/Einstein–Cartan action, and a rotating Frolov solution remain OPEN.
+
+
+### GEOM-BB-11A — Rizzo and Pellis programme integration
+
+The collaborator programmes are integrated as separate audit tracks, not as established components of a unified theory:
+- Rizzo: `collaborations/rizzo/GEOM-BB-11A_RIZZO_GENERAL_SINGULARITY_AUDIT.md` — Riemann–Cartan variables, contorsion bookkeeping, Nieh–Yan term, variational equations, stability and spectral/zeta claims.
+- Pellis: `collaborations/pellis/GEOM-BB-11A_PELLIS_GSR_CORRECTED_EQUATIONS.md` — corrected shrinking-radius convention, surface/ball/shell separation, spherical Bessel boundary spectra, Pellis Function/Golden Resonance Operator and Green–Kubo audit.
+- Shared map: `dossiers/GEOM-BB-11A_RIZZO_PELLIS_INTEGRATION_MAP.md`.
+
+Tracking issue: #53. The GSR convention adopted for shrinking spheres is `R_n=R_0 phi^{-n}`, with characteristic inverse-radius frequency scaling `omega_n proportional to phi^n/R_0`; the source's inconsistent table/prose must be corrected. The interval formula `q pi / Delta R_n` is only a one-dimensional or thin-shell approximation, not the exact 3D spherical-shell spectrum. Rizzo's claims about unique beta=4/3 stability, quantized Nieh–Yan flux, zeta equality and regular black holes remain independently to be verified. No common action or spectral intertwiner is claimed.
