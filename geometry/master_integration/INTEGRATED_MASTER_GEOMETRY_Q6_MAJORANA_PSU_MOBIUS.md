@@ -125,3 +125,12 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - `src/middlebury_eval3.py` implements PFM parsing, scene discovery, RGB/GT/mask validation and deterministic **scene-level** splits; `scripts/prepare_middlebury_eval3.py` downloads the official input and left-GT archives; `scripts/audit_middlebury_eval3.py` emits a split/data integrity report.
 - `tests/test_middlebury_eval3.py` tests PFM endianness/row orientation/truncation and split disjointness. CI: `.github/workflows/q6-real-stereo-data-audit.yml`.
 - **PENDING DATA RUN:** the official dataset has not yet been downloaded and audited. **OPEN:** continuous image-to-Q6 adapter, matched four-way model training, per-scene EPE/bad-pixel results and uncertainty. No model-performance claim is made.
+
+
+## 14. Part XVII-M — Calibrated continuous binocular lift to Q6
+
+- `src/q6_stereo_adapter.py` reads Middlebury `calib.txt`, maps left/right pixel coordinates to calibrated unit rays, and lifts six continuous ray components to a normalized soft distribution over (q=v+8\varphi).
+- The 18-channel state feature retains weighted RGB from both views, photometric residual, both continuous rays, candidate ((d_x,d_y)), and posterior mass. Bilinear sampling supports subpixel candidates and nonzero vertical disparity.
+- Right-view coordinates are interpreted as covector coefficients only through the Euclidean metric of Middlebury's shared rectified camera frame; this is not a coordinate-free (V\simeq V^*) identification for arbitrary rigs.
+- The loader now preserves all-valid-GT and non-occluded masks separately and discovers optional `disp0GTy.pfm`; the preparation script downloads left and vertical disparity GT.
+- CI: calibrated adapter and loader unit tests. **OPEN:** actual dataset audit, matched four-way training/ablation and real stereo metrics. No empirical improvement is claimed.
