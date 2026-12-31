@@ -25,7 +25,7 @@ This removes cross-partition message-passing leakage. It remains a tiny transduc
 ## Comparison and epistemic limits
 - Anisotropic: six edge-label-specific message maps.
 - Isotropic: one shared edge message map.
-- Parameter counts are **not matched**; exact counts are reported and the output flags this confound. A score difference cannot establish architectural superiority.
+- Parameter budgets are approximately matched: anisotropic width 64 (59,078 parameters) versus isotropic width 118 (58,888 parameters), a relative gap below 0.4%. Widths differ to achieve this match; exact counts are reported.
 - Five-seed mean and standard deviation are numerical observations, not proofs.
 - L/R-equivariant and sheaf/connection layers remain future work pending fixed representations and transport maps.
 - Acceptance window, canonical icosahedral projection, 64-to-60 quotient and projective/celestial target maps remain OPEN/CONDITIONAL.

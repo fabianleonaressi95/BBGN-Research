@@ -48,8 +48,11 @@ class MessageLayer(nn.Module):
         return F.relu(out)
 
 class Q6Net(nn.Module):
-    def __init__(self,anisotropic,width=64):
-        super().__init__(); self.input=nn.Linear(24,width)
+    def __init__(self,anisotropic,width=None):
+        super().__init__()
+        # Near-match total parameter budgets: anisotropic width 64, isotropic width 118.
+        width=width if width is not None else (64 if anisotropic else 118)
+        self.input=nn.Linear(18,width)
         self.layer1=MessageLayer(width,anisotropic); self.layer2=MessageLayer(width,anisotropic)
         self.output=nn.Linear(width,6)
     def forward(self,x,src,dst,axis):
@@ -100,9 +103,11 @@ def main():
         vals=[r["test_accuracy"] for r in results if r["model"]==n]
         summary[n]={"mean_test_accuracy":statistics.mean(vals),
           "stdev_test_accuracy":statistics.stdev(vals) if len(vals)>1 else 0.0,"runs":len(vals)}
-    counts={r["parameters"] for r in results}
+    counts={n:next(r["parameters"] for r in results if r["model"]==n) for n in names}
+    gap=(abs(counts["anisotropic"]-counts["isotropic"])/max(counts.values())) if len(counts)==2 else 0.0
     print(json.dumps({"results":results,"summary":summary,
-      "comparison":{"parameter_counts_matched":len(counts)<=1,
-       "warning":"Parameter counts differ between anisotropic and isotropic models. Report this confound; do not infer superiority. This remains a tiny fixed-graph benchmark."},
+      "comparison":{"parameters_by_model":counts,"relative_parameter_gap":gap,
+       "parameter_budgets_matched_within_1_percent":gap<=0.01,
+       "warning":"Widths differ to approximately match parameter budgets. This remains a tiny fixed-graph benchmark; no architectural superiority follows from these scores."},
       "status":"NUMERIC_MULTI_SEED"},indent=2))
 if __name__=="__main__": main()
