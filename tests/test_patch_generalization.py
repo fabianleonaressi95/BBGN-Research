@@ -9,7 +9,7 @@ class PatchGeneralizationTests(unittest.TestCase):
     def test_rectangular_patch_counts(self):
         shape=(2,3,2,2,2,2)
         coords,edges=grid_patch(shape)
-        self.assertEqual(len(coords),48)
+        self.assertEqual(len(coords),96)
         expected=sum((shape[i]-1) * __import__("math").prod(shape[j] for j in range(6) if j!=i)
                      for i in range(6))
         self.assertEqual(len(edges),expected)
