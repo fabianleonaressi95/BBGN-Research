@@ -12,6 +12,8 @@ from neural_network.q6_fano_equivariance import (
     channel_to_interleaved_order,
     paired_slot_permutations,
     q6_action,
+    q6_product_action,
+    fano14_product_action,
     q6_to_fano,
     simplex_syndrome,
 )
@@ -42,6 +44,31 @@ class Q6FanoEquivarianceTests(unittest.TestCase):
                         q6_to_fano(q6_action(state, matrix, swap)),
                     )
 
+    def test_independent_left_and_right_GL_actions(self):
+        identity = (1, 2, 4)
+        for matrix in gl3_matrices():
+            for q_int in range(64):
+                left = tuple((q_int >> i) & 1 for i in range(3))
+                right = tuple((q_int >> (i + 3)) & 1 for i in range(3))
+                state = left + right
+                for swap in (False, True):
+                    self.assertEqual(
+                        fano14_product_action(
+                            q6_to_fano(state), matrix, identity, swap
+                        ),
+                        q6_to_fano(
+                            q6_product_action(state, matrix, identity, swap)
+                        ),
+                    )
+                    self.assertEqual(
+                        fano14_product_action(
+                            q6_to_fano(state), identity, matrix, swap
+                        ),
+                        q6_to_fano(
+                            q6_product_action(state, identity, matrix, swap)
+                        ),
+                    )
+
     def test_channel_exchange_and_diagonal_are_distinct_from_antipode(self):
         matrix = (1, 2, 4)
         q = (1, 0, 0, 0, 0, 0)
@@ -65,6 +92,8 @@ class Q6FanoEquivarianceTests(unittest.TestCase):
 
     def test_audit_summary(self):
         result = audit()
+        self.assertEqual(result["full_channel_basis_group_order"], 56448)
+        self.assertEqual(result["diagonal_stabilizer_order"], 336)
         self.assertEqual(result["q6_action_order_including_channel_exchange"], 336)
         self.assertEqual(result["canonical_lift_rank"], 6)
         self.assertEqual(result["two_channel_lift_parameters"], "[14,6,4]_2")
