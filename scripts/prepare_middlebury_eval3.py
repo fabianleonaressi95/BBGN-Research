@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import urllib.request
+import time
 import zipfile
 
 BASE = "https://vision.middlebury.edu/stereo/submit3/zip"
@@ -22,6 +23,29 @@ def safe_extract(archive: Path, destination: Path) -> None:
                 raise ValueError(f"unsafe archive member: {member.filename}")
         zf.extractall(destination)
 
+def download_archive(url: str, destination: Path) -> None:
+    # Middlebury's web host rejects the default Python-urllib user agent.
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Referer": "https://vision.middlebury.edu/stereo/submit3/",
+    }
+    last_error = None
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=90) as response, destination.open("wb") as out:
+                out.write(response.read())
+            return
+        except Exception as exc:
+            last_error = exc
+            if destination.exists():
+                destination.unlink()
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"failed to download {url}: {last_error}") from last_error
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("data/middlebury_eval3"))
@@ -32,7 +56,7 @@ def main() -> None:
         archive = args.root / f"{name}.zip"
         if not archive.exists():
             print(f"Downloading {url}")
-            urllib.request.urlretrieve(url, archive)
+            download_archive(url, archive)
         print(f"Extracting {archive}")
         safe_extract(archive, args.root)
         if not args.keep_archives:
