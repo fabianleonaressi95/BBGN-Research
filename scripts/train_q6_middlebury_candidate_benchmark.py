@@ -138,24 +138,39 @@ def make_rows(scene, max_pixels, seed, candidate_step):
             "fano":np.column_stack((base,fano)),
             "majorana":np.column_stack((base,majorana)),
             "labels":labels,"group":group,"gt":target,"disp":dd,
-            "nonocc":np.repeat(nonocc[y.astype(int),x.astype(int)],len(disparities))}
+            "nonocc":np.repeat(nonocc[y.astype(int),x.astype(int)],len(disparities)),
+            "sad":np.mean(np.abs(lx-rx),axis=1)}
 
-def metrics(model, X, rows, scene):
-    scores = model.predict_proba(X)[:,1]
-    groups = rows["group"]; unique = np.unique(groups)
-    chosen = np.asarray([np.flatnonzero(groups==g)[np.argmax(scores[groups==g])] for g in unique])
+def metrics_from_scores(scores, rows, scene):
+    scores=np.asarray(scores,dtype=float)
+    groups=rows["group"]; unique=np.unique(groups)
+    chosen=np.asarray([np.flatnonzero(groups==g)[np.argmax(scores[groups==g])] for g in unique])
+    first=np.asarray([np.flatnonzero(groups==g)[0] for g in unique])
     pred, gt = rows["disp"][chosen], rows["gt"][chosen]
-    epe = np.abs(pred-gt)
+    epe=np.abs(pred-gt)
+    nonocc=rows["nonocc"][first].astype(bool)
+    epe_noc=epe[nonocc]
+    counts=np.bincount(groups,weights=rows["labels"],minlength=len(unique))
     return {
         "scene":scene,"pixels":int(len(epe)),
         "epe":float(epe.mean()),"bad1":float(np.mean(epe>1.0)),
         "bad3":float(np.mean(epe>3.0)),
+        "nonoccluded_pixels":int(nonocc.sum()),
+        "epe_nonoccluded":float(epe_noc.mean()) if len(epe_noc) else None,
+        "bad1_nonoccluded":float(np.mean(epe_noc>1.0)) if len(epe_noc) else None,
+        "bad3_nonoccluded":float(np.mean(epe_noc>3.0)) if len(epe_noc) else None,
+        "candidate_count_per_pixel":int(len(scores)//len(unique)),
+        "positive_candidates_min":int(counts.min()),
+        "positive_candidates_max":int(counts.max()),
         "predicted_disparity":pred.tolist(),
         "ground_truth_disparity":gt.tolist(),
         "_candidate_scores":scores,
         "_selected_index":chosen,
     }
 
+
+def metrics(model, X, rows, scene):
+    return metrics_from_scores(model.predict_proba(X)[:,1],rows,scene)
 
 def feature_diagnostics(X):
     X=np.asarray(X,dtype=float)
@@ -231,12 +246,13 @@ def main():
       "candidate_step_pfm_disparity":args.candidate_step,"pixels_per_scene_cap":args.pixels_per_scene,
       "candidate_protocol":"calibration-bounded uniform PFM-d grid; image shift is d + doffs; no GT-centred proposals",
       "vertical_disparity":"not used in this first horizontal-only run; dy=0",
+      "training_mask":"non-occluded GT pixels only; test metrics reported on all-valid and non-occluded samples",
       "split_scene_names":{k:[s.name for s in v] for k,v in split.items()},"models":{},"feature_diagnostics":{},"pairwise_diagnostics":{}}
     prediction_results={}
     for name in names:
         feature_key = "base" if name == "isotropic" else name
-        trainX=np.concatenate([r[feature_key] for _,r in data["train"]])
-        trainY=np.concatenate([r["labels"] for _,r in data["train"]])
+        trainX=np.concatenate([r[feature_key][r["nonocc"]] for _,r in data["train"]])
+        trainY=np.concatenate([r["labels"][r["nonocc"]] for _,r in data["train"]])
         # Same optimizer, regularization, epochs and random seed for all four feature families.
         model=make_pipeline(StandardScaler(),SGDClassifier(loss="log_loss",alpha=1e-4,
             max_iter=1200,tol=1e-5,random_state=args.seed,class_weight="balanced"))
@@ -252,9 +268,25 @@ def main():
           "validation_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in val],
           "test_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in test],
           "validation_scene_mean":{"epe":float(np.mean([x["epe"] for x in val])),
-            "bad1":float(np.mean([x["bad1"] for x in val])),"bad3":float(np.mean([x["bad3"] for x in val]))},
+            "bad1":float(np.mean([x["bad1"] for x in val])),"bad3":float(np.mean([x["bad3"] for x in val])),
+            "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in val])),
+            "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in val])),
+            "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in val]))},
           "test_scene_mean":{"epe":float(np.mean([x["epe"] for x in test])),
-            "bad1":float(np.mean([x["bad1"] for x in test])),"bad3":float(np.mean([x["bad3"] for x in test]))}}
+            "bad1":float(np.mean([x["bad1"] for x in test])),"bad3":float(np.mean([x["bad3"] for x in test])),
+            "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in test])),
+            "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in test])),
+            "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in test]))}}
+    sad_test=[metrics_from_scores(-r["sad"],r,s) for s,r in data["test"]]
+    report["classical_baselines"]={"rgb_sad":{
+      "test_per_scene":[{k:v for k,v in x.items() if not k.startswith("_")} for x in sad_test],
+      "test_scene_mean":{
+        "epe":float(np.mean([x["epe"] for x in sad_test])),
+        "bad1":float(np.mean([x["bad1"] for x in sad_test])),
+        "bad3":float(np.mean([x["bad3"] for x in sad_test])),
+        "epe_nonoccluded":float(np.mean([x["epe_nonoccluded"] for x in sad_test if x["epe_nonoccluded"] is not None])),
+        "bad1_nonoccluded":float(np.mean([x["bad1_nonoccluded"] for x in sad_test if x["bad1_nonoccluded"] is not None])),
+        "bad3_nonoccluded":float(np.mean([x["bad3_nonoccluded"] for x in sad_test if x["bad3_nonoccluded"] is not None]))}}}
     report["pairwise_diagnostics"]=pairwise_diagnostics(prediction_results)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
