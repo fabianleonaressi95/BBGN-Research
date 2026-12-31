@@ -70,3 +70,28 @@ This is a finite exact calculation, not floating-point evidence. The test assert
 - It does not say that the Fano geometry itself loses symmetry. The obstruction occurs only when one asks for this particular dimension-six extension.
 
 **Status:** PROVED group-theoretic implication, supported by an EXACT_CERTIFICATE for the rank-nine coinvariant calculation.
+
+
+## An equivariant replacement: the 84-element orbit lift
+
+The no-go result concerns a single 14-coordinate extension. It does not prevent restoring the symmetry by inducing the extension over its group orbit.
+
+For the explicit parity-check matrix in BRIDGE-03A, an exact row-space comparison over all \(168\) group elements gives:
+\[
+|\operatorname{Orb}_G(C)|=84,\qquad |\operatorname{Stab}_G(C)|=2.
+\]
+Thus there are 84 distinct transported codes \(gC\), all with parameters \([14,6,5]_2\), and all containing the same invariant diagonal core \(D\).
+
+Form the direct sum over this orbit:
+\[
+\mathcal C_{\mathrm{orb}}=\bigoplus_{gC\in\operatorname{Orb}_G(C)}gC
+\subseteq \bigoplus_{gC\in\operatorname{Orb}_G(C)}\mathbb F_2^{14}.
+\]
+The group permutes the 84 summands transitively and applies the corresponding Fano coordinate permutation inside each summand. Hence \(\mathcal C_{\mathrm{orb}}\) is genuinely \(G\)-invariant. Since this is a direct sum of 84 copies of codes with minimum distance five,
+\[
+\boxed{\mathcal C_{\mathrm{orb}}\text{ has parameters }[1176,504,5]_2.}
+\]
+It contains 84 copies of the doubled Hamming core. This gives a concrete symmetry-restored replacement, at the cost of increasing the ambient length from 14 to 1176.
+
+The orbit size and stabilizer are checked by canonical row-reduced parity-check spaces in the companion exact audit. The direct-sum parameters then follow algebraically. This construction is not claimed to be length-optimal; it is an explicit equivariant architecture suitable as a starting point for an orbit-aggregated geometric neural layer.
+
