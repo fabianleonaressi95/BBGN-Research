@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, load_scene_geometry, scene_level_split, scene_family_name
 from src.q6_stereo_adapter import read_middlebury_calibration, encode_stereo_correspondences, pool_q6_stereo_fano_features, q6_fano_posterior_features, bilinear_sample_rgb
+from src.middlebury_patch_cost import patch_match_features
 
 
 def majorana_operator_and_exchange():
@@ -106,10 +107,12 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
     dy_bound = np.ceil(dymax/candidate_dy_step - 1e-12)*candidate_dy_step
     dy_grid = (np.arange(-dy_bound,dy_bound+candidate_dy_step*0.5,candidate_dy_step,dtype=float)
                if dy_bound > 0 else np.asarray([0.0]))
-    min_x = max(0, int(np.ceil(np.max(candidate_dx))))
-    max_x = min(w-1, int(np.floor(w-1 + np.min(candidate_dx))))
-    min_y = max(0, int(np.ceil(np.max(dy_grid))))
-    max_y = min(h-1, int(np.floor(h-1 + np.min(dy_grid))))
+    patch_radius = 2
+    # Keep the complete 5x5 left and right windows inside both images.
+    min_x = max(patch_radius, int(np.ceil(np.max(candidate_dx))) + patch_radius)
+    max_x = min(w-1-patch_radius, int(np.floor(w-1 + np.min(candidate_dx))) - patch_radius)
+    min_y = max(patch_radius, int(np.ceil(np.max(dy_grid))) + patch_radius)
+    max_y = min(h-1-patch_radius, int(np.floor(h-1 + np.min(dy_grid))) - patch_radius)
     yy_all, xx_all = np.indices(valid.shape)
     keep = valid & (xx_all >= min_x) & (xx_all <= max_x) & (yy_all >= min_y) & (yy_all <= max_y)
     ys, xs = np.where(keep)
@@ -137,6 +140,9 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
         raise AssertionError("calibrated 2D candidate margin admitted out-of-bounds right samples")
     state, posterior = encode_stereo_correspondences(lx,rx,pix,right_xy,calib)
     pooled = pool_q6_stereo_fano_features(state,posterior)
+    patch_features, patch_valid = patch_match_features(li,ri,pix,right_xy,radius=patch_radius)
+    if not np.all(patch_valid):
+        raise AssertionError("5x5 patch margin admitted an invalid correspondence")
     gt_d_rep=np.repeat(gt_d,per_pixel)
     gt_dy_rep=np.repeat(gt_dy_selected,per_pixel)
     labels=((np.abs(gt_d_rep-dd)<=candidate_step/2+1e-8) &
@@ -152,7 +158,7 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
     sheaf=np.column_stack([
         np.mean((p-p[:,np.arange(64)^(1<<k)])**2,axis=1) for k in range(6)
     ])
-    base=pooled[:,:17]
+    base=np.column_stack((pooled[:,:17],patch_features))
     fano=pooled[:,17:31]
     majorana=majorana_stereo_features(posterior)
     return {"base":base,"anisotropic":np.column_stack((base,directional)),
@@ -162,7 +168,7 @@ def make_rows(scene, max_pixels, seed, candidate_step, candidate_dy_step, vertic
             "labels":labels,"group":group,"gt":gt_d_rep,"disp":dd,
             "gt_dy":gt_dy_rep,"dy":ddy,
             "nonocc":np.repeat(nonocc[y.astype(int),x.astype(int)],per_pixel),
-            "sad":np.mean(np.abs(lx-rx),axis=1),
+            "sad":patch_features[:,0],"patch_features":patch_features,
             "candidate_diagnostics":{
                 "pixels":int(len(x)),"candidate_count_per_pixel":int(per_pixel),
                 "positive_candidates_min":int(positive_counts.min()),
@@ -262,7 +268,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--root",type=Path,default=Path("data/middlebury_eval3"))
     ap.add_argument("--seed",type=int,default=20261231)
-    ap.add_argument("--pixels-per-scene",type=int,default=32)
+    ap.add_argument("--pixels-per-scene",type=int,default=96)
     ap.add_argument("--candidate-step",type=float,default=0.5)
     ap.add_argument("--candidate-dy-step",type=float,default=0.5)
     ap.add_argument("--vertical-gt-sign",type=int,choices=(-1,1),default=1)
@@ -282,7 +288,8 @@ def main():
     names=("isotropic","anisotropic","sheaf","fano","majorana")
     report={"dataset":"Middlebury Eval3 quarter-resolution","seed":args.seed,
       "candidate_step_pfm_disparity":args.candidate_step,"candidate_step_vertical_disparity":args.candidate_dy_step,"pixels_per_scene_cap":args.pixels_per_scene,
-      "candidate_protocol":"calibration-bounded 2D (d,dy) grid; image shifts are (d+doffs,dy); no GT-centred proposals",
+      "candidate_protocol":"calibration-bounded 2D (d,dy) grid; image shifts are (d+doffs,dy); no GT-centred proposals; full 5x5 patches",
+      "photometric_features":"normalized RGB 5x5 SAD, grayscale 5x5 ZNCC, and 5x5 census Hamming; right patches bilinearly sampled",
       "vertical_disparity":"2D calibrated candidate grid; y_R=y_L-d_y",
       "vertical_gt_sign_hypothesis":args.vertical_gt_sign,
       "training_mask":"non-occluded GT pixels only; test metrics reported on all-valid and non-occluded samples",
