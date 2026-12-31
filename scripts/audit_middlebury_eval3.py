@@ -28,7 +28,8 @@ def main() -> None:
                 load_scene_geometry(scene) if scene.calibration_path else (None, None)
             )
             rows.append({
-                "scene": str(scene.left_path.relative_to(args.root)),\n                "scene_family": scene_family_name(scene, {s.name for s in scenes}),
+                "scene": str(scene.left_path.relative_to(args.root)),
+                "scene_family": scene_family_name(scene, {s.name for s in scenes}),
                 "shape": list(disp.shape),
                 "valid_pixels_all_gt": int(valid.sum()),
                 "valid_fraction_all_gt": float(valid.mean()),
@@ -43,7 +44,13 @@ def main() -> None:
     assert names["train"].isdisjoint(names["validation"])
     assert names["train"].isdisjoint(names["test"])
     assert names["validation"].isdisjoint(names["test"])
-    families = {k: {r["scene_family"] for r in v} for k, v in report["splits"].items()}\n    assert families["train"].isdisjoint(families["validation"])\n    assert families["train"].isdisjoint(families["test"])\n    assert families["validation"].isdisjoint(families["test"])\n    report["split_scene_counts"] = {k: len(v) for k, v in report["splits"].items()}\n    report["split_family_counts"] = {k: len(v) for k, v in families.items()}\n    print(json.dumps(report, indent=2))
+    families = {k: {r["scene_family"] for r in v} for k, v in report["splits"].items()}
+    assert families["train"].isdisjoint(families["validation"])
+    assert families["train"].isdisjoint(families["test"])
+    assert families["validation"].isdisjoint(families["test"])
+    report["split_scene_counts"] = {k: len(v) for k, v in report["splits"].items()}
+    report["split_family_counts"] = {k: len(v) for k, v in families.items()}
+    print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
     main()
