@@ -120,6 +120,9 @@ The particular fourteen-coordinate extension \(H=(A\mid B)\) is an explicit cert
 
 - **PROVED:** canonical \(GL(3,2)\)-equivariant axis-to-Fano evaluation and Hamming diagonal core;
 - **EXACT_CERTIFICATE:** one dimension-optimal \([14,6,5]_2\) extension with that core;
-- **OPEN:** a fully \(GL(3,2)\)-equivariant \([14,6,5]\) extension and the universal no-loss assertion for every \((m,d)\) in Problem 6.30.
+- **PROVED + EXACT_CERTIFICATE:** no fully \\(GL(3,2)\\)-invariant binary \\[14,6]\\) extension containing the full doubled Hamming core exists under the natural simultaneous action on both channels. The obstruction is stronger than a distance-five obstruction.
+- **EXACT_CERTIFICATE:** the selected \\[14,6,5]\\) extension has orbit size 84 and stabilizer order 2.
+- **PROVED + EXACT_CERTIFICATE:** the direct sum over that orbit is an equivariant \\[1176,504,5]\\) code.
+- **OPEN:** a compact equivariant replacement below the 84-orbit lift and the universal no-loss assertion for arbitrary \\(m,d\\) in Problem 6.30.
 
-This is the correct bridge to present to Kim: Q6 supplies the three-axis/two-channel seed; the seven Fano points supply the seven paired positions; the explicit extension solves the first \(d=5\) case. It does not claim that the general open problem has already been solved.
+The complete proof and orbit construction are in [Q6_KIM_GL3_EQUIVARIANT_NO_GO.md](Q6_KIM_GL3_EQUIVARIANT_NO_GO.md). The full synthesis is in [Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md](Q6_FANO_KIM_COMPLETE_UPDATED_NOTE.md). Q6 supplies the three-axis/two-channel seed; the seven Fano points supply the seven paired positions; the explicit extension solves the first \\(d=5\\) case. The general open problem is not claimed to be solved.
