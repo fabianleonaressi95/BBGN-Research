@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/q6-real-stereo-middlebury-eval
+      - research/q6-continuous-binocular-lift
     paths:
       - "src/middlebury_eval3.py"
       - "src/q6_stereo_adapter.py"
