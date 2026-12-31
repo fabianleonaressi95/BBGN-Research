@@ -422,6 +422,9 @@ A spherical vesica V(p,q;r)=D(p,r)∩D(q,r) is now a subdomain of the same globa
 6. **D. Hug and R. Schneider (2020),** “Integral geometry of pairs of hyperplanes or lines,” Archiv der Mathematik 115, 339–351. Crofton-type motion-invariant measures for plane/line families. https://doi.org/10.1007/s00013-020-01465-0
 7. **D. Schiefeneder and M. Haltmeier (2017),** “The Radon Transform over Cones with Vertices on the Sphere and Orthogonal Axes,” SIAM J. Appl. Math. Relevant to transforms with spherical vertices and orthogonal axes. https://doi.org/10.1137/16M1079476
 8. **R. Hielscher, D. Potts and M. Quellmalz,** “An SVD in Spherical Surface Wave Tomography.” Discusses Funk–Radon transforms, spherical harmonics and great-circle arcs. https://www-user.tu-chemnitz.de/~potts/paper/SVDSphericalWave.pdf
+9. **G. Dziuk (1988),** “Finite Elements for the Beltrami Operator on Arbitrary Surfaces,” in *Partial Differential Equations and Calculus of Variations*, Lecture Notes in Mathematics 1357, 142–155. Foundational surface finite-element method for triangulated approximations of smooth surfaces. https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Dziuk88.pdf
+10. **G. Dziuk and C. M. Elliott (2013),** “Finite Element Methods for Surface PDEs,” *Acta Numerica* 22, 289–396. Review of surface FEM, triangulated surfaces, geometric lifts and refine-and-project constructions; includes the six-vertex/eight-triangle macro-mesh for the sphere. https://doi.org/10.1017/S0962492913000056
+11. **A. Demlow (2009),** “Higher-Order Finite Element Methods and Pointwise Error Estimates for Elliptic Problems on Surfaces,” *SIAM Journal on Numerical Analysis* 47(2), 805–827. Establishes a priori estimates separating PDE discretisation error from geometric approximation error. https://doi.org/10.1137/070708135
 
 ### Bibliography boundary
 
