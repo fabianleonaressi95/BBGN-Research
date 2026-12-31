@@ -95,11 +95,11 @@ The audit is required because the prior run's GT quantiles (0.041–0.515) are i
 The units audit exposed two coupled coordinate errors. The earlier N3 diagnosis that the GT/candidate scale was unresolved is superseded by this source-level finding.
 
 1. The official Q archive uses PFM headers such as `scale=-0.003922`. The repository's generic PFM reader multiplied the stored disparity samples by `abs(scale)`, reducing pixel disparities by about 255. Established RAFT-family Middlebury readers use the sign to determine byte order and preserve the stored disparity samples; the Middlebury loader now calls `read_pfm(..., apply_scale=False)`. Generic PFM reads retain standards-style scaling by default. A regression test locks both behaviours.
-2. Middlebury calibration defines `doffs=cx1-cx0`; PFM disparity is (d), while the right-image sample coordinate is (x_R=x_L-(d+doffs)). The candidate labels and reported disparity remain in PFM (d)-units; only the image correspondence uses (d+doffs).
+2. Initial implementation mistake (superseded by XVII-N13): it added doffs to the image shift. Middlebury PFM disparity is the pixel-coordinate difference d=u_L-u_R, so the right-image coordinate is u_R=u_L-d. The offset doffs=cx1-cx0 enters only the depth conversion Z=baseline*fx/(d+doffs).
 3. The candidate search is now subpixel: (d=0,0.5,1.0,\ldots,ndisp-1), with a 0.25-pixel matching tolerance. Right-image candidates are bilinearly sampled. Calibration dimensions must match Q image dimensions; otherwise the run stops rather than silently rescaling.
 4. The per-scene pixel cap is reduced from 512 to 128 to keep the candidate-row budget approximately comparable after the fourfold denser disparity grid.
 
-The training workflow now runs the PFM convention regression test, downloads the official Q-resolution images/GT, emits the PFM/calibration audit, then trains the five candidate scorers. The audit reports raw stored GT quantiles, PFM header/endianness, `doffs`, calibration dimensions and the implied correspondence-shift range.
+The training workflow now runs the PFM convention regression test, downloads the official Q-resolution images/GT, emits the PFM/calibration audit, then trains the five candidate scorers. The audit reports raw stored GT quantiles, PFM header/endianness, doffs, calibration dimensions, the actual correspondence-shift range from d, and the separate depth denominator d+doffs.
 
 **Evidence boundary:** the earlier five-way pilot and its degenerate zero-disparity predictions are invalid for stereo conclusions because both the GT decoding and image correspondence shift were wrong. The corrected run is pending; no new accuracy or Majorana advantage is claimed until its artifact is inspected.
 
@@ -114,7 +114,7 @@ Audit examples:
 - Vintage: 722×480, `ndisp=190`, `doffs=36.633`, GT median (60.6523), max (161.0311).
 All calibration dimensions match the corresponding Q images. The former apparent subpixel GT range was caused by the erroneous 1/255 multiplication.
 
-Protocol: 9 train / 3 validation / 3 test scenes; 128 sampled pixels per scene; (d)-grid step 0.5 Q pixels; positive-label tolerance 0.25; image shift (d+doffs); bilinear right sampling; horizontal-only (dy=0). The three test scenes are Adirondack, Shelves and Vintage.
+Historical protocol (superseded by XVII-N13): 9 train / 3 validation / 3 test scenes; 128 sampled pixels per scene; (d)-grid step 0.5 Q pixels; positive-label tolerance 0.25; incorrectly shifted image by (d+doffs); bilinear right sampling; horizontal-only (dy=0). The three test scenes are Adirondack, Shelves and Vintage.
 
 | Variant | Validation EPE | Test EPE | Test bad-1 | Test bad-3 |
 |---|---:|---:|---:|---:|
@@ -185,7 +185,7 @@ The largest calibration bound in the 15-scene set is Pipes, `dymax=1.298` Q pixe
 The RGB sign check is inconclusive: its preferred vertical sign varies across scenes and the SAD differences are small. It is not used to select the sign.
 
 The next benchmark now builds a Cartesian candidate grid ((d,d_y)):
-- horizontal (d) step 0.5 Q pixels, with right-image (x_R=x_L-(d+doffs));
+- horizontal (d) step 0.5 Q pixels, with right-image (x_R=x_L-d);
 - vertical (d_y) step 0.5 Q pixels, with right-image (y_R=y_L-d_y);
 - vertical search bounds rounded outward from each scene's calibration `dymax`;
 - candidate labels require each coordinate to lie within half a grid step of GT;
@@ -221,7 +221,7 @@ The difference is only 0.1872 Q pixels, and individual feature families prefer d
 
 For sign (+), classical RGB-SAD test EPE is 27.3436 (bad-1 97.92%, bad-3 93.75%). For sign (−), RGB-SAD is effectively identical at EPE 27.3436. The vertical component of EPE is below 0.6 px on average; horizontal error still dominates. Majorana has the lowest EPE among the learned variants for both signs, but its bad-pixel rates remain extremely high and do not consistently beat SAD.
 
-Protocol: 9/3/3 scene-family split; 32 sampled pixels per scene; (d) and (d_y) candidate steps 0.5 Q pixels; calibration-bounded vertical range rounded outward from `dymax); right-image sampling uses bilinear interpolation at ((x-d-doffs,y-d_y)); training uses non-occluded pixels; test reports all-valid and non-occluded metrics.
+Protocol: 9/3/3 scene-family split; 32 sampled pixels per scene; (d) and (d_y) candidate steps 0.5 Q pixels; calibration-bounded vertical range rounded outward from `dymax); right-image sampling uses bilinear interpolation at ((x-d,y-d_y)); training uses non-occluded pixels; test reports all-valid and non-occluded metrics.
 
 **Verdict:** **NUMERIC 2D pilot, no useful stereo performance established.** Only 96 test pixels across three scenes, one seed, and a linear scorer. Both sign hypotheses remain sensitivity analyses; do not select a sign using test metrics. Next: stronger patch-based vertical-sign audit, larger sample and multi-seed study, then a nonlinear three-axis/two-view network.
 
@@ -229,3 +229,29 @@ Protocol: 9/3/3 scene-family split; 32 sampled pixels per scene; (d) and (d_y) c
 ### XVII-N11 — sign selection guard
 
 Added `scripts/select_middlebury_vertical_sign.py`. It reads only `validation_scene_mean.epe` for the five model families from the two sign-hypothesis reports. It does not read or inspect test metrics. It selects a sign only if the validation mean-EPE margin is at least 0.5 Q pixels; otherwise it emits `INCONCLUSIVE`. The current pilot's 0.1872 margin would therefore remain inconclusive. The workflow uploads this selection record beside both 2D reports and the calibration audit.
+
+## XVII-N13 — correction of the principal-point offset convention
+
+A geometric audit of the rectified camera equations found that the previous N5/N6/N10/N12 implementations had incorrectly added doffs to the right-image sampling coordinate. For Adirondack this introduced an extra 53.271 Q-pixels of horizontal shift.
+
+Middlebury defines doffs = cx1 - cx0 and converts PFM disparity to depth by
+\[ Z=\frac{baseline\,f_x}{d+doffs}. \]
+For rectified pinhole cameras,
+\[ u_L=f_xX/Z+c_{x,0},\qquad u_R=f_x(X-B)/Z+c_{x,1}. \]
+Subtracting gives
+\[ d:=u_L-u_R=f_xB/Z-(c_{x,1}-c_{x,0})=f_xB/Z-doffs. \]
+Therefore the PFM disparity itself is the image-coordinate difference:
+\[ \boxed{u_R=u_L-d},\qquad \boxed{v_R=v_L-d_y}. \]
+The offset doffs belongs only in the depth denominator d+doffs; it must not be added again to the correspondence shift.
+
+### Code correction
+- Added middlebury_right_coordinates, which maps (x_L,y_L,d,d_y) to (x_L-d,y_L-d_y) and deliberately has no doffs parameter.
+- Added middlebury_depth_from_disparity, which uses baseline*fx/(d+doffs) and validates a positive denominator.
+- Updated the 2D candidate grid, full 5x5 patch sampling margins, and right-image bilinear sampling to use d rather than d+doffs.
+- Corrected the source-data audit and vertical-sign photometric audit; it now reports correspondence disparity d separately from depth disparity d+doffs.
+- Added regression tests proving that changing doffs changes computed depth but never changes the right-image correspondence coordinate.
+
+### Evidence boundary
+All earlier training scores produced with the d+doffs image shift are invalid for stereo-accuracy claims. The patch-aware run with matched pixel counts also used the incorrect shift and is superseded. The corrected pipeline must be rerun from official Eval3 data; no Majorana advantage is currently established. The vertical-sign selector remains validation-only and must compare identical sample counts and candidate grids.
+
+No merge requested.
