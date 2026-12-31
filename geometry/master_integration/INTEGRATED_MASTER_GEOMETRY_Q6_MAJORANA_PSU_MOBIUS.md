@@ -83,3 +83,12 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - The Part XVII-F join ball has nine vertices, so it cannot be setwise Singer-invariant under this action. This strengthens the fixed-apex obstruction: even setwise invariance, without vertexwise equivariance, is impossible.
 - `certificates/PART_XVII_G_SINGER_INVARIANT_CARRIER_AUDIT.py` checks the order-seven matrix action and fixed-point counts exactly over GF(2); the master workflow runs it.
 - **OPEN:** enlarge the carrier to a union of complete Singer orbits (or change the ambient action) while retaining a relative B7 class. This obstruction does not rule out larger invariant carriers or equivariant chain-level correspondences.
+
+
+## 10. Part XVII-H — Singer action does not preserve the halved-Q6 carrier
+
+- `geometry/master_integration/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE.md` records an exact counterexample to invariance of the 32 even-parity vertices and 240 distance-two edges under the specified contragredient Singer action on `V direct-sum V*`.
+- `certificates/PART_XVII_H_SINGER_HALVED_Q6_NONINVARIANCE_AUDIT.py` checks all even states and all halved-Q6 edges. Only 16 of 32 even states remain even; exactly 96 of 240 edges remain edges of the halved graph.
+- Explicitly, `000000--000110` is a halved-Q6 edge, but its Singer image is `000000--000111`, whose second endpoint has odd parity and whose Hamming distance is 3.
+- **EXACT_CERTIFICATE:** the specified Singer action is not an automorphism of the halved-Q6 graph or its clique complex. Hence orbit-closing the current seven tetrahedra does not automatically produce a simplicial Singer-invariant carrier.
+- **OPEN:** a different Singer-invariant simplicial carrier/action, or a chain-level equivariant correspondence, with survival of the B7 relative class.
