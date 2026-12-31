@@ -102,8 +102,6 @@ def main():
 
     vertices = set(v for tet in all_tets for v in tet)
     assert len(vertices) == 29
-    assert vertices == {0} | set().union(*(set(
-        [act_vertex(v) for v in []]) for _ in [])) if False else vertices
 
     Kfaces = faces_of(all_tets, 3)
     fK = tuple(len(Kfaces[k]) for k in range(4))
@@ -139,7 +137,6 @@ def main():
     # hence C4(K,A)=0 and no relative 3-boundaries exist. N is a
     # nonzero relative 3-cycle, so [N] != 0 in H3(K,A; Z).
     assert N
-    assert not any(len(s) == 5 for s in Kfaces.get(4, set()))
 
     print("PASS: Singer generator has order seven and permutes the orbit carrier.")
     print("PASS: orbit carrier K has f-vector (29,112,133,49), Euler characteristic 1.")
