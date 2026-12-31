@@ -49,3 +49,12 @@ The explicit B7→Q6 chain map, transport intertwining, 64→60 reduction, and s
 - The specified natural Singer action on V⊕V* has one fixed state, while the standard C7 rotation of B7 fixes both apices. Hence no injective C7-equivariant vertex map exists for that action.
 
 The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are not yet intertwined. Their compatibility remains OPEN.
+
+
+## 6. Part XVII-D — Exact B7 chain inclusion with Fano-labelled vertices
+
+- `geometry/master_integration/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6.md` promotes the Part XVII-C vertex map to an explicit integral chain inclusion into the selected image subcomplex of the halved-Q6 clique complex.
+- `certificates/PART_XVII_D_B7_CHAIN_FANO_LABELLED_Q6_AUDIT.py` checks the 9/21/14 source chain bases, all mapped edges and faces, exact boundary cancellation, boundary ranks 8 and 13, the fundamental 2-cycle, and the Fano (V\oplus V^*) labels of all nine image vertices.
+- The image vertices carry 1 zero, 3 point-only, 3 incident-flag and 2 nonincident-mixed labels; no line-only state occurs. These are annotations, not an incidence-graph morphism.
+- The chain inclusion has zero kernel in degrees 0, 1 and 2. Its source homology is ((1,0,1)). Whether the image fundamental class remains nonzero in the full halved-Q6 clique complex is deliberately left OPEN.
+- **EXACT OBSTRUCTION:** no injective simplicial map preserving all B7 edges can land in the Heawood incidence graph, because that graph is triangle-free whereas B7 contains triangles.
