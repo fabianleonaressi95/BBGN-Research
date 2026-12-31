@@ -10,6 +10,7 @@ BASE = "https://vision.middlebury.edu/stereo/submit3"
 BUNDLES = {
     "data": f"{BASE}/MiddEval3-data-Q.zip",
     "ground_truth": f"{BASE}/MiddEval3-GT0-Q.zip",
+    "vertical_ground_truth": f"{BASE}/MiddEval3-GTy-Q.zip",
 }
 
 def safe_extract(archive: Path, destination: Path) -> None:
