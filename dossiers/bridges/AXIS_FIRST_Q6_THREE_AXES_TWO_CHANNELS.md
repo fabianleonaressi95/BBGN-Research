@@ -90,4 +90,4 @@ Accordingly, the Q6 geometry provides a distinguished three-axis/two-channel see
 - **Geometric interpretation:** six slots are necessary to retain all three axes in both hemispheric channels.
 - **OPEN until separately constructed:** a canonical \(GL(3,2)\)-equivariant lift from the Fano seed to a general diagonal-coherent code family, and any claimed implication for arbitrary Kim parameter \(m\).
 
-This is the axis-first explanation to place before the coding constructions in any communication with Kim.
+This is the axis-first explanation to place before the coding constructions in any communication with Kim. The canonical extension from the three axes to Kim's first seven paired positions is developed separately in [AXIS-FIRST FANO LIFT — From three Cartesian axes to Kim's seven paired positions](AXIS_FIRST_FANO_LIFT_TO_KIM_M7.md): the seven nonzero covectors of the dual Fano plane label the seven pairs, and the two hemispheric blocks duplicate those positions.
