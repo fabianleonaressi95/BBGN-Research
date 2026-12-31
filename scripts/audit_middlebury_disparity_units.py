@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.middlebury_eval3 import discover_scenes, load_scene_with_masks, load_scene_geometry
-from src.q6_stereo_adapter import read_middlebury_calibration
+from src.q6_stereo_adapter import read_middlebury_calibration, bilinear_sample_rgb
 
 
 def pfm_header(path):
@@ -45,10 +45,34 @@ def main():
         values=gt[valid]
         vertical_stats = None
         vertical_header = None
+        vertical_sign_check = None
         if vertical is not None:
             vmask = np.isfinite(vertical) & valid
             vertical_stats = stats(vertical[vmask])
             vertical_header = pfm_header(s.vertical_disparity_path)
+            vy, vx = np.where(nonocc & np.isfinite(vertical))
+            if len(vx):
+                rng = np.random.default_rng(20261231 + len(report["scenes"]))
+                take = rng.choice(len(vx), size=min(256,len(vx)), replace=False)
+                sx, sy = vx[take].astype(float), vy[take].astype(float)
+                dx = gt[sy.astype(int),sx.astype(int)].astype(float) + float(cal.doffs or 0.0)
+                dy = vertical[sy.astype(int),sx.astype(int)].astype(float)
+                left_rgb = left[sy.astype(int),sx.astype(int)].astype(float)
+                right_minus, ok_minus = bilinear_sample_rgb(
+                    right, np.column_stack((sx-dx,sy-dy)))
+                right_plus, ok_plus = bilinear_sample_rgb(
+                    right, np.column_stack((sx-dx,sy+dy)))
+                both = ok_minus & ok_plus
+                if np.any(both):
+                    sad_minus = np.mean(np.abs(left_rgb[both]-right_minus[both]),axis=1)
+                    sad_plus = np.mean(np.abs(left_rgb[both]-right_plus[both]),axis=1)
+                    vertical_sign_check = {
+                        "pixels":int(both.sum()),
+                        "mean_rgb_sad_if_yR_equals_yL_minus_dy":float(sad_minus.mean()),
+                        "mean_rgb_sad_if_yR_equals_yL_plus_dy":float(sad_plus.mean()),
+                        "fraction_minus_convention_lower_sad":float(np.mean(sad_minus<sad_plus)),
+                        "lower_sad_convention":"yR=yL-dy" if sad_minus.mean()<sad_plus.mean() else "yR=yL+dy",
+                    }
         # Diagnostic hypotheses only: do not silently rescale training labels.
         scale_hypotheses={}
         for factor in (0.25,1.0,4.0,256.0,1/256.0):
@@ -69,6 +93,7 @@ def main():
             "vertical_gt_path":str(s.vertical_disparity_path.relative_to(args.root)) if s.vertical_disparity_path else None,
             "vertical_pfm_header":vertical_header,
             "vertical_gt_stats":vertical_stats,
+            "vertical_sign_check":vertical_sign_check,
             "valid_pixels":int(valid.sum()),
             "nonoccluded_pixels":int(nonocc.sum()),
             "gt_stats":stats(values),
