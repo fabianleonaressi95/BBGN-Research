@@ -201,7 +201,7 @@ The following identifications are **not established**:
 | \(22.5^\circ\) vs \(16.4675604^\circ\) distinction | EXACT formula / NUMERIC decimal |
 | Extended Jitterbug as a continuous articulated chain | OPEN |
 | 600-cell vertex link is an icosahedron | EXACT POLYTOPE INCIDENCE |
-| Icosahderal adjacency polynomial and gap \(5-\sqrt5\) | EXACT CERTIFICATE reported in prior work; source script recovery pending |
+| Icosahedral adjacency polynomial and gap \(5-\sqrt5\) | EXACT CERTIFICATE reported in prior work; source script recovery pending |
 | Global gap \(9-3\sqrt5\) | PENDING SOURCE RECOVERY |
 | Link mesh scaled to Frolov photon sphere | PROVED geometric scaling construction |
 | FEM convergence and transformation invariance on the photon sphere | OPEN |
