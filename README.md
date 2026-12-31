@@ -153,3 +153,12 @@ The focused reproducibility workflow includes the CRR-6 finite coordinate and Wa
 ## GEOM-BB-08 — Dirichlet, spectral bands and polygonal bipyramids
 
 The new dossier `dossiers/GEOM-BB-08_DIRICHLET_SPECTRAL_BANDS_POLYGONAL_BIPYRAMIDS.md` consolidates the earlier Q6 Dirichlet/Green–Kubo work with the hexagonal, heptagonal and octagonal bipyramids. Its exact finite audit is `certificates/geom_bb_08_bipyramid_exact_audit.py`; the annotated literature review is `references/GEOM-BB-08_BIBLIOGRAPHY.md`. The dossier separates spatial graph frequencies, temporal response frequency and generalized inertial frequencies. The B6→B7→B8 edge-stellar subdivision is combinatorial and topology-preserving, not a metric isometry. Mosco convergence and physical calibration remain OPEN.
+
+
+## GEOM-BB-09 — Three-axis secant geometry and vesicae
+
+See `dossiers/GEOM-BB-09_THREE_AXIS_SECANT_VESICA_DISCRETE_CONTINUUM.md`. The dossier parametrises every secant plane by `n·x=t`, with the normal generated in the X–Y–Z frame; it defines polygonal section samples and spherical vesicae, and proves the normalized all-secants identity
+[
+\mathcal Q_{sec}(f)=\frac{\pi}{16}\int_{S^2}|\nabla_{S^2}f|^2dA.
+]
+The dossier proves a sectionwise polygon-to-circle energy estimate for H² data, with explicit O(m⁻²) error. It now also defines a global three-axis mesh: start from the coordinate octahedron ±eX, ±eY, ±eZ and recursively refine/project its faces; every mesh edge is a great-circle secant arc. Exact counts are V_l=4·4^l+2, E_l=12·4^l, F_l=8·4^l. `certificates/geom_bb_09_octahedral_secant_mesh_audit.py` checks these counts and computes NUMERIC surface-FEM diagnostics through level 3. The secant-cycle quadrature script tests m=6,7,8,16,32,64 for x,y,z,xy. Uniform geometric estimates, lifted-form Mosco convergence, vesica boundary operators and inertial convergence remain OPEN.
