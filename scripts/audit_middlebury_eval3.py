@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.middlebury_eval3 import discover_scenes, load_scene, scene_level_split
+from src.middlebury_eval3 import (discover_scenes, load_scene_with_masks,\n                                  load_scene_geometry, scene_level_split)
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -21,7 +21,7 @@ def main() -> None:
     for split, members in groups.items():
         rows = []
         for scene in members:
-            left, right, disp, valid = load_scene(scene)
+            left, right, disp, valid, nonocc = load_scene_with_masks(scene)\n            calibration, vertical = load_scene_geometry(scene) if scene.calibration_path else (None, None)
             rows.append({"scene": str(scene.left_path.relative_to(args.root)),
                          "shape": list(disp.shape), "valid_pixels": int(valid.sum()),
                          "valid_fraction": float(valid.mean()),
