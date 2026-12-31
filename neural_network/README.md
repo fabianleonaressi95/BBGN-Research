@@ -31,3 +31,7 @@ This removes cross-partition message-passing leakage. It remains a tiny transduc
 - Acceptance window, canonical icosahedral projection, 64-to-60 quotient and projective/celestial target maps remain OPEN/CONDITIONAL.
 
 No physical law or Maxwell/gravity unification is asserted.
+
+
+## Recorded benchmark
+See [NN-BB-02 results](RESULTS_NN-BB-02.md) for the five-seed leakage-controlled comparison and its interpretation limits.
