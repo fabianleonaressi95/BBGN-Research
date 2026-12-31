@@ -1,0 +1,35 @@
+{
+  "audit": "Q6_D32_SINGER_HODGE_CARTAN",
+  "status": "PROVED / EXACT_CERTIFICATE (flat & Singer obstruction) + NUMERIC (curved SE(3) Cartan)",
+  "d31_baseline_verified": true,
+  "flat_bundle_regime": {
+    "D_A1_D_A_frobenius": 0.0,
+    "D_A1_F_L_norm": 0.041666666666666664,
+    "D_A1_F_L_plus_D_A1_F_R_frobenius": 0.0,
+    "d31_cancellation_preserved": true
+  },
+  "curved_cartan_regime": {
+    "D0_shape": [
+      576,
+      192
+    ],
+    "D1_shape": [
+      720,
+      576
+    ],
+    "D_A1_D_A_frobenius": 17.689538090379866,
+    "rank_of_curvature_defect": 108,
+    "curvature_formula_max_error": 4.925667812690175e-18,
+    "D_A1_F_L_plus_D_A1_F_R_frobenius": 0.09308328407340243,
+    "nonzero_defect_squares_mixed_LR": 120,
+    "nonzero_defect_squares_pure_LL_or_RR": 96,
+    "hodge_imD0_imD1T_nonorthogonality_F": 17.689538090379866,
+    "d31_cancellation_preserved": false
+  },
+  "singer_anisotropy_obstruction": {
+    "total_q6_edges": 192,
+    "broken_edges_S_left_only": 32,
+    "broken_edges_S_both_sectors": 64,
+    "preserves_q6_cube_graph": false
+  }
+}

@@ -1,0 +1,28 @@
+name: D33 Exact Rational Hodge-Cartan Audit
+
+on:
+  pull_request:
+    paths:
+      - 'dossiers/original-series/D33_exact_rational_hodge_cartan_torsion.md'
+      - 'scripts/audits/q6_d33_exact_rational_hodge_cartan.py'
+      - 'tests/test_q6_d33_exact_rational_hodge_cartan.py'
+      - 'certificates/Q6_D33_EXACT_RATIONAL_HODGE_CARTAN.json'
+  workflow_dispatch:
+
+jobs:
+  d33-exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install numpy
+      - name: Run D33, D32, and D31 exact tests
+        run: |
+          PYTHONPATH=. python3 -m unittest -v \
+            tests/test_q6_d33_exact_rational_hodge_cartan.py \
+            tests/test_q6_d32_singer_hodge_cartan.py \
+            tests/test_q6_t171_discrete_hodge_channels.py

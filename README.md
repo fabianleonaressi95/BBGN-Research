@@ -76,6 +76,7 @@ Evidence status for this bridge:
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
 | GEOM-BB-07 | Pappo e Desargues su fasce equatoriali nella vesica, con etichettatura trifase | `PROVED` (identità proiettive esatte); `CONDITIONAL` (embedding); `OPEN` (canonicità BBGN) |
+| GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
 
 A dossier receives a stable ID. IDs are not reused when a dossier is split, revised, or superseded.
 
@@ -176,3 +177,16 @@ The complete geometric and coding-theoretic synthesis, including the three-axis/
 ## Compact equivariant Q6/Fano extension
 
 The new dossier [Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md](dossiers/bridges/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.md) constructs a same-length fully (GL(3,2))-invariant binary ([14,5,6]_2) code containing the complete doubled Hamming ([7,4,3]_2) core. It supersedes the 84-fold orbit direct sum as the compact symmetry-preserving extension. Exact audit, tests, and certificate: `scripts/audits/q6_kim_compact_equivariant_extension.py`, `tests/test_q6_kim_compact_equivariant_extension.py`, and `certificates/Q6_KIM_COMPACT_EQUIVARIANT_EXTENSION.json`.
+
+## GEOM-BB-08 — Dirichlet, spectral bands and polygonal bipyramids
+
+The new dossier `dossiers/GEOM-BB-08_DIRICHLET_SPECTRAL_BANDS_POLYGONAL_BIPYRAMIDS.md` consolidates the earlier Q6 Dirichlet/Green–Kubo work with the hexagonal, heptagonal and octagonal bipyramids. Its exact finite audit is `certificates/geom_bb_08_bipyramid_exact_audit.py`; the annotated literature review is `references/GEOM-BB-08_BIBLIOGRAPHY.md`. The dossier separates spatial graph frequencies, temporal response frequency and generalized inertial frequencies. The B6→B7→B8 edge-stellar subdivision is combinatorial and topology-preserving, not a metric isometry. Mosco convergence and physical calibration remain OPEN.
+
+
+## GEOM-BB-09 — Three-axis secant geometry and vesicae
+
+See `dossiers/GEOM-BB-09_THREE_AXIS_SECANT_VESICA_DISCRETE_CONTINUUM.md`. The dossier parametrises every secant plane by `n·x=t`, with the normal generated in the X–Y–Z frame; it defines polygonal section samples and spherical vesicae, and proves the normalized all-secants identity
+[
+\mathcal Q_{sec}(f)=\frac{\pi}{16}\int_{S^2}|\nabla_{S^2}f|^2dA.
+]
+The dossier proves a sectionwise polygon-to-circle energy estimate for H² data, with explicit O(m⁻²) error. It now also defines a global three-axis mesh: start from the coordinate octahedron ±eX, ±eY, ±eZ and recursively refine/project its faces; every mesh edge is a great-circle secant arc. Exact counts are V_l=4·4^l+2, E_l=12·4^l, F_l=8·4^l. `certificates/geom_bb_09_octahedral_secant_mesh_audit.py` checks these counts and computes NUMERIC surface-FEM diagnostics through level 3. The secant-cycle quadrature script tests m=6,7,8,16,32,64 for x,y,z,xy. Uniform geometric estimates, lifted-form Mosco convergence, vesica boundary operators and inertial convergence remain OPEN.

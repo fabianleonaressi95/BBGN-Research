@@ -55,4 +55,5 @@ jobs:
             tests/test_q6_sheaf_weitzenbock.py \
             tests/test_q6_radial_transverse.py \
             tests/test_q6_radial_walsh_blocks.py \
-            tests/test_b7_example_5_3_curvature_exact.py
+            tests/test_b7_example_5_3_curvature_exact.py \
+            tests/test_legacy_artifact_import.py

@@ -1,0 +1,42 @@
+name: Q6 held-out patch-size generalization
+
+on:
+  pull_request:
+    paths:
+      - "neural_network/patch_generalization.py"
+      - "neural_network/README_NN-BB-03.md"
+      - "tests/test_patch_generalization.py"
+      - ".github/workflows/q6-heldout-patches.yml"
+  push:
+    paths:
+      - "neural_network/patch_generalization.py"
+      - "neural_network/README_NN-BB-03.md"
+      - "tests/test_patch_generalization.py"
+      - ".github/workflows/q6-heldout-patches.yml"
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run patch geometry tests
+        run: python -m unittest discover -s tests -p 'test_patch_generalization.py' -v
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU PyTorch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Run held-out patch-size benchmark
+        run: python -m neural_network.patch_generalization --seeds 3 --epochs 25 --graphs-per-epoch 4 --output q6_patch_generalization_results.json
+      - name: Upload benchmark JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-heldout-patch-results
+          path: q6_patch_generalization_results.json
