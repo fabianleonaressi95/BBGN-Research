@@ -105,5 +105,6 @@ The B7 embedding and the Part XVII-B Fano point/dual-line incidence model are no
 - It separates the 64-state, 192-edge Hamming metric from the 7-by-7 Fano incidence operator (N). The exact identities (NN^T=2I+J), (|det N|=24), and the (21+28) mixed-state split are audited.
 - **EXACT OBSTRUCTION:** the Singer generator preserves the Fano pairing but sends the cube edge (000000-000100) to a pair at Hamming distance two. The basis-dependent channel swap is not (GL(3,2))-equivariant in general.
 - Neural-network proposal: six typed Q6 metric channels, a 14-node Heawood/Fano incidence branch, and separate incident/nonincident mixed-state relations. Full (GL(3,2))-equivariance of the combined metric network is not claimed.
+- Exact NN encoding bridge: `neural_network/q6_fano_bridge.py` permutes the existing interleaved `(x_L,x_R,y_L,y_R,z_L,z_R)` encoding to channel-major `(l_X,l_Y,l_Z|r_X,r_Y,r_Z)` as a bijective Hamming isometry; its audit checks all 64 states and all 192 edges.
 - Audit: `certificates/PART_XVII_J_METRIC_FANO_THREE_AXIS_AUDIT.py`. CI status pending.
 - **OPEN:** common metric/incidence symmetry beyond the exhibited subgroup, B7 compatibility, 64-to-60 reduction, canonical physical realization, and trained-network benchmarks.
