@@ -75,6 +75,7 @@ Evidence status for this bridge:
 | T105-REFORM | T105 discrete mixed-gauge coupling on $Q_6$ ($S^1(\mathbb{Q})$, 144 mixed plaquettes, coupled $\mathcal{L}$, Kirchhoff recovery) | `EXACT_CERTIFICATE` + `PROVED` ($\kappa$-inertia link `OPEN`) |
 | GEOM-01–06 | Unified architecture: oriented Cartesian projective frame $\to Q_6$ $\to$ connection $\to$ XYZ block Gershgorin $\to$ inertia | `EXACT_CERTIFICATE` (`GEOM-02/03/05/06/07/08/09/10`), `NUMERIC` (`GEOM-04`), `CONDITIONAL`/`OPEN` (`GEOM-01`) |
 | GEOM-11 | Foundational synthesis theorems: exact `[7,6,6,7]` = `0 + [6,6,6,6] (J-even) + [1,0,0,1] (J-odd)` decomposition | `CLOSED` (`PROVED` + `EXACT_CERTIFICATE`) |
+| GEOM-BB-07 | Pappus and Desargues on equatorial bands in the vesica, with triphase labelling | `PROVED` (exact projective identities); `CONDITIONAL` (embedding); `OPEN` (BBGN canonicity) |
 | GEOM-BB-08 | Q6 Dirichlet/Green–Kubo, spatial/temporal frequency separation, inertia, and B6/B7/B8 bipyramids with stellar/Pachner transformations | Exact finite audit added; continuum/Mosco and physical calibration OPEN |
 | GEOM-12–14 | Anti-diagonal BGN coframe (`192/192`), curved 3-cube Bianchi (`160/160`) & rational non-YM witness, uniform Schur+Sturm inertia (`|kappa|<=1/50`) | `EXACT_CERTIFICATE` + `PROVED` (pure $\mathbb{Q}/\mathbb{Z}$; BGN full operator `OPEN`) |
 
