@@ -1,7 +1,7 @@
 """Continuous binocular observations lifted softly to the 64 Q6 states.
 
-The six bits are sign sectors of three primal and three dual coordinates:
-q = v | (phi << 3). Rectified Middlebury camera rays share aligned axes;
+The six bits are sign sectors in canonical interleaved order
+(X_L, X_R, Y_L, Y_R, Z_L, Z_R). The blocked pair (v, phi) is mapped to this order. Rectified Middlebury camera rays share aligned axes;
 the right ray is lowered by the Euclidean metric and expressed in the dual
 basis. A configurable oriented primal frame E gives v=E^-1 r_L and
 phi=E^T r_R, preserving the continuous pairing exactly. This is not a
@@ -103,7 +103,7 @@ def soft_q6_state_probabilities(
     left_rays: np.ndarray, right_rays_common_frame: np.ndarray, *,
     temperature: float = 0.5, axis_frame: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Return P(q|rL,rR) with q=v+8*phi, summing to one per pair.
+    """Return P(q|rL,rR) in canonical interleaved Q6 vertex order, summing to one per pair.
 
     Each coordinate sign is a Bernoulli bit with sigmoid(x/temperature).
     The right ray is lowered by the common rectified Euclidean metric, then
@@ -120,16 +120,20 @@ def soft_q6_state_probabilities(
     # Stable sigmoid; input is clipped only for numerical evaluation.
     pl = 1.0 / (1.0 + np.exp(-np.clip(l / temperature, -60.0, 60.0)))
     pr = 1.0 / (1.0 + np.exp(-np.clip(r / temperature, -60.0, 60.0)))
+    # Canonical repository order is interleaved:
+    # (X_L, X_R, Y_L, Y_R, Z_L, Z_R), not blocked (L_X,L_Y,L_Z,R_X,R_Y,R_Z).
+    # Iterate canonical Q6 states so every downstream graph/Fano layer sees
+    # exactly the same vertex index as neural_network.q6_geometry.bits_of.
     probs = np.empty((len(l), 64), dtype=float)
-    for q in range(64):
-        v, phi = q & 7, (q >> 3) & 7
+    for state in range(64):
+        bits = tuple((state >> i) & 1 for i in range(6))
         weight = np.ones(len(l), dtype=float)
         for axis in range(3):
             pv = pl[:, axis]
             pp = pr[:, axis]
-            weight *= pv if (v >> axis) & 1 else (1.0 - pv)
-            weight *= pp if (phi >> axis) & 1 else (1.0 - pp)
-        probs[:, q] = weight
+            weight *= pv if bits[2 * axis] else (1.0 - pv)
+            weight *= pp if bits[2 * axis + 1] else (1.0 - pp)
+        probs[:, state] = weight
     # Correct accumulated floating-point drift while preserving positivity.
     probs /= probs.sum(axis=1, keepdims=True)
     return probs
