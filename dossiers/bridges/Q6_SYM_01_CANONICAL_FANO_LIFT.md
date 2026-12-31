@@ -106,7 +106,7 @@ Only the six simultaneous axis permutations together with the global L/R exchang
 \[
 |S_3\times C_2|=12.
 \]
-The eight remaining independent within-pair swaps preserve the unordered pair partition but mix the global left/right channel assignment. They are not automatically symmetries of the two-block Fano code.
+The remaining 36 elements (six nonuniform within-pair swap patterns, each combined with an axis permutation) preserve the unordered pair partition but mix the global left/right channel assignment. They are not automatically symmetries of the two-block Fano code.
 
 The frame-permutation subgroup \(S_3\) is embedded in \(GL(3,2)\) by permutation matrices and has order six.
 
