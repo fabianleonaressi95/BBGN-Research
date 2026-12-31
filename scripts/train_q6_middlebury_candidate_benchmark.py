@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leakage-safe four-way Q6 candidate-reranking benchmark on Middlebury Eval3.
+"""Leakage-safe five-way Q6/Majorana candidate-reranking benchmark on Middlebury Eval3.
 
 This first executable experiment is horizontal-disparity only (dy=0). It uses
 scene-family splits, candidate disparities independent of GT, and identical
