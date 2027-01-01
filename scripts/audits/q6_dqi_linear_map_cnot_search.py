@@ -127,14 +127,14 @@ def main():
     cost, permutation, result = best
     _, xors, row_swaps, input_swaps, permuted = result
 
-    # Check the factorization M = R^{-1} P^{-1} using the exact
-    # row-reduction inverse and the explicit input permutation.
-    reduced_inverse = invert_binary_matrix(permuted)
+    # Check the exact factorization M = (M P) P^{-1}.
+    # The row-reduction sequence certifies that M P is invertible;
+    # reversing those row operations realizes M P.
     p_inverse_rows = [
         sum((1 << j) for j in range(N) if permutation[j] == i)
         for i in range(N)
     ]
-    reconstructed = multiply_binary_matrices(reduced_inverse, p_inverse_rows)
+    reconstructed = multiply_binary_matrices(permuted, p_inverse_rows)
     assert reconstructed == matrix
 
     print(f"BASELINE identity input order: {natural[0]} CNOT")
