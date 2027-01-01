@@ -44,12 +44,6 @@ def block_spatial(R):
             out[i+1][j+1] = R[i][j]
     return out
 
-def boost_x(beta):
-    b = F(beta)
-    g = 1 / (1-b*b)**F(1,2) if False else None
-    # Rational gamma is supplied through the Pythagorean pair below.
-    raise NotImplementedError
-
 def boost_from_gamma_p(gamma, p):
     gamma = F(gamma)
     p = [F(x) for x in p]
