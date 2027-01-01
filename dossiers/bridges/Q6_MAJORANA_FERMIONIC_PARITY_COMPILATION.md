@@ -443,3 +443,38 @@ Majorana-native implementation.
 
 Reproduction:
 `python scripts/audits/q6_dqi_majorana_integrated_schedule.py`.
+
+
+## 15. Seeded leaf-order search for parity workspace
+
+Added `scripts/audits/q6_dqi_majorana_leaf_order_search.py` to search
+deterministically for term-consumption orders that reduce peak live parity
+ancillas. It starts from the 43 deterministic baseline orders and explores
+8 seeded restarts of 6,000 pair-swap steps each (48,000 candidate schedules),
+using the exact lifetime-aware evaluator from section 12.
+
+The objective is lexicographic: minimize peak live parity ancillas first,
+then total parity CNOTs, then recomputed XOR nodes. Every candidate is
+checked by the existing simulator; the winning schedule must execute all
+42 Toffoli leaves, clean all parity ancillas, and have zero recomputed XOR
+nodes. The seed is fixed for reproducibility.
+
+This is a heuristic search over leaf permutations, **not a proof of global
+optimality** and not yet a parallel gate scheduler. Its result is a measured
+resource point that can guide the next joint depth/workspace optimization.
+
+Evidence labels:
+- **EXACT_CERTIFICATE:** correctness and cleanup of each evaluated schedule
+  under the logical XOR/Toffoli model.
+- **NUMERIC:** best peak workspace and CNOT count found by the seeded search.
+- **OPEN:** globally optimal leaf order, joint parallel scheduling, physical
+  connectivity/routing, and Majorana-native implementation.
+
+Reproduction:
+`python scripts/audits/q6_dqi_majorana_leaf_order_search.py`.
+
+Clarification to section 14: “parity cleaned after each nonlinear leaf” means
+each signal is released when its final consumer has executed, with recursive
+reverse-DAG uncomputation; a shared parity node may remain live across several
+leaves until its final use. The cleanup pass repeats this same lifetime-aware
+schedule to erase the retained AND targets.
