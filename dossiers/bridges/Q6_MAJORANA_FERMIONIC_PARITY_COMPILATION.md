@@ -566,3 +566,48 @@ until the workflow prints the completed search results.
 
 Reproduction:
 `python scripts/audits/q6_dqi_majorana_joint_schedule_search.py`.
+
+
+## 18. Ready-gate priority-policy search
+
+Added `scripts/audits/q6_dqi_majorana_priority_scheduler_search.py` and
+wired it into focused CI after the leaf-order Pareto search.
+
+This experiment changes a second degree of freedom that section 17 held
+fixed: the priority used to select among gates that are simultaneously ready
+in the per-wire dependency DAG. For each sampled leaf order, it constructs
+the reversible parity/Toffoli compute and cleanup streams, derives each
+gate's predecessor/successor relations from the touched wires, and runs
+eight deterministic ready-gate policies:
+
+- critical-path first, with Toffoli or CNOT tie preference;
+- reverse critical-path tie order;
+- Toffoli-first and CNOT-first;
+- high-wire-load-first and low-wire-load-first;
+- reverse source-index order.
+
+A layer is formed by greedily selecting a maximal set of currently ready
+gates with pairwise-disjoint wire support. All predecessors of a selected
+gate must have completed in earlier layers. The 246 output-fanout CNOTs
+remain in their previously certified 26 edge-colouring layers, separated
+from compute and cleanup by phase barriers. The fanout colouring is cached
+across candidates.
+
+The deterministic sample consists of the 43 baseline leaf orders plus up
+to eight seeded shuffled orders (seed `20270102`), crossed with the eight
+priority policies. Duplicate leaf orders are removed. This is a finite
+policy/order search, not an exhaustive search over all valid topological
+schedules.
+
+**Evidence classification:**
+- **EXACT_CERTIFICATE (per emitted candidate):** per-wire dependency order,
+  pairwise wire-disjoint layers, parity cleanup, 42 compute and 42 cleanup
+  Toffolis, and the representation-specific CNOT totals are asserted.
+- **NUMERIC (pending CI):** best logical depth and sampled depth/workspace
+  Pareto frontier. No improvement is claimed until the workflow reports it.
+- **OPEN:** globally optimal scheduling, physical connectivity/routing,
+  Majorana-native nonlinear AND, measurement/feed-forward, QEC, and backend
+  compilation.
+
+Reproduction:
+`python scripts/audits/q6_dqi_majorana_priority_scheduler_search.py`.
