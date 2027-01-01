@@ -1,0 +1,29 @@
+name: GEOM-BB-13E binary spinor character audit
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13E_BINARY_FANO_SPINORS.md"
+      - "certificates/geom_bb_13e_binary_spinor_characters.py"
+      - "tests/test_geom_bb_13e_binary_spinor_characters.py"
+      - ".github/workflows/geom-bb-13e-binary-spinors.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13E_BINARY_FANO_SPINORS.md"
+      - "certificates/geom_bb_13e_binary_spinor_characters.py"
+      - "tests/test_geom_bb_13e_binary_spinor_characters.py"
+      - ".github/workflows/geom-bb-13e-binary-spinors.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-character-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact audit
+        run: python certificates/geom_bb_13e_binary_spinor_characters.py
+      - name: Unit tests
+        run: python -m unittest tests.test_geom_bb_13e_binary_spinor_characters -v

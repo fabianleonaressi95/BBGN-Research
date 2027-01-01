@@ -68,6 +68,10 @@ These are mathematical extensions of the Q6/PR #18 bridge; they do not renumber 
 
 GEOM-15 does not claim that the full BGN-to-PR16 intertwining is solved: it proves the exact obstruction to the naive exterior restriction and states the necessary-and-sufficient matrix test for any proposed reduction. GEOM-16 does not claim existence of an augmented complex: it converts that open question into a finite rational matrix problem with explicit nilpotency equations.
 
+## GEOM-BB optical and spinorial sequence
+
+| GEOM-BB-13 | Quaternionic/spinorial momentum, Maxwell duality, C3 trifase and Q6 Majorana modes | `GEOM-BB-13_QUATERNIONIC_MAXWELL_Q6_MAJORANA.md` — literature-first; exact algebra audit; physical intertwiners OPEN |
+
 ## Further dossier sequence
 
 D21 is reserved for the Fano fibration of B7 and incidence data associated with (D=\{0,1,3\}). D22–D24 concern Kaniadakis deformations and are not part of the initial D01–D20 import. D25–D28 are the comparative and individual programme dossiers; they will be catalogued separately.
@@ -105,3 +109,32 @@ The active audit register is [D01–D20 source and certificate audit](../audits/
 5. Address the separate inertia work only after the BBGN dossier phase is complete.
 
 No CI workflow or automatic merge is part of this phase.
+
+| GEOM-BB-13A | Exact local Fano–C3 augmentation-ideal intertwiner and global orientation obstruction | `GEOM-BB-13A_FANO_C3_AUGMENTATION_IDEAL.md` — local map EXACT_CERTIFICATE; global cyclic orientation IMPOSSIBLE |
+
+| GEOM-BB-13B | Canonical incidence-defined Fano decomposition of the 14-dimensional phase module as 6+8 | `GEOM-BB-13B_CANONICAL_FANO_SIX_PLUS_EIGHT.md` — (TT^*=(7/3)I) on point augmentation; exact rational projector |
+
+| GEOM-BB-13C | Explicit faithful Fano (GL(3,2)) action on six Q6 Majorana directions; Euclidean intertwiner and induced (Cl(6)) automorphisms | `GEOM-BB-13C_FANO_Q6_MAJORANA_INTERTWINER.md` — Pin lift OPEN |
+
+
+| GEOM-BB-13D | Exact obstruction to a homomorphic (GL(3,2)\to Spin(6)) lift; non-split central double cover of order 336 | `GEOM-BB-13D_SPIN_LIFT_OBSTRUCTION.md` — PROVED by the involution obstruction; chiral restriction OPEN |
+
+| GEOM-BB-13E | Binary Fano spin group identified with SL(2,7); conjugate faithful 4D chiral characters and exact exterior-square recovery of the Fano six-space | `GEOM-BB-13E_BINARY_FANO_SPINORS.md` — character-table exact audit; explicit embedded 4×4 generator matrices OPEN |
+
+| GEOM-BB-13F | Explicit 4×4 faithful binary Fano spinor generators from the finite Weil representation; exterior-square character recovers the Fano six-space | `GEOM-BB-13F_EXPLICIT_BINARY_SPINORS.md` — matrix relations NUMERIC high precision; character equivalence EXACT_CERTIFICATE; explicit 6×6 intertwiner OPEN |
+
+- **GEOM-BB-13G — Binocular Q6 / Majorana / vierbein bridge:** `GEOM-BB-13G_BINOCULAR_Q6_MAJORANA_VIERBEIN.md` (relative eye frame, baseline, stereo triangulation, relative tetrads; physical Q6-eye identification OPEN).
+- **GEOM-BB-13H — Common/relative Q6 rotations:** `GEOM-BB-13H_COMMON_RELATIVE_Q6_ROTATIONS.md` (explicit \(\mathfrak{so}(3)_L\oplus\mathfrak{so}(3)_R\), common/relative brackets, and Clifford spin-bivector action).
+
+- **GEOM-BB-13I — Leibniz binocular finite/infinitesimal bridge:** `GEOM-BB-13I_LEIBNIZ_BINOCULAR_FINITE_INFINITESIMAL_BRIDGE.md` (global relative-pose factorisation; local midpoint/log chart; exact Leibniz angular-velocity identity; Q6 relative block generator; quaternion double-cover convention).
+
+- **GEOM-BB-13J — Leibniz tetrad/Lorentz boost bridge:** `GEOM-BB-13J_LEIBNIZ_TETRAD_LORENTZ_BOOST_BRIDGE.md` (relative tetrad in SO+(1,3); exact Leibniz law; observer-time-axis boost/rotation factorisation; SL(2,C) momentum lift; obstruction to putting Lorentz boosts inside Euclidean SO(6); distinct (3,3) bivector carrier).
+
+- **GEOM-BB-13K — Wigner rotation / spinor / quadrimomentum:** `GEOM-BB-13K_WIGNER_SPINOR_QUADRIMOMENTUM.md` (momentum-dependent canonical Wigner rotation, explicit SL(2,C)→SU(2) lift, Hermitian momentum covariance, massive/massless distinction, Q6 representation caveats).
+
+- **GEOM-BB-13L — Wigner SU(2) / binocular Spin(6) branching:** `GEOM-BB-13L_WIGNER_BINOCULAR_SPIN6_BRANCHING.md` (chiral spinors restrict as (2,2) under SU(2)L×SU(2)R; diagonal action gives 3⊕1, one-factor action gives 2⊕2; exact centre obstruction and branching audit).
+
+- **GEOM-BB-13M — Relative binocular pose and Spin(6) multiplicity selector:** `GEOM-BB-13M_RELATIVE_POSE_MULTIPLICITY_SELECTOR.md` (relative pose acts on the multiplicity doublet; spectral line pair is canonical as an unordered pair; local principal-chart ordering exists; global continuous ordered selection and Fano/Singer intertwiner remain OPEN/obstructed).
+
+
+| GEOM-BB-14 | Original two-parameter quadric deformation, fixed conic at infinity, exact Pascal–Brianchon boundary certificates, and Möbiuson/\(A_1\) sign-monodromy comparison | \`GEOM-BB-14_QUADRIC_PASCAL_MOBIUSON.md\` — family/discriminant and fixed conic PROVED; Pascal and Brianchon EXACT_CERTIFICATE; \(A_1\) vanishing-cycle sign monodromy PROVED; physical Möbiuson/Q6 identification OPEN |

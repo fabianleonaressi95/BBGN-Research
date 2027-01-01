@@ -1,0 +1,30 @@
+name: GEOM-BB-13A exact Fano-C3 intertwiner audit
+
+on:
+  push:
+    paths:
+      - "certificates/geom_bb_13_fano_c3_intertwiner.py"
+      - "tests/test_geom_bb_13_fano_c3_intertwiner.py"
+      - ".github/workflows/geom-bb-13a-fano-c3-intertwiner.yml"
+  pull_request:
+    paths:
+      - "certificates/geom_bb_13_fano_c3_intertwiner.py"
+      - "tests/test_geom_bb_13_fano_c3_intertwiner.py"
+      - ".github/workflows/geom-bb-13a-fano-c3-intertwiner.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Fano-C3 audit
+        run: python certificates/geom_bb_13_fano_c3_intertwiner.py
+      - name: Run focused standard-library test
+        run: python -m unittest discover -s tests -p 'test_geom_bb_13_fano_c3_intertwiner.py' -v

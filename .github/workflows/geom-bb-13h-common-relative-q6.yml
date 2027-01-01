@@ -1,0 +1,29 @@
+name: GEOM-BB-13H common-relative Q6 Lie algebra
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13H_COMMON_RELATIVE_Q6_ROTATIONS.md"
+      - "certificates/geom_bb_13h_common_relative_q6.py"
+      - "tests/test_geom_bb_13h_common_relative_q6.py"
+      - ".github/workflows/geom-bb-13h-common-relative-q6.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13H_COMMON_RELATIVE_Q6_ROTATIONS.md"
+      - "certificates/geom_bb_13h_common_relative_q6.py"
+      - "tests/test_geom_bb_13h_common_relative_q6.py"
+      - ".github/workflows/geom-bb-13h-common-relative-q6.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact integer audit
+        run: python certificates/geom_bb_13h_common_relative_q6.py
+      - name: Unit tests
+        run: python -m unittest tests.test_geom_bb_13h_common_relative_q6 -v

@@ -1,0 +1,27 @@
+name: GEOM-BB-13K Wigner spinor momentum bridge
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13K_WIGNER_SPINOR_QUADRIMOMENTUM.md"
+      - "certificates/geom_bb_13k_wigner_spinor_audit.py"
+      - "tests/test_geom_bb_13k_wigner_spinor_audit.py"
+      - ".github/workflows/geom-bb-13k-wigner-spinor.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13K_WIGNER_SPINOR_QUADRIMOMENTUM.md"
+      - "certificates/geom_bb_13k_wigner_spinor_audit.py"
+      - "tests/test_geom_bb_13k_wigner_spinor_audit.py"
+      - ".github/workflows/geom-bb-13k-wigner-spinor.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact rational Wigner audit
+        run: python certificates/geom_bb_13k_wigner_spinor_audit.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_geom_bb_13k_wigner_spinor_audit.py" -v

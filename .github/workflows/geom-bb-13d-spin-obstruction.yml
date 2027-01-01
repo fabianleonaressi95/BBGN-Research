@@ -1,0 +1,25 @@
+name: GEOM-BB-13D Spin lift obstruction
+on:
+  push:
+    paths:
+      - "certificates/geom_bb_13d_spin_obstruction.py"
+      - "tests/test_geom_bb_13d_spin_obstruction.py"
+      - ".github/workflows/geom-bb-13d-spin-obstruction.yml"
+  pull_request:
+    paths:
+      - "certificates/geom_bb_13d_spin_obstruction.py"
+      - "tests/test_geom_bb_13d_spin_obstruction.py"
+      - ".github/workflows/geom-bb-13d-spin-obstruction.yml"
+  workflow_dispatch:
+jobs:
+  exact-spin-obstruction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact finite audit
+        run: python certificates/geom_bb_13d_spin_obstruction.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_geom_bb_13d_spin_obstruction.py' -v

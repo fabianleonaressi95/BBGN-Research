@@ -1,0 +1,31 @@
+name: GEOM-BB-13M multiplicity selector audit
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13M_RELATIVE_POSE_MULTIPLICITY_SELECTOR.md"
+      - "certificates/geom_bb_13m_multiplicity_audit.py"
+      - "tests/test_geom_bb_13m_multiplicity_audit.py"
+      - ".github/workflows/geom-bb-13m-multiplicity-selector.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13M_RELATIVE_POSE_MULTIPLICITY_SELECTOR.md"
+      - "certificates/geom_bb_13m_multiplicity_audit.py"
+      - "tests/test_geom_bb_13m_multiplicity_audit.py"
+      - ".github/workflows/geom-bb-13m-multiplicity-selector.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact algebra audit
+        run: python certificates/geom_bb_13m_multiplicity_audit.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p "test_geom_bb_13m_multiplicity_audit.py" -v
+
+# Exact symbolic checks use SymPy over rational and Gaussian-rational expressions.

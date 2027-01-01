@@ -1,0 +1,27 @@
+name: GEOM-BB-13I Leibniz binocular bridge
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13I_LEIBNIZ_BINOCULAR_FINITE_INFINITESIMAL_BRIDGE.md"
+      - "certificates/geom_bb_13i_leibniz_binocular_audit.py"
+      - "tests/test_geom_bb_13i_leibniz_binocular_audit.py"
+      - ".github/workflows/geom-bb-13i-leibniz-binocular.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13I_LEIBNIZ_BINOCULAR_FINITE_INFINITESIMAL_BRIDGE.md"
+      - "certificates/geom_bb_13i_leibniz_binocular_audit.py"
+      - "tests/test_geom_bb_13i_leibniz_binocular_audit.py"
+      - ".github/workflows/geom-bb-13i-leibniz-binocular.yml"
+  workflow_dispatch:
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact rational audit
+        run: python certificates/geom_bb_13i_leibniz_binocular_audit.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_geom_bb_13i_leibniz_binocular_audit.py" -v

@@ -1,0 +1,27 @@
+name: GEOM-BB-13L Wigner binocular Spin(6) branching
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13L_WIGNER_BINOCULAR_SPIN6_BRANCHING.md"
+      - "certificates/geom_bb_13l_spin6_branching_audit.py"
+      - "tests/test_geom_bb_13l_spin6_branching_audit.py"
+      - ".github/workflows/geom-bb-13l-spin6-branching.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13L_WIGNER_BINOCULAR_SPIN6_BRANCHING.md"
+      - "certificates/geom_bb_13l_spin6_branching_audit.py"
+      - "tests/test_geom_bb_13l_spin6_branching_audit.py"
+      - ".github/workflows/geom-bb-13l-spin6-branching.yml"
+  workflow_dispatch:
+jobs:
+  exact-branching-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact Spin(6) weight and centre audit
+        run: python certificates/geom_bb_13l_spin6_branching_audit.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_geom_bb_13l_spin6_branching_audit.py" -v
