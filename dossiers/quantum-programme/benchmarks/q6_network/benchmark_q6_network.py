@@ -99,7 +99,7 @@ def main():
     parser.add_argument("--out", default="pilot_results.json")
     args = parser.parse_args()
     pair_rng = np.random.default_rng(SEED)
-    pairs = [tuple(map(int, p)) for p in pair_rng.integers(0, N, size=(args.pairs, 2))
+    pairs = [tuple(map(int, p)) for p in pair_rng.choice(N, size=(args.pairs, 2), replace=True)
              if p[0] != p[1]]
     result = {
         "metadata": {
