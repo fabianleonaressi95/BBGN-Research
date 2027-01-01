@@ -32,8 +32,8 @@ This is a negative but useful result. A naive permutation search does not lower 
 
 ## Evidence labels
 
-- **EXACT_CERTIFICATE:** each candidate's reported factorization is checked over GF(2); the target matrix is the exact map already certified in the parent dossier.
-- **NUMERIC:** 52-CNOT natural-order baseline and 64-CNOT best result in the specified 50,000-candidate seeded search.
+- **EXACT_CERTIFICATE:** every candidate is reduced to identity by exact GF(2) row operations; the selected best candidate's matrix factorization is checked explicitly. The target matrix is the exact map already certified in the parent dossier.
+- **NUMERIC:** 52-CNOT natural-order baseline and best overall result; the best non-identity sampled permutation costs 64 CNOT under the stated SWAP accounting.
 - **OPEN:** globally lower CNOT synthesis; fused conversion/arithmetic; compiled DQI resource comparison.
 - **NOT CLAIMED:** optimal CNOT count, circuit compiler PASS, reduced peak qubits, QEC improvement, or DQI score improvement.
 
