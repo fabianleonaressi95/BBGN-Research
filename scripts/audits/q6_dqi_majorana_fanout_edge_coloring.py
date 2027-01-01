@@ -160,7 +160,8 @@ def regularize_and_colour(real_edges):
     for i, d in enumerate(left_real_degree):
         need = DEGREE - d
         for _ in range(need):
-            j = next(k for k, load in enumerate(dummy_right_load)\n                         if load < DEGREE and (i, k) not in extra_left_right)
+            j = next(k for k, load in enumerate(dummy_right_load)
+                         if load < DEGREE and (i, k) not in extra_left_right)
             assert (i, j) not in extra_left_right
             extra_left_right.add((i, j))
             dummy_right_load[j] += 1
@@ -171,7 +172,8 @@ def regularize_and_colour(real_edges):
     for j, d in enumerate(right_real_degree):
         need = DEGREE - d
         for _ in range(need):
-            i = next(k for k, load in enumerate(dummy_left_load)\n                         if load < DEGREE and (k, j) not in extra_left_dummy)
+            i = next(k for k, load in enumerate(dummy_left_load)
+                         if load < DEGREE and (k, j) not in extra_left_dummy)
             assert (i, j) not in extra_left_dummy
             extra_left_dummy.add((i, j))
             dummy_left_load[i] += 1
