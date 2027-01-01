@@ -521,8 +521,26 @@ GF(2) mask certificates, and clean-uncomputation invariant. The
 single-leaf insertion result remains reported separately from the combined
 block-refined result.
 
-Focused CI is pending. No seven-leaf improvement is claimed until the
-scheduler output and regression suite complete.
+**Evidence status: focused CI PASS.** GitHub Actions run
+`53115013200`, job `164477195256`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**. The bridge
+audit also completed successfully in run `53115013269`; it is not used as
+a gate for the scheduling experiment.
+
+With contiguous block lengths two through seven enabled, the scheduler
+evaluated **60,760** block-relocation schedules for `MUL_TK_K` and
+**69,440** for `MUL_KK_K`. The best peaks remained **33** and **30**
+clean parity ancillas, respectively: no improvement over the best
+single-leaf insertion results. Parity CNOT totals remained **314** and
+**356**, with 42 abstract Toffoli leaves and zero XOR recomputations. One
+`MUL_TK_K` start and two `MUL_KK_K` starts reached block-search local
+optima.
+
+The CI output reports the combined length-two through length-seven
+neighborhood; it does not isolate a separate length-seven-only optimum.
+The supported conclusion is that this combined neighborhood did not
+improve the best known schedules. This remains NUMERIC / HEURISTIC, not a
+global-optimality certificate.
 
 **Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
 leaves remain abstract; this bounded local search is not a global-optimality
