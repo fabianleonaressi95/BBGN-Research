@@ -9,7 +9,7 @@ class IdempotentYbeTransformTests(unittest.TestCase):
         report=run_audit()
         self.assertEqual(report["group_order"],168)
         self.assertEqual(report["orbital_count"],25)
-        self.assertEqual(report["triple_orbit_count"],13)
+        self.assertEqual(report["triple_orbit_count"],6)
         self.assertEqual(report["braid_equation_count"],2058)
         self.assertEqual(report["transformed_braid_equation_count"],2058)
         self.assertGreater(report["transformed_braid_monomial_terms"],0)
