@@ -27,3 +27,5 @@ jobs:
         run: python certificates/geom_bb_13m_multiplicity_audit.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -p "test_geom_bb_13m_multiplicity_audit.py" -v
+
+# Exact symbolic checks use SymPy over rational and Gaussian-rational expressions.
