@@ -72,6 +72,14 @@ def allocate_request(g, source, target, demand, k):
     paths = edge_disjoint_candidates(g, source, target, min(k, demand))
     if not paths:
         return []
+    # Defensive invariant: no physical edge may occur in two allocated paths.
+    edge_sets = [{edge_key(u, v) for u, v in zip(path, path[1:])} for path in paths]
+    for i, left in enumerate(edge_sets):
+        for right in edge_sets[i + 1:]:
+            if left & right:
+                raise RuntimeError("path allocator returned non-edge-disjoint paths")
+    if any(not g.has_edge(u, v) for path in paths for u, v in zip(path, path[1:])):
+        raise RuntimeError("path allocator returned a non-edge of the graph")
     base, rem = divmod(demand, len(paths))
     return [(path, base + (i < rem)) for i, path in enumerate(paths)
             if base + (i < rem) > 0]
@@ -143,6 +151,7 @@ def simulate(g, pairs, demand, k, rng, horizon):
                     occupancy[u] += 1
                     occupancy[v] += 1
                     edge_successes += 1
+                    max_occupancy = max(max_occupancy, max(occupancy))
                 break
 
             if len(links) == len(path) - 1:
