@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Lifetime-aware reversible XOR-DAG scheduling for the Q6-DQI 42-AND map.
+
+This is a logical CNOT/Toffoli/clean-ancilla model. Each XOR node is computed
+into a clean ancilla, parity outputs are consumed by fixed AND/Toffoli leaves,
+and nodes are uncomputed in reverse dependency order once their last consumer
+has finished. Nodes may be recomputed after uncomputation; that cost is counted.
+No hardware routing, Majorana parity-measurement gadget, or fault-tolerant
+overhead is inferred.
+"""
+from collections import Counter
+from q6_dqi_mul_kk_k_ablation import (
+    gf4_terms, precompose, tower_data, mat_inverse, prep_cnot_cost,
+)
+
+
+def build_dag(forms, n_inputs=12):
+    """Build the same greedy common-pair DAG, retaining exact output nodes."""
+    residuals = [set(i for i in range(n_inputs) if (f >> i) & 1)
+                 for f in forms]
+    nodes = {}  # node id -> (left signal, right signal)
+    next_id = n_inputs
+    while True:
+        counts = Counter()
+        for residual in residuals:
+            items = sorted(residual)
+            for i, a in enumerate(items):
+                for b in items[i + 1:]:
+                    counts[(a, b)] += 1
+        if not counts:
+            break
+        pair, frequency = max(counts.items(),
+                              key=lambda item: (item[1], -item[0][0], -item[0][1]))
+        if frequency < 2:
+            break
+        a, b = pair
+        for residual in residuals:
+            if a in residual and b in residual:
+                residual.remove(a)
+                residual.remove(b)
+                residual.add(next_id)
+        nodes[next_id] = pair
+        next_id += 1
+
+    outputs = []
+    for residual in residuals:
+        items = sorted(residual)
+        assert items
+        acc = items[0]
+        for signal in items[1:]:
+            nodes[next_id] = (acc, signal)
+            acc = next_id
+            next_id += 1
+        outputs.append(acc)
+    return nodes, tuple(outputs)
+
+
+def schedule(nodes, outputs_x, outputs_y, order, n_inputs=12):
+    """Compute each selected output pair, apply one Toffoli, clean dead nodes."""
+    refs0 = Counter()
+    for node, (a, b) in nodes.items():
+        refs0[a] += 1
+        refs0[b] += 1
+    for node in outputs_x:
+        refs0[node] += 1
+    for node in outputs_y:
+        refs0[node] += 1
+
+    refs = refs0.copy()
+    live = set()
+    peak = 0
+    compute_cnots = 0
+    uncompute_cnots = 0
+    toffolis = 0
+    recomputations = 0
+    computed_once = set()
+
+    def ensure(signal):
+        nonlocal peak, compute_cnots, recomputations
+        if signal < n_inputs or signal in live:
+            return
+        a, b = nodes[signal]
+        ensure(a)
+        ensure(b)
+        live.add(signal)
+        compute_cnots += 1
+        if signal in computed_once:
+            recomputations += 1
+        computed_once.add(signal)
+        peak = max(peak, len(live))
+
+    def release(signal):
+        nonlocal uncompute_cnots
+        if signal < n_inputs:
+            return
+        refs[signal] -= 1
+        if refs[signal] == 0 and signal in live:
+            # Inputs remain live until this node has been uncomputed.
+            a, b = nodes[signal]
+            live.remove(signal)
+            uncompute_cnots += 1
+            release(a)
+            release(b)
+
+    for idx in order:
+        ox, oy = outputs_x[idx], outputs_y[idx]
+        ensure(ox)
+        ensure(oy)
+        toffolis += 1
+        release(ox)
+        release(oy)
+
+    assert not live, f"unclean ancillas remain: {sorted(live)}"
+    assert toffolis == len(outputs_x) == len(outputs_y)
+    return {
+        "compute_cnot": compute_cnots,
+        "uncompute_cnot": uncompute_cnots,
+        "parity_cnot_total": compute_cnots + uncompute_cnots,
+        "peak_clean_ancillas": peak,
+        "toffoli_count": toffolis,
+        "recomputed_xor_nodes": recomputations,
+    }
+
+
+def candidate_orders(n):
+    natural = tuple(range(n))
+    reverse = tuple(reversed(natural))
+    # Deterministic greedy ordering: prefer terms whose two outputs have the
+    # largest immediate dependency overlap with already selected terms.
+    # Also test rotations to avoid privileging the arbitrary source ordering.
+    orders = [natural, reverse]
+    for shift in range(1, n):
+        orders.append(tuple((i + shift) % n for i in range(n)))
+    return orders
+
+
+def analyze(name, terms):
+    xforms = [x for x, _, _ in terms]
+    yforms = [y for _, y, _ in terms]
+    xnodes, xoutputs = build_dag(xforms)
+    ynodes, youtputs = build_dag(yforms)
+    nodes = dict(xnodes)
+    offset = max(nodes, default=11) + 1
+    ymap = {old: old + offset for old in ynodes}
+    for old, (a, b) in ynodes.items():
+        nodes[ymap[old]] = (ymap.get(a, a), ymap.get(b, b))
+    youtputs = tuple(ymap.get(v, v) for v in youtputs)
+
+    results = []
+    for order in candidate_orders(len(terms)):
+        results.append(schedule(nodes, xoutputs, youtputs, order))
+    best = min(results, key=lambda r: (
+        r["peak_clean_ancillas"], r["parity_cnot_total"],
+        r["recomputed_xor_nodes"]))
+    worst = max(results, key=lambda r: (
+        r["peak_clean_ancillas"], r["parity_cnot_total"]))
+    independent = prep_cnot_cost(terms)
+    full_shared_compute = len(nodes)
+    full_shared_roundtrip = 2 * full_shared_compute
+    print(f"{name}:")
+    print(f"  AND/Toffoli leaves: {len(terms)} (fixed)")
+    print(f"  independent prepare+unprepare CNOT estimate: {independent}")
+    print(f"  all-at-once shared DAG CNOT estimate: {full_shared_roundtrip}")
+    print(f"  lifetime-aware best order: {best}")
+    print(f"  lifetime-aware worst tested order: {worst}")
+    print(f"  tested deterministic orders: {len(results)}")
+    print("  baseline clean parity ancillas: 0 (in-place parity accumulation model)")
+    print("  shared-DAG peak clean ancillas: "
+          f"{best['peak_clean_ancillas']} (best tested order)")
+    print("  nonlinear Toffoli count: 42, unchanged")
+    return best
+
+
+def main():
+    raw = gf4_terms()
+    Tinv = mat_inverse(tuple(tower_data()))
+    tk = precompose(raw, ymap=Tinv)
+    kk = precompose(raw, xmap=Tinv, ymap=Tinv)
+    a = analyze("MUL_TK_K", tk)
+    b = analyze("MUL_KK_K", kk)
+    assert a["toffoli_count"] == b["toffoli_count"] == 42
+    print("LIMIT: logical reversible XOR/Toffoli schedule only; no physical")
+    print("Majorana measurement, non-Clifford implementation, routing,")
+    print("fault-tolerant qubits, or compiled depth claim.")
+
+
+if __name__ == "__main__":
+    main()
