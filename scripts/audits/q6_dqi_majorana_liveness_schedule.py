@@ -52,6 +52,11 @@ def build_dag(forms, n_inputs=12):
             acc = next_id
             next_id += 1
         outputs.append(acc)
+    # Exact GF(2) certificate: every emitted output must equal its source mask.
+    signal_masks = {i: 1 << i for i in range(n_inputs)}
+    for node, (a, b) in nodes.items():
+        signal_masks[node] = signal_masks[a] ^ signal_masks[b]
+    assert tuple(signal_masks[o] for o in outputs) == tuple(forms)
     return nodes, tuple(outputs)
 
 
