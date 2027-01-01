@@ -52,6 +52,7 @@ def run_search():
         "candidate_count": tested,
         "hecke_survivors": hecke_survivors,
         "braid_solutions": solutions,
+        "orbital_representatives": [list(x) for x in reps],
         "scope": "exact bounded search only; no conclusion for denser or arbitrary complex coefficients",
     }
 
@@ -60,4 +61,5 @@ if __name__ == "__main__":
     report = run_search()
     print(json.dumps(report, indent=2, sort_keys=True))
     assert report["candidate_count"] == 7506
-    assert report["braid_solutions"], "known identity/flip solutions must be rediscovered"
+    assert report["hecke_survivors"] == 32
+    assert len(report["braid_solutions"]) == 12
