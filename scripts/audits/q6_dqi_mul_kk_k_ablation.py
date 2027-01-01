@@ -284,22 +284,44 @@ def main():
     wrapper_pair = 2 * len(to_tower)  # _to_tower + _from_tower, per sweep
     tk_compute = prep_cnot_cost(tk) + emit_compute_output_cx(tk)
     kk_compute = prep_cnot_cost(kk) + emit_compute_output_cx(kk)
-    # Decoder's reverse recurrence calls emit_bilinear again; it is not the
-    # measurement-uncompute path used by TowerInverse.
-    old_total = 2 * wrapper_pair + 2 * tk_compute
-    new_total = 2 * kk_compute
+    # Exact loop multiplicities from the pinned upstream dqi/bounds_k20.json.
+    # R[t] is the number of phase-1 bilinear products; M2[j] is phase-2.
+    R_COUNTS = (
+        70,70,69,69,68,68,67,67,66,66,65,65,64,64,63,63,62,62,61,61,
+        60,60,59,59,58,58,57,57,56,56,55,55,54,54,53,53,52,52,51,51,
+        50,50,49,49,48,48,47,47,46,46,45,45,44,44,43,43,42,42,41,41,
+        40,40,39,39,38,38,37,37,36,36,
+    )
+    M2_COUNTS = (
+        1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,
+        11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,
+        21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,30,30,
+        31,31,32,32,33,33,34,34,35,35,
+    )
+    assert len(R_COUNTS) == len(M2_COUNTS) == 70
+    r_products = sum(R_COUNTS)
+    m2_products = sum(M2_COUNTS)
+    # Each of 70 forward and 70 reverse steps in each phase has one
+    # _to_tower + _from_tower pair around its entire loop, not per product.
+    wrapper_pairs = 4 * 70
+    old_total = 2 * (r_products + m2_products) * tk_compute + wrapper_pairs * wrapper_pair
+    new_total = 2 * (r_products + m2_products) * kk_compute
     print("Pinned public source:", UPSTREAM)
     print("Bilinear terms: 42 in both variants; same 42 nonlinear AND/Toffoli terms")
     print(f"TO_TOWER CNOT program: {len(to_tower)}")
-    print(f"Explicit wrapper pair per sweep: {wrapper_pair}")
-    print(f"MUL_TK_K compute CNOT per sweep: {tk_compute}")
-    print(f"MUL_KK_K compute CNOT per sweep: {kk_compute}")
-    print(f"Old forward+reverse recurrence incl. wrappers: {old_total}")
-    print(f"Candidate forward+reverse recurrence, no wrappers: {new_total}")
-    print(f"Candidate delta (old-new): {old_total - new_total}")
+    print(f"Explicit wrapper pair cost: {wrapper_pair} CNOT per step")
+    print(f"MUL_TK_K emitter CNOT per product: {tk_compute}")
+    print(f"MUL_KK_K emitter CNOT per product: {kk_compute}")
+    print(f"Phase-1 R products per direction: {r_products}")
+    print(f"Phase-2 M2 products per direction: {m2_products}")
+    print(f"Forward+reverse bilinear products: {2 * (r_products + m2_products)}")
+    print(f"Forward+reverse wrapper pairs: {wrapper_pairs}")
+    print(f"Public schedule estimated emitter CNOT: {old_total}")
+    print(f"Folded schedule estimated emitter CNOT: {new_total}")
+    print(f"Candidate delta (public-folded): {old_total - new_total}")
     print("PASS: 144 basis-pair identities and 4096 seeded input pairs.")
-    print("LIMIT: exact emitter-level CNOT count; not backend depth, physical qubits,")
-    print("       compiled circuit, phase verifier, or end-to-end decoder result.")
+    print("LIMIT: source-emitter schedule estimate using pinned bounds; not backend")
+    print("       compiled depth, physical qubits, phase verifier, or score result.")
 
 
 if __name__ == "__main__":
