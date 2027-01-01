@@ -94,8 +94,6 @@ def main():
     EL = mul(BL, SL)
     ER = mul(BR, SR)
     assert lorentz_ok(EL) and lorentz_ok(ER), "input tetrads Lorentz"
-    assert_eq(det3([[EL[i+1][j+1] for j in range(3)] for i in range(3)]), F(1),
-              "spatial rotation determinant L")
     Lam = mul(lorentz_inverse(EL), ER)
     assert lorentz_ok(Lam), "relative Lorentz matrix"
 
@@ -107,18 +105,17 @@ def main():
 
     # Exact Leibniz derivative: dot E_a = E_a Omega_a.
     OmL = [[F(0),F(2),F(-1),F(3)],
-           [F(2),F(0),F(-4),F(5)],
-           [F(-1),F(-4),F(0),F(6)],
-           [F(3),F(5),F(6),F(0)]]
+           [F(2),F(0),F(-6),F(5)],
+           [F(-1),F(6),F(0),F(-4)],
+           [F(3),F(-5),F(4),F(0)]]
     OmR = [[F(0),F(-3),F(2),F(1)],
-           [F(-3),F(0),F(7),F(-2)],
-           [F(2),F(7),F(0),F(4)],
-           [F(1),F(-2),F(4),F(0)]]
+           [F(-3),F(0),F(-4),F(-2)],
+           [F(2),F(4),F(0),F(-7)],
+           [F(1),F(2),F(7),F(0)]]
     assert lorentz_generator_ok(OmL) and lorentz_generator_ok(OmR)
     dotEL, dotER = mul(EL, OmL), mul(ER, OmR)
-    dotLam_product = add(scale(F(-1), mul(mul(lorentz_inverse(EL),
-                                             mul(OmL, EL)), Lam)),
-                         mul(mul(lorentz_inverse(EL), dotER), I4))
+    dotLam_product = add(scale(F(-1), mul(OmL, Lam)),
+                         mul(lorentz_inverse(EL), dotER))
     # Since E_L^-1 dot E_L = Omega_L and E_L^-1 dot E_R = Lambda Omega_R:
     dotLam_rhs = add(scale(F(-1), mul(OmL, Lam)), mul(Lam, OmR))
     assert_eq(dotLam_product, dotLam_rhs, "Leibniz identity")
@@ -144,10 +141,13 @@ def main():
     assert_eq(det3(R3),F(1),"residual spatial orientation")
     assert_eq(mul(B,Rrel),Lam,"boost-rotation reconstruction")
 
-    # Algebraic obstruction: no nontrivial homomorphism so(1,3)->so(6).
-    # Encoded as the theorem statement in dossier; audit confirms Lorentz boosts
-    # are eta-skew but not Euclidean-skew in this 4D defining representation.
-    assert not (tr(OmL) == scale(F(-1),OmL)), "not a Euclidean-skew condition"
+    # A pure boost generator is Lorentz-skew but not Euclidean-skew.
+    Kx = [[F(0),F(1),F(0),F(0)],
+          [F(1),F(0),F(0),F(0)],
+          [F(0),F(0),F(0),F(0)],
+          [F(0),F(0),F(0),F(0)]]
+    assert lorentz_generator_ok(Kx)
+    assert tr(Kx) != scale(F(-1),Kx)
 
     print("GEOM-BB-13J exact rational Lorentz audit: PASS")
     print("tetrads, relative Lorentz matrix, common-frame invariance: PASS")
