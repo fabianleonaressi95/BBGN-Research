@@ -45,14 +45,17 @@ def greedy_linear_dag(forms, n_inputs=12):
         intermediates += 1
     # Finish each requested output from its remaining signals.
     finish = sum(max(0, len(r) - 1) for r in residuals)
-    return gates + finish, intermediates, tuple(len(r) for r in residuals)
+    output_ancillas = sum(1 for r in residuals if len(r) > 1)
+    return gates + finish, intermediates, output_ancillas, tuple(len(r) for r in residuals)
 
 
 def analyze(terms):
     xforms = [x for x, _, _ in terms]
     yforms = [y for _, y, _ in terms]
-    x_gates, x_anc, x_res = greedy_linear_dag(xforms)
-    y_gates, y_anc, y_res = greedy_linear_dag(yforms)
+    x_gates, x_intermediate_anc, x_output_anc, x_res = greedy_linear_dag(xforms)
+    y_gates, y_intermediate_anc, y_output_anc, y_res = greedy_linear_dag(yforms)
+    total_clean_ancillas = (x_intermediate_anc + x_output_anc +
+                            y_intermediate_anc + y_output_anc)
     shared_compute = x_gates + y_gates
     shared_roundtrip = 2 * shared_compute
     independent = prep_cnot_cost(terms)
@@ -60,7 +63,9 @@ def analyze(terms):
         "independent_prepare_unprepare_cnot": independent,
         "shared_dag_compute_cnot": shared_compute,
         "shared_dag_compute_uncompute_cnot": shared_roundtrip,
-        "shared_dag_intermediate_ancillas": x_anc + y_anc,
+        "shared_dag_intermediate_ancillas": x_intermediate_anc + y_intermediate_anc,
+        "shared_dag_output_ancillas": x_output_anc + y_output_anc,
+        "shared_dag_total_clean_ancillas": total_clean_ancillas,
         "shared_dag_gross_saving": independent - shared_roundtrip,
         "x_outputs": len(xforms), "y_outputs": len(yforms),
         "x_dag_gates": x_gates, "y_dag_gates": y_gates,
@@ -79,6 +84,7 @@ def main():
         print(name, result)
         assert result["shared_dag_compute_uncompute_cnot"] >= 0
         assert result["shared_dag_intermediate_ancillas"] >= 0
+        assert result["shared_dag_total_clean_ancillas"] >= result["shared_dag_intermediate_ancillas"]
     print("LIMIT: greedy XOR-DAG estimate only; assumes clean reusable ancillas,")
     print("       computes all parity signals before nonlinear layer and uncomputes")
     print("       after. No depth, peak-qubit, routing, backend or verifier claim.")
