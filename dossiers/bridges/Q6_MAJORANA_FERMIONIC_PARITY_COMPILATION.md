@@ -612,3 +612,27 @@ a global optimum.
 leaves remain abstract. This search does not establish a physical Majorana
 measurement protocol, non-Clifford implementation, backend compilation,
 routing, fault-tolerant overhead, or end-to-end DQI score.
+
+## 22. Aligning the parity schedule with the Kaggle DQI objective
+
+The official DQI loss is
+\[
+R(\epsilon_+)\,Q^2T,
+\]
+where \(Q\) is the total peak qubit count and \(T\) is the mean Toffoli count per shot. CNOT count is not an explicit term in this loss. The competition's evaluation page is the authority for the metric:
+https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/overview/evaluation
+
+This changes how the parity-DAG experiment should be interpreted.
+
+- The scheduler in this dossier models XOR-parity nodes and their clean-ancilla lifetimes. It does **not** emit a kickmix circuit, compute the complete decoder's peak \(Q\), or run the official DQI verifier.
+- Its objective tuple (peak parity-DAG ancillas, parity CNOTs, recomputations) is a local scheduling heuristic, not the Kaggle loss.
+- The reported 33 / 30 parity-DAG ancillas and 314 / 356 parity CNOTs leave the 42 abstract Toffoli leaves unchanged. The perturbation search did not improve those results.
+- The companion source-level multiplier audit also describes an in-place parity preparation model with zero *additional parity-DAG ancillas*. It estimates CNOT work for that model, but does not yet emit or verify a kickmix circuit. The AND-target scratch used to accumulate each bilinear term is a separate resource and must be counted by an actual emitter.
+
+Because CNOTs are not directly priced, trading extra parity CNOTs for extra live qubits is not automatically beneficial. If the in-place model is implemented with the same 42 Toffolis, correct MBU cleanup, and no additional peak qubits beyond its shared AND scratch, it dominates a shared-DAG variant that adds 30 or 33 simultaneously live parity ancillas. This is a **conditional cost conclusion**, not a circuit PASS: the in-place schedule still needs an exact kickmix implementation and official verifier run.
+
+**Decision:** stop extending the 30 / 33-ancilla local search for Kaggle purposes. Preserve it as a CNOT-saving logical schedule result only. The competition-facing work must now optimize the complete DQI decoder's measured \(R(\epsilon_+)Q^2T\), with all ancillas, phase corrections, and failure statistics included.
+
+**Next required artifact:** a kickmix DQI candidate generator and an official-verifier report. The current repository contains field/bilinear audits and local scheduling models, but no complete DQI `.kmb`/`.kmx` generator or official verifier assets.
+
+No Kaggle score is claimed here.
