@@ -113,3 +113,5 @@ No CI workflow or automatic merge is part of this phase.
 | GEOM-BB-13A | Exact local Fano–C3 augmentation-ideal intertwiner and global orientation obstruction | `GEOM-BB-13A_FANO_C3_AUGMENTATION_IDEAL.md` — local map EXACT_CERTIFICATE; global cyclic orientation IMPOSSIBLE |
 
 | GEOM-BB-13B | Canonical incidence-defined Fano decomposition of the 14-dimensional phase module as 6+8 | `GEOM-BB-13B_CANONICAL_FANO_SIX_PLUS_EIGHT.md` — (TT^*=(7/3)I) on point augmentation; exact rational projector |
+
+| GEOM-BB-13C | Explicit faithful Fano (GL(3,2)) action on six Q6 Majorana directions; Euclidean intertwiner and induced (Cl(6)) automorphisms | `GEOM-BB-13C_FANO_Q6_MAJORANA_INTERTWINER.md` — Pin lift OPEN |
