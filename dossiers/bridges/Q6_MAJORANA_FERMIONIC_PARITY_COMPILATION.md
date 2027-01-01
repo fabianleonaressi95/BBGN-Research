@@ -220,3 +220,34 @@ EXACT_CERTIFICATE; static XOR-DAG estimate NUMERIC/HEURISTIC; measurement
 deduplication NEGATIVE RESULT (zero duplicates); lifetime-aware coherent
 schedule OPEN pending a completed CI run. The Majorana physical/compiler
 realization remains OPEN.
+
+
+## 11. Lifetime-aware scheduler: measured CI output
+
+The scheduler was executed on the PR head `e702613d805cae1f8d072c2591cba1a42bd5259f` in GitHub Actions run **53124003233** (focused reproducibility, run number 429). The scheduler step completed successfully, and the same job finished with **42 tests and 72 subtests passed**.
+
+The exact emitted metrics were:
+
+| Representation | Independent prepare+unprepare CNOT estimate | Shared-DAG compute+uncompute CNOT | Best tested peak clean ancillas | Worst tested peak clean ancillas | Recomputed XOR nodes | Toffoli leaves |
+|---|---:|---:|---:|---:|---:|---:|
+| `MUL_TK_K` | 728 | **314** | **40** | 47 | 0 | 42 |
+| `MUL_KK_K` | 840 | **356** | **42** | 56 | 0 | 42 |
+
+For both representations, the best and worst tested orders have identical compute/uncompute CNOT totals (157+157 for `MUL_TK_K`; 178+178 for `MUL_KK_K`). The 43 tested orders are the natural order, reverse order, and 41 cyclic rotations. No tested order triggers recomputation. Order selection changes the peak live clean-ancilla count, not the CNOT count.
+
+Relative to the independent parity-network estimate, the shared-DAG schedule reduces the logical linear-network CNOT estimate by:
+
+- `MUL_TK_K`: 728 - 314 = **414 CNOT (56.87%)**;
+- `MUL_KK_K`: 840 - 356 = **484 CNOT (57.62%)**.
+
+The preferred candidate remains `MUL_TK_K`: its shared-DAG total is 42 CNOT lower than `MUL_KK_K` and its best tested peak is 2 clean ancillas lower. The earlier basis-folding ablation independently found `MUL_KK_K` worse on the pinned decoder schedule; this scheduler result does not reverse that decision.
+
+**Evidence classification:**
+- **PASS (software/CI):** scheduler command completed; all 43 deterministic orders for each representation returned with no residual live parity ancillas; the job's focused tests passed.
+- **NUMERIC (logical resource model):** CNOT and peak-clean-ancilla values in the table. These are not backend-compiled counts.
+- **EXACT_CERTIFICATE (within the script's GF(2) model):** each DAG output mask is asserted equal to its source linear form before scheduling.
+- **OPEN:** physical Majorana measurement implementation, non-Clifford realization of the 42 Toffoli leaves, routing, physical qubit count, measurement/feed-forward depth, fault-tolerant overhead, and end-to-end DQI score.
+
+**Important comparison caveat:** the independent baseline's zero clean parity ancillas comes from in-place parity accumulation, while the shared schedule uses explicit clean ancillas (40 or 42 at its best). These are different workspace conventions; the CNOT reduction is meaningful inside the stated logical parity-network model, but it is not a hardware-equivalent Pareto comparison. No physical Majorana advantage is claimed.
+
+Reproduction: `python scripts/audits/q6_dqi_majorana_liveness_schedule.py`.
