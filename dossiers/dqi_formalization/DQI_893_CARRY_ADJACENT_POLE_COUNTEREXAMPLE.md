@@ -1,105 +1,97 @@
-# DQI 893 — exact local counterexample to the unrestricted carry recurrence
+# DQI 893 — sequential local counterexample to the adjacent-pole carry recurrence
 
-**Parent:** PR #116  
-**Status:** EXACT_LOCAL_COUNTEREXAMPLE / PREFIX_REACHABILITY_OPEN  
-**No circuit modification; no merge.**
+**Status:** EXACT_SEQUENTIAL_LOCAL_COUNTEREXAMPLE / PREFIX_REACHABILITY_OPEN  
+**Scope:** pinned q18 pole-chain source, groups 7 and 8  
+**Circuit:** unchanged; no merge requested or performed.
 
-## 1. Claim under audit
+## 1. Source closure
 
-The carry reconstruction uses
+The previous audit used a recovered public DQI-39 snapshot. This follow-up resolves the relevant q18 source dependency against the source hashes in `log5.pdf`:
 
-\[
-P_{g-1}^{\rm rec}=P_g\land Z_{24}(N_{g-1}),
-\]
+- `final_decoder/decode.py`: SHA-256 `a5f5dcb7be195b8a5e345c3d475c0eb807dbdf5e62192d0753088442f12627ff`.
+- `exp/decoder/common.py`: SHA-256 `60f9db94c70dd746a429147b25121381934737fe6a576a5526ef70e1b12007a5`.
+- The companion source in the same pinned bundle calls `ref.external_chain_step`, computes `pole=zero_flag24(D)`, then performs `cswap(pole,N,D)` before normalization.
+- The q18 carry transform sets `homogeneous_start=6`, `carry_start=7`, keeps (P_6) explicitly, and carries groups 7–16.
 
-where (P_i=[D_i=0]), and the marker is
+The common source fixes (K=2048), (operatorname{combine}(w_0,w_1)) as the 24-bit concatenation with the first 12-bit word in the low half, and the extension multiplication
+[
+(a+by)(c+dy)=(ac+Kbd)+(ad+bc+bd)y,qquad y^2+y=K.
+]
+The exact `final_decoder/decode.py` source supplies the group coefficients
+[
+kappa_i=(2i)^2+2i+K,qquad
+q_{j,g}=kappa_{lfloor j/2floor}+kappa_g,qquad c_g=2g.
+]
 
-\[
-N_{g-1}=\operatorname{combine}(\texttt{words}[4(g-1):4(g-1)+2]).
-\]
+## 2. Why the earlier local witness needed correction
 
-The required adjacent-pole identity is therefore
+The earlier test used the pre-node (N_7) as group 8's (H_{14}). That is not the marker consumed by the carry: group 8 sees the words after group 7's pole swap, normalization and local postprocessing. The old file is superseded by the corrected sequential test below.
 
-\[
-[D_{g-1}=0]=[D_g=0]\land[N_{g-1}=0].
-\]
+## 3. Corrected sequential witness
 
-## 2. Pole-relevant exact transition
+The pole-relevant recurrence extracted from the pinned `external_chain_step` is
+[
+widetilde H_j=(a_j+c_gb_j)+b_jy,
+]
+[
+Nleftarrow N+widetilde H_jD,qquad
+(D,N)leftarrow(N,D),qquad
+Nleftarrow q_{j,g}N,
+]
+with (D=1) initially and the first head using (H_0D=H_0). The intervening Frobenius square/inverse-square pair cancels on (D); the corrected-product path updates (L), not (D).
 
-In the recovered DQI-39 source:
-- (GF(2^{12})) uses polynomial (0x1053);
-- (K=2048);
-- (GF(2^{24})) is represented as (a+b y), (y^2+y=K);
-- (kappa_i=(2i)^2+2i+K);
-- the head scalar at position (j) in group (g) is (q_{j,g}=\kappa_{\lfloor j/2\rfloor}+\kappa_g);
-- the group correction is (c_g=2g).
+### Group 7
 
-The head (H_j=a_j+b_jy) is conjugated around the product by
-(a_j\mapsto a_j+c_gb_j). The corrected-product operation changes (L), not (D). The Frobenius square on (D) and its inverse square cancel. Thus the pole-relevant state update is exactly
+Set
+[
+H_1=1,quad H_j=0 (j
+e1),quad N_7^{m in}=0x05A.
+]
+The exact coefficients are
+[
+q_{0,7}=q_{1,7}=kappa_0+kappa_7=0x05A.
+]
+The exact transition gives
+[
+D_7=0,qquad N_7^{m pre	ext{-}cswap}=0x0BD1.
+]
+Thus (P_7=[D_7=0]=1). The pinned source immediately executes
+[
+operatorname{cswap}(P_7,N_7,D_7),
+]
+so the register subsequently called (N_7) becomes exactly zero.
 
-\[
-\widetilde H_j=(a_j+c_gb_j)+b_jy,
-\]
+The paired normalization preserves zero in (N_7): its data operations on (N) are half-swaps, homogeneous products and nonzero scalings; the measurement/phase operations do not inject a nonzero data term. The subsequent local shear (amapsto a+14b) also fixes zero. Therefore the marker seen by group 8 is
+[
+oxed{N_7^{m out}=0.}
+]
 
-\[
-(D',N')=
-\begin{cases}
-(N+\widetilde H_0,\ q_{0,g}D),&j=0,\\
-(N+\widetilde H_jD,\ q_{j,g}D),&j>0.
-\end{cases}
-\]
+### Group 8
 
-The first line is also the product formula with (D=1).
+Use the same (H_0,ldots,H_{13}), and then
+[
+H_{14}=N_7^{m out}=0,qquad H_{15}=L_7^{m out},
+qquad N_8^{m in}=0.
+]
+The value of (H_{15}) is immaterial for this pole calculation. Immediately before the (H_{15}) step, the recurrence has (D=0), so the term (H_{15}D) vanishes. The exact test checks several distinct (H_{15}) values and obtains the same result:
+[
+oxed{D_8=0x0006AC
+e0,qquad P_8=0.}
+]
 
-## 3. Exact witness at the first carried transition
+Consequently,
+[
+P_7=1,qquad Z_{24}(N_7^{m out})=1,qquad P_8=0,
+]
+and
+[
+oxed{P_8land Z_{24}(N_7^{m out})=0
+e1=P_7.}
+]
 
-Take group (g=7), with 14 heads:
-- (H_1=1);
-- (H_j=0) for all (j\ne1);
-- initial (N_7=0x05A).
+This is stronger than the previous unrestricted witness: it respects the actual group-7 post-swap marker consumed by group 8, and it is independent of the group-7 (L)-marker.
 
-The first two head scalars are
-
-\[
-q_{0,7}=q_{1,7}=\kappa_0+\kappa_7=0x05A.
-\]
-
-The first step gives (D_1=N_7=0x05A), (N_1=0x05A). The second step gives
-
-\[
-D_2=0x05A+1\cdot0x05A=0,
-\]
-
-and all remaining zero heads preserve (D_7=0). Exact evaluation in the stated field gives
-
-\[
-\boxed{D_7=0,\qquad N_7=0x00005A\ne0.}
-\]
-
-The following group-8 chain has heads (H_0,\ldots,H_{13}) as above, followed by
-(H_{14}=N_7=0x05A) and (H_{15}=L_7=0), with initial (N_8=0). Its exact output is
-
-\[
-\boxed{D_8=0x0006AC\ne0.}
-\]
-
-The post-node local shear on (N_7) is (a\mapsto a+14b). Since (N_7=0x05A) has (b=0), the marker remains nonzero after that shear.
-
-Therefore
-
-\[
-P_7=1,\qquad P_8=0,\qquad Z_{24}(N_7)=0,
-\]
-
-so
-
-\[
-P_8\land Z_{24}(N_7)=0\ne1=P_7.
-\]
-
-This is an exact algebraic counterexample to the recurrence on the unrestricted local register domain.
-
-## 4. Reproducibility
+## 4. Reproduction
 
 Run:
 
@@ -107,23 +99,12 @@ Run:
 python tests/dqi/carry_adjacent_pole_counterexample.py
 ```
 
-The script implements only the finite-field operations and pole-relevant state transition. It asserts the witness and prints the exact values. It has no third-party dependencies.
+The test is self-contained, uses exact arithmetic over the specified finite fields, and has no third-party dependencies.
 
-## 5. What this does — and does not — establish
+## 5. Remaining proof boundary
 
-**Established:** the adjacent-pole recurrence is not a formal identity of the unrestricted external-node-chain register transition. It cannot be justified solely by the local group algebra or by the zero-test implementation.
+**EXACT_CERTIFICATE:** the adjacent-pole recurrence fails on a sequential two-group state of the pinned q18 local chain, with the correct post-group-7 marker.
 
-**Not established:** that this witness is reached after the actual prefix of extraction groups 0–6 in the admitted 893 decoder. The prefix uses reversible ordinary-node/jet transformations and local shears. Its image at the entrance to group 7 must be characterized before this local witness can be promoted to a full-decoder counterexample.
+**OPEN:** whether the specified group-7 entrance state is reachable after the actual prefix groups 0–6 on the admitted legal input domain. The local counterexample is not yet a full-decoder counterexample.
 
-The initial 70-by-70 linear map in the recovered final-decoder geometry is invertible (the source's exact row-reduction routine requires a pivot in every column), but that alone does not settle the image of the preceding extraction prefix.
-
-## 6. Required next proof
-
-There are now two possible outcomes:
-
-1. **Prefix exclusion theorem:** prove that every state reachable at the entrance to group 7 satisfies an invariant excluding (D_7=0\land N_7\ne0), and prove the other direction needed for the recurrence.
-2. **Reachable counterexample:** construct a legal input whose prefix output equals the witness above (or another state violating the recurrence), then the 893 carry implementation is not exact on the full input domain.
-
-Until one of these is done, the carry recurrence remains **OPEN**, and the carry optimization must not be described as exact.
-
-The public DQI-39 snapshot is not yet byte-verified against the SHA-pinned bundle in log5.pdf; the witness is exact for the recovered source semantics. The pinned source's external-chain-step and group definitions must still be compared byte-for-byte before transferring the result as a certificate for the admitted 893 bundle.
+The next theorem is now sharply delimited: characterize the prefix image (mathcal R_7) at the entrance to group 7. Either prove that (mathcal R_7) excludes this witness (and identify the invariant responsible), or construct a legal input whose prefix reaches it. Until then, the carry optimization is not certified exact.
