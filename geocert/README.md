@@ -1,6 +1,6 @@
 # GeoCert 0.1.0 — minimal vertical slice
 
-This is an experimental, standard-library-only prototype for exact certificates of small finite chain complexes. It is not yet a general geometry platform and is not yet licensed for redistribution.
+This is an experimental, standard-library-only prototype for exact certificates of small finite chain complexes. It is not yet a general geometry platform and is not yet licensed for redistribution. The initial implementation was produced with generative-AI assistance and requires human review; this provenance must be disclosed wherever relevant.
 
 ## Run
 
