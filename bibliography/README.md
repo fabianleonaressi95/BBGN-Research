@@ -16,3 +16,15 @@ A reference enters the verified bibliography only after its bibliographic identi
 - Francesco Maria Guadagnuolo, Alessio Borgi, Dorina Thanou, and Pietro Liò, “A Bochner–Weitzenböck Decomposition for Cellular Sheaf Laplacians, Curvature and Neural Sheaf Diffusion,” arXiv:2610.28455 (2026).
 
 Full URLs, scope notes, and audit targets are in `sources/`.
+
+## Verified references added for GEOM-BB-13
+
+- R. Penrose and W. Rindler, *Spinors and Space-Time*, Vol. 1, Cambridge University Press (1984).
+- E. Woit, *Some Notes on Spinors and Vectors*, Columbia University: https://www.math.columbia.edu/~woit/spinorsandvectors.pdf.
+- I. Fernández-Corbatón et al., “Electromagnetic duality symmetry and helicity conservation for the macroscopic Maxwell’s equations,” *Physical Review Letters* **111**, 060401 (2013), DOI: https://doi.org/10.1103/PhysRevLett.111.060401.
+- I. Fernández-Corbatón, “Introduction to Helicity and Electromagnetic Duality Transformations in Optics,” in *Fundamentals of Photonics and Physics* (2015), DOI: https://doi.org/10.1002/9781119009719.ch11.
+- A. Babin and A. Figotin, “Multilinear Spectral Decomposition for Nonlinear Maxwell Equations,” *Translations of the AMS* **206** (2002).
+- D. B. Melrose and R. C. McPhedran, *Electromagnetic Processes in Dispersive Media*, Cambridge University Press (1991).
+- CIE, *Colorimetry*, 4th edition, CIE 015:2018, DOI: https://doi.org/10.25039/TR.015.2018.
+- A. A. Md. Irfan, K. Mayer, G. Ortiz and E. Knill, “Certified quantum measurement of Majorana fermions,” *Physical Review A* **101**, 032106 (2020), DOI: https://doi.org/10.1103/PhysRevA.101.032106.
+
