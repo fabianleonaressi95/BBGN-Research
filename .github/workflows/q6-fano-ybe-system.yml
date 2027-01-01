@@ -26,6 +26,10 @@ jobs:
           mkdir -p build
           python experiments/fano_ybe_system.py > build/q6_fano_ybe_system.json
           python experiments/fano_ybe_sparse_search.py > build/q6_fano_ybe_sparse_search.json
+      - name: Print exact report summaries
+        run: |
+          cat build/q6_fano_ybe_system.json
+          cat build/q6_fano_ybe_sparse_search.json
       - uses: actions/upload-artifact@v4
         with:
           name: q6-fano-hecke-ybe-exact-reports
