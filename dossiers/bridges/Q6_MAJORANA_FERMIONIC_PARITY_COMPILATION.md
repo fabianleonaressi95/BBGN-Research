@@ -386,3 +386,60 @@ the AND results exist. It excludes parity-DAG computation/uncomputation,
 Toffoli/AND scheduling, connectivity and routing, SWAP insertion,
 measurement/feed-forward, QEC, and physical Majorana implementation.
 The layer loads are not hardware utilization estimates.
+
+
+## 14. Integrated feasible logical schedule: parity, nonlinear layer, fanout, cleanup
+
+Added `scripts/audits/q6_dqi_majorana_integrated_schedule.py` and wired it
+into focused CI. This is the first single schedule that accounts for the
+complete reversible logical multiplier path in the stated abstract model.
+
+The schedule intentionally does **not** assume all 84 parity controls are
+available at once. For each of the 42 bilinear terms it:
+1. computes the two required parity outputs into clean ancillas;
+2. applies one abstract Toffoli into a clean AND-result target;
+3. uncomputes dead parity-DAG nodes immediately after that leaf;
+4. retains all 42 AND-result targets while the 246 output CNOTs are applied
+   in the previously certified 26 gate-disjoint matching layers;
+5. recomputes the parity controls and applies the same 42 Toffolis again to
+   clear the AND-result targets.
+
+Thus target cleanup is included rather than silently leaving 42 garbage
+ancillas. The parity-DAG liveness scheduler checks all 43 deterministic leaf
+orders and chooses the minimum-peak tested order; each pass has zero
+recomputed XOR nodes and leaves no live parity ancillas.
+
+### Conservative serial schedule totals
+
+| Quantity | `MUL_TK_K` | `MUL_KK_K` |
+|---|---:|---:|
+| Parity CNOTs, including compute/uncompute and target cleanup | 628 | 712 |
+| Abstract Toffoli operations (compute + cleanup) | 84 | 84 |
+| Output-fanout CNOTs | 246 | 246 |
+| Certified gate-disjoint fanout layers | 26 | 26 |
+| Conservative serial logical-depth upper bound | **738** | **822** |
+| Peak clean parity ancillas | 40 | 42 |
+| AND-result targets retained through fanout | 42 | 42 |
+| Peak clean work ancillas in this schedule | **82** | **84** |
+
+The logical-depth upper bound counts each parity CNOT and each abstract
+Toffoli as one serial layer, followed by the 26 certified fanout layers.
+It is a feasible schedule upper bound, **not an optimal-depth result**.
+Under the conventional 7-T Toffoli reference, the 84 Toffolis contribute
+T-depth 252 if serialized; the corresponding weighted reference bounds are
+906 and 990 layers respectively. This Clifford+T figure is not a
+Majorana-native implementation.
+
+**Evidence classification:**
+- **EXACT_CERTIFICATE (logical schedule):** dependency-respecting sequential
+  execution; parity ancillas are cleaned after each nonlinear leaf; all
+  42 AND targets are retained until their 246 fanout CNOTs have run and are
+  then cleared; the 26 fanout layers are an exact optimal edge-colouring.
+- **NUMERIC (conservative upper bound):** 738 / 822 abstract logical layers
+  and peak 82 / 84 clean work ancillas under the explicit serial schedule.
+- **OPEN:** optimal parallel resource-constrained scheduling, physical
+  connectivity/routing, Majorana-native nonlinear gadget, measurement and
+  feed-forward, QEC, and backend compilation.
+
+Reproduction:
+`python scripts/audits/q6_dqi_majorana_integrated_schedule.py`.
