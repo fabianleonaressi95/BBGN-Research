@@ -55,9 +55,9 @@ The script additionally tests 50,000 seeded input-wire permutations of the fused
 
 ## Evidence status
 
-- **EXACT_CERTIFICATE (CI run #299):** composition and field semantics were exhaustively checked over all 4096 inputs. The selected synthesis-factorization check is present in the newer script revision but still awaits a fresh CI run.
+- **EXACT_CERTIFICATE (CI run #299 and #315):** composition and field semantics were exhaustively checked over all 4096 inputs; the selected synthesis-factorization check also passed in #315.
 - **NUMERIC:** the 52 / 46 / 55 / 43 CNOT-equivalent figures use one Gauss–Jordan schedule. The 50,000-permutation search found no improvement over 55; this is a seeded heuristic, with SWAP=3 CNOT.
-- **OPEN:** fresh CI execution of the expanded search script; confirmation that the real DQI layers are adjacent in the same coordinate convention; synthesis with the target quantum compiler; compiled CNOT/Toffoli/T-depth/ancilla and peak-live-qubit comparison.
+- **OPEN:** confirmation that the real DQI layers are adjacent in the same coordinate convention; synthesis with the target quantum compiler; compiled CNOT/Toffoli/T-depth/ancilla and peak-live-qubit comparison.
 - **NOT CLAIMED:** compiled-circuit PASS, global CNOT optimality, physical-qubit reduction, QEC improvement, or end-to-end DQI/Kaggle score improvement.
 
 The 43-count difference is a local linear-layer opportunity. It becomes an end-to-end DQI saving only if the real circuit contains these adjacent layers in the same coordinate convention and the compiler does not already perform the fusion.
