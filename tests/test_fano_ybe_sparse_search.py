@@ -12,10 +12,20 @@ class FanoSparseSearchTests(unittest.TestCase):
 
     def test_exact_finite_search_size(self):
         self.assertEqual(self.report["candidate_count"], 7506)
+        self.assertEqual(self.report["hecke_survivors"], 32)
 
-    def test_search_recovers_elementary_solutions(self):
-        self.assertTrue(self.report["braid_solutions"])
-        self.assertGreaterEqual(self.report["hecke_survivors"], len(self.report["braid_solutions"]))
+    def test_all_braid_solutions_are_at_q_pm_one(self):
+        solutions = self.report["braid_solutions"]
+        self.assertEqual(len(solutions), 12)
+        self.assertEqual({s["q"] for s in solutions}, {"1", "-1"})
+
+    def test_solutions_use_only_the_diagonal_and_flip_orbitals(self):
+        reps = self.report["orbital_representatives"]
+        self.assertEqual(reps[0], [1, 1, 1, 1])
+        self.assertEqual(reps[7], [1, 2, 1, 2])
+        self.assertEqual(reps[10], [1, 2, 2, 1])
+        for solution in self.report["braid_solutions"]:
+            self.assertEqual({x["orbital"] for x in solution["support"]} <= {0, 7, 10}, True)
 
 
 if __name__ == "__main__":
