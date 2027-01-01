@@ -120,3 +120,5 @@ No CI workflow or automatic merge is part of this phase.
 | GEOM-BB-13D | Exact obstruction to a homomorphic (GL(3,2)\to Spin(6)) lift; non-split central double cover of order 336 | `GEOM-BB-13D_SPIN_LIFT_OBSTRUCTION.md` — PROVED by the involution obstruction; chiral restriction OPEN |
 
 | GEOM-BB-13E | Binary Fano spin group identified with SL(2,7); conjugate faithful 4D chiral characters and exact exterior-square recovery of the Fano six-space | `GEOM-BB-13E_BINARY_FANO_SPINORS.md` — character-table exact audit; explicit embedded 4×4 generator matrices OPEN |
+
+| GEOM-BB-13F | Explicit 4×4 faithful binary Fano spinor generators from the finite Weil representation; exterior-square character recovers the Fano six-space | `GEOM-BB-13F_EXPLICIT_BINARY_SPINORS.md` — matrix relations NUMERIC high precision; character equivalence EXACT_CERTIFICATE; explicit 6×6 intertwiner OPEN |
