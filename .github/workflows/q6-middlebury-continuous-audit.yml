@@ -1,0 +1,53 @@
+name: Q6 Middlebury continuous-lift audit
+on:
+  push:
+    branches:
+      - research/q6-continuous-binocular-lift
+    paths:
+      - "src/q6_stereo_adapter.py"
+      - "src/q6_fano_stereo.py"
+      - "src/q6_middlebury_occupancy.py"
+      - "src/middlebury_eval3.py"
+      - "scripts/audit_q6_middlebury_occupancy.py"
+      - "scripts/prepare_middlebury_eval3.py"
+      - "tests/test_q6_stereo_adapter.py"
+      - "tests/test_q6_fano_stereo.py"
+      - "tests/test_q6_middlebury_occupancy.py"
+      - ".github/workflows/q6-middlebury-continuous-audit.yml"
+  pull_request:
+    branches:
+      - geom/mobiusons-polariton-fluids-lorentzian-tetrads
+      - main
+    paths:
+      - "src/q6_stereo_adapter.py"
+      - "src/q6_fano_stereo.py"
+      - "src/q6_middlebury_occupancy.py"
+      - "src/middlebury_eval3.py"
+      - "scripts/audit_q6_middlebury_occupancy.py"
+      - "scripts/prepare_middlebury_eval3.py"
+      - "tests/test_q6_stereo_adapter.py"
+      - "tests/test_q6_fano_stereo.py"
+      - "tests/test_q6_middlebury_occupancy.py"
+      - ".github/workflows/q6-middlebury-continuous-audit.yml"
+jobs:
+  adapter-and-occupancy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy pytest pillow
+      - name: Run unit tests
+        run: python -m pytest -q tests/test_middlebury_eval3.py tests/test_q6_stereo_adapter.py tests/test_q6_middlebury_occupancy.py tests/test_q6_fano_stereo.py
+      - name: Download official quarter-resolution training data
+        run: python scripts/prepare_middlebury_eval3.py --root data/middlebury_eval3
+      - name: Audit calibrated Q6 state occupancy on all 15 scenes
+        run: python scripts/audit_q6_middlebury_occupancy.py --root data/middlebury_eval3 --output reports/q6_middlebury_occupancy.json
+      - name: Upload occupancy report
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-middlebury-occupancy
+          path: reports/q6_middlebury_occupancy.json
+          if-no-files-found: error

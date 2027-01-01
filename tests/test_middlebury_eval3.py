@@ -32,6 +32,21 @@ def test_scene_split_is_deterministic_and_disjoint(tmp_path):
     assert names["validation"].isdisjoint(names["test"])
     assert sum(map(len, a.values())) == 15
 
+def test_scene_variants_stay_in_same_split():
+    names = ("Adirondack", "ArtL", "Jadeplant", "Motorcycle", "MotorcycleE",
+             "Piano", "PianoL", "Pipes", "Playroom", "Playtable",
+             "PlaytableP", "Recycle", "Shelves", "Teddy", "Vintage")
+    scenes = tuple(StereoScene(name, Path(name) / "im0.png",
+        Path(name) / "im1.png", Path(name) / "disp0GT.pfm", None) for name in names)
+    groups = scene_level_split(scenes, seed=20261231)
+    assignment = {scene.name: split for split, members in groups.items()
+                  for scene in members}
+    assert assignment["Motorcycle"] == assignment["MotorcycleE"]
+    assert assignment["Piano"] == assignment["PianoL"]
+    assert assignment["Playtable"] == assignment["PlaytableP"]
+    assert sum(map(len, groups.values())) == len(scenes)
+
+
 def test_scene_split_requires_three_scenes():
     with pytest.raises(ValueError):
         scene_level_split(())
@@ -39,14 +54,14 @@ def test_scene_split_requires_three_scenes():
 
 def test_load_scene_decodes_pair_and_masks_invalid_disparity(tmp_path):
     Image = pytest.importorskip("PIL.Image")
-    from src.middlebury_eval3 import load_scene
+    from src.middlebury_eval3 import load_scene, load_scene_with_masks
     folder = tmp_path / "toy"
     folder.mkdir()
     pixels = np.zeros((2, 3, 3), dtype=np.uint8)
     Image.fromarray(pixels).save(folder / "im0.png")
     Image.fromarray(pixels).save(folder / "im1.png")
     disp = np.asarray([[1.0, 2.0, 0.0], [3.0, np.inf, 4.0]], dtype=np.float32)
-    _write_pfm(folder / "disp0GT.pfm", disp)
+    _write_pfm(folder / "disp0GT.pfm", disp, scale=-0.003922)
     mask = np.asarray([[255, 255, 255], [255, 255, 0]], dtype=np.uint8)
     Image.fromarray(mask).save(folder / "mask0nocc.png")
     scene = StereoScene("toy", folder / "im0.png", folder / "im1.png",
@@ -54,4 +69,28 @@ def test_load_scene_decodes_pair_and_masks_invalid_disparity(tmp_path):
     left, right, disparity, valid = load_scene(scene)
     assert left.shape == right.shape == (2, 3, 3)
     assert disparity.shape == valid.shape == (2, 3)
-    assert valid.tolist() == [[True, True, False], [True, False, False]]
+    assert valid.tolist() == [[True, True, False], [True, False, True]]
+    _, _, _, all_valid, nonocc = load_scene_with_masks(scene)
+    assert np.array_equal(all_valid, valid)
+    assert nonocc.tolist() == [[True, True, False], [True, False, False]]
+
+
+def test_discover_scene_finds_calibration_and_vertical_gt(tmp_path):
+    folder = tmp_path / "toy"
+    folder.mkdir()
+    for name in ("im0.png", "im1.png", "disp0GT.pfm", "disp0GTy.pfm", "calib.txt"):
+        (folder / name).write_bytes(b"x")
+    from src.middlebury_eval3 import discover_scenes
+    scenes = discover_scenes(tmp_path)
+    assert len(scenes) == 1
+    assert scenes[0].calibration_path == folder / "calib.txt"
+    assert scenes[0].vertical_disparity_path == folder / "disp0GTy.pfm"
+
+def test_middlebury_pfm_scale_header_is_endian_not_disparity_multiplier(tmp_path):
+    expected = np.asarray([[12.5, 28.75], [50.0, 63.0]], dtype=np.float32)
+    path = tmp_path / "middlebury_disp.pfm"
+    _write_pfm(path, expected, scale=-0.003922)
+    # Generic PFM mode follows the standard scale multiplier.
+    assert np.allclose(read_pfm(path), expected * 0.003922)
+    # Middlebury Eval3 disparity mode preserves stored pixel disparities.
+    assert np.allclose(read_pfm(path, apply_scale=False), expected)
