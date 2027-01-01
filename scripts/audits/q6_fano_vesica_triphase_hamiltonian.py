@@ -18,8 +18,8 @@ CELLS = ("zero", "point", "line", "incident", "nonincident")
 
 
 def lines_fano():
-    return tuple(sorted({tuple(sorted((a, b, a ^ b))
-                              for a, b in combinations(POINTS, 2)}))
+    return tuple(sorted({tuple(sorted((a, b, a ^ b)))
+                       for a, b in combinations(POINTS, 2)}))
 
 
 LINES = lines_fano()
