@@ -54,6 +54,8 @@ jobs:
         run: python scripts/audits/q6_dqi_majorana_liveness_schedule.py
       - name: Run exact Q6-DQI Majorana nonlinear fanout and Clifford+T reference audit
         run: python scripts/audits/q6_dqi_majorana_nonlinear_fanout.py
+      - name: Run exact Q6-DQI optimal Majorana fanout edge-colouring audit
+        run: python scripts/audits/q6_dqi_majorana_fanout_edge_coloring.py
       # Shared parity audit reports CNOT and clean-ancilla trade-offs; it is not a backend compile.
       - name: Run focused B7 and Q6 tests
         env:
