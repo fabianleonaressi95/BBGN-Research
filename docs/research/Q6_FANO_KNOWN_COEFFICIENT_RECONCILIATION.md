@@ -40,9 +40,9 @@ braid equations on the known coefficient vectors, with \(q=\pm1\).
 
 Expected outcomes:
 - \(I\), \(P\), and \(R_F=2D-P\): Hecke and braid pass for both signs.
-- \(D\): Hecke projector check passes, but it is not asserted to solve braid.
+- \(D\): recorded only as a projector; it is not a Hecke operator and is not tested as a braid operator.
 
-The signed flip is involutive:
+The diagonal projector \(D\) is not itself a Hecke solution (its spectrum contains 0 and 1); it is only an ingredient in the signed flip. The signed flip is involutive:
 \[
 R_F^2=I,
 \]
