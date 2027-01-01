@@ -560,10 +560,22 @@ GF(2) mask certificates, and clean-uncomputation invariant. The
 single-leaf insertion result remains reported separately from the combined
 block-refined result.
 
-**Evidence status: pending focused CI.** No eight-leaf performance result
-is claimed until the scheduler output and focused regression suite complete.
-The search evaluates the combined length-two-through-eight neighborhood;
-it does not isolate a separate length-eight-only optimum.
+**Evidence status: focused CI PASS.** GitHub Actions focused run
+`53115805334`, job `164479672758`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**.
+
+With contiguous block lengths two through eight enabled, the scheduler
+evaluated **69,090** block-relocation schedules for `MUL_TK_K` and
+**78,960** for `MUL_KK_K`. The best peaks remained **33** and **30**
+clean parity ancillas, respectively; parity CNOT totals remained **314**
+and **356**; the nonlinear layer remains 42 abstract Toffoli leaves with
+zero XOR recomputations. Thus the expanded neighborhood produced **no
+improvement** over the best known schedules. One `MUL_TK_K` start and
+two `MUL_KK_K` starts reached block-search local optima.
+
+The CI output reports the combined length-two through length-eight
+neighborhood; it does not isolate a separate length-eight-only optimum.
+This remains NUMERIC / HEURISTIC, not a global-optimality certificate.
 
 **Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
 leaves remain abstract. This bounded local search is not a
