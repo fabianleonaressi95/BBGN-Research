@@ -35,7 +35,7 @@ The reverse passes use the corresponding reversed multiplication sweeps. Forney 
 
 ## 3. Exact direct Q6-to-kickmix basis map
 
-The audit script reconstructs the public nested tower (GF(((2^3)^2)^2)), including its deterministic basis matrix (T), from the public `tower.py` construction and the polynomial-field convention (P=0x1053).
+CI run #315 passed the audit script. It reconstructs the public nested tower (GF(((2^3)^2)^2)), including its deterministic basis matrix (T), from the public `tower.py` construction and the polynomial-field convention (P=0x1053).
 
 It then checks that the independently reconstructed tower-to-Q6 map equals the existing exact matrix (M). The direct map is
 [
@@ -43,7 +43,7 @@ C_{Q6\to K}=T M^{-1}.
 ]
 It is also exactly the ordered Q6 basis matrix in the polynomial field.
 
-The standard-library audit exhaustively checks all 4096 coordinate inputs and reports these Gauss–Jordan baselines (row XOR = 1 CNOT; SWAP = 3 CNOT):
+The standard-library audit exhaustively checks all 4096 coordinate inputs. CI run #315 passed; it reports these Gauss–Jordan baselines (row XOR = 1 CNOT; SWAP = 3 CNOT):
 
 | Map | CNOT-equivalent | Row XOR | SWAP |
 |---|---:|---:|---:|
@@ -75,7 +75,7 @@ This is algebraically the same multiplication map as first applying `_to_tower(c
 
 ## 5. Evidence labels
 
-- **EXACT_CERTIFICATE:** reconstructed public tower matrix matches the stored tower-to-Q6 map; direct and sequential coordinate maps agree on all 4096 inputs.
+- **EXACT_CERTIFICATE (CI run #315):** reconstructed public tower matrix matches the stored tower-to-Q6 map; direct and sequential coordinate maps agree on all 4096 inputs.
 - **NUMERIC:** the displayed basis-change costs are one Gauss–Jordan heuristic with SWAP=3 CNOT.
 - **NEGATIVE SOURCE FINDING:** no standalone (M\to F^3) adjacency was identified in the pinned v4 decoder.
 - **CONDITIONAL:** folding (T^{-1}) into both bilinear input forms is algebraically equivalent, provided the same output basis and register conventions are retained.
