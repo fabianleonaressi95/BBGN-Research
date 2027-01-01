@@ -330,3 +330,59 @@ available. No topological protection, quantum advantage, or hardware-depth
 claim follows from this audit.
 
 Reproduction: `python scripts/audits/q6_dqi_majorana_nonlinear_fanout.py`.
+
+
+## 13. Exact optimal CNOT output-fanout edge colouring (CI run 53125007152)
+
+Added `scripts/audits/q6_dqi_majorana_fanout_edge_coloring.py` and wired it
+into the focused reproducibility workflow. GitHub Actions run **53125007152**
+(run number **451**, commit
+`9e0407d9ba20242de8596482548fb8d07635fa29`) completed successfully:
+all workflow steps passed, including this audit and the focused test suite
+(**42 tests, 72 subtests**).
+
+### Graph model
+
+For each of `MUL_TK_K` and `MUL_KK_K`, form the bipartite graph
+`G=(L,R,E)`:
+- `L`: the 42 AND-result ancillas;
+- `R`: the 12 output-bit targets;
+- one edge `(i,j)` for each CNOT from AND result `i` to output bit `j`.
+
+The exact graph has 246 edges. Its maximum left degree is 10 and its
+maximum right degree is 26. A gate-disjoint CNOT layer is a matching, so
+any schedule requires at least
+`Delta(G)=26` layers. By the bipartite edge-colouring theorem, the
+edge-chromatic number is exactly `Delta(G)`.
+
+### Constructive certificate and result
+
+The audit constructs a simple 26-regular bipartite supergraph by adding
+dummy vertices and an exact bipartite b-matching, decomposes that supergraph
+into 26 perfect matchings, and restricts the resulting colours to the 246
+real edges. It verifies every real edge appears exactly once and that no
+layer repeats a source or target vertex.
+
+Both variants produce the same layer loads:
+
+`[10, 10, 9, 8, 7, 8, 7, 8, 8, 8, 11, 9, 10, 9, 11, 10, 11, 11, 11, 10, 11, 11, 11, 10, 8, 9]`
+
+| Quantity | `MUL_TK_K` | `MUL_KK_K` |
+|---|---:|---:|
+| Fanout CNOTs | 246 | 246 |
+| Maximum AND-source degree | 10 | 10 |
+| Maximum output-bit degree | 26 | 26 |
+| Gate-disjoint CNOT layers | **26** | **26** |
+| Lower bound `Delta(G)` | 26 | 26 |
+| Optimality gap | **0** | **0** |
+
+**EXACT_CERTIFICATE:** 26 layers are both achieved by the explicit edge
+colouring and forced by the degree-26 output vertex. This is optimal for
+the gate-disjoint logical fanout subproblem.
+
+**Important boundary:** this does not mean 26 layers for the entire
+multiplication circuit. It schedules only the 246 output-fanout CNOTs after
+the AND results exist. It excludes parity-DAG computation/uncomputation,
+Toffoli/AND scheduling, connectivity and routing, SWAP insertion,
+measurement/feed-forward, QEC, and physical Majorana implementation.
+The layer loads are not hardware utilization estimates.
