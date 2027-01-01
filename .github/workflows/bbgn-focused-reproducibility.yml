@@ -53,6 +53,8 @@ jobs:
       - name: Run lifetime-aware Q6-DQI Majorana parity DAG schedule
         run: python scripts/audits/q6_dqi_majorana_liveness_schedule.py
       # Shared parity audit reports CNOT and clean-ancilla trade-offs; it is not a backend compile.
+      - name: Run exact DQI-893 sequential carry counterexample
+        run: python tests/dqi/carry_adjacent_pole_counterexample.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
