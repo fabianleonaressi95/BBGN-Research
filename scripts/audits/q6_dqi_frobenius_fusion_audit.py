@@ -143,10 +143,9 @@ def fused_permutation_search(cols, trials=50_000, seed=20270101):
                 best_nonidentity = (cost, perm, detail)
 
     permuted_rows = columns_to_rows(permute_columns(cols, best_perm))
-    p_inverse_rows = [
-        sum(1 << j for j in range(12) if best_perm[j] == i)
-        for i in range(12)
-    ]
+    # For P with column j equal to e_{best_perm[j]}, row i of P^{-1}
+    # has its one in column best_perm[i].
+    p_inverse_rows = [1 << best_perm[i] for i in range(12)]
     assert matrix_product(permuted_rows, p_inverse_rows) == columns_to_rows(cols)
     assert matrix_product(columns_to_rows(cols),
                           inverse_rows(columns_to_rows(cols))) == [
