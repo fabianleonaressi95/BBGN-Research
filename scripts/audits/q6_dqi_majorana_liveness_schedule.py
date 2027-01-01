@@ -240,6 +240,55 @@ def refine_by_insertions(nodes, outputs_x, outputs_y, seed_orders,
     assert best_result is not None
     return best_result, best_order, evaluations, local_optima
 
+
+def refine_by_block_insertions(nodes, outputs_x, outputs_y, seed_orders,
+                               block_lengths=(2,), max_passes=2):
+    """Best-improvement relocation of contiguous blocks of parity leaves."""
+    best_result = None
+    best_order = None
+    evaluations = 0
+    local_optima = 0
+    unique_seeds = sorted(set(tuple(order) for order in seed_orders))
+
+    for initial in unique_seeds:
+        current = initial
+        current_result = schedule(nodes, outputs_x, outputs_y, current)
+        for _ in range(max_passes):
+            candidate_order = current
+            candidate_result = current_result
+            n = len(current)
+            for block_length in block_lengths:
+                if block_length < 2 or block_length > n:
+                    continue
+                for source in range(n - block_length + 1):
+                    for destination in range(n - block_length + 1):
+                        if destination == source:
+                            continue
+                        trial = list(current)
+                        block = trial[source:source + block_length]
+                        del trial[source:source + block_length]
+                        trial[destination:destination] = block
+                        trial = tuple(trial)
+                        trial_result = schedule(
+                            nodes, outputs_x, outputs_y, trial)
+                        evaluations += 1
+                        if (score(trial_result), trial) < (
+                                score(candidate_result), candidate_order):
+                            candidate_order = trial
+                            candidate_result = trial_result
+            if score(candidate_result) < score(current_result):
+                current = candidate_order
+                current_result = candidate_result
+            else:
+                local_optima += 1
+                break
+        if best_result is None or (
+                score(current_result), current) < (score(best_result), best_order):
+            best_result, best_order = current_result, current
+
+    assert best_result is not None
+    return best_result, best_order, evaluations, local_optima
+
 def analyze(name, terms):
     xforms = [x for x, _, _ in terms]
     yforms = [y for _, y, _ in terms]
@@ -266,6 +315,13 @@ def analyze(name, terms):
         zip(results, orders), key=lambda item: (score(item[0]), item[1]))[:12])
     best, best_order, insertion_evaluations, insertion_local_optima = (
         refine_by_insertions(nodes, xoutputs, youtputs, insertion_seeds))
+    insertion_best = best
+    block_seeds = [best_order]
+    block_seeds.extend(order for _, order in sorted(
+        zip(results, orders), key=lambda item: (score(item[0]), item[1]))[:3])
+    best, best_order, block_evaluations, block_local_optima = (
+        refine_by_block_insertions(nodes, xoutputs, youtputs, block_seeds))
+    assert score(best) <= score(insertion_best)
     assert score(best) <= score(pair_swap_best)
     assert score(best) <= min(score(result) for result in results)
     worst = max(results, key=lambda r: (
@@ -284,6 +340,9 @@ def analyze(name, terms):
     print(f"  starts reaching a pair-swap local optimum: {swap_local_optima}")
     print(f"  insertion schedule evaluations: {insertion_evaluations}")
     print(f"  insertion starts reaching a local optimum: {insertion_local_optima}")
+    print(f"  best after block-insertion refinement: {best}")
+    print(f"  block-insertion schedule evaluations: {block_evaluations}")
+    print(f"  block-insertion starts reaching a local optimum: {block_local_optima}")
     print(f"  best before refinement: {min(results, key=score)}")
     print(f"  worst tested random/structured order: {worst}")
     print(f"  tested deterministic + seeded random orders: {len(results)}")
