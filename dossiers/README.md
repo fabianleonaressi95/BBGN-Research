@@ -109,3 +109,5 @@ The active audit register is [D01–D20 source and certificate audit](../audits/
 5. Address the separate inertia work only after the BBGN dossier phase is complete.
 
 No CI workflow or automatic merge is part of this phase.
+
+| GEOM-BB-13A | Exact local Fano–C3 augmentation-ideal intertwiner and global orientation obstruction | `GEOM-BB-13A_FANO_C3_AUGMENTATION_IDEAL.md` — local map EXACT_CERTIFICATE; global cyclic orientation IMPOSSIBLE |
