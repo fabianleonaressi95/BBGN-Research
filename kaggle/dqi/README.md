@@ -53,3 +53,16 @@ The `frontier892/` subdirectory adds a second, more competitive public implement
 The upstream report gives 892 qubits, 407,005.2 mean Toffolis, and cost (3.85777\times10^{11}), about 63.35x against the DQI reference. These are upstream local-verifier results, not a result produced by this repository yet. The public competition frontier has since reported approximately 80x for DQI, so this is a stronger reproducible baseline, not the current best known result.
 
 The notebook requires three mounted Kaggle inputs: competition data, the public `ahoirg/qcc-reproducible-circuit-assets` dataset, and one complete prior `submission.zip`. It clones this public branch to obtain the build scripts. It does not ask the user to upload or hand-build `kickmix/` or the official verifier; those are supplied by the competition dataset.
+
+## Building kickmix locally
+
+`setup_kickmix.sh` builds the open-source `kickmix` package from Qualtran commit
+`638777fac4379bc62e2a1e4a52cf1a1753895d48` using Python, NumPy, SciPy and
+pybind11. The Kaggle notebook first tries the competition's supplied binary and
+runs this source build only if that import fails.
+
+The official DQI verifier is a separate, competition-provided Python program
+(`verifiers/dqi/verify_submission_dqi.py`). The notebook runs that exact verifier;
+it does not replace it with a locally invented approximation. The competition
+publishes the verifier and reference data under Apache 2.0, but its data bundle is
+not copied into this repository.
