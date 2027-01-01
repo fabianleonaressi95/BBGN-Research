@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Exact basis isomorphism: Maricel-style GF(((2^3)^2)^2) tower -> Q6 GF(64)^2.
+"""Exact basis isomorphism: GF(((2^3)^2)^2) tower -> Q6 GF(64)^2.
 
-Standard-library only. This is an independently written arithmetic audit, not a
-circuit implementation and not a reproduction of the external decoder.
+Standard-library only; independent arithmetic audit, not a circuit implementation.
 """
 from itertools import product
 
@@ -37,7 +36,7 @@ def pow12(a, n):
 
 
 def mul8(a, b):
-    return mul_poly(a, b, 0b1011, 3)  # z^3 + z + 1
+    return mul_poly(a, b, 0b1011, 3)
 
 
 def trace8(x):
@@ -119,18 +118,18 @@ def inverse_cols(cols, n):
 
 
 def main():
-    # Q6 basis: (1,beta,...,beta^5, alpha,alpha*beta,...,alpha*beta^5).
+    # Q6 coordinates: a + b*alpha, with a,b in basis (1,beta,...,beta^5).
     alpha = 0x02
     assert pow12(alpha, 4095) == 1
     assert all(pow12(alpha, 4095 // p) != 1 for p in PRIME_FACTORS)
     beta = pow12(alpha, 65)
     assert pow12(beta, 63) == 1
-    assert pow12(beta, 63) == 1
+    assert pow12(beta, 21) != 1 and pow12(beta, 9) != 1
     q6_basis = [pow12(beta, i) for i in range(6)]
     q6_basis += [mul12(alpha, pow12(beta, i)) for i in range(6)]
     q6_from_field = inverse_cols(q6_basis, 12)
 
-    # Reproduce the external tower's deterministic primitive-element convention.
+    # Same deterministic primitive element and root convention as the public tower.
     g = next(x for x in range(2, 4096)
              if all(pow_tower(x, 4095 // p) != 1 for p in PRIME_FACTORS))
     g_powers = [1]
@@ -147,14 +146,12 @@ def main():
         return acc == power
 
     root = next(x for x in range(2, 4096) if is_root(x))
-
-    # The unique field isomorphism is fixed by g -> root. Build its binary columns.
-    logarithm = {}
-    value = 1
+    logarithm, value = {}, 1
     for exponent in range(4095):
         logarithm[value] = exponent
         value = mul_tower(value, g)
     assert len(logarithm) == 4095
+
     tower_to_polynomial = [
         pow12(root, logarithm[1 << j]) for j in range(12)
     ]
@@ -162,30 +159,24 @@ def main():
                    for col in tower_to_polynomial]
     q6_to_tower = inverse_cols(tower_to_q6, 12)
 
-    # Exact certificate checks.
     assert LAMBDA == 1 and MU == 8
-    assert len(set(tower_to_q6)) == 12
+    assert len({apply_cols(tower_to_q6, x) for x in range(4096)}) == 4096
     assert all(apply_cols(q6_to_tower, apply_cols(tower_to_q6, 1 << j))
                == (1 << j) for j in range(12))
 
-    # Every tower coordinate vector maps to a distinct Q6 coordinate vector.
-    images = {apply_cols(tower_to_q6, x) for x in range(4096)}
-    assert len(images) == 4096
-
-    # Multiplication is bilinear over GF(2): 144 basis-pair checks certify all pairs.
+    # Multiplication is GF(2)-bilinear: all 12x12 basis pairs suffice.
     for i, j in product(range(12), repeat=2):
         x, y = 1 << i, 1 << j
         lhs = apply_cols(tower_to_q6, mul_tower(x, y))
-        rhs = apply_cols(tower_to_q6, x)
-        rhs = apply_cols(q6_to_tower, rhs)
-        rhs = mul_tower(rhs, apply_cols(q6_to_tower, apply_cols(tower_to_q6, y)))
-        rhs = apply_cols(tower_to_q6, rhs)
+        fx = apply_cols(tower_to_polynomial, x)
+        fy = apply_cols(tower_to_polynomial, y)
+        rhs = apply_cols(q6_from_field, mul12(fx, fy))
         assert lhs == rhs
 
     print("PASS: deterministic tower parameters lambda=1, mu=8")
     print(f"PASS: primitive tower generator g=0x{g:03x}; polynomial root=0x{root:03x}")
-    print("PASS: 12x12 basis map is invertible; all 4096 vectors are distinct")
-    print("PASS: multiplication homomorphism on all 144 binary basis pairs")
+    print("PASS: invertible 12x12 map and all 4096 distinct coordinate images")
+    print("PASS: field-multiplication homomorphism on all 144 binary basis pairs")
     print("tower-coordinate basis vector -> Q6-coordinate image:")
     for j, col in enumerate(tower_to_q6):
         print(f"  e{j:02d} -> 0x{col:03x}")
