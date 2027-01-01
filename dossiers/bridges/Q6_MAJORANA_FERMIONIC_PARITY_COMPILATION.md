@@ -469,3 +469,22 @@ certificate.
 leaves remain abstract; no physical Majorana measurement protocol,
 non-Clifford implementation, backend compilation, routing, fault-tolerant
 overhead, or end-to-end DQI score is claimed.
+
+
+## 18. Contiguous six-leaf insertion neighborhood
+
+The next bounded refinement extends the deterministic block-relocation
+neighborhood to contiguous block lengths two, three, four, five, and six.
+It retains the same seed set, two best-improvement passes, lexicographic
+resource objective, deterministic order tie-break, exact GF(2) mask
+certificates, and clean-uncomputation invariant. The single-leaf insertion
+result remains reported separately from the combined block-refined result.
+
+Focused CI is pending. No six-leaf improvement is claimed until the
+scheduler output and regression suite complete.
+
+**Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
+leaves remain abstract; this bounded local search is not a global-optimality
+proof and does not establish a physical Majorana measurement protocol,
+non-Clifford implementation, backend compilation, routing, fault-tolerant
+overhead, or end-to-end DQI score.
