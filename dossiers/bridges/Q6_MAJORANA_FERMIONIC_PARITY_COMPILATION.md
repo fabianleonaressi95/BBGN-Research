@@ -528,3 +528,41 @@ hardware or Majorana-native result until those implementation layers exist.
 
 Reproduction:
 `python scripts/audits/q6_dqi_majorana_parallel_list_scheduler.py`.
+
+
+## 17. Joint parallel-depth / ancilla Pareto search
+
+Added `scripts/audits/q6_dqi_majorana_joint_schedule_search.py` and wired it
+into the focused reproducibility workflow immediately after the 43-order
+parallel list-scheduler audit.
+
+The new search evaluates each sampled 42-leaf permutation with the same
+reversible gate-stream builder and ASAP per-wire list scheduler. It records
+the pair
+`(parallel logical depth, peak live parity ancillas)` and retains the
+nondominated sampled points. This directly joins the two previously separate
+experiments: the 48,051-candidate lifetime/ancilla search and the 43-order
+parallel-depth search.
+
+The deterministic search uses seed `20270101`, eight shuffled restarts,
+and 1,500 adjacent-in-sequence pair-swap proposals per restart, plus the 43
+baseline orders. Duplicate permutations are evaluated only once. The fanout
+edge-colouring is cached per representation so the search does not repeat the
+same exact 26-colour construction for every candidate.
+
+**Evidence gate:** the new script is committed but its first CI execution is
+pending. No Pareto coordinates or improved depth/ancilla claims are asserted
+until the workflow prints the completed search results.
+
+**Evidence classification:**
+- **EXACT_CERTIFICATE (per candidate):** each sampled order is checked by the
+  same scheduler for reversible gate counts, per-wire sequential order,
+  disjoint wire support in every parallel layer, parity cleanup, and the
+  fixed 26-layer fanout block.
+- **NUMERIC (pending):** sampled Pareto frontier in logical depth versus
+  peak live parity ancillas.
+- **OPEN:** global joint optimum, physical connectivity/routing, Majorana-native
+  nonlinear AND, measurement/feed-forward, QEC, and backend compilation.
+
+Reproduction:
+`python scripts/audits/q6_dqi_majorana_joint_schedule_search.py`.
