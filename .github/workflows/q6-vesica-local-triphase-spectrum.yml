@@ -1,0 +1,29 @@
+name: Q6 vesica local triphase and exact spectrum
+
+on:
+  push:
+    branches:
+      - "research/q6-vesica-local-triphase-spectrum"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_vesica_local_triphase_spectrum.py"
+      - "dossiers/bridges/Q6_VESICA_LOCAL_TRIPHASE_SPECTRUM.md"
+      - ".github/workflows/q6-vesica-local-triphase-spectrum.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-spectrum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy
+      - name: Run exact spectral and local-triphase audit
+        run: python scripts/audits/q6_vesica_local_triphase_spectrum.py
