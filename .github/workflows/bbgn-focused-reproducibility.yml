@@ -46,6 +46,8 @@ jobs:
         run: python scripts/audits/q6_dqi_public_tower_kickmix_basis_bridge.py
       - name: Run Q6-DQI MUL_KK_K basis-folding ablation audit
         run: python scripts/audits/q6_dqi_mul_kk_k_ablation.py
+      - name: Run Q6-DQI shared-parity XOR-DAG synthesis ablation
+        run: python scripts/audits/q6_dqi_shared_parity_synthesis.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
