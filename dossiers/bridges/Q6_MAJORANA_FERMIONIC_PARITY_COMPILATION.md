@@ -162,3 +162,37 @@ The Majorana-string weights (number of Majorana generators in each product) were
 - `MUL_KK_K`: X and Y each have `{2:2, 6:2, 8:1, 10:10, 12:12, 14:6, 16:6, 18:2, 20:1}`.
 
 **Consequence:** the prior XOR-DAG CNOT reductions (728→314 and 840→356) concern reversible linear parity-network synthesis, not reuse of duplicate measured observables. The measurement-deduplication route yields zero savings and is rejected. The remaining meaningful route is coherent parity-network scheduling/liveness and its ancilla/depth trade-off, while separately accounting for the 42 nonlinear AND resources.
+
+
+## 9. Lifetime-aware coherent parity-DAG scheduler
+
+Added `scripts/audits/q6_dqi_majorana_liveness_schedule.py` and a dedicated
+focused-CI step. Unlike the earlier all-at-once estimate, this script makes
+the greedy XOR DAG explicit as reversible CNOT nodes and schedules the 42
+bilinear leaves in several deterministic orders (natural, reverse, and cyclic
+rotations).
+
+For each AND/Toffoli leaf it:
+1. recursively computes the two required parity outputs into clean ancillas;
+2. applies one abstract Toffoli (the nonlinear layer is fixed at 42);
+3. decrements each parity node's remaining-consumer count;
+4. uncomputes dead XOR nodes in reverse dependency order as soon as their last
+   consumer is gone;
+5. recomputes a shared node if a later output needs it after it was cleaned,
+   charging those extra CNOTs.
+
+The script first certifies the exact GF(2) mask of every emitted output against
+the source form. It reports compute CNOTs, uncompute CNOTs, recomputation count,
+peak live clean parity ancillas, and the unchanged Toffoli count. It compares
+the peak with an independent in-place parity-accumulation baseline (zero
+*clean parity ancillas* in that abstract model); this is a resource trade-off,
+not a hardware-equivalent comparison.
+
+**Evidence status:** implementation committed; focused CI run
+`53105266180` was still running when this dossier text was added. No numerical
+liveness result or PASS is claimed until the scheduler step completes.
+
+**Limits:** this is a logical reversible CNOT/Toffoli schedule. It does not
+compile a physical Majorana multi-parity measurement, supply a non-Clifford
+Toffoli realization, or estimate routing, error correction, hardware depth,
+or physical qubits.
