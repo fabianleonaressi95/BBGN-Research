@@ -1,0 +1,61 @@
+name: Q6 Fano SageMath exact saturation
+on:
+  pull_request:
+    paths:
+      - "experiments/q6_25_orbital_saturation.sage"
+      - "experiments/q6_25_orbital_ideal_export.py"
+      - ".github/workflows/q6-fano-sage-saturation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sage-saturation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull official SageMath image
+        run: docker pull sagemath/sagemath:latest
+      - name: Verify SageMath runtime
+        run: docker run --rm sagemath/sagemath:latest sage --version
+      - name: Run exact generic-q and t=1 saturations
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build
+          timeout 5h45m docker run --rm \
+            --memory=6g --cpus=2 \
+            -v "${GITHUB_WORKSPACE}:/workspace" \
+            -w /workspace \
+            sagemath/sagemath:latest \
+            sage -python experiments/q6_25_orbital_saturation.sage \
+            2>&1 | tee build/q6_25_orbital_saturation.log
+      - name: Extract machine-readable report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          lines = Path("build/q6_25_orbital_saturation.log").read_text().splitlines()
+          report = None
+          for i, line in enumerate(lines):
+              if line.lstrip().startswith("{"):
+                  try:
+                      report = json.loads("\\n".join(lines[i:]))
+                      break
+                  except json.JSONDecodeError:
+                      continue
+          if report is None:
+              raise SystemExit("SageMath did not emit a valid JSON report")
+          Path("build/q6_25_orbital_saturation_report.json").write_text(
+              json.dumps(report, indent=2, sort_keys=True) + "\\n"
+          )
+          print(json.dumps(report, indent=2, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q6-25-orbital-sage-saturation
+          path: |
+            build/q6_25_orbital_saturation.log
+            build/q6_25_orbital_saturation_report.json
+          if-no-files-found: warn
