@@ -1,6 +1,8 @@
 name: Q6 Fano SageMath exact saturation
 on:
   pull_request:
+    branches:
+      - "research/q6-25-orbital-saturation-classification"
     paths:
       - "experiments/q6_25_orbital_saturation.sage"
       - "experiments/q6_25_orbital_ideal_export.py"
@@ -8,54 +10,63 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: q6-fano-sage-saturation
+  cancel-in-progress: true
 jobs:
-  sage-saturation:
+  generic:
+    name: Exact generic-q saturation
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Pull official SageMath image
         run: docker pull sagemath/sagemath:latest
       - name: Verify SageMath runtime
         run: docker run --rm sagemath/sagemath:latest sage --version
-      - name: Run exact generic-q and t=1 saturations
-        shell: bash
+      - name: Run generic exact saturation
         run: |
           set -o pipefail
           mkdir -p build
-          timeout 5h45m docker run --rm \
-            --memory=6g --cpus=2 \
-            -v "${GITHUB_WORKSPACE}:/workspace" \
-            -w /workspace \
+          timeout 8400 docker run --rm --memory=6g --cpus=2 \
+            -v "${GITHUB_WORKSPACE}:/workspace" -w /workspace \
             sagemath/sagemath:latest \
-            sage -python experiments/q6_25_orbital_saturation.sage \
-            2>&1 | tee build/q6_25_orbital_saturation.log
-      - name: Extract machine-readable report
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          lines = Path("build/q6_25_orbital_saturation.log").read_text().splitlines()
-          report = None
-          for i, line in enumerate(lines):
-              if line.lstrip().startswith("{"):
-                  try:
-                      report = json.loads("\\n".join(lines[i:]))
-                      break
-                  except json.JSONDecodeError:
-                      continue
-          if report is None:
-              raise SystemExit("SageMath did not emit a valid JSON report")
-          Path("build/q6_25_orbital_saturation_report.json").write_text(
-              json.dumps(report, indent=2, sort_keys=True) + "\\n"
-          )
-          print(json.dumps(report, indent=2, sort_keys=True))
-          PY
-      - uses: actions/upload-artifact@v4
+            sage -python experiments/q6_25_orbital_saturation.sage --stage generic \
+            2>&1 | tee build/q6_25_orbital_generic.log
+      - name: Upload generic log and checkpoint
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: q6-25-orbital-sage-saturation
+          name: q6-25-orbital-generic
           path: |
-            build/q6_25_orbital_saturation.log
-            build/q6_25_orbital_saturation_report.json
+            build/q6_25_orbital_generic.log
+            build/q6_25_orbital_generic_checkpoint.json
+          if-no-files-found: warn
+  t1:
+    name: Exact special fibre t=1 saturation
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull official SageMath image
+        run: docker pull sagemath/sagemath:latest
+      - name: Verify SageMath runtime
+        run: docker run --rm sagemath/sagemath:latest sage --version
+      - name: Run t=1 exact saturation
+        run: |
+          set -o pipefail
+          mkdir -p build
+          timeout 8400 docker run --rm --memory=6g --cpus=2 \
+            -v "${GITHUB_WORKSPACE}:/workspace" -w /workspace \
+            sagemath/sagemath:latest \
+            sage -python experiments/q6_25_orbital_saturation.sage --stage t1 \
+            2>&1 | tee build/q6_25_orbital_t1.log
+      - name: Upload t=1 log and checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q6-25-orbital-t1
+          path: |
+            build/q6_25_orbital_t1.log
+            build/q6_25_orbital_t1_checkpoint.json
           if-no-files-found: warn
