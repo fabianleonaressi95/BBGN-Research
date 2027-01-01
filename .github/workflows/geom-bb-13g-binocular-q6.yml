@@ -1,0 +1,29 @@
+name: GEOM-BB-13G binocular Q6 exact audit
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13G_BINOCULAR_Q6_MAJORANA_VIERBEIN.md"
+      - "certificates/geom_bb_13g_binocular_q6_audit.py"
+      - "tests/test_geom_bb_13g_binocular_q6_audit.py"
+      - ".github/workflows/geom-bb-13g-binocular-q6.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13G_BINOCULAR_Q6_MAJORANA_VIERBEIN.md"
+      - "certificates/geom_bb_13g_binocular_q6_audit.py"
+      - "tests/test_geom_bb_13g_binocular_q6_audit.py"
+      - ".github/workflows/geom-bb-13g-binocular-q6.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact binocular algebra audit
+        run: python certificates/geom_bb_13g_binocular_q6_audit.py
+      - name: Unit tests
+        run: python -m unittest tests.test_geom_bb_13g_binocular_q6_audit -v
