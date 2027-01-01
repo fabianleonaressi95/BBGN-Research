@@ -81,7 +81,10 @@ def gauss_jordan_cost(cols):
 def main():
     alpha = 0x002
     beta = gf_pow(alpha, 65)
-    assert beta == 0x036
+    assert beta == 0x18C
+    assert gf_pow(beta, 63) == 1
+    assert gf_pow(beta, 21) != 1 and gf_pow(beta, 9) != 1
+    assert gf_pow(beta, 6) ^ gf_pow(beta, 5) ^ 1 == 0
     q6_basis = tuple(gf_pow(beta, i) for i in range(6)) + tuple(
         gf_mul(alpha, gf_pow(beta, i)) for i in range(6)
     )
