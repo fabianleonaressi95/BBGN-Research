@@ -7,7 +7,7 @@ This is the next experiment after the route-diversity pilot. The earlier
 candidate route per request. They were not concurrent multipath allocation.
 
 The new simulator gives each request an integer demand of independent
-end-to-end Bell pairs (ebits), splits that demand across up to (k)
+end-to-end Bell pairs (ebits), splits that demand across up to `k`
 pairwise edge-disjoint paths, and schedules the path-level ebit jobs in the
 same time horizon. It does **not** coherently combine Bell pairs from
 different paths.
@@ -27,9 +27,7 @@ and 192 edges. The random family uses five graph instances.
 
 ## Protocol semantics
 
-For each source-destination request with demand (D), the allocator finds up
-to (k) pairwise edge-disjoint paths, ordered shortest first, and distributes
-the (D) independent ebit jobs as evenly as possible across those paths.
+For each source-destination request with demand `D`, the allocator first selects an ordinary shortest path. For `k=1`, this is exactly the shortest-path baseline. For `k>1`, it removes the selected path's edges and greedily finds further edge-disjoint alternatives in the residual graph, shortest first. It then distributes the `D` independent ebit jobs as evenly as possible across the selected paths. This greedy procedure is feasible but is not a globally optimal multi-commodity or min-cost allocation.
 The path jobs are active concurrently. Paths may share intermediate nodes;
 their memory use is jointly constrained by the finite node memory.
 
@@ -71,7 +69,7 @@ Do not quote performance numbers before the generated JSON exists.
 
 Before treating results as a comparison:
 1. run the exact reproduction command;
-2. verify every allocated path is valid and pairwise edge-disjoint within its request;
+2. verify every allocated path is valid and pairwise edge-disjoint within its request; verify `k=1` equals ordinary shortest-path routing;
 3. verify per-node memory never exceeds six and per-edge attempts never exceed one per slot;
 4. check that delivered ebits never exceed requested ebits and all delivered fidelities meet 0.80;
 5. report per-instance random-graph results as well as family aggregates;
@@ -81,3 +79,6 @@ Before treating results as a comparison:
 
 This is **NUMERIC / exploratory** when run successfully. It is not a physical
 network prediction, a capacity theorem, a QKD rate, or a security proof.
+
+
+**Path-selection caveat:** the first path is the exact unweighted shortest path. Additional paths are selected greedily after removing already used edges. This guarantees edge-disjointness but can miss a better joint path set; results must be interpreted as a heuristic allocation, not an optimal multipath solution.
