@@ -593,11 +593,22 @@ runs the existing best-improvement single-leaf insertion descent (two
 passes) from each perturbed order. The incumbent is retained, so this
 procedure cannot worsen the recorded objective. Random seed: 20270109.
 
-**Evidence status: pending focused CI.** No perturbation-search improvement
-is claimed until the scheduler output and focused regression suite complete.
+**Evidence status: PASS — focused reproducibility CI.** Workflow
+53116112281, job 164480641915, completed successfully: 42 tests and 72
+subtests passed. The scheduler output is unchanged from the incumbent:
+- MUL_TK_K: 33 peak clean parity ancillas, 314 parity CNOTs, 42 abstract
+  Toffoli leaves, zero XOR recomputations.
+- MUL_KK_K: 30 peak clean parity ancillas, 356 parity CNOTs, 42 abstract
+  Toffoli leaves, zero XOR recomputations.
+
+The perturbation phase evaluated 27,552 insertion candidates for MUL_TK_K
+and 25,830 for MUL_KK_K. Four of eight perturbed starts (MUL_TK_K) and two
+of eight (MUL_KK_K) reached a local optimum. Neither variant improved the
+prior length-2–8 block-insertion incumbent. This closes this bounded
+multi-start experiment with no resource improvement; it does not establish
+a global optimum.
 
 **Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
-leaves remain abstract. This multi-start local search is not a
-global-optimality proof and does not establish a physical Majorana
+leaves remain abstract. This search does not establish a physical Majorana
 measurement protocol, non-Clifford implementation, backend compilation,
 routing, fault-tolerant overhead, or end-to-end DQI score.
