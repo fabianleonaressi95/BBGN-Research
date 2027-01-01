@@ -1,6 +1,9 @@
+import sys
 import unittest
 from fractions import Fraction
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 from braid_ip_ansatz import braid_difference
 
 
