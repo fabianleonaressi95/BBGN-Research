@@ -377,8 +377,25 @@ the nonlinear leaf set and all logical resource assumptions fixed.
 
 The implementation also reports the single-leaf insertion result separately
 from the block-refined result, avoiding ambiguity when comparing successive
-search neighborhoods. The focused CI run for this extension is pending; no
-length-three improvement is claimed until its output is available.
+search neighborhoods. **Evidence status: focused CI PASS.** GitHub Actions run
+`53112868490`, job `164470487065`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**.
+
+With contiguous block lengths two and three enabled, the scheduler evaluated
+**22,400** block-relocation schedules for `MUL_TK_K` and **25,600** for
+`MUL_KK_K`. The best peaks remained **33** and **30** clean parity
+ancillas, respectively: no improvement over the single-leaf insertion
+results. Parity CNOT totals remained **314** and **356**, with 42 abstract
+Toffoli leaves and zero XOR recomputations. One `MUL_TK_K` start and two
+`MUL_KK_K` starts reached block-search local optima.
+
+The CI output reports the combined length-two/length-three neighborhood;
+it does not isolate a separate length-three-only optimum. Therefore the
+supported conclusion is that this combined neighborhood did not improve
+the best known schedules. The result remains NUMERIC / HEURISTIC, not a
+global-optimality certificate. The 42 Toffoli leaves remain abstract; no
+physical Majorana protocol, backend compilation, routing, fault-tolerant
+overhead, or end-to-end DQI decoder gain is established.
 
 **Limits:** this remains a deterministic local heuristic. It is not a
 global-optimality proof, does not exhaust all permutations, and does not
