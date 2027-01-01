@@ -611,3 +611,51 @@ schedules.
 
 Reproduction:
 `python scripts/audits/q6_dqi_majorana_priority_scheduler_search.py`.
+
+
+## 19. Two-stage joint leaf-order / ready-gate priority search
+
+Added `scripts/audits/q6_dqi_majorana_hybrid_priority_search.py` and wired it
+into focused CI after the first ready-gate priority experiment.
+
+The earlier section 17 search found a useful depth/workspace Pareto frontier
+by evaluating 12,040 leaf orders with the fixed ASAP scheduler. Section 18
+then crossed eight ready-gate policies with 51 orders, but that smaller sample
+did not improve the earlier frontier. This new experiment combines the two
+search dimensions in two stages:
+
+1. Evaluate the same 12,040 deterministic leaf orders with the existing
+   certified ASAP scheduler. Retain all baseline rotations and sampled
+   Pareto witnesses, plus candidates ranked by depth, peak parity workspace,
+   and a balanced depth/workspace score.
+2. Cross the resulting shortlist with all eight ready-gate priority policies
+   from section 18. Every candidate is evaluated by the same reversible
+   gate-stream builder and dependency/disjointness checker.
+
+The shortlist is deliberately bounded (nominally 64 ranked candidates plus
+the 43 baseline orders and any additional Pareto witnesses). This concentrates
+the more expensive priority-policy search on candidates that performed well
+under ASAP, without claiming that the shortlist contains every promising
+topological order.
+
+The script reports both the stage-one ASAP frontier and the stage-two hybrid
+frontier, and explicitly compares the latter against the previously reported
+section 17 points:
+- `MUL_TK_K`: (76,43), (80,41), (84,40), (90,39), (100,38);
+- `MUL_KK_K`: (76,42), (82,40).
+
+The new run must determine whether any strict Pareto improvement exists;
+no improvement is asserted before CI output is available.
+
+**Evidence classification:**
+- **EXACT_CERTIFICATE (per stage-two candidate):** per-wire dependency order,
+  pairwise wire-disjoint layers, parity cleanup, 42 compute and 42 cleanup
+  Toffolis, and representation-specific CNOT totals.
+- **NUMERIC (pending CI):** two-stage sampled frontier and any improvement
+  over the section 17 points.
+- **OPEN:** exhaustive topological scheduling optimum, physical routing,
+  Majorana-native nonlinear AND, measurement/feed-forward, QEC, and backend
+  compilation.
+
+Reproduction:
+`python scripts/audits/q6_dqi_majorana_hybrid_priority_search.py`.
