@@ -52,6 +52,21 @@ The two chiral modules are equivalent as representations of this particular subg
 
 This is the key branching identity. It is not a numerical fit: it follows from the Spin(6) half-spin weights.
 
+### Independent check from the vector representation
+
+Under the exceptional isomorphism \(Spin(6)\cong SU(4)\), the complex six-dimensional vector representation is \(\Lambda^2\mathbf4\). For the subgroup at hand, the chiral spinor \(\mathbf4\) restricts as \((\mathbf2,\mathbf2)\). The standard exterior-square identity gives
+\[
+\begin{aligned}
+\Lambda^2(\mathbf2\otimes\mathbf2)
+&\cong
+(\operatorname{Sym}^2\mathbf2\otimes\Lambda^2\mathbf2)
+\oplus
+(\Lambda^2\mathbf2\otimes\operatorname{Sym}^2\mathbf2)\\
+&\cong (\mathbf3,\mathbf1)\oplus(\mathbf1,\mathbf3).
+\end{aligned}
+\]
+This recovers exactly the two ordered three-dimensional vector factors. It independently confirms that the subgroup embedding is the one relevant to the two Majorana triplets, not merely a coincidentally matching list of torus weights.
+
 ## 3. Diagonal binocular action: integer spin only
 
 Restrict to the diagonal subgroup
