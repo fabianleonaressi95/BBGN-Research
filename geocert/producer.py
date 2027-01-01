@@ -128,7 +128,7 @@ def main():
     args = parser.parse_args()
     data = json.loads(Path(args.input).read_text(encoding="utf-8"))
     cert = produce(data)
-    Path(args.output).write_text(json.dumps(cert, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(cert, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(cert, sort_keys=True))
 
 if __name__ == "__main__":
