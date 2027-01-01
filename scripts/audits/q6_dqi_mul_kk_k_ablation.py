@@ -277,7 +277,7 @@ def main():
     for _ in range(4096):
         x, y = rng.randrange(1 << N), rng.randrange(1 << N)
         assert eval_terms(kk, x, y) == gf_mul(x, y)
-        assert eval_terms(tk, mat_apply(T, x), y) == gf_mul(
+        assert eval_terms(tk, x, y) == gf_mul(
             mat_apply(T, x), y)
 
     to_tower = cnot_program(Tinv)
