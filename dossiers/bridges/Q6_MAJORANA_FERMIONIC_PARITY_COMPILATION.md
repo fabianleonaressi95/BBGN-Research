@@ -196,3 +196,27 @@ liveness result or PASS is claimed until the scheduler step completes.
 compile a physical Majorana multi-parity measurement, supply a non-Clifford
 Toffoli realization, or estimate routing, error correction, hardware depth,
 or physical qubits.
+
+
+## 10. CI status correction and next evidence gate
+
+The workflow run `53105266180` (run 367, commit
+`b9ce6a76a96bd169e2106fcbb55172ac5552fdee`) ended with conclusion
+`cancelled`. It is therefore **not** evidence that the liveness scheduler
+passed or failed. In particular, no liveness metrics are promoted to a
+result on the basis of that run.
+
+The next evidence gate is a fresh focused-CI execution of
+`scripts/audits/q6_dqi_majorana_liveness_schedule.py`. A valid PASS must
+show, for both `MUL_TK_K` and `MUL_KK_K`, all tested deterministic orders
+finish with no live parity ancillas, preserve exactly 42 nonlinear
+Toffoli leaves, and retain the exact GF(2) output-mask assertions in
+`build_dag`. The resulting CNOT and peak-live-ancilla figures remain
+logical resource estimates, not physical Majorana or backend compilation
+results.
+
+**Current classification:** parity-observable dictionary
+EXACT_CERTIFICATE; static XOR-DAG estimate NUMERIC/HEURISTIC; measurement
+deduplication NEGATIVE RESULT (zero duplicates); lifetime-aware coherent
+schedule OPEN pending a completed CI run. The Majorana physical/compiler
+realization remains OPEN.
