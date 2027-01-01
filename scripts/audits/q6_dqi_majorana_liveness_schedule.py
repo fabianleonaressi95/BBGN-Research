@@ -242,7 +242,7 @@ def refine_by_insertions(nodes, outputs_x, outputs_y, seed_orders,
 
 
 def refine_by_block_insertions(nodes, outputs_x, outputs_y, seed_orders,
-                               block_lengths=(2,), max_passes=2):
+                               block_lengths=(2, 3, 4), max_passes=2):
     """Best-improvement relocation of contiguous blocks of parity leaves."""
     best_result = None
     best_order = None
@@ -334,7 +334,7 @@ def analyze(name, terms):
     print(f"  independent prepare+unprepare CNOT estimate: {independent}")
     print(f"  all-at-once shared DAG CNOT estimate: {full_shared_roundtrip}")
     print(f"  best after pair-swap refinement: {pair_swap_best}")
-    print(f"  best after insertion refinement: {best}")
+    print(f"  best after insertion refinement: {insertion_best}")
     print(f"  refined order: {best_order}")
     print(f"  pair-swap schedule evaluations: {swap_evaluations}")
     print(f"  starts reaching a pair-swap local optimum: {swap_local_optima}")
