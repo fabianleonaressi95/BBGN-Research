@@ -49,14 +49,14 @@ jobs:
           for i, line in enumerate(lines):
               if line.lstrip().startswith("{"):
                   try:
-                      report = json.loads("\\n".join(lines[i:]))
+                      report = json.loads("\n".join(lines[i:]))
                       break
                   except json.JSONDecodeError:
                       continue
           if report is None:
               raise SystemExit("SageMath did not emit a valid JSON report")
           Path("build/q6_25_orbital_saturation_report.json").write_text(
-              json.dumps(report, indent=2, sort_keys=True) + "\\n"
+              json.dumps(report, indent=2, sort_keys=True) + "\n"
           )
           print(json.dumps(report, indent=2, sort_keys=True))
           PY
