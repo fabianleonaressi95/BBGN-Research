@@ -124,3 +124,4 @@ No CI workflow or automatic merge is part of this phase.
 | GEOM-BB-13F | Explicit 4×4 faithful binary Fano spinor generators from the finite Weil representation; exterior-square character recovers the Fano six-space | `GEOM-BB-13F_EXPLICIT_BINARY_SPINORS.md` — matrix relations NUMERIC high precision; character equivalence EXACT_CERTIFICATE; explicit 6×6 intertwiner OPEN |
 
 - **GEOM-BB-13G — Binocular Q6 / Majorana / vierbein bridge:** `GEOM-BB-13G_BINOCULAR_Q6_MAJORANA_VIERBEIN.md` (relative eye frame, baseline, stereo triangulation, relative tetrads; physical Q6-eye identification OPEN).
+- **GEOM-BB-13H — Common/relative Q6 rotations:** `GEOM-BB-13H_COMMON_RELATIVE_Q6_ROTATIONS.md` (explicit \(\mathfrak{so}(3)_L\oplus\mathfrak{so}(3)_R\), common/relative brackets, and Clifford spin-bivector action).
