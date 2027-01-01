@@ -158,7 +158,7 @@ Relevant literature includes Pant et al. (2019), Halder et al. (2024), and Mishr
 
 ## Next experiment: genuine concurrent multipath allocation
 
-The route-diversity policies in the first routing pilot choose one candidate path per request; they are not concurrent multipath distribution. A separate implementation now models each request as an integer demand of independent Bell pairs split across up to (k=1,2,3) pairwise edge-disjoint paths, with concurrent path jobs, shared repeater memory, and per-edge attempt capacity:
+The route-diversity policies in the first routing pilot choose one candidate path per request; they are not concurrent multipath distribution. A separate implementation now models each request as an integer demand of independent Bell pairs split across up to `k=1,2,3` pairwise edge-disjoint paths, with concurrent path jobs, shared repeater memory, and per-edge attempt capacity:
 
 - [Protocol and evidence gates](benchmarks/q6_network/CONCURRENT_MULTIPATH_BENCHMARK.md)
 - [Reproducible simulator](benchmarks/q6_network/benchmark_q6_concurrent_multipath.py)
