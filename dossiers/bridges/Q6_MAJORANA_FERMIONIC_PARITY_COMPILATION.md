@@ -115,3 +115,32 @@ A useful first target is a small exact instance (e.g. 3 or 4 modes per bank) bef
 - [Shared-parity XOR-DAG audit](../../scripts/audits/q6_dqi_shared_parity_synthesis.py)
 - [PR #77](https://github.com/fabianleonaressi95/BBGN-Research/pull/77)
 - [Pinned upstream tower emitter](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/tower.py)
+
+
+## 8. Exact parity-observable reuse audit (new)
+
+Added `scripts/audits/q6_dqi_majorana_parity_reuse.py` and wired it into
+`.github/workflows/bbgn-focused-reproducibility.yml`.
+
+For each 42-term bilinear representation, the audit compares 84 independent
+requests (one X-bank and one Y-bank parity request per AND term) with the
+number of distinct masks in each bank. A repeated mask denotes the same
+commuting occupation-parity observable and can be measured once in a
+destructive occupation-basis evaluation, with its classical result reused by
+all consuming AND terms.
+
+The script exhaustively checks every distinct parity observable on all 4096
+occupation strings in its bank, and checks all four joint parity outcomes for
+each of the 42 AND projectors. It also reports the Majorana-string weight
+(2 times the Hamming weight of the Q6 mask) for each distinct observable.
+
+**Interpretation boundary:** this reuse is valid for destructive,
+occupation-basis parity measurement followed by classical post-processing.
+It is not a coherent/reversible multiplier: measurement collapses the
+occupation-basis input, and classical post-processing does not preserve the
+quantum input/output map. The audit does not price a physical multi-Majorana
+measurement gadget, ancilla preparation, feed-forward, fault tolerance, or
+hardware depth. Commutation alone does not prove a one-round physical schedule.
+
+CI run is pending at the time of this dossier update; no PASS is claimed until
+the new job completes.
