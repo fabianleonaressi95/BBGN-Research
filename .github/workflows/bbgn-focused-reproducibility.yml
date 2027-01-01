@@ -48,6 +48,7 @@ jobs:
         run: python scripts/audits/q6_dqi_mul_kk_k_ablation.py
       - name: Run Q6-DQI shared-parity XOR-DAG synthesis ablation
         run: python scripts/audits/q6_dqi_shared_parity_synthesis.py
+      # Shared parity audit reports CNOT and clean-ancilla trade-offs; it is not a backend compile.
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
