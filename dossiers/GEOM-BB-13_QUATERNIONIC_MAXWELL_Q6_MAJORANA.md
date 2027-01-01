@@ -335,3 +335,19 @@ The audit is an exact finite algebra check. It does not prove a physical optical
 ## 10. Change log
 
 - 2027-01-01: first literature-first synthesis; preserves the pre-existing quaternionic, four-momentum, Fano-triphase and Majorana work. Adds an exact finite audit specification without claiming a unified physical model.
+
+
+## 11. Follow-up exact result: local Fano–C3 intertwiner
+
+The first map in the proposed bridge is now treated precisely in **GEOM-BB-13A**:
+`dossiers/GEOM-BB-13A_FANO_C3_AUGMENTATION_IDEAL.md`.
+
+For each Fano line \(L\), the intrinsic phase plane is the augmentation ideal
+\[
+E_L=\{(x_p)_{p\in L}:\sum_{p\in L}x_p=0\}.
+\]
+After choosing one of the two cyclic orientations on \(L\), the augmentation ideal \(I\) of \(\mathbb R[C_3]\) maps isometrically and \(C_3\)-equivariantly to \(E_L\). The full \(GL(3,2)\) transports the family of fibres, but the line stabilizer induces the full \(S_3\), so no globally \(GL(3,2)\)-equivariant choice of cyclic generator/orientation exists.
+
+This reconciles PR #113 (equivariant unoriented local equilateral frame) with PR #114 (obstruction to globally coherent cyclic orientations). The exact audit and standard-library test are in `certificates/geom_bb_13_fano_c3_intertwiner.py` and `tests/test_geom_bb_13_fano_c3_intertwiner.py`.
+
+**Status:** local Fano–C3 module map EXACT_CERTIFICATE after a local orientation; global orientation IMPOSSIBLE; transport between different fibres OPEN.
