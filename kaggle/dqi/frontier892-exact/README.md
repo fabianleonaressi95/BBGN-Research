@@ -38,6 +38,30 @@ bash kaggle/dqi/frontier892-exact/verify.sh \
 
 Each salt is saved to a separate JSON file. Do not claim PASS unless every run reports `status=PASS`, zero value errors and zero phase errors. Keep the 893-qubit multi-salt PASS as the fallback baseline.
 
+## Kaggle build receipt
+
+The exact-pole variant was built successfully in Kaggle.
+
+- Circuit SHA256: `4b665d08ed9d1ec720a956652a460e4caa6dea5d5ff7cecac02c6e08149b5e60`
+- Circuit bytes: `575830405`
+- Actual qubits: `892`
+- Static Toffoli: `482379`
+- Operations: `63172710`
+- Bundle SHA256: `a7f22360aa7d1f5137b8cd2c6525e7eb05f826a031fcd751ce56f388aee5fafe`
+- Builder script SHA256: `321b688d9e788524f7b2458e0ebe89fabc50e6968467c9aaf56348c6a1d2bc9c`
+
+## Official Kaggle verifier results
+
+All three official verifier invocations returned `status=PASS`, each with 102,400 verified shots. However, the `s1` invocation reported **one value error**, so this candidate does **not** meet the project's stricter acceptance condition of zero value errors and zero phase errors on every salt.
+
+| Salt | Status | Score | Verified shots | Value errors | Phase errors |
+|---|---:|---:|---:|---:|---:|
+| empty | PASS | 385813036119.28186 | 102400 | 0 | 0 |
+| `s1` | PASS | 387584847351.15784 | 102400 | **1** | 0 |
+| `s2` | PASS | 385813001991.3777 | 102400 | 0 | 0 |
+
+Resource metrics were stable across the three runs: mean Toffoli approximately 407043.1, maximum Toffoli 482379, reaction depth 68556, and 892 qubits. The empty-salt and `s2` runs had zero observed errors; `s1` did not.
+
 ## Status
 
-**EXPERIMENT DEFINED — NOT BUILT OR VERIFIED YET.** No score, qubit count, Toffoli count, or correctness claim is made for this variant until Kaggle supplies the build receipt and official verifier reports.
+**EXACT BUILD CONFIRMED; ROBUST MULTI-SALT ACCEPTANCE NOT MET.** The 892-qubit variant improves resource counts against the 893-qubit baseline, but the single observed `s1` value error blocks promotion. Keep the 893-qubit candidate as the accepted fallback. Next investigation: isolate and reproduce the failing `s1` shot, inspect the verifier's per-shot failure diagnostics, and determine whether the error is deterministic or sampling-dependent. Do not describe the exact-pole predicate as a proven fix.
