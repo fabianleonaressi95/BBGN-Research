@@ -1,16 +1,16 @@
 # DQI 893 — source-aligned adjacent-pole counterexample
 
-**Status:** EXACT_CERTIFICATE (local homogeneous recurrence) / CONDITIONAL (unrestricted prefix) / OPEN (legal RS syndrome).  
+**Status:** EXACT_CERTIFICATE (local homogeneous recurrence and legal sparse syndrome) / CONDITIONAL (unrestricted prefix) / OPEN (official-distribution impact).  
 **Scope:** first two homogeneous nodes in pinned q18 decoder, zero-based groups gi=8 and gi=9.  
 **Circuit:** unchanged; PR remains unmerged.
 
 ## 1. Source alignment
 
-The exact q18 final_decoder/decode.py recovered from the source bundle has:
+The exact q18 final_decoder/decode.py has
 ```python
 EXTERNAL_HOMOGENEOUS = frozenset(range(8, 17))
 ```
-and external_extraction dispatches to external_node_chain only for those indices. Thus gi=7 is an ordinary node; the earlier 7→8 witness was not aligned to the actual homogeneous-chain dispatch. This dossier and test supersede that group-index interpretation.
+and dispatches to external_node_chain only for those indices. Thus gi=7 is an ordinary node; the earlier 7→8 witness was not aligned to the homogeneous-chain dispatch. The corrected test uses gi=8→9.
 
 For each homogeneous node gi, the source sets
 [
@@ -21,54 +21,54 @@ The 24-bit field is represented as (a+by), (y^2+y=K), with
 [
 (a+by)(c+dy)=(ac+Kbd)+(ad+bc+bd)y.
 ]
-The chain computes the pole flag from (D=0), swaps (N,D), then normalizes. The N-pair postprocessing is zero-preserving, so the post-swap N output is the next homogeneous node's head (H_{2g}).
+The source computes the pole flag from (D=0), swaps (N,D), then normalizes. The N-pair postprocessing is zero-preserving, so the post-swap N output is the next homogeneous node's head (H_{2g}).
 
-## 2. Exact witness: gi=8
+## 2. Exact local witness: gi=8→9
 
-Set (H_1=1), all other (H_0,ldots,H_{15}=0). The pole recurrence is affine in incoming (N_8):
+Set (H_1=1), all other (H_0,ldots,H_{15}=0). The exact affine pole map is
 [
 D_8(0)=mathtt{0x0006AC},quad D_8(1)=mathtt{0x0002BE},quad
 D_8(N)=D_8(0)+mathtt{0x000412}N.
 ]
-Choose (N_8^{in}=mathtt{0x000110}). Exact GF((2^{24})) arithmetic gives
+Choosing (N_8^{in}=mathtt{0x000110}) gives
 [
-D_8=0,qquad N_8^{pre-cswap}=mathtt{0x000BE7}.
+D_8=0,quad N_8^{pre-cswap}=mathtt{0x000BE7},quad P_8=1.
 ]
-Thus (P_8=1), and the controlled swap plus zero-preserving normalization/local shear gives (H_{16}=N_8^{out}=0).
+The pole swap and zero-preserving normalization/local shear give (H_{16}=N_8^{out}=0).
 
-## 3. Exact witness: gi=9
+For gi=9, set (N_9^{in}=0), reuse the first 16 heads, and append (H_{16}=0), (H_{17}=L_8^{out}). For five tested values of (H_{17}), (D_9=mathtt{0x0007BB}
+e0), so (P_9=0). Hence (P_8=1) but (P_9land Z_{24}(N_8^{out})=0).
 
-Set (N_9^{in}=0), reuse the first 16 heads, and append
+## 3. Legal RS-syndrome witness
+
+The source-aligned legal-syndrome test now removes the unrestricted-domain caveat for existence of a counterexample. Take
 [
-H_{16}=N_8^{out}=0,qquad H_{17}=L_8^{out}.
+e_0=1,qquad e_j=0 (j
+e0).
 ]
-For (H_{17}in{0,1,mathtt{0x123456},mathtt{0xABCDEF},mathtt{0xFFFFFF}}), exact arithmetic gives
+Then (operatorname{wt}(e)=1le35), and under the official syndrome convention
 [
-D_9=mathtt{0x0007BB}
-e0,qquad P_9=0.
+S_i=sum_{j=0}^{4094}e_jalpha^{(i+1)j},
 ]
-The H17 value is immaterial because immediately before its final update (D=0), so its contribution (H_{17}D) vanishes. Therefore
+we have (S_i=1) for every (i=0,ldots,69). The exact initial 70×70 map, ordinary nodes gi=0..7, and homogeneous nodes gi=8,9 give
 [
-P_8=1,quad Z_{24}(N_8^{out})=1,quad P_9=0,
+P_8=1,quad N_8^{out}=0,quad P_9=0.
 ]
-and the proposed identity (P_8=P_9land Z_{24}(N_8^{out})) fails exactly on this sequential local state.
+The proposed identity (P_8=P_9land Z_{24}(N_8^{out})) therefore fails on an actual legal RS syndrome, not merely on an arbitrary 70-register input.
 
-## 4. Prefix and legal-input boundary
+This is a **support-level** counterexample, not a claim that the official verifier is likely to sample it. The benchmark draws the weight from the squared principal-eigenvector coordinates; for the OPI parameters the weight-1 probability is numerically about (3.4	imes10^{-24}). Thus the existence of this legal input does not establish a measurable effect on the 102,400-shot official score. The exact probability and aggregate failure mass over all affected weights remain a separate quantitative question.
 
-The source uses ordinary nodes gi=0..7 before the homogeneous chain. Their maps are triangular compositions of reversible translations/shears, the bijective jet_forward map (with source inverse jet_reverse), and nonzero field scalings. For gi=1..7, all q values are nonzero and the XOR-sum of their inverses is zero, as checked by carry_prefix_reachability_unrestricted.py. Each ordinary node writes only its own four words. The initial 70×70 GF(2^12) map has exact rank 70. Consequently this local witness has an unrestricted 70-register preimage.
+## 4. Prefix audit
 
-This does **not** show that the preimage is a legal syndrome. The official domain is
-[
-S_i=sum_{j=0}^{4094}e_jalpha^{(i+1)j},quad
-ein GF(2^{12})^{4095},quad operatorname{wt}(e)le35.
-]
-The next test is to apply the actual source matrix to syndromes generated by this formula (or recover a sparse preimage of the witness syndrome) and check the adjacent-pole relation. Until then, this is an exact local counterexample and unrestricted-prefix certificate, **not** an official-distribution decoder failure.
+Groups gi=0..7 are ordinary nodes. For gi=1..7, all (q_{j,g}
+e0) and the XOR-sum of their inverses is zero. The ordinary-node maps are triangular and reversible when their measurement transcript is retained. The source initial 70×70 matrix has exact rank 70 over GF((2^{12})). The unrestricted-prefix test records these algebraic checks; the explicit legal syndrome above independently establishes that at least one failure state is in the allowed RS image.
 
 ## 5. Reproduction
 
 ```bash
 python tests/dqi/carry_adjacent_pole_counterexample.py
 python tests/dqi/carry_prefix_reachability_unrestricted.py
+python tests/dqi/carry_legal_syndrome_witness.py
 ```
 
-Both tests use exact finite-field arithmetic and no third-party dependencies. No circuit is changed by these audits.
+All three tests use exact finite-field arithmetic and no third-party dependencies. No circuit is changed by these audits.
