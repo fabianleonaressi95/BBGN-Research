@@ -1,0 +1,30 @@
+name: GEOM-BB-13F explicit binary spinor matrices
+on:
+  push:
+    paths:
+      - "dossiers/GEOM-BB-13F_EXPLICIT_BINARY_SPINORS.md"
+      - "certificates/geom_bb_13f_explicit_binary_spinors.py"
+      - "tests/test_geom_bb_13f_explicit_binary_spinors.py"
+      - ".github/workflows/geom-bb-13f-explicit-spinors.yml"
+  pull_request:
+    paths:
+      - "dossiers/GEOM-BB-13F_EXPLICIT_BINARY_SPINORS.md"
+      - "certificates/geom_bb_13f_explicit_binary_spinors.py"
+      - "tests/test_geom_bb_13f_explicit_binary_spinors.py"
+      - ".github/workflows/geom-bb-13f-explicit-spinors.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matrix-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mpmath
+      - name: High-precision matrix audit
+        run: python certificates/geom_bb_13f_explicit_binary_spinors.py
+      - name: Unit tests
+        run: python -m unittest tests.test_geom_bb_13f_explicit_binary_spinors -v
