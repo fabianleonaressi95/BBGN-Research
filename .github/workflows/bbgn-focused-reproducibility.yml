@@ -55,6 +55,8 @@ jobs:
       # Shared parity audit reports CNOT and clean-ancilla trade-offs; it is not a backend compile.
       - name: Run exact DQI-893 sequential carry counterexample
         run: python tests/dqi/carry_adjacent_pole_counterexample.py
+      - name: Run exact DQI-893 unrestricted prefix reachability audit
+        run: python tests/dqi/carry_prefix_reachability_unrestricted.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
