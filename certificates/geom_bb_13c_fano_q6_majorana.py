@@ -6,6 +6,10 @@ def mm(A, B, mod=2):
     return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(len(B))) % mod
                        for j in range(len(B[0]))) for i in range(len(A)))
 
+def imul(A, B):
+    return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(len(B)))
+                       for j in range(len(B[0]))) for i in range(len(A)))
+
 def rank2(M):
     A=[list(row) for row in M]; r=0
     for c in range(3):
@@ -52,7 +56,7 @@ for A in R.values():
 for g in GL:
     for h in GL:
         gh=mm(g,h)
-        assert R[gh]==mm(R[g],R[h],mod=10**100) # integer matrix product
+        assert R[gh]==imul(R[g],R[h])
 
 # Faithfulness: the 168 induced matrices are all distinct.
 assert len(set(R.values()))==168
