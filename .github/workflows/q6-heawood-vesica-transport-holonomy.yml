@@ -1,0 +1,27 @@
+name: Q6 Heawood vesica transport and holonomy
+
+on:
+  push:
+    branches:
+      - "research/q6-heawood-vesica-transport-holonomy"
+  pull_request:
+    paths:
+      - "scripts/audits/q6_heawood_vesica_transport_holonomy.py"
+      - "dossiers/bridges/Q6_HEAWOOD_VESICA_TRANSPORT_HOLONOMY.md"
+      - ".github/workflows/q6-heawood-vesica-transport-holonomy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-combinatorial-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact Heawood transport and holonomy audit
+        run: python scripts/audits/q6_heawood_vesica_transport_holonomy.py
