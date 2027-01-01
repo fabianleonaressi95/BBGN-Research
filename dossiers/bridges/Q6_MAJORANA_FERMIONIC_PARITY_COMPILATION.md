@@ -480,11 +480,105 @@ resource objective, deterministic order tie-break, exact GF(2) mask
 certificates, and clean-uncomputation invariant. The single-leaf insertion
 result remains reported separately from the combined block-refined result.
 
-Focused CI is pending. No six-leaf improvement is claimed until the
-scheduler output and regression suite complete.
+**Evidence status: focused CI PASS.** GitHub Actions run
+`53113967608`, job `164473909192`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**. The bridge
+audit also completed successfully in run `53113967616`; it is not used as
+a gate for the scheduling experiment.
+
+With contiguous block lengths two, three, four, five, and six enabled, the
+scheduler evaluated **51,940** block-relocation schedules for `MUL_TK_K`
+and **59,360** for `MUL_KK_K`. The best peaks remained **33** and **30**
+clean parity ancillas, respectively: no improvement over the best
+single-leaf insertion results. Parity CNOT totals remained **314** and
+**356**, with 42 abstract Toffoli leaves and zero XOR recomputations. One
+`MUL_TK_K` start and two `MUL_KK_K` starts reached block-search local
+optima.
+
+The CI output reports the combined length-two through length-six
+neighborhood; it does not isolate a separate length-six-only optimum.
+The supported conclusion is that this combined neighborhood did not
+improve the best known schedules. This remains NUMERIC / HEURISTIC, not a
+global-optimality certificate. The PR was merged into
+`research/q6-dqi-parity-block5-insertion-search` by the repository owner
+(commit `169b3288d34373a04c5f41db6b59e78cff1b2259`); no merge into `main`
+is implied.
 
 **Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
 leaves remain abstract; this bounded local search is not a global-optimality
 proof and does not establish a physical Majorana measurement protocol,
 non-Clifford implementation, backend compilation, routing, fault-tolerant
 overhead, or end-to-end DQI score.
+
+
+## 19. Contiguous seven-leaf insertion neighborhood
+
+The next bounded refinement extends the deterministic block-relocation
+neighborhood to contiguous block lengths two, three, four, five, six, and
+seven. It retains the same seed set, two best-improvement passes,
+lexicographic resource objective, deterministic order tie-break, exact
+GF(2) mask certificates, and clean-uncomputation invariant. The
+single-leaf insertion result remains reported separately from the combined
+block-refined result.
+
+**Evidence status: focused CI PASS.** GitHub Actions run
+`53115013200`, job `164477195256`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**. The bridge
+audit also completed successfully in run `53115013269`; it is not used as
+a gate for the scheduling experiment.
+
+With contiguous block lengths two through seven enabled, the scheduler
+evaluated **60,760** block-relocation schedules for `MUL_TK_K` and
+**69,440** for `MUL_KK_K`. The best peaks remained **33** and **30**
+clean parity ancillas, respectively: no improvement over the best
+single-leaf insertion results. Parity CNOT totals remained **314** and
+**356**, with 42 abstract Toffoli leaves and zero XOR recomputations. One
+`MUL_TK_K` start and two `MUL_KK_K` starts reached block-search local
+optima.
+
+The CI output reports the combined length-two through length-seven
+neighborhood; it does not isolate a separate length-seven-only optimum.
+The supported conclusion is that this combined neighborhood did not
+improve the best known schedules. This remains NUMERIC / HEURISTIC, not a
+global-optimality certificate.
+
+**Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
+leaves remain abstract; this bounded local search is not a global-optimality
+proof and does not establish a physical Majorana measurement protocol,
+non-Clifford implementation, backend compilation, routing, fault-tolerant
+overhead, or end-to-end DQI score.
+
+
+
+## 20. Contiguous eight-leaf insertion neighborhood
+
+The next bounded refinement extends the deterministic block-relocation
+neighborhood to contiguous block lengths two, three, four, five, six, seven,
+and eight. It retains the same seed set, two best-improvement passes,
+lexicographic resource objective, deterministic order tie-break, exact
+GF(2) mask certificates, and clean-uncomputation invariant. The
+single-leaf insertion result remains reported separately from the combined
+block-refined result.
+
+**Evidence status: focused CI PASS.** GitHub Actions focused run
+`53115805334`, job `164479672758`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**.
+
+With contiguous block lengths two through eight enabled, the scheduler
+evaluated **69,090** block-relocation schedules for `MUL_TK_K` and
+**78,960** for `MUL_KK_K`. The best peaks remained **33** and **30**
+clean parity ancillas, respectively; parity CNOT totals remained **314**
+and **356**; the nonlinear layer remains 42 abstract Toffoli leaves with
+zero XOR recomputations. Thus the expanded neighborhood produced **no
+improvement** over the best known schedules. One `MUL_TK_K` start and
+two `MUL_KK_K` starts reached block-search local optima.
+
+The CI output reports the combined length-two through length-eight
+neighborhood; it does not isolate a separate length-eight-only optimum.
+This remains NUMERIC / HEURISTIC, not a global-optimality certificate.
+
+**Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
+leaves remain abstract. This bounded local search is not a
+global-optimality proof and does not establish a physical Majorana
+measurement protocol, non-Clifford implementation, backend compilation,
+routing, fault-tolerant overhead, or end-to-end DQI score.

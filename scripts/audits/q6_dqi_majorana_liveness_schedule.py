@@ -242,7 +242,7 @@ def refine_by_insertions(nodes, outputs_x, outputs_y, seed_orders,
 
 
 def refine_by_block_insertions(nodes, outputs_x, outputs_y, seed_orders,
-                               block_lengths=(2, 3, 4, 5, 6), max_passes=2):
+                               block_lengths=(2, 3, 4, 5, 6, 7, 8), max_passes=2):
     """Best-improvement relocation of contiguous blocks of parity leaves."""
     best_result = None
     best_order = None
