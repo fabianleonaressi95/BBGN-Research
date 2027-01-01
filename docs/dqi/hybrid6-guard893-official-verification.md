@@ -106,3 +106,26 @@ The verifier reported the following aggregate shot-operation counts:
 - Circuit SHA256: identical in both reports, as shown above.
 
 The source-build scope and official-verification scope remain separate, as stated by the build receipt.
+
+
+## Independent multi-salt audit
+
+The same circuit artifact was verified by the official verifier with three salt settings. The SHA256 was checked against the candidate artifact and remained identical in all runs.
+
+| Salt | Status | Score | Verified shots | Value errors | Phase errors | Empirical error rate | Reported Toffoli count |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `''` (empty) | **PASS** | 387059207747.3355 | 102,400 | 0 | 0 | 0.0 | 407443.8404980469 |
+| `s1` | **PASS** | 387059419542.2859 | 102,400 | 0 | 0 | 0.0 | 407444.06344726565 |
+| `s2` | **PASS** | 387059281954.42303 | 102,400 | 0 | 0 | 0.0 | 407443.9186132813 |
+
+### Aggregate result
+
+- Official verifier runs: **3/3 PASS**
+- Total verified shots: **307,200**
+- Total observed value errors: **0**
+- Total observed phase errors: **0**
+- Empirical error rate in the observed shots: **0.0**
+- Effective error rate reported in each run: **0.0008660587301657926**
+- Circuit SHA256 in all runs: `fb2da4f299c4d41e421e5e57d07915599617291ab1c41d4e0fcefa6db1f2079c`
+
+This is an empirical three-salt replication of the official verifier result on one unchanged circuit artifact. It is not a proof that the underlying error probability is exactly zero, and it does not establish leaderboard rank or global optimality.
