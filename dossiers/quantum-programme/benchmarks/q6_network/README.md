@@ -16,3 +16,14 @@ The checked-in `pilot_results.json` is the output of this exact command configur
 - The model includes probabilistic link generation, finite memory, exponential Werner-parameter decay, and probabilistic swapping.
 
 This is an exploratory independent single-flow simulation. It does not include shared-memory contention, simultaneous flows, purification, physical link distances, hardware calibration, or cryptographic security. The result is not a network capacity theorem or a QKD result.
+
+
+## Multi-flow contention pilot
+
+A second slotted toy simulation is available in [benchmark_q6_multiflow.py](benchmark_q6_multiflow.py), with grouped results in [multiflow_summary.json](multiflow_summary.json). It tests 8/16/32 simultaneous requests, shared per-node memory (6 slots), link contention, finite coherence and a fidelity threshold. Reproduce with:
+
+```bash
+python benchmark_q6_multiflow.py --repetitions 10 --horizon 250 --flows 8 16 32 --random-graphs 5 --out multiflow_results.json
+```
+
+This is still an abstract model: fixed shortest paths, no traffic arrivals/queues, no adaptive or multipath routing, and no hardware calibration. The random 6-regular family again exceeds Q6 in mean delivered-flow fraction at all tested loads. See [the full methods and interpretation](MULTIFLOW_BENCHMARK.md).
