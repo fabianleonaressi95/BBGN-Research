@@ -1,0 +1,30 @@
+name: Groq connectivity smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run local unit tests
+        run: python -m unittest discover -s tests -p 'test_groq_client.py' -v
+      - name: Call Groq with a fixed non-sensitive prompt
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "GROQ_API_KEY repository secret is not configured."
+            exit 1
+          fi
+          python -m integrations.groq.smoke
