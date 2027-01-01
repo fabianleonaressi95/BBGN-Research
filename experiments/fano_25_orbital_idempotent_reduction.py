@@ -6,8 +6,8 @@ with E^2=E. This script computes the exact multiplication table of
 the 25-dimensional orbital algebra and the 25 quadratic idempotent
 equations, using integer structure constants only.
 """
-from collections import defaultdict
 from itertools import product
+from fractions import Fraction
 import json
 
 POINTS=tuple(range(1,8))
@@ -93,12 +93,11 @@ def run_audit():
     zero=[0]*25
     identity=[0]*25; identity[0]=1; identity[7]=1
     diagonal=[0]*25; diagonal[0]=1
-    flip=[0]*25; flip[0]=1; flip[10]=1
     # At q=1, R_F=2D-P and E=(R_F+I)/2.
-    signed_flip_projector=[0]*25
-    signed_flip_projector[0]=1
-    signed_flip_projector[7]=1
-    signed_flip_projector[10]=-1
+    signed_flip_projector=[Fraction(0)]*25
+    signed_flip_projector[0]=Fraction(1)
+    signed_flip_projector[7]=Fraction(1,2)
+    signed_flip_projector[10]=Fraction(-1,2)
     # Fractions are represented as doubled integer coefficients here.
     twice_E_F=[1,0,0,0,0,0,0,1,0,0,-1]+[0]*14
     # (2E_F)^2 = 2(2E_F), equivalent to E_F^2=E_F.
