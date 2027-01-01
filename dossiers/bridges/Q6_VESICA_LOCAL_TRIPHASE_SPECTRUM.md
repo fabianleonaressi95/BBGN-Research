@@ -114,3 +114,8 @@ python scripts/audits/q6_vesica_local_triphase_spectrum.py
 \`\`\`
 
 L'audit usa aritmetica esatta e richiede SymPy. Il workflow dedicato installa la dipendenza e controlla i polinomi caratteristici, le molteplicità, le identità del frame e l'azione di (GL(3,2)).
+
+
+## 7. Audit source
+
+The exact computations are implemented in `scripts/audits/q6_vesica_local_triphase_spectrum.py`; the CI workflow runs that script after installing SymPy.
