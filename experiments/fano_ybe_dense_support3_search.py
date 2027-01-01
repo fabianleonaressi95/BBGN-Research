@@ -134,3 +134,5 @@ if __name__ == "__main__":
     assert report["unit_coefficient_search"]["candidate_count"] == 73600
     assert report["unit_coefficient_search"]["hecke_survivors"] == 0
     assert report["four_value_coefficient_grid_search"]["candidate_count"] == 588800
+    assert report["four_value_coefficient_grid_search"]["hecke_survivors"] == 0
+    assert report["four_value_coefficient_grid_search"]["braid_solutions"] == []
