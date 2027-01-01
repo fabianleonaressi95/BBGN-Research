@@ -131,3 +131,5 @@ No CI workflow or automatic merge is part of this phase.
 - **GEOM-BB-13J — Leibniz tetrad/Lorentz boost bridge:** `GEOM-BB-13J_LEIBNIZ_TETRAD_LORENTZ_BOOST_BRIDGE.md` (relative tetrad in SO+(1,3); exact Leibniz law; observer-time-axis boost/rotation factorisation; SL(2,C) momentum lift; obstruction to putting Lorentz boosts inside Euclidean SO(6); distinct (3,3) bivector carrier).
 
 - **GEOM-BB-13K — Wigner rotation / spinor / quadrimomentum:** `GEOM-BB-13K_WIGNER_SPINOR_QUADRIMOMENTUM.md` (momentum-dependent canonical Wigner rotation, explicit SL(2,C)→SU(2) lift, Hermitian momentum covariance, massive/massless distinction, Q6 representation caveats).
+
+- **GEOM-BB-13L — Wigner SU(2) / binocular Spin(6) branching:** `GEOM-BB-13L_WIGNER_BINOCULAR_SPIN6_BRANCHING.md` (chiral spinors restrict as (2,2) under SU(2)L×SU(2)R; diagonal action gives 3⊕1, one-factor action gives 2⊕2; exact centre obstruction and branching audit).
