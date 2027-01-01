@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "model": "slotted concurrent multi-flow, fixed shortest-path requests",
+    "nodes": 64,
+    "memory_per_node": 6,
+    "p_link": 0.35,
+    "p_swap": 0.9,
+    "initial_werner_parameter": 0.9,
+    "coherence_slots": 40,
+    "cutoff_slots": 20,
+    "fidelity_threshold": 0.8,
+    "horizon_slots": 250,
+    "repetitions": 10,
+    "flow_counts": [
+      8,
+      16,
+      32
+    ],
+    "random_regular_instances": 5,
+    "seed": 20270102,
+    "limitations": [
+      "fixed shortest paths only; no coordinate or multipath policy comparison",
+      "one elementary link generation attempt per request per slot",
+      "one request per source-destination pair; no arrivals or queues",
+      "simplified Werner-parameter decoherence and swapping",
+      "no purification, QEC, physical distances, detector model, control-plane latency, or calibration",
+      "no adversary or QKD security model"
+    ]
+  },
+  "summary": [
+    {
+      "topology": "Q6",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.4,
+      "sd_delivery_fraction": 0.11486707293408518,
+      "mean_latency_slots": 7.485,
+      "mean_fidelity": 0.8515199040798096,
+      "mean_max_node_memory_used": 3.7,
+      "edges": 192
+    },
+    {
+      "topology": "Q6",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.4125,
+      "sd_delivery_fraction": 0.09409658158863513,
+      "mean_latency_slots": 7.7507142857142854,
+      "mean_fidelity": 0.8601415819573828,
+      "mean_max_node_memory_used": 5.4,
+      "edges": 192
+    },
+    {
+      "topology": "Q6",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.30625,
+      "sd_delivery_fraction": 0.0843685697138191,
+      "mean_latency_slots": 8.336616161616162,
+      "mean_fidelity": 0.8652141222936084,
+      "mean_max_node_memory_used": 6,
+      "edges": 192
+    },
+    {
+      "topology": "Ring_C64",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.0625,
+      "sd_delivery_fraction": 0.08838834764831845,
+      "mean_latency_slots": 4.25,
+      "mean_fidelity": 0.8819217737566,
+      "mean_max_node_memory_used": 5.7,
+      "edges": 64
+    },
+    {
+      "topology": "Ring_C64",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.05,
+      "sd_delivery_fraction": 0.08228507357554792,
+      "mean_latency_slots": 22,
+      "mean_fidelity": 0.843108017576655,
+      "mean_max_node_memory_used": 6,
+      "edges": 64
+    },
+    {
+      "topology": "Ring_C64",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.065625,
+      "sd_delivery_fraction": 0.05197906229114437,
+      "mean_latency_slots": 12.11111111111111,
+      "mean_fidelity": 0.8839236218448587,
+      "mean_max_node_memory_used": 6,
+      "edges": 64
+    },
+    {
+      "topology": "Grid_8x8",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.1125,
+      "sd_delivery_fraction": 0.092233568,
+      "mean_latency_slots": 7.5,
+      "mean_fidelity": 0.8675115689757983,
+      "mean_max_node_memory_used": 4.8,
+      "edges": 112
+    },
+    {
+      "topology": "Grid_8x8",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.16875,
+      "sd_delivery_fraction": 0.078229097421,
+      "mean_latency_slots": 4.63,
+      "mean_fidelity": 0.8776669785136868,
+      "mean_max_node_memory_used": 6,
+      "edges": 112
+    },
+    {
+      "topology": "Grid_8x8",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.14375,
+      "sd_delivery_fraction": 0.049300664859163464,
+      "mean_latency_slots": 7.274166666666667,
+      "mean_fidelity": 0.8669799813633998,
+      "mean_max_node_memory_used": 6,
+      "edges": 112
+    },
+    {
+      "topology": "Random_6reg_00",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.5125,
+      "sd_delivery_fraction": 0.19048549084437436,
+      "mean_latency_slots": 6.593333333333334,
+      "mean_fidelity": 0.8550657938339021,
+      "mean_max_node_memory_used": 2.7,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_00",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.5,
+      "sd_delivery_fraction": 0.138192722,
+      "mean_latency_slots": 9.082222222222223,
+      "mean_fidelity": 0.8556865174804247,
+      "mean_max_node_memory_used": 3.7,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_01",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.4875,
+      "sd_delivery_fraction": 0.181142163,
+      "mean_latency_slots": 7.275,
+      "mean_fidelity": 0.8402725546099419,
+      "mean_max_node_memory_used": 2.7,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_01",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.5,
+      "sd_delivery_fraction": 0.114108866,
+      "mean_latency_slots": 6.646944444444444,
+      "mean_fidelity": 0.8566781786570177,
+      "mean_max_node_memory_used": 4,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_02",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.5125,
+      "sd_delivery_fraction": 0.160835492,
+      "mean_latency_slots": 9.733333333333334,
+      "mean_fidelity": 0.8456880251770205,
+      "mean_max_node_memory_used": 2.6,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_02",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.46875,
+      "sd_delivery_fraction": 0.145087377,
+      "mean_latency_slots": 9.655324675324675,
+      "mean_fidelity": 0.8577947498371408,
+      "mean_max_node_memory_used": 4.2,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_03",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.425,
+      "sd_delivery_fraction": 0.178730088,
+      "mean_latency_slots": 8.183333333333334,
+      "mean_fidelity": 0.848577689935,
+      "mean_max_node_memory_used": 2.5,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_03",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.4375,
+      "sd_delivery_fraction": 0.102062072,
+      "mean_latency_slots": 8.90079365079365,
+      "mean_fidelity": 0.8519676532614479,
+      "mean_max_node_memory_used": 3.8,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_04",
+      "flows": 8,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.425,
+      "sd_delivery_fraction": 0.188193163,
+      "mean_latency_slots": 5.718333333333334,
+      "mean_fidelity": 0.8542723317412243,
+      "mean_max_node_memory_used": 2.8,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_04",
+      "flows": 16,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.39375,
+      "sd_delivery_fraction": 0.118035164,
+      "mean_latency_slots": 9.603809523809524,
+      "mean_fidelity": 0.8431042007624729,
+      "mean_max_node_memory_used": 4.2,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_04",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.515625,
+      "sd_delivery_fraction": 0.07547592,
+      "mean_latency_slots": 8.134541450551513,
+      "mean_fidelity": 0.8470140051363881,
+      "mean_max_node_memory_used": 5.7,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_00",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.5375,
+      "sd_delivery_fraction": 0.084368569,
+      "mean_latency_slots": 9.633871136173768,
+      "mean_fidelity": 0.8487582927658737,
+      "mean_max_node_memory_used": 5.3,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_01",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.4875,
+      "sd_delivery_fraction": 0.092233963,
+      "mean_latency_slots": 9.279777583527583,
+      "mean_fidelity": 0.8492954792355288,
+      "mean_max_node_memory_used": 5.2,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_02",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.48125,
+      "sd_delivery_fraction": 0.053521802,
+      "mean_latency_slots": 9.072946832579186,
+      "mean_fidelity": 0.8431006904547038,
+      "mean_max_node_memory_used": 5,
+      "edges": 192
+    },
+    {
+      "topology": "Random_6reg_03",
+      "flows": 32,
+      "replicates": 10,
+      "mean_delivery_fraction": 0.46875,
+      "sd_delivery_fraction": 0.113153963,
+      "mean_latency_slots": 6.590592105263158,
+      "mean_fidelity": 0.8498531919359593,
+      "mean_max_node_memory_used": 5.3,
+      "edges": 192
+    }
+  ]
+}
