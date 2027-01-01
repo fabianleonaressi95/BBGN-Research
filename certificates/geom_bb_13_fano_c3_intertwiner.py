@@ -105,7 +105,7 @@ def audit():
                         for i in range(3))
     assert gram_scaled == ((6, -3, -3), (-3, 6, -3), (-3, -3, 6))
     # Divide by 9: norms 2/3 and pairwise products -1/3.
-    assert sum(U3[i][k] for i in range(3)) == 0 for k in range(3)
+    assert all(sum(U3[i][k] for i in range(3)) == 0 for k in range(3))
 
     # A chosen cyclic ordering gives an explicit C3 intertwiner:
     # f(e_i - mean) = u_{p_i}; the map is an isometry and respects the
@@ -119,9 +119,7 @@ def audit():
     # orientation choices. Hence a GL-equivariant orientation section
     # cannot exist: its value on L0 would need to be fixed by all S3.
     orientation_obstruction = any(
-        {tuple(L0.index(x) for x in orientation_transport(A, orientations[0])),
-         tuple(L0.index(x) for x in orientation_transport(A, orientations[1]))}
-        == {(0, 1, 2), (0, 2, 1)}
+        perm_sign(tuple(L0.index(mat_vec(A, x)) for x in L0)) == -1
         for A in stabilizer
     )
     assert orientation_obstruction
