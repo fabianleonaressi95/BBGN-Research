@@ -1,0 +1,31 @@
+name: Q6 Fano support-four expanded coefficient grid
+on:
+  pull_request:
+    paths:
+      - "experiments/fano_ybe_support4_coefficient_grid_search.py"
+      - "experiments/fano_ybe_system.py"
+      - "tests/test_fano_ybe_support4_coefficient_grid_search.py"
+      - ".github/workflows/q6-fano-support4-coefficient-grid.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate exact finite domain
+        run: python -m unittest discover -s tests -p 'test_fano_ybe_support4_coefficient_grid_search.py' -v
+      - name: Exhaustive exact Hecke and braid search
+        run: |
+          mkdir -p build
+          python experiments/fano_ybe_support4_coefficient_grid_search.py | tee build/q6_fano_support4_coefficient_grid.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-fano-support4-coefficient-grid
+          path: build/q6_fano_support4_coefficient_grid.json
+          if-no-files-found: error
