@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "archive/bbgn-reproducibility-assets"
+      - "research/q6-dqi-gf64-tower-audit"
   pull_request:
     paths:
       - "scripts/**"
@@ -39,6 +40,35 @@ jobs:
       - name: Compile imported BBGN modules
         run: |
           python -m compileall -q scripts src tests
+      - name: Run Q6-DQI Frobenius fusion and fused-map synthesis audit
+        run: python scripts/audits/q6_dqi_frobenius_fusion_audit.py
+      - name: Run Q6-DQI public tower / kickmix basis bridge audit
+        run: python scripts/audits/q6_dqi_public_tower_kickmix_basis_bridge.py
+      - name: Run Q6-DQI MUL_KK_K basis-folding ablation audit
+        run: python scripts/audits/q6_dqi_mul_kk_k_ablation.py
+      - name: Run Q6-DQI shared-parity XOR-DAG synthesis ablation
+        run: python scripts/audits/q6_dqi_shared_parity_synthesis.py
+      - name: Run exact Q6-DQI Majorana parity reuse audit
+        run: python scripts/audits/q6_dqi_majorana_parity_reuse.py
+      - name: Run lifetime-aware Q6-DQI Majorana parity DAG schedule
+        run: python scripts/audits/q6_dqi_majorana_liveness_schedule.py
+      - name: Run exact Q6-DQI Majorana nonlinear fanout and Clifford+T reference audit
+        run: python scripts/audits/q6_dqi_majorana_nonlinear_fanout.py
+      - name: Run exact Q6-DQI optimal Majorana fanout edge-colouring audit
+        run: python scripts/audits/q6_dqi_majorana_fanout_edge_coloring.py
+      - name: Run integrated Q6-DQI Majorana logical schedule audit
+        run: python scripts/audits/q6_dqi_majorana_integrated_schedule.py
+      - name: Search Q6-DQI Majorana leaf orders for lower live-ancilla use
+        run: python scripts/audits/q6_dqi_majorana_leaf_order_search.py
+      - name: Run gate-disjoint Q6-DQI parallel logical list scheduler
+        run: python scripts/audits/q6_dqi_majorana_parallel_list_scheduler.py
+      - name: Search joint Q6-DQI parallel depth/ancilla Pareto frontier
+        run: python scripts/audits/q6_dqi_majorana_joint_schedule_search.py
+      - name: Search Q6-DQI priority-policy parallel schedules
+        run: python scripts/audits/q6_dqi_majorana_priority_scheduler_search.py
+      - name: Search Q6-DQI joint leaf-order and priority-policy schedules
+        run: python scripts/audits/q6_dqi_majorana_hybrid_priority_search.py
+      # Shared parity audit reports CNOT and clean-ancilla trade-offs; it is not a backend compile.
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
