@@ -20,6 +20,8 @@ on:
       - "docs/q6_fano_25_orbital_idempotent_ybe.md"
       - "experiments/q6_25_orbital_ideal_export.py"
       - "tests/test_q6_25_orbital_ideal_export.py"
+      - "experiments/q6_25_orbital_saturation.sage"
+      - "docs/q6_fano_25_orbital_saturation_classification.md"
       - ".github/workflows/q6-fano-support4-coefficient-grid.yml"
   workflow_dispatch:
 permissions:
@@ -42,6 +44,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_fano_25_orbital_idempotent_reduction.py' -v
           python -m unittest discover -s tests -p 'test_fano_25_orbital_idempotent_ybe.py' -v
           python -m unittest discover -s tests -p 'test_q6_25_orbital_ideal_export.py' -v
+          python -m py_compile experiments/q6_25_orbital_saturation.sage
       - name: Exhaustive exact Hecke and braid search
         run: |
           mkdir -p build
