@@ -5,6 +5,10 @@ on:
       - "experiments/fano_ybe_support4_coefficient_grid_search.py"
       - "experiments/fano_ybe_system.py"
       - "tests/test_fano_ybe_support4_coefficient_grid_search.py"
+      - "experiments/fano_known_coefficient_reconciliation.py"
+      - "experiments/fano_49_spectral_coefficient_reconciliation.py"
+      - "tests/test_fano_known_coefficient_reconciliation.py"
+      - "tests/test_fano_49_spectral_coefficient_reconciliation.py"
       - ".github/workflows/q6-fano-support4-coefficient-grid.yml"
   workflow_dispatch:
 permissions:
@@ -12,20 +16,27 @@ permissions:
 jobs:
   exact-search:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate exact finite domain
-        run: python -m unittest discover -s tests -p 'test_fano_ybe_support4_coefficient_grid_search.py' -v
+      - name: Validate exact finite domain and known coefficients
+        run: |
+          python -m unittest discover -s tests -p 'test_fano_ybe_support4_coefficient_grid_search.py' -v
+          python -m unittest discover -s tests -p 'test_fano_known_coefficient_reconciliation.py' -v
+          python -m unittest discover -s tests -p 'test_fano_49_spectral_coefficient_reconciliation.py' -v
       - name: Exhaustive exact Hecke and braid search
         run: |
           mkdir -p build
           python experiments/fano_ybe_support4_coefficient_grid_search.py | tee build/q6_fano_support4_coefficient_grid.json
+      - name: Reconcile known 25-orbital operators
+        run: python experiments/fano_known_coefficient_reconciliation.py | tee build/q6_fano_known_coefficients.json
+      - name: Reconcile separate 49x49 spectral ansatz
+        run: python experiments/fano_49_spectral_coefficient_reconciliation.py | tee build/q6_fano_49_spectral_coefficients.json
       - uses: actions/upload-artifact@v4
         with:
-          name: q6-fano-support4-coefficient-grid
-          path: build/q6_fano_support4_coefficient_grid.json
+          name: q6-fano-coefficient-reconciliation
+          path: build/*.json
           if-no-files-found: error
