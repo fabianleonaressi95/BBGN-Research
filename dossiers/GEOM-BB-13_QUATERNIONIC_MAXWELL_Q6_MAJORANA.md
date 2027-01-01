@@ -351,3 +351,16 @@ After choosing one of the two cyclic orientations on \(L\), the augmentation ide
 This reconciles PR #113 (equivariant unoriented local equilateral frame) with PR #114 (obstruction to globally coherent cyclic orientations). The exact audit and standard-library test are in `certificates/geom_bb_13_fano_c3_intertwiner.py` and `tests/test_geom_bb_13_fano_c3_intertwiner.py`.
 
 **Status:** local Fano–C3 module map EXACT_CERTIFICATE after a local orientation; global orientation IMPOSSIBLE; transport between different fibres OPEN.
+
+
+## 12. Binocular observer and the Q6 doublet — GEOM-BB-13G
+
+The binocular extension is recorded in `dossiers/GEOM-BB-13G_BINOCULAR_Q6_MAJORANA_VIERBEIN.md`. It starts from the already existing split \((\gamma_1,\gamma_2,\gamma_3)\oplus(\gamma_4,\gamma_5,\gamma_6)\) and the diagonal \(SO(3)\) action; it does not introduce a new six-dimensional carrier.
+
+For camera frames \(R_L,R_R\in SO(3)\), the relative orientation \(Q_{\rm bin}=R_L^{-1}R_R\) is invariant under a common change of world frame. This relative variable is not supplied by the diagonal Majorana action itself. The two-block decomposition permits an algebraic \(SO(3)_L\times SO(3)_R\) extension, but its physical interpretation as independent eye rotations remains OPEN. The multiplicity-space commutant \(M_2(\mathbb R)\) (orthogonal part \(O(2)\)) is distinct from the relative spatial rotation in \(SO(3)\).
+
+The dossier adds the baseline \(b=r_R-r_L\), calibrated ray triangulation, the conditional rectified pinhole law \(Z=fB/d\), and the relative tetrad \(\Lambda_{\rm bin}=E_L^{-1}E_R\). Only when the tetrads share a timelike leg does the relative Lorentz transformation reduce to a spatial rotation; otherwise boosts must be retained.
+
+**Status:** diagonal Q6 action and relative-frame invariance PROVED / EXACT_CERTIFICATE; calibrated stereo geometry PROVED under stated camera assumptions; physical Q6-eye identification and Lorentzian Q6 lift OPEN.
+
+The exact finite audit is `certificates/geom_bb_13g_binocular_q6_audit.py`; test: `tests/test_geom_bb_13g_binocular_q6_audit.py`.
