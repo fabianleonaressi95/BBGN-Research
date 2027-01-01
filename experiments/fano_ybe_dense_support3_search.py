@@ -65,4 +65,5 @@ if __name__ == "__main__":
     report = run_search()
     print(json.dumps(report, indent=2, sort_keys=True))
     assert report["candidate_count"] == 73600
-    assert report["hecke_survivors"] >= len(report["braid_solutions"])
+    assert report["hecke_survivors"] == 0
+    assert report["braid_solutions"] == []
