@@ -125,3 +125,5 @@ No CI workflow or automatic merge is part of this phase.
 
 - **GEOM-BB-13G — Binocular Q6 / Majorana / vierbein bridge:** `GEOM-BB-13G_BINOCULAR_Q6_MAJORANA_VIERBEIN.md` (relative eye frame, baseline, stereo triangulation, relative tetrads; physical Q6-eye identification OPEN).
 - **GEOM-BB-13H — Common/relative Q6 rotations:** `GEOM-BB-13H_COMMON_RELATIVE_Q6_ROTATIONS.md` (explicit \(\mathfrak{so}(3)_L\oplus\mathfrak{so}(3)_R\), common/relative brackets, and Clifford spin-bivector action).
+
+- **GEOM-BB-13I — Leibniz binocular finite/infinitesimal bridge:** `GEOM-BB-13I_LEIBNIZ_BINOCULAR_FINITE_INFINITESIMAL_BRIDGE.md` (global relative-pose factorisation; local midpoint/log chart; exact Leibniz angular-velocity identity; Q6 relative block generator; quaternion double-cover convention).
