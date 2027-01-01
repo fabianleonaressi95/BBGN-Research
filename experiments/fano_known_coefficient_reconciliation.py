@@ -12,8 +12,8 @@ N = 25
 KNOWN = {
     "identity": {0: 1, 7: 1},
     "flip": {0: 1, 10: 1},
-    "diagonal_projector_D": {0: 1, 3: 1},
-    "signed_Fano_flip_2D_minus_P": {0: 1, 3: 2, 10: -1},
+    "diagonal_projector_D": {0: 1},
+    "signed_Fano_flip_2D_minus_P": {0: 1, 10: -1},
 }
 
 
