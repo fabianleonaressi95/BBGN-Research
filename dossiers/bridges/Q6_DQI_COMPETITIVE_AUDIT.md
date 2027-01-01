@@ -69,6 +69,18 @@ The companion script independently asserts the recurrence values and all four co
 
 **Caveat:** these are nonlinear-leaf counts only. They exclude CNOTs, controlled-input ANDs, workspace, circuit scheduling, measurement-based uncomputation, and verifier-specific costs. The official DQI metric also depends quadratically on the total live qubit count and includes a failure-rate repetition factor.
 
+## Important distinction: optimized nested tower prior art
+
+A deeper inspection of the public DQI implementation shows that it already uses the nested tower
+\[
+GF(2^{12})=GF((GF(2^3)^2)^2),
+\]
+with an intermediate GF(64) level. Its README reports 54 ANDs for this nested-tower multiplier (18 for GF(64), built from three GF(8) products), and 78 ANDs for inversion. Its later GF(4^6)-CRT multiplier reports 42 ANDs. Thus the naive 63-leaf Q6 recurrence is not a fair substitute for the optimized 54-AND tower; it is strictly worse than both public constructions. The Q6 GF(64) subfield is the same unique abstract subfield, but an explicit basis map is required to identify register coordinates.
+
+The same public implementation reports a 70-step divstep decoder, packed f/g remainder bank, quotient stashing in registers released by division by x, and recomputed swap bits. It reports Q=1,811 and T=966,684 for v4 under its verifier. These are external, author-reported results, not independently reproduced here. Its README names sharing the phase-2 v_f and v_g arrays (about two registers) as a remaining small optimization target.
+
+See the companion dossier `Q6_DQI_PUBLIC_PRIOR_ART_AND_NEXT_EXPERIMENT.md` for the detailed comparison and a controlled Q6-basis ablation protocol.
+
 ## Implication for BBGN/Q6
 
 - **EXACT_CERTIFICATE:** the Q6 two-register coordinate representation of GF(2^12), its basis conversion, and the multiplication identity in the parent dossier.
