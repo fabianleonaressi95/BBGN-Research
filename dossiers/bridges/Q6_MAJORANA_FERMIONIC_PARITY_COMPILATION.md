@@ -582,3 +582,22 @@ leaves remain abstract. This bounded local search is not a
 global-optimality proof and does not establish a physical Majorana
 measurement protocol, non-Clifford implementation, backend compilation,
 routing, fault-tolerant overhead, or end-to-end DQI score.
+
+
+## 21. Iterated perturbation and insertion descent
+
+The next search changes strategy rather than extending contiguous block
+lengths. Starting from the best length-eight block-refined order, it creates
+eight deterministic perturbations using one through six pair swaps, then
+runs the existing best-improvement single-leaf insertion descent (two
+passes) from each perturbed order. The incumbent is retained, so this
+procedure cannot worsen the recorded objective. Random seed: 20270109.
+
+**Evidence status: pending focused CI.** No perturbation-search improvement
+is claimed until the scheduler output and focused regression suite complete.
+
+**Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
+leaves remain abstract. This multi-start local search is not a
+global-optimality proof and does not establish a physical Majorana
+measurement protocol, non-Clifford implementation, backend compilation,
+routing, fault-tolerant overhead, or end-to-end DQI score.
