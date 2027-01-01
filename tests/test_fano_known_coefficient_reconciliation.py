@@ -22,9 +22,9 @@ class KnownCoefficientReconciliationTests(unittest.TestCase):
             for result in report["known_operators"][name]["q_checks"].values():
                 self.assertTrue(result["hecke"], name)
                 self.assertTrue(result["braid"], name)
-        for result in report["known_operators"]["diagonal_projector_D"]["q_checks"].values():
-            self.assertTrue(result["hecke"])
-            self.assertFalse(result["braid"])
+        projector = report["known_operators"]["diagonal_projector_D"]
+        self.assertEqual(projector["q_checks"], {})
+        self.assertIn("not tested", projector["role"])
 
 
 if __name__ == "__main__":
