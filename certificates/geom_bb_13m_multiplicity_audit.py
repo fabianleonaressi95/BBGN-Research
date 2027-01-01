@@ -3,6 +3,8 @@
 from sympy import I, Matrix, Rational, eye, simplify
 
 def check_zero(M):
+    if getattr(M, "shape", None) is None:
+        return simplify(M) == 0
     return all(simplify(x) == 0 for x in M)
 
 def main():
