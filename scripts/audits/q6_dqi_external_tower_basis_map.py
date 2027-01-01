@@ -238,7 +238,8 @@ def main():
     print("PASS: subfield, cross-coupling, and quotient blocks each have rank 6")
     print(f"LINEAR SYNTHESIS BASELINE: {xor_count} row-XORs + {swap_count} wire swaps")
     print("This is a Gaussian-elimination synthesis count, not a CNOT optimum.")
-\n    print("tower-coordinate basis vector -> Q6-coordinate image:")
+
+    print("tower-coordinate basis vector -> Q6-coordinate image:")
     for j, col in enumerate(tower_to_q6):
         print(f"  e{j:02d} -> 0x{col:03x}")
     print("inverse columns:")
