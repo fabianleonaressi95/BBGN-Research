@@ -22,4 +22,4 @@ jobs:
       - name: Exact finite audit
         run: python certificates/geom_bb_13d_spin_obstruction.py
       - name: Unit tests
-        run: python -m unittest tests.test_geom_bb_13d_spin_obstruction -v
+        run: python -m unittest discover -s tests -p 'test_geom_bb_13d_spin_obstruction.py' -v
