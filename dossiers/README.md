@@ -133,3 +133,5 @@ No CI workflow or automatic merge is part of this phase.
 - **GEOM-BB-13K — Wigner rotation / spinor / quadrimomentum:** `GEOM-BB-13K_WIGNER_SPINOR_QUADRIMOMENTUM.md` (momentum-dependent canonical Wigner rotation, explicit SL(2,C)→SU(2) lift, Hermitian momentum covariance, massive/massless distinction, Q6 representation caveats).
 
 - **GEOM-BB-13L — Wigner SU(2) / binocular Spin(6) branching:** `GEOM-BB-13L_WIGNER_BINOCULAR_SPIN6_BRANCHING.md` (chiral spinors restrict as (2,2) under SU(2)L×SU(2)R; diagonal action gives 3⊕1, one-factor action gives 2⊕2; exact centre obstruction and branching audit).
+
+- **GEOM-BB-13M — Relative binocular pose and Spin(6) multiplicity selector:** `GEOM-BB-13M_RELATIVE_POSE_MULTIPLICITY_SELECTOR.md` (relative pose acts on the multiplicity doublet; spectral line pair is canonical as an unordered pair; local principal-chart ordering exists; global continuous ordered selection and Fano/Singer intertwiner remain OPEN/obstructed).
