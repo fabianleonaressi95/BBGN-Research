@@ -413,10 +413,25 @@ deterministic tie-break, exact GF(2) mask checks, and clean-uncomputation
 invariant. The report continues to expose the single-leaf insertion result
 separately from the block-refined result.
 
-Focused CI is pending for this extension. No four-leaf improvement is
-claimed before the scheduler output and regression suite complete.
+**Evidence status: focused CI PASS.** GitHub Actions run
+`53113222803`, job `164471597438`, completed successfully. The focused
+regression suite reported **42 tests and 72 subtests passed**.
 
-**Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
-leaves remain abstract; no global-optimality proof, physical Majorana
-measurement protocol, non-Clifford implementation, backend compilation,
-routing, fault-tolerant overhead, or end-to-end DQI score is claimed.
+With contiguous block lengths two, three, and four enabled, the scheduler
+evaluated **32,774** block-relocation schedules for `MUL_TK_K` and
+**37,456** for `MUL_KK_K`. The best peaks remained **33** and **30**
+clean parity ancillas, respectively: no improvement over the single-leaf
+insertion results. Parity CNOT totals remained **314** and **356**, with
+42 abstract Toffoli leaves and zero XOR recomputations. One `MUL_TK_K`
+start and two `MUL_KK_K` starts reached block-search local optima.
+
+The CI output reports the combined length-two/three/four neighborhood; it
+does not isolate a separate length-four-only optimum. The supported
+conclusion is that this combined neighborhood did not improve the best
+known schedules. This remains NUMERIC / HEURISTIC, not a global-optimality
+certificate.
+
+**Limits:** logical reversible CNOT/Toffoli scheduling only. The 42 Toffoli
+leaves remain abstract; no physical Majorana measurement protocol,
+non-Clifford implementation, backend compilation, routing, fault-tolerant
+overhead, or end-to-end DQI score is claimed.
