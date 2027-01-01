@@ -7,6 +7,7 @@ existing 2,058 exact braid equations into polynomials in e_0,...,e_24,t.
 """
 from collections import defaultdict
 from itertools import product
+from fractions import Fraction
 import json
 
 from fano_ybe_system import gl32,orbital_index,braid_equations
@@ -79,8 +80,8 @@ def run_audit():
     # E_F=(I+R_F)/2=A_0 + A_7/2 - A_10/2.
     signed_projector=[0]*25
     signed_projector[0]=1
-    signed_projector[7]=0.5
-    signed_projector[10]=-0.5
+    signed_projector[7]=Fraction(1,2)
+    signed_projector[10]=Fraction(-1,2)
     samples=[]
     for name,e,t,expected in (
         ("zero_idempotent",zero,0,True),
