@@ -47,8 +47,9 @@ The first audit compared one bilinear multiplication plus one wrapper pair in ea
 
 The pinned `dqi/bounds_k20.json` gives:
 - Phase 1: `sum(R) = 3710` bilinear products per direction.
-- Phase 2: `sum(M2) = 1260) bilinear products per direction.
-- Total: 4,970 products per direction, 9,940 across forward and reverse recurrences.
+- Phase 2: `sum(M2) = 1260 bilinear products per direction.
+- Changed products (`MUL_TK_K`): 4,970 per direction, 9,940 across forward and reverse recurrences.
+- In addition, each of the 70 steps in each direction and each phase performs one unchanged `MUL_KT_K`: 280 such products total. These are present in both variants and must be included in any complete emitter subtotal.
 - There are 70 forward and 70 reverse steps in each phase, hence 280 wrapper pairs total.
 
 Using the source-emitter costs from the audit:
@@ -56,7 +57,7 @@ Using the source-emitter costs from the audit:
 - folded `MUL_KK_K`: 1,086 CNOT per bilinear product;
 - one `_to_tower` + `_from_tower` pair: 122 CNOT.
 
-The corrected schedule totals are therefore:
+The corrected changed-subtotal is therefore:
 [
 C_{public}=9940\cdot974+280\cdot122=9,715,720,
 ]
@@ -88,7 +89,7 @@ The algebraic audit passed in GitHub Actions run #331, commit `9c191d0d75b8e4dc1
 - 4096 deterministic seeded input-pair checks for both maps;
 - 42 tests and 72 subtests in the focused suite.
 
-The expanded recurrence-multiplicity audit is now in the focused CI workflow. Its corrected result must be taken from the new run after this commit, not retroactively attributed to run #331.
+The expanded recurrence-multiplicity audit is in the focused CI workflow. The follow-up script now explicitly includes the unchanged 280 `MUL_KT_K` operations in both displayed totals, rather than presenting the changed subtotal as the whole multiplication schedule. Its corrected result must be taken from a CI run after this commit, not retroactively attributed to run #331.
 
 ## 7. Evidence boundary
 
