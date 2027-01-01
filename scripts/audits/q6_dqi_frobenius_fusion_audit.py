@@ -4,7 +4,7 @@
 Run: python3 scripts/audits/q6_dqi_frobenius_fusion_audit.py
 Standard library only. 12-bit words use bit i as the coefficient of x^i.
 """
-from itertools import product
+import random
 
 P = 0x1053  # x^12 + x^6 + x^4 + x + 1
 MASK = (1 << 12) - 1
@@ -78,6 +78,81 @@ def gauss_jordan_cost(cols):
     assert rows == [1 << i for i in range(12)]
     return xors + 3 * swaps, xors, swaps
 
+def columns_to_rows(cols):
+    return [sum(((cols[j] >> i) & 1) << j for j in range(12))
+            for i in range(12)]
+
+def permutation_swaps(permutation):
+    seen = set()
+    cycles = 0
+    for start in range(12):
+        if start not in seen:
+            cycles += 1
+            j = start
+            while j not in seen:
+                seen.add(j)
+                j = permutation[j]
+    return 12 - cycles
+
+def permute_columns(cols, permutation):
+    return tuple(cols[j] for j in permutation)
+
+def matrix_product(left, right):
+    out = []
+    for row in left:
+        value = 0
+        for j in range(12):
+            if (row >> j) & 1:
+                value ^= right[j]
+        out.append(value)
+    return out
+
+def inverse_rows(rows):
+    work = [[rows[i], 1 << i] for i in range(12)]
+    for col in range(12):
+        pivot = next((r for r in range(col, 12)
+                      if (work[r][0] >> col) & 1), None)
+        assert pivot is not None
+        work[col], work[pivot] = work[pivot], work[col]
+        for r in range(12):
+            if r != col and ((work[r][0] >> col) & 1):
+                work[r][0] ^= work[col][0]
+                work[r][1] ^= work[col][1]
+    return [entry[1] for entry in work]
+
+def fused_permutation_search(cols, trials=50_000, seed=20270101):
+    baseline = gauss_jordan_cost(cols)
+    best_cost = baseline[0]
+    best_perm = tuple(range(12))
+    best_detail = (baseline[1], baseline[2], 0)
+    best_nonidentity = None
+    rng = random.Random(seed)
+    for _ in range(trials):
+        perm = list(range(12))
+        rng.shuffle(perm)
+        perm = tuple(perm)
+        candidate = permute_columns(cols, perm)
+        _, xors, swaps = gauss_jordan_cost(candidate)
+        input_swaps = permutation_swaps(perm)
+        cost = xors + 3 * swaps + 3 * input_swaps
+        detail = (xors, swaps, input_swaps)
+        if cost < best_cost:
+            best_cost, best_perm, best_detail = cost, perm, detail
+        if perm != tuple(range(12)):
+            if best_nonidentity is None or cost < best_nonidentity[0]:
+                best_nonidentity = (cost, perm, detail)
+
+    permuted_rows = columns_to_rows(permute_columns(cols, best_perm))
+    p_inverse_rows = [
+        sum(1 << j for j in range(12) if best_perm[j] == i)
+        for i in range(12)
+    ]
+    assert matrix_product(permuted_rows, p_inverse_rows) == columns_to_rows(cols)
+    assert matrix_product(columns_to_rows(cols),
+                          inverse_rows(columns_to_rows(cols))) == [
+                              1 << i for i in range(12)]
+    return baseline, (best_cost, best_perm, best_detail), best_nonidentity
+
 def main():
     alpha = 0x002
     beta = gf_pow(alpha, 65)
@@ -139,8 +214,20 @@ def main():
     assert cf[0] == 46
     assert cfused[0] == 55
     assert cseq - cfused[0] == 43
-    print("PASS: exact 4096-input composition and field-semantic checks.")
-    print("Caveat: Gauss-Jordan heuristic only; not a compiled circuit or optimum proof.")
+
+    baseline, best, best_nonidentity = fused_permutation_search(fused_cols)
+    print("Fused-map input-wire permutation search:")
+    print(f"  baseline={baseline[0]} CNOT-equivalent")
+    print("  trials=50000; seed=20270101")
+    print(f"  best={best[0]} CNOT-equivalent; permutation={list(best[1])}")
+    print(f"  best detail: row XOR={best[2][0]}, row SWAP={best[2][1]}, "
+          f"input SWAP={best[2][2]}")
+    if best_nonidentity is not None:
+        print(f"  best nonidentity={best_nonidentity[0]} CNOT-equivalent")
+    assert best[0] <= baseline[0]
+    print("PASS: exact 4096-input composition, field semantics, and "
+          "selected synthesis factorization.")
+    print("Caveat: seeded heuristic only; not a compiled circuit or optimum proof.")
 
 if __name__ == "__main__":
     main()
