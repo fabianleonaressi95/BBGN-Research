@@ -1,0 +1,33 @@
+name: Q6 Fano exact orbital ideal export
+on:
+  pull_request:
+    paths:
+      - "experiments/q6_25_orbital_ideal_export.py"
+      - "experiments/fano_25_orbital_idempotent_reduction.py"
+      - "experiments/fano_25_orbital_idempotent_ybe.py"
+      - "experiments/fano_ybe_system.py"
+      - "tests/test_q6_25_orbital_ideal_export.py"
+      - ".github/workflows/q6-fano-orbital-saturation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-ideal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test exact ideal construction
+        run: python -m unittest discover -s tests -p 'test_q6_25_orbital_ideal_export.py' -v
+      - name: Export all exact generators
+        run: |
+          mkdir -p build
+          python experiments/q6_25_orbital_ideal_export.py > build/q6_25_orbital_ideal.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-25-orbital-exact-ideal
+          path: build/q6_25_orbital_ideal.json
+          if-no-files-found: error
