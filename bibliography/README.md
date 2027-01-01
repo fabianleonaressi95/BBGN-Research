@@ -33,5 +33,5 @@ Full URLs, scope notes, and audit targets are in `sources/`.
 
 - Hanqing Zhao, Jung-Shen B. Tai, Jin-Sheng Wu, and Ivan I. Smalyukh, “Liquid crystal defect structures with Möbius strip topology,” *Nature Physics* **19**, 451–459 (2023), DOI: https://doi.org/10.1038/s41567-022-01851-1. Primary experimental and theoretical source for Möbiusons as folded soliton–vortex assemblies in nonpolar chiral liquid crystals.
 - “Pascal theorem,” *Encyclopedia of Mathematics*, https://encyclopediaofmath.org/wiki/Pascal_theorem. States Pascal collinearity and the dual Brianchon concurrency theorem.
-- Luigi Cremona, *Elements of Projective Geometry*, English translation by Charles Leudesdorf (189 Cremona edition; digitized text), section on Pascal and Brianchon; historical source consulted for the six-point/six-tangent formulations. https://free.downloads.tuxfamily.net/openmathdep/geometry_projective/Projective_Geometry-Cremona.pdf
+- Luigi Cremona, *Elements of Projective Geometry*, translated by Charles Leudesdorf (Oxford: Clarendon Press, 1885), especially the historical discussion of Pascal's mystic hexagram and Brianchon's correlative theorem. Digitized copy: https://free.downloads.tuxfamily.net/openmathdep/geometry_projective/Projective_Geometry-Cremona.pdf
 
