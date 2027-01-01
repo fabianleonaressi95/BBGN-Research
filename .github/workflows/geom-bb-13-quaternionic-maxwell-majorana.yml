@@ -1,0 +1,30 @@
+name: GEOM-BB-13 quaternionic-Maxwell-Majorana exact audit
+
+on:
+  push:
+    paths:
+      - "certificates/geom_bb_13_quaternionic_maxwell_majorana_audit.py"
+      - "tests/test_geom_bb_13_quaternionic_maxwell_majorana.py"
+      - ".github/workflows/geom-bb-13-quaternionic-maxwell-majorana.yml"
+  pull_request:
+    paths:
+      - "certificates/geom_bb_13_quaternionic_maxwell_majorana_audit.py"
+      - "tests/test_geom_bb_13_quaternionic_maxwell_majorana.py"
+      - ".github/workflows/geom-bb-13-quaternionic-maxwell-majorana.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact algebra audit
+        run: python certificates/geom_bb_13_quaternionic_maxwell_majorana_audit.py
+      - name: Run focused test
+        run: python -m pytest -q tests/test_geom_bb_13_quaternionic_maxwell_majorana.py
