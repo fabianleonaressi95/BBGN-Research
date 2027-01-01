@@ -12,6 +12,12 @@ on:
       - "experiments/fano_49_spectral_ybe_audit.py"
       - "tests/test_fano_49_spectral_ybe_audit.py"
       - "docs/q6_fano_49_spectral_ybe_audit.md"
+      - "experiments/fano_25_orbital_idempotent_reduction.py"
+      - "tests/test_fano_25_orbital_idempotent_reduction.py"
+      - "docs/q6_fano_25_orbital_idempotent_reduction.md"
+      - "experiments/fano_25_orbital_idempotent_ybe.py"
+      - "tests/test_fano_25_orbital_idempotent_ybe.py"
+      - "docs/q6_fano_25_orbital_idempotent_ybe.md"
       - ".github/workflows/q6-fano-support4-coefficient-grid.yml"
   workflow_dispatch:
 permissions:
@@ -31,6 +37,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_fano_known_coefficient_reconciliation.py' -v
           python -m unittest discover -s tests -p 'test_fano_49_spectral_coefficient_reconciliation.py' -v
           python -m unittest discover -s tests -p 'test_fano_49_spectral_ybe_audit.py' -v
+          python -m unittest discover -s tests -p 'test_fano_25_orbital_idempotent_reduction.py' -v
+          python -m unittest discover -s tests -p 'test_fano_25_orbital_idempotent_ybe.py' -v
       - name: Exhaustive exact Hecke and braid search
         run: |
           mkdir -p build
@@ -41,8 +49,12 @@ jobs:
         run: python experiments/fano_49_spectral_coefficient_reconciliation.py | tee build/q6_fano_49_spectral_coefficients.json
       - name: Audit all 16 spectral Hecke points for braid/YBE
         run: python experiments/fano_49_spectral_ybe_audit.py | tee build/q6_fano_49_spectral_ybe.json
+      - name: Compute exact 25-orbital multiplication and idempotent equations
+        run: python experiments/fano_25_orbital_idempotent_reduction.py | tee build/q6_fano_25_orbital_idempotents.json
+      - name: Transform all exact braid equations to idempotent coordinates
+        run: python experiments/fano_25_orbital_idempotent_ybe.py | tee build/q6_fano_25_orbital_idempotent_ybe.json
       - uses: actions/upload-artifact@v4
         with:
-          name: q6-fano-coefficient-reconciliation
+          name: q6-fano-algebraic-reduction
           path: build/*.json
           if-no-files-found: error
