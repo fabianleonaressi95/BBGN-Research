@@ -144,3 +144,21 @@ hardware depth. Commutation alone does not prove a one-round physical schedule.
 
 CI run is pending at the time of this dossier update; no PASS is claimed until
 the new job completes.
+
+
+### Result of the exact audit (CI run 53104945331, step 10)
+
+The negative result is decisive for this reuse hypothesis:
+
+| Representation | Independent X/Y requests | Distinct commuting observables | Reuse |
+|---|---:|---:|---:|
+| `MUL_TK_K` | 84 | 84 | 0 |
+| `MUL_KK_K` | 84 | 84 | 0 |
+
+All 84 masks are distinct across the two banks in each representation. Therefore **there is no reduction in the number of parity measurements by deduplicating identical Majorana parity observables**. The exhaustive eigenvalue checks (4096 occupation states per distinct mask) and all 42 four-outcome AND-projector truth tables passed.
+
+The Majorana-string weights (number of Majorana generators in each product) were reported by CI:
+- `MUL_TK_K`: X counts by weight `{2:2, 4:7, 6:7, 8:8, 10:3, 12:3, 14:4, 16:6, 18:2}`; Y counts `{2:2, 6:2, 8:1, 10:10, 12:12, 14:6, 16:6, 18:2, 20:1}`.
+- `MUL_KK_K`: X and Y each have `{2:2, 6:2, 8:1, 10:10, 12:12, 14:6, 16:6, 18:2, 20:1}`.
+
+**Consequence:** the prior XOR-DAG CNOT reductions (728→314 and 840→356) concern reversible linear parity-network synthesis, not reuse of duplicate measured observables. The measurement-deduplication route yields zero savings and is rejected. The remaining meaningful route is coherent parity-network scheduling/liveness and its ancilla/depth trade-off, while separately accounting for the 42 nonlinear AND resources.
