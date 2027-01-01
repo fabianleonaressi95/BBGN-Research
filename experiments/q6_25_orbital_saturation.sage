@@ -44,6 +44,22 @@ J1_identity=ideal([e1[i]-(1 if i in (0,7) else 0) for i in range(25)])
 I1a,exp1_zero=I1.saturation(J1_zero)
 I1_non_scalar,exp1_identity=I1a.saturation(J1_identity)
 
+# Independently substitute the previously identified non-scalar idempotent
+# E_F = A_0 + (1/2) A_7 - (1/2) A_10 into every t=1 generator.
+ef_values=[QQ(0)]*25
+ef_values[0]=QQ(1)
+ef_values[7]=QQ(1)/2
+ef_values[10]=-QQ(1)/2
+ef_idem_residuals=[g(*ef_values) for g in g1_idem]
+ef_braid_residuals=[g(*ef_values) for g in g1_braid]
+ef_idem_zero=all(r == 0 for r in ef_idem_residuals)
+ef_braid_zero=all(r == 0 for r in ef_braid_residuals)
+if not (ef_idem_zero and ef_braid_zero):
+    raise ArithmeticError(
+        "Known E_F point failed exact t=1 substitution: "
+        f"idempotent_zero={ef_idem_zero}, braid_zero={ef_braid_zero}"
+    )
+
 report={
  "generic_coefficient_field":str(K),
  "generic_ring":str(P),
@@ -62,7 +78,14 @@ report={
    "identity_scalar_saturation_exponent":int(exp1_identity),
    "non_scalar_ideal_dimension":I1_non_scalar.dimension(),
    "non_scalar_ideal_is_unit":bool(I1_non_scalar.is_one()),
-   "known_non_scalar_point_EF":[ "1","1/2","-1/2" ]
+   "known_non_scalar_point_EF":[ "1","1/2","-1/2" ],
+   "known_non_scalar_point_EF_exact_substitution":{
+     "idempotent_generators_checked":len(ef_idem_residuals),
+     "braid_generators_checked":len(ef_braid_residuals),
+     "all_idempotent_residuals_zero":ef_idem_zero,
+     "all_braid_residuals_zero":ef_braid_zero,
+     "maximum_absolute_residual":"0"
+   }
  },
  "interpretation":"The QQ(t) saturation classifies the generic parameter fibre. The separate t=1 fibre records special solutions such as E_F. The exceptional t=-1 fibre requires the original Hecke equations and is not covered by idempotent coordinates."
 }
