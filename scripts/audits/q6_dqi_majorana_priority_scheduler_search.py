@@ -16,6 +16,20 @@ from q6_dqi_mul_kk_k_ablation import (
 from q6_dqi_majorana_liveness_schedule import candidate_orders
 
 
+_FANOUT_CACHE = {}
+_ORIGINAL_FANOUT = base.fanout_gates
+
+
+def cached_fanout(terms, and_base, output_base):
+    key = (tuple(tuple(t) for t in terms), and_base, output_base)
+    if key not in _FANOUT_CACHE:
+        _FANOUT_CACHE[key] = _ORIGINAL_FANOUT(terms, and_base, output_base)
+    return _FANOUT_CACHE[key]
+
+
+base.fanout_gates = cached_fanout
+
+
 POLICIES = (
     "critical_ccx",
     "critical_cx",
