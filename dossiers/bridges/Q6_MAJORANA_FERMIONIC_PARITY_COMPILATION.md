@@ -229,3 +229,18 @@ braiding or a physical non-Clifford gadget.
 **Still OPEN:** globally optimal ordering, depth optimization, physical
 Majorana parity measurement, non-Clifford realization, routing, fault-tolerant
 overhead, and end-to-end DQI decoder compilation or score improvement.
+
+
+## 11. Expanded parity-leaf order search
+
+The lifetime-aware scheduler now supplements the 43 structured orders with
+**4,096 seeded random permutations** of the 42 nonlinear leaves for each
+representation. The seed is fixed (`20270101 + term_count`) so CI runs are
+reproducible. Every candidate is checked to be a permutation of all leaves;
+the existing exact GF(2) output-mask checks and reversible uncomputation
+invariants remain active.
+
+The objective remains lexicographic: minimize peak live clean parity
+ancillas, then total parity CNOTs, then recomputation count. This is a
+heuristic search, not a global optimality proof. Results are pending the
+dedicated CI run; no improvement is claimed until it passes.
