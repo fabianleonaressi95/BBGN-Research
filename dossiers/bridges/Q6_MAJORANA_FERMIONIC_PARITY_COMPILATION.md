@@ -307,10 +307,50 @@ This is a larger local neighborhood than pair swaps, but still not an
 exhaustive search over all permutations and not a global-optimality
 certificate.
 
+**Evidence status: focused CI PASS.** GitHub Actions run
+`53112121996` completed successfully: the scheduler ran and the focused
+regression suite reported **42 tests and 72 subtests passed**. The broader
+bridge-audit workflow is not used as a gate for this scheduling experiment.
+
+The deterministic search evaluated 43,050 insertion schedules per
+representation. For `MUL_TK_K`, the best peak remained **33** clean parity
+ancillas (from 33 after pair-swap refinement); 1 start reached a single-leaf
+insertion local optimum. For `MUL_KK_K`, the best peak fell from **34 to
+32**; 7 starts reached a single-leaf insertion local optimum. In both
+representations the parity CNOT totals remained **314** and **356**,
+respectively, with **42 abstract Toffoli leaves** and **zero XOR
+recomputations**. Pair-swap refinement had evaluated 30,135 schedules for
+`MUL_TK_K` and 24,108 for `MUL_KK_K`.
+
+These are NUMERIC / HEURISTIC results for a deterministic local search, not
+a global-optimality certificate. The bridge-audit workflow was still
+in progress when this focused result was recorded. All previous evidence
+limits remain: logical reversible CNOT/Toffoli scheduling only, abstract
+Toffoli leaves, and no physical Majorana gadget, backend compilation,
+routing, fault-tolerant overhead, or end-to-end DQI decoder gain.
+
+
+## 14. Contiguous two-leaf insertion neighborhood
+
+The single-leaf insertion refinement is extended with a deterministic
+block-relocation neighborhood. Each candidate removes a contiguous block
+of two adjacent nonlinear leaves and reinserts that block at every distinct
+position in the shortened order. The objective and deterministic tie-break
+are unchanged: peak live clean parity ancillas, total parity CNOTs,
+recomputed XOR nodes, then the leaf-order tuple.
+
+The search starts from the best single-leaf insertion order and the three
+best orders from the original seeded scan. Each start receives at most two
+best-improvement passes. Identical starts are deduplicated; the implementation
+counts schedule evaluations and starts terminating at a block-insertion
+local optimum. It asserts that the result is no worse than the single-leaf
+insertion result, the pair-swap result, or the original 4,139-order scan.
+
 **Evidence status:** implementation added on branch
-`research/q6-dqi-parity-insertion-search`; CI results pending. No new
-ancilla or CNOT improvement is claimed until CI reports measured results.
-All previous evidence limits remain: logical reversible CNOT/Toffoli
-scheduling only, abstract Toffoli leaves, and no physical Majorana gadget,
-backend compilation, routing, fault-tolerant overhead, or end-to-end DQI
-decoder gain.
+`research/q6-dqi-parity-block-insertion-search`; focused CI results pending.
+No additional ancilla improvement is claimed until the new workflow reports
+its measured results. This remains a bounded local heuristic, not an
+exhaustive permutation search or global-optimality proof. The model still
+contains abstract Toffoli leaves and does not implement a physical Majorana
+measurement or non-Clifford gadget, backend compilation, routing,
+fault-tolerant overhead, or end-to-end DQI decoder gain.
