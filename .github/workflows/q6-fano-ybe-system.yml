@@ -1,0 +1,30 @@
+name: Q6 Fano full orbital Hecke-YBE system
+on:
+  pull_request:
+    paths:
+      - "experiments/fano_ybe_system.py"
+      - "tests/test_fano_ybe_system.py"
+      - ".github/workflows/q6-fano-ybe-system.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact polynomial-system tests
+        run: python -m unittest discover -s tests -p 'test_fano_ybe_system.py' -v
+      - name: Generate exact system report
+        run: |
+          mkdir -p build
+          python experiments/fano_ybe_system.py > build/q6_fano_ybe_system.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-fano-ybe-polynomial-system
+          path: build/q6_fano_ybe_system.json
+          if-no-files-found: error
