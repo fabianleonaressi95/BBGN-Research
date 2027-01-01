@@ -35,7 +35,7 @@ For \(g\in GL(3,2)\), let \(g\cdot p\) be its action on the nonzero binary vecto
 \]
 This is an entirely rational (indeed integral) formula. It follows directly by applying \(g\) to \(b_j=e_j-e_7\) and reading the first six coordinates.
 
-The action is faithful because the action of \(GL(3,2)\) on its seven nonzero vectors is faithful. Since it is induced by permutations of the seven standard orthonormal coordinates, it preserves the inherited Euclidean metric. In the non-orthonormal \(b\)-basis this is precisely
+The action is faithful because the action of \(GL(3,2)\) on its seven nonzero vectors is faithful. The exact audit also checks that all 168 induced permutations of the seven points are even; hence \(\det\rho(g)=+1\) and the image lies in \(SO(6)\), not merely \(O(6)\). Since it is induced by permutations of the seven standard orthonormal coordinates, it preserves the inherited Euclidean metric. In the non-orthonormal \(b\)-basis this is precisely
 \[
 \boxed{\rho(g)^T G\rho(g)=G.}
 \]
@@ -104,9 +104,9 @@ The isometry \(S^TS=G\) is an exact algebraic identity using \(J_6^2=6J_6\), not
 
 **PROVED:** the canonical Fano six-space \(V_6\cong A_P\) carries the explicit faithful real six-dimensional representation \(\rho\) of \(GL(3,2)\).  
 **PROVED:** \(S\) gives an explicit isometry to the six Euclidean Q6 Majorana directions; the transported action \(O(g)\) is orthogonal.  
-**EXACT_CERTIFICATE:** all 168 group elements and 28,224 multiplication pairs checked with integer arithmetic; Gram invariance exact.  
+**EXACT_CERTIFICATE:** all 168 group elements and 28,224 multiplication pairs checked with integer arithmetic; Gram invariance and orientation preservation exact.  
 **PROVED:** the orthogonal action induces automorphisms of \(\mathrm{Cl}_6\) preserving the Clifford relations.  
-**OPEN:** whether the induced \(GL(3,2)\to O(6)\) representation admits a group-homomorphic lift to \(\mathrm{Pin}(6)\), and the corresponding central extension on the 8-dimensional Fock module. This is the next obstruction test.  
+**OPEN:** whether the induced \(GL(3,2)\to SO(6)\) representation admits a group-homomorphic lift to \(\mathrm{Spin}(6)\), and the corresponding central extension on the 8-dimensional Fock module. This is the next obstruction test.  
 **OPEN:** compatibility of this finite symmetry action with the already constructed quaternionic \(Sp(1)\) connection and Maxwell-helicity intertwiner.
 
 ## 7. Literature
