@@ -284,20 +284,18 @@ def main():
     wrapper_pair = 2 * len(to_tower)  # _to_tower + _from_tower, per sweep
     tk_compute = prep_cnot_cost(tk) + emit_compute_output_cx(tk)
     kk_compute = prep_cnot_cost(kk) + emit_compute_output_cx(kk)
-    tk_clear = prep_cnot_cost(tk, clear=True)
-    kk_clear = prep_cnot_cost(kk, clear=True)
-
-    # A forward compute sweep and its reverse measurement-uncompute sweep.
-    old_total = 2 * wrapper_pair + tk_compute + tk_clear
-    new_total = kk_compute + kk_clear
+    # Decoder's reverse recurrence calls emit_bilinear again; it is not the
+    # measurement-uncompute path used by TowerInverse.
+    old_total = 2 * wrapper_pair + 2 * tk_compute
+    new_total = 2 * kk_compute
     print("Pinned public source:", UPSTREAM)
     print("Bilinear terms: 42 in both variants; same 42 nonlinear AND/Toffoli terms")
     print(f"TO_TOWER CNOT program: {len(to_tower)}")
     print(f"Explicit wrapper pair per sweep: {wrapper_pair}")
-    print(f"MUL_TK_K compute CNOT: {tk_compute}; clear prep CNOT: {tk_clear}")
-    print(f"MUL_KK_K compute CNOT: {kk_compute}; clear prep CNOT: {kk_clear}")
-    print(f"Old compute+clear pair incl. two wrapper sweeps: {old_total}")
-    print(f"Candidate compute+clear pair, no wrappers: {new_total}")
+    print(f"MUL_TK_K compute CNOT per sweep: {tk_compute}")
+    print(f"MUL_KK_K compute CNOT per sweep: {kk_compute}")
+    print(f"Old forward+reverse recurrence incl. wrappers: {old_total}")
+    print(f"Candidate forward+reverse recurrence, no wrappers: {new_total}")
     print(f"Candidate delta (old-new): {old_total - new_total}")
     print("PASS: 144 basis-pair identities and 4096 seeded input pairs.")
     print("LIMIT: exact emitter-level CNOT count; not backend depth, physical qubits,")
