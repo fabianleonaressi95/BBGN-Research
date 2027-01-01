@@ -7,7 +7,7 @@ Test whether the 12-bit conversion from the public nested-tower coordinate syste
 ## Coordinate conventions
 
 - Field polynomial: (p(x)=x^{12}+x^6+x^4+x+1), encoded as `0x1053).
-- (alpha=x), and (eta=alpha^{65}), the order-63 generator of the unique (GF(64)) subfield (in this polynomial basis, `0x18c`; its six-bit relative trace coefficient below is `0x36`).
+- (alpha=x), and (eta=alpha^{65}), the order-63 generator of the unique (GF(64)) subfield (in this polynomial basis, `0x18c`; its six-bit relative trace coefficient is `0x36`).
 - Q6 coordinates use the ordered basis (1,\beta,\ldots,\beta^5,\alpha,\alpha\beta,\ldots,\alpha\beta^5).
 - The external-tower-to-Q6 conversion matrix (M) is represented by its 12 columns in `scripts/audits/q6_dqi_frobenius_fusion_audit.py`.
 
@@ -49,11 +49,15 @@ The standard-library-only script:
 6. Checks the conversion map's inverse on all 4096 inputs.
 7. Recomputes the Gauss–Jordan counts and asserts the reported 52 / 46 / 55 / 43 figures.
 
+## Fused-map synthesis search
+
+The script additionally tests 50,000 seeded input-wire permutations of the fused 12-by-12 map, charging every input transposition as three CNOTs. It reports the best sampled candidate and certifies the selected matrix factorization exactly. This is a heuristic search, not an exhaustive search over CNOT circuits.
+
 ## Evidence status
 
-- **EXACT_CERTIFICATE (script-defined check):** the script is designed to exhaustively verify the composition and field semantics over all 4096 inputs when run.
-- **NUMERIC (heuristic):** the reported CNOT-equivalent costs use one deterministic Gauss–Jordan elimination schedule and SWAP=3 CNOT.
-- **OPEN:** execution of this new script in CI or a trusted local environment; confirmation that the relevant DQI layers are adjacent; synthesis with the target quantum compiler; compiled CNOT/Toffoli/T-depth/ancilla and peak-live-qubit comparison.
-- **NOT CLAIMED:** a compiled-circuit PASS, global CNOT optimality, physical-qubit reduction, QEC improvement, or end-to-end DQI/Kaggle score improvement.
+- **EXACT_CERTIFICATE:** CI has exhaustively checked the composition and field semantics over all 4096 inputs; the selected synthesis factorization is also checked exactly.
+- **NUMERIC:** the 52 / 46 / 55 / 43 CNOT-equivalent figures use one Gauss–Jordan schedule. The permutation-search result is a seeded heuristic, with SWAP=3 CNOT.
+- **OPEN:** confirmation that the real DQI layers are adjacent in the same coordinate convention; synthesis with the target quantum compiler; compiled CNOT/Toffoli/T-depth/ancilla and peak-live-qubit comparison.
+- **NOT CLAIMED:** compiled-circuit PASS, global CNOT optimality, physical-qubit reduction, QEC improvement, or end-to-end DQI/Kaggle score improvement.
 
 The 43-count difference is a local linear-layer opportunity. It becomes an end-to-end DQI saving only if the real circuit contains these adjacent layers in the same coordinate convention and the compiler does not already perform the fusion.
