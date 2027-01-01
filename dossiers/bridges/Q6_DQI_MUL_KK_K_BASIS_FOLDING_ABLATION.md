@@ -54,6 +54,24 @@ The comparison models a forward recurrence sweep and its reverse recurrence swee
 - [Tower bilinear emitters and precompose](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/tower.py)
 - [GF(4^6)-CRT 42-AND terms](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/gf4_mul.py)
 
-## 5. CI status
+## 5. Measured emitter-level result (CI #331 PASS)
 
-The first audit attempt exposed an incorrect convention in the test harness for the mixed-basis operand: the public `MUL_TK_K` first operand is already in tower coordinates. The assertion was corrected in the next commit. The corrected audit has been added to the focused CI workflow; its current run is pending.
+The corrected audit passed in GitHub Actions run #331, commit `9c191d0d75b8e4dc156eb29e41db57c74982c0ac`.
+
+| Quantity | Public mixed-basis | Folded all-kickmix |
+|---|---:|---:|
+| Nonlinear AND/Toffoli terms | 42 | 42 |
+| Emitter CNOTs per recurrence sweep | 974 | 1086 |
+| Explicit basis-wrapper CNOTs per sweep | 122 | 0 |
+| Forward + reverse recurrence total | 2192 | 2172 |
+
+Thus:
+- the folded bilinear form costs **112 more** emitter CNOTs per sweep;
+- it removes **122 wrapper CNOTs** per sweep;
+- over forward and reverse sweeps, the net difference is **20 fewer emitter-level CNOTs** (2192 → 2172).
+
+The script also passed all 144 binary basis-pair identities and 4096 seeded input-pair checks for both forms. The focused test suite passed: 42 tests and 72 subtests.
+
+## 6. Evidence boundary
+
+This is a small, source-level CNOT-count reduction under the exact upstream emitter schedule, not a compiled backend result. It does not yet establish depth reduction, ancilla or peak-qubit reduction, phase-verifier equivalence, or a DQI benchmark score improvement. The first audit attempt exposed a mixed-basis operand convention error; the corrected assertion passed in run #331.
