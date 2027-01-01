@@ -133,3 +133,24 @@ These are mean fractions of requested flows delivered within the horizon with F 
 
 This stage still uses fixed shortest paths; it does not yet compare coordinate-ordered, load-aware, or edge-disjoint multipath routing. No physical-network advantage is established. The model scope is consistent with the literature's treatment of simultaneous entanglement flows, finite memory, and probabilistic swapping (Pant et al. 2019; effective routing design 2020; Halder et al. 2024).
 
+
+
+## 5B. Routing-policy comparison (2027-01-01)
+
+Added [benchmark_q6_routing_policies.py](benchmarks/q6_network/benchmark_q6_routing_policies.py), [routing_policies_results.json](benchmarks/q6_network/routing_policies_results.json), and [ROUTING_POLICIES_BENCHMARK.md](benchmarks/q6_network/ROUTING_POLICIES_BENCHMARK.md). The experiment compares shortest path, fixed Q6 coordinate order, sequential load-aware routing, and two route-diversity heuristics (least-load selection and stochastic selection from up to three edge-disjoint candidate paths).
+
+The policies share traffic pairs within each graph/load/replicate. Five random 6-regular graph instances and ten traffic replicates per load were tested, with 8/16/32 flows and the same finite-memory model as Stage A. Crucially, the multipath heuristics select one path per request; they are not parallel multi-path entanglement protocols.
+
+| Policy | Q6 8 | Q6 16 | Q6 32 | Random 6-reg 8 | Random 6-reg 16 | Random 6-reg 32 |
+|---|---:|---:|---:|---:|---:|---:|
+| Shortest | 0.363 | 0.413 | 0.322 | 0.488 | 0.500 | 0.493 |
+| Q6 coordinate | 0.363 | 0.413 | 0.325 | 0.488* | 0.500* | 0.493* |
+| Load-aware | 0.363 | 0.406 | 0.306 | 0.465 | 0.439 | 0.411 |
+| Multipath least-load | 0.363 | 0.413 | 0.325 | 0.460 | 0.440 | 0.428 |
+| Multipath stochastic | 0.313 | 0.363 | 0.278 | 0.280 | 0.315 | 0.331 |
+
+*On non-Q6 graphs, the coordinate policy falls back to shortest path and is shown only as a control.*
+
+Random 6-regular graphs outperform Q6 for every tested policy and load in this pilot. Q6 coordinate order produces similar delivery to shortest path and slightly lower peak memory occupancy in this model; load-aware routing reduces peak occupancy but sacrifices some delivery. The current route-diversity heuristics do not improve delivery. These negative results do not refute published multipath protocols, because this benchmark does not allocate parallel entanglement resources across multiple paths. Evidence: **NUMERIC**, model-conditional.
+
+Relevant literature includes Pant et al. (2019), Halder et al. (2024), and Mishra & Cheong (2026, *Physical Review A* 114, L040601). The next stage must implement actual concurrent edge-disjoint path resource allocation with explicit per-link capacities and scheduling.
