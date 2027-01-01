@@ -99,7 +99,7 @@ def run_audit():
     signed_flip_projector[7]=Fraction(1,2)
     signed_flip_projector[10]=Fraction(-1,2)
     # Fractions are represented as doubled integer coefficients here.
-    twice_E_F=[1,0,0,0,0,0,0,1,0,0,-1]+[0]*14
+    twice_E_F=[2,0,0,0,0,0,0,1,0,0,-1]+[0]*14
     # (2E_F)^2 = 2(2E_F), equivalent to E_F^2=E_F.
     twice_E_F_square=multiply_coeffs(twice_E_F,twice_E_F,C)
     twice_E_F_ok=twice_E_F_square==[2*x for x in twice_E_F]
