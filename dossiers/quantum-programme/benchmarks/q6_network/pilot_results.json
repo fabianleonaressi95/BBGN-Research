@@ -2,118 +2,358 @@
   "metadata": {
     "model": "independent single-flow shortest-path; per-edge Bernoulli link generation; finite memory cutoff; Werner-parameter decoherence; probabilistic swaps; no flow contention or purification",
     "nodes": 64,
-    "parameters": {
-      "initial_link_fidelity": 0.95,
-      "max_memory_age_rounds": 20,
-      "memory_T_rounds": 40.0,
-      "p_link": 0.35,
-      "p_swap": 0.9,
-      "target_fidelity": 0.8
-    },
     "sampled_ordered_pairs": 128,
     "seed": 20270101,
+    "parameters": {
+      "p_link": 0.35,
+      "p_swap": 0.9,
+      "initial_link_fidelity": 0.95,
+      "memory_T_rounds": 40,
+      "max_memory_age_rounds": 20,
+      "target_fidelity": 0.8
+    },
     "warning": "Abstract simulation only. No physical platform calibration, concurrent-flow contention, purification, adversary model, or security claim."
   },
   "topologies": {
     "Q6_hypercube": {
-      "average_degree": 6.0,
-      "average_shortest_path": 3.0476190476190474,
-      "degree_max": 6,
-      "degree_min": 6,
-      "diameter": 6,
-      "edge_connectivity": 6,
+      "nodes": 64,
       "edges": 192,
-      "entanglement_simulation": {
-        "horizon_rounds": 500,
-        "mean_fidelity_conditional_success": 0.7846183740565514,
-        "mean_probability_success_at_F_ge_0.80": 0.50328125,
-        "mean_rounds_conditional_success": 5.859375,
-        "mean_success_probability": 1.0,
-        "trials_per_pair": 100
-      },
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 6,
+      "average_shortest_path": 3.0476190476190474,
       "mean_pair_distance": 3.0476190476190474,
-      "nodes": 64,
+      "edge_connectivity": 6,
       "routing_sample": {
-        "max_hops_sample": 6,
+        "pairs": 128,
         "mean_hops": 3.015625,
-        "pairs": 128
-      }
-    },
-    "grid_8x8": {
-      "average_degree": 3.5,
-      "average_shortest_path": 5.333333333333333,
-      "degree_max": 4,
-      "degree_min": 2,
-      "diameter": 14,
-      "edge_connectivity": 2,
-      "edges": 112,
-      "entanglement_simulation": {
-        "horizon_rounds": 500,
-        "mean_fidelity_conditional_success": 0.6268056499175821,
-        "mean_probability_success_at_F_ge_0.80": 0.183671875,
-        "mean_rounds_conditional_success": 9.895625,
-        "mean_success_probability": 1.0,
-        "trials_per_pair": 100
+        "max_hops_sample": 6
       },
-      "mean_pair_distance": 5.333333333333333,
-      "nodes": 64,
-      "routing_sample": {
-        "max_hops_sample": 13,
-        "mean_hops": 5.390625,
-        "pairs": 128
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.50328125,
+        "mean_rounds_conditional_success": 5.859375,
+        "mean_fidelity_conditional_success": 0.7846183740565514
       }
     },
     "ring_C64": {
-      "average_degree": 2.0,
-      "average_shortest_path": 16.253968253968253,
-      "degree_max": 2,
-      "degree_min": 2,
-      "diameter": 32,
-      "edge_connectivity": 2,
-      "edges": 64,
-      "entanglement_simulation": {
-        "horizon_rounds": 500,
-        "mean_fidelity_conditional_success": 0.38503673880321093,
-        "mean_probability_success_at_F_ge_0.80": 0.084921875,
-        "mean_rounds_conditional_success": 66.18928399899694,
-        "mean_success_probability": 0.9859375,
-        "trials_per_pair": 100
-      },
-      "mean_pair_distance": 16.253968253968253,
       "nodes": 64,
+      "edges": 64,
+      "degree_min": 2,
+      "degree_max": 2,
+      "average_degree": 2,
+      "diameter": 32,
+      "average_shortest_path": 16.253968253968253,
+      "mean_pair_distance": 16.253968253968253,
+      "edge_connectivity": 2,
       "routing_sample": {
-        "max_hops_sample": 32,
+        "pairs": 128,
         "mean_hops": 16.8671875,
-        "pairs": 128
+        "max_hops_sample": 32
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 0.9859375,
+        "mean_probability_success_at_F_ge_0_80": 0.084921875,
+        "mean_rounds_conditional_success": 66.18928399899694,
+        "mean_fidelity_conditional_success": 0.38503673880321093
+      }
+    },
+    "grid_8x8": {
+      "nodes": 64,
+      "edges": 112,
+      "degree_min": 2,
+      "degree_max": 4,
+      "average_degree": 3.5,
+      "diameter": 14,
+      "average_shortest_path": 5.333333333333333,
+      "mean_pair_distance": 5.333333333333333,
+      "edge_connectivity": 2,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 5.390625,
+        "max_hops_sample": 13
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.183671875,
+        "mean_rounds_conditional_success": 9.895625,
+        "mean_fidelity_conditional_success": 0.6268056499175821
+      }
+    },
+    "random_6_regular_seed_0": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4499007936507935,
+      "mean_pair_distance": 2.4499007936507935,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.453125,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.69609375,
+        "mean_rounds_conditional_success": 5.079375,
+        "mean_fidelity_conditional_success": 0.8295647893795445
+      }
+    },
+    "random_6_regular_seed_1": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.478670634920635,
+      "mean_pair_distance": 2.478670634920635,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.4609375,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.7053125,
+        "mean_rounds_conditional_success": 5.061484375,
+        "mean_fidelity_conditional_success": 0.8286036643832501
+      }
+    },
+    "random_6_regular_seed_2": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4499007936507935,
+      "mean_pair_distance": 2.4499007936507935,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.4296875,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.717109375,
+        "mean_rounds_conditional_success": 5.051484375,
+        "mean_fidelity_conditional_success": 0.8309331477073048
+      }
+    },
+    "random_6_regular_seed_3": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4657738095238093,
+      "mean_pair_distance": 2.4657738095238093,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.453125,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.7078125,
+        "mean_rounds_conditional_success": 5.115625,
+        "mean_fidelity_conditional_success": 0.8291347092728627
+      }
+    },
+    "random_6_regular_seed_4": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4657738095238093,
+      "mean_pair_distance": 2.4657738095238093,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.390625,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.73453125,
+        "mean_rounds_conditional_success": 4.95921875,
+        "mean_fidelity_conditional_success": 0.83506192839872
+      }
+    },
+    "random_6_regular_seed_5": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.449404761904762,
+      "mean_pair_distance": 2.449404761904762,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.4921875,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.701328125,
+        "mean_rounds_conditional_success": 5.086953125,
+        "mean_fidelity_conditional_success": 0.8266560031755879
+      }
+    },
+    "random_6_regular_seed_6": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4489087301587302,
+      "mean_pair_distance": 2.4489087301587302,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.40625,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.71734375,
+        "mean_rounds_conditional_success": 4.933125,
+        "mean_fidelity_conditional_success": 0.8336493310311782
+      }
+    },
+    "random_6_regular_seed_7": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4682539682539684,
+      "mean_pair_distance": 2.4682539682539684,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.5546875,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.671953125,
+        "mean_rounds_conditional_success": 5.2215625,
+        "mean_fidelity_conditional_success": 0.8211410472235008
+      }
+    },
+    "random_6_regular_seed_8": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.4905753968253967,
+      "mean_pair_distance": 2.4905753968253967,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.40625,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.7240625,
+        "mean_rounds_conditional_success": 5.026875,
+        "mean_fidelity_conditional_success": 0.8332087912780493
+      }
+    },
+    "random_6_regular_seed_9": {
+      "nodes": 64,
+      "edges": 192,
+      "degree_min": 6,
+      "degree_max": 6,
+      "average_degree": 6,
+      "diameter": 4,
+      "average_shortest_path": 2.484623015873016,
+      "mean_pair_distance": 2.484623015873016,
+      "edge_connectivity": 6,
+      "routing_sample": {
+        "pairs": 128,
+        "mean_hops": 2.46875,
+        "max_hops_sample": 4
+      },
+      "entanglement_simulation": {
+        "trials_per_pair": 100,
+        "horizon_rounds": 500,
+        "mean_success_probability": 1,
+        "mean_probability_success_at_F_ge_0_80": 0.703125,
+        "mean_rounds_conditional_success": 5.084296875,
+        "mean_fidelity_conditional_success": 0.8284040659261355
       }
     }
   },
   "random_6_regular_across_seeds": {
-    "average_shortest_path_max": 2.4905753968253967,
-    "average_shortest_path_mean": 2.4651785714285714,
-    "average_shortest_path_min": 2.4489087301587302,
-    "diameter_max": 4,
+    "seed_count": 10,
+    "seed_range": [
+      0,
+      9
+    ],
     "diameter_mean": 4,
     "diameter_min": 4,
-    "edge_connectivity_max": 6,
+    "diameter_max": 4,
     "edge_connectivity_mean": 6,
     "edge_connectivity_min": 6,
-    "mean_fidelity_conditional_success_max": 0.83506192839872,
-    "mean_fidelity_conditional_success_mean": 0.8296357477776134,
-    "mean_fidelity_conditional_success_min": 0.8211410472235008,
-    "mean_hops_max": 2.5546875,
+    "edge_connectivity_max": 6,
+    "average_shortest_path_mean": 2.4651785714285714,
+    "average_shortest_path_min": 2.4489087301587302,
+    "average_shortest_path_max": 2.4905753968253967,
     "mean_hops_mean": 2.4515625,
     "mean_hops_min": 2.390625,
-    "mean_probability_success_at_F_ge_0.80_max": 0.73453125,
+    "mean_hops_max": 2.5546875,
     "mean_probability_success_at_F_ge_0.80_mean": 0.7078671875,
     "mean_probability_success_at_F_ge_0.80_min": 0.671953125,
-    "mean_rounds_conditional_success_max": 5.2215625,
-    "mean_rounds_conditional_success_mean": 5.062,
+    "mean_probability_success_at_F_ge_0.80_max": 0.73453125,
+    "mean_fidelity_conditional_success_mean": 0.8296357477776132,
+    "mean_fidelity_conditional_success_min": 0.8211410472235008,
+    "mean_fidelity_conditional_success_max": 0.83506192839872,
+    "mean_rounds_conditional_success_mean": 5.061999999999999,
     "mean_rounds_conditional_success_min": 4.933125,
-    "mean_success_probability_max": 1.0,
-    "mean_success_probability_mean": 1.0,
-    "mean_success_probability_min": 1.0,
-    "seed_count": 10,
-    "seed_range": [0, 9]
+    "mean_rounds_conditional_success_max": 5.2215625
   }
 }
