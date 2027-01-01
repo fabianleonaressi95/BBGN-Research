@@ -263,3 +263,26 @@ No physical Majorana implementation, backend compilation, routing, fault-
 tolerant overhead, or end-to-end DQI decoder improvement is established.
 The broader bridge-audit workflow was still running when these focused
 results were recorded.
+
+
+## 12. Deterministic pair-swap refinement of parity-leaf order
+
+The seeded permutation search is followed by a local-search pass over the 12
+best-ranked candidate orders. For each start, the optimizer evaluates every
+pairwise swap of the 42 nonlinear leaves, accepts the lexicographically best
+strict improvement (peak live clean parity ancillas, parity CNOT total,
+recomputed XOR nodes), and repeats for at most three passes. It records the
+number of evaluated swaps and starts that terminate at a pair-swap local
+optimum. Ties are resolved deterministically by the leaf-order tuple.
+
+The search is reproducible and asserts that its result is no worse under the
+same objective than the best of the original 4,139 candidate orders. This is
+a local heuristic: it does not explore arbitrary multi-leaf permutations
+exhaustively and cannot certify a global optimum.
+
+**Evidence status:** implementation added on branch
+`research/q6-dqi-parity-swap-refinement`; CI results pending. No ancilla
+improvement is claimed until the workflow passes and reports the measured
+results. All previous limitations remain: abstract CNOT/Toffoli model only,
+with no physical Majorana gadget, backend compilation, routing, or
+end-to-end decoder claim.
