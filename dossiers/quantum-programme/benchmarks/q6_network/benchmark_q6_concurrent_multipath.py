@@ -49,21 +49,34 @@ def edge_key(u, v):
 
 
 def edge_disjoint_candidates(g, source, target, k):
-    """Return up to k edge-disjoint simple paths, shortest first."""
+    """Greedily choose a shortest first path, then edge-disjoint alternatives.
+
+    For k=1 this is exactly an ordinary unweighted shortest-path baseline.
+    For k>1, subsequent paths are found after removing all previously selected
+    path edges. This is deterministic and feasible, but not a globally optimal
+    min-cost or multi-commodity path allocation.
+    """
+    if k <= 0:
+        return []
     try:
-        paths = [list(p) for p in nx.edge_disjoint_paths(g, source, target)]
-    except (nx.NetworkXError, nx.NetworkXNoPath):
-        paths = []
-    paths.sort(key=lambda p: (len(p), tuple(p)))
-    selected = []
-    used = set()
-    for path in paths:
-        edges = {edge_key(u, v) for u, v in zip(path, path[1:])}
-        if not (edges & used):
-            selected.append(path)
-            used.update(edges)
-        if len(selected) == k:
+        first = list(nx.shortest_path(g, source, target))
+    except (nx.NetworkXNoPath, nx.NodeNotFound):
+        return []
+    selected = [first]
+    residual = g.copy()
+    residual.remove_edges_from(zip(first, first[1:]))
+
+    while len(selected) < k:
+        try:
+            alternatives = [list(p) for p in nx.edge_disjoint_paths(residual, source, target)]
+        except (nx.NetworkXError, nx.NetworkXNoPath, nx.NodeNotFound):
             break
+        if not alternatives:
+            break
+        alternatives.sort(key=lambda p: (len(p), tuple(p)))
+        path = alternatives[0]
+        selected.append(path)
+        residual.remove_edges_from(zip(path, path[1:]))
     return selected
 
 
