@@ -111,3 +111,5 @@ The active audit register is [D01–D20 source and certificate audit](../audits/
 No CI workflow or automatic merge is part of this phase.
 
 | GEOM-BB-13A | Exact local Fano–C3 augmentation-ideal intertwiner and global orientation obstruction | `GEOM-BB-13A_FANO_C3_AUGMENTATION_IDEAL.md` — local map EXACT_CERTIFICATE; global cyclic orientation IMPOSSIBLE |
+
+| GEOM-BB-13B | Canonical incidence-defined Fano decomposition of the 14-dimensional phase module as 6+8 | `GEOM-BB-13B_CANONICAL_FANO_SIX_PLUS_EIGHT.md` — (TT^*=(7/3)I) on point augmentation; exact rational projector |
