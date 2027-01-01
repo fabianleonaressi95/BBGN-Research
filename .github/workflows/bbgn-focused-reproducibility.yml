@@ -39,6 +39,8 @@ jobs:
       - name: Compile imported BBGN modules
         run: |
           python -m compileall -q scripts src tests
+      - name: Run Q6-DQI Frobenius fusion exhaustive audit
+        run: python scripts/audits/q6_dqi_frobenius_fusion_audit.py
       - name: Run focused B7 and Q6 tests
         env:
           PYTHONPATH: ${{ github.workspace }}
