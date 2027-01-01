@@ -263,6 +263,7 @@ def main():
     Tinv = mat_inverse(T)
     raw = gf4_terms()
     tk = precompose(raw, ymap=Tinv, outmap=T)          # public MUL_TK_K
+    kt = precompose(raw, xmap=Tinv, outmap=T)          # unchanged public MUL_KT_K
     kk = precompose(raw, xmap=Tinv, ymap=Tinv, outmap=T)  # candidate MUL_KK_K
 
     # Exact bilinear-map identity: checking all 12x12 basis pairs suffices.
@@ -283,6 +284,7 @@ def main():
     to_tower = cnot_program(Tinv)
     wrapper_pair = 2 * len(to_tower)  # _to_tower + _from_tower, per sweep
     tk_compute = prep_cnot_cost(tk) + emit_compute_output_cx(tk)
+    kt_compute = prep_cnot_cost(kt) + emit_compute_output_cx(kt)
     kk_compute = prep_cnot_cost(kk) + emit_compute_output_cx(kk)
     # Exact loop multiplicities from the pinned upstream dqi/bounds_k20.json.
     # R[t] is the number of phase-1 bilinear products; M2[j] is phase-2.
@@ -304,25 +306,36 @@ def main():
     # Each of 70 forward and 70 reverse steps in each phase has one
     # _to_tower + _from_tower pair around its entire loop, not per product.
     wrapper_pairs = 4 * 70
-    old_total = 2 * (r_products + m2_products) * tk_compute + wrapper_pairs * wrapper_pair
-    new_total = 2 * (r_products + m2_products) * kk_compute
+    tk_products = 2 * (r_products + m2_products)
+    kt_products = 4 * 70  # one MUL_KT_K per forward/reverse step in both phases
+    old_tk_and_wrappers = tk_products * tk_compute + wrapper_pairs * wrapper_pair
+    new_tk_and_wrappers = tk_products * kk_compute
+    unchanged_kt = kt_products * kt_compute
+    old_total = old_tk_and_wrappers + unchanged_kt
+    new_total = new_tk_and_wrappers + unchanged_kt
     assert (r_products, m2_products, wrapper_pairs) == (3710, 1260, 280)
     assert (tk_compute, kk_compute, wrapper_pair) == (974, 1086, 122)
-    assert (old_total, new_total, old_total - new_total) == (
-        9715720, 10794840, -1079120
-    )
+    assert kt_products == 280
+    assert old_tk_and_wrappers == 9715720
+    assert new_tk_and_wrappers == 10794840
+    assert old_total - new_total == -1079120
     print("Pinned public source:", UPSTREAM)
     print("Bilinear terms: 42 in both variants; same 42 nonlinear AND/Toffoli terms")
     print(f"TO_TOWER CNOT program: {len(to_tower)}")
     print(f"Explicit wrapper pair cost: {wrapper_pair} CNOT per step")
     print(f"MUL_TK_K emitter CNOT per product: {tk_compute}")
+    print(f"MUL_KT_K unchanged emitter CNOT per product: {kt_compute}")
     print(f"MUL_KK_K emitter CNOT per product: {kk_compute}")
     print(f"Phase-1 R products per direction: {r_products}")
     print(f"Phase-2 M2 products per direction: {m2_products}")
-    print(f"Forward+reverse bilinear products: {2 * (r_products + m2_products)}")
+    print(f"Changed MUL_TK_K products (forward+reverse): {tk_products}")
+    print(f"Unchanged MUL_KT_K products (both phases, forward+reverse): {kt_products}")
     print(f"Forward+reverse wrapper pairs: {wrapper_pairs}")
-    print(f"Public schedule estimated emitter CNOT: {old_total}")
-    print(f"Folded schedule estimated emitter CNOT: {new_total}")
+    print(f"Public changed-subtotal (TK + wrappers): {old_tk_and_wrappers}")
+    print(f"Folded changed-subtotal (KK, no wrappers): {new_tk_and_wrappers}")
+    print(f"Unchanged KT subtotal added to both schedules: {unchanged_kt}")
+    print(f"Public total of audited multiplication/wrapper terms: {old_total}")
+    print(f"Folded total of audited multiplication/wrapper terms: {new_total}")
     print(f"Candidate delta (public-folded): {old_total - new_total}")
     print("PASS: 144 basis-pair identities and 4096 seeded input pairs.")
     print("LIMIT: source-emitter schedule estimate using pinned bounds; not backend")
