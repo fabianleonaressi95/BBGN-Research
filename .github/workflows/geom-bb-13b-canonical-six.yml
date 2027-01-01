@@ -1,0 +1,27 @@
+name: GEOM-BB-13B canonical Fano 6+8 splitting
+on:
+  push:
+    paths:
+      - "certificates/geom_bb_13b_canonical_six.py"
+      - "tests/test_geom_bb_13b_canonical_six.py"
+      - ".github/workflows/geom-bb-13b-canonical-six.yml"
+  pull_request:
+    paths:
+      - "certificates/geom_bb_13b_canonical_six.py"
+      - "tests/test_geom_bb_13b_canonical_six.py"
+      - ".github/workflows/geom-bb-13b-canonical-six.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run exact rational audit
+        run: python certificates/geom_bb_13b_canonical_six.py
+      - name: Run focused unit test
+        run: python -m unittest discover -s tests -p 'test_geom_bb_13b_canonical_six.py' -v
