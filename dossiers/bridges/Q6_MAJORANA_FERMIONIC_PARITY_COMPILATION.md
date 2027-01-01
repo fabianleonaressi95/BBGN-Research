@@ -229,3 +229,60 @@ braiding or a physical non-Clifford gadget.
 **Still OPEN:** globally optimal ordering, depth optimization, physical
 Majorana parity measurement, non-Clifford realization, routing, fault-tolerant
 overhead, and end-to-end DQI decoder compilation or score improvement.
+
+
+## 11. Expanded parity-leaf order search
+
+The lifetime-aware scheduler supplements the 43 structured orders with
+**4,096 seeded random permutations** of the 42 nonlinear leaves for each
+representation: **4,139 candidate orders per representation**. The seed is
+fixed (`20270101 + term_count`) so CI runs are reproducible. Every candidate
+is checked to be a permutation of all leaves; exact GF(2) output-mask checks
+and reversible uncomputation invariants remain active.
+
+The objective is lexicographic: minimize peak live clean parity ancillas,
+then total parity CNOTs, then recomputation count. The focused CI run
+`53105635156` (job `164448066355`) passed, including 42 tests and 72
+subtests. The best observed results were:
+
+| Representation | Candidate orders | Best peak clean parity ancillas | Worst tested peak | Parity CNOTs | Toffoli leaves | Recomputed XOR nodes |
+|---|---:|---:|---:|---:|---:|---:|
+| `MUL_TK_K` | 4,139 | 40 | 57 | 314 (157 + 157) | 42 | 0 |
+| `MUL_KK_K` | 4,139 | 38 | 64 | 356 (178 + 178) | 42 | 0 |
+
+For `MUL_KK_K`, the random-order search improves the best structured-order
+peak from 42 to 38 clean parity ancillas, with unchanged parity CNOT total
+and no XOR recomputation. For `MUL_TK_K`, the best peak remains 40. These
+are observed heuristic minima, not global optima.
+
+**Evidence boundary:** these are NUMERIC / HEURISTIC logical-circuit
+estimates. The baseline uses in-place parity accumulation and is not a
+hardware-equivalent comparison. CNOT counts cover only the reversible linear
+parity network; the 42 Toffoli leaves remain abstract nonlinear operations.
+No physical Majorana implementation, backend compilation, routing, fault-
+tolerant overhead, or end-to-end DQI decoder improvement is established.
+The broader bridge-audit workflow was still running when these focused
+results were recorded.
+
+
+## 12. Deterministic pair-swap refinement of parity-leaf order
+
+The seeded permutation search is followed by a local-search pass over the 12
+best-ranked candidate orders. For each start, the optimizer evaluates every
+pairwise swap of the 42 nonlinear leaves, accepts the lexicographically best
+strict improvement (peak live clean parity ancillas, parity CNOT total,
+recomputed XOR nodes), and repeats for at most three passes. It records the
+number of evaluated swaps and starts that terminate at a pair-swap local
+optimum. Ties are resolved deterministically by the leaf-order tuple.
+
+The search is reproducible and asserts that its result is no worse under the
+same objective than the best of the original 4,139 candidate orders. This is
+a local heuristic: it does not explore arbitrary multi-leaf permutations
+exhaustively and cannot certify a global optimum.
+
+**Evidence status:** implementation added on branch
+`research/q6-dqi-parity-swap-refinement`; CI results pending. No ancilla
+improvement is claimed until the workflow passes and reports the measured
+results. All previous limitations remain: abstract CNOT/Toffoli model only,
+with no physical Majorana gadget, backend compilation, routing, or
+end-to-end decoder claim.

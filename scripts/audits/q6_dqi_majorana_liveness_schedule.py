@@ -9,6 +9,7 @@ No hardware routing, Majorana parity-measurement gadget, or fault-tolerant
 overhead is inferred.
 """
 from collections import Counter
+import random
 from q6_dqi_mul_kk_k_ablation import (
     gf4_terms, precompose, tower_data, mat_inverse, prep_cnot_cost,
 )
@@ -127,17 +128,73 @@ def schedule(nodes, outputs_x, outputs_y, order, n_inputs=12):
     }
 
 
-def candidate_orders(n):
+def candidate_orders(n, random_trials=4096, seed=20270101):
+    """Deterministic baseline orders plus a reproducible random-order search."""
     natural = tuple(range(n))
     reverse = tuple(reversed(natural))
-    # Deterministic greedy ordering: prefer terms whose two outputs have the
-    # largest immediate dependency overlap with already selected terms.
-    # Also test rotations to avoid privileging the arbitrary source ordering.
     orders = [natural, reverse]
     for shift in range(1, n):
         orders.append(tuple((i + shift) % n for i in range(n)))
+    rng = random.Random(seed + n)
+    for _ in range(random_trials):
+        order = list(natural)
+        rng.shuffle(order)
+        orders.append(tuple(order))
+    assert all(len(order) == n and set(order) == set(natural)
+               for order in orders)
     return orders
 
+
+
+def score(result):
+    return (
+        result["peak_clean_ancillas"],
+        result["parity_cnot_total"],
+        result["recomputed_xor_nodes"],
+    )
+
+
+def refine_by_pair_swaps(nodes, outputs_x, outputs_y, orders, results,
+                         starts=12, max_passes=3):
+    """Deterministic best-improvement pair-swap descent from top seed orders."""
+    ranked = sorted(zip(results, orders),
+                    key=lambda item: (score(item[0]), item[1]))[:starts]
+    best_result = min(results, key=score)
+    best_order = min(
+        (order for result, order in zip(results, orders)
+         if score(result) == score(best_result)),
+        key=lambda order: order,
+    )
+    evaluations = 0
+    local_optima = 0
+
+    for _, initial in ranked:
+        current = tuple(initial)
+        current_result = schedule(nodes, outputs_x, outputs_y, current)
+        for _ in range(max_passes):
+            candidate_order = current
+            candidate_result = current_result
+            for i in range(len(current) - 1):
+                for j in range(i + 1, len(current)):
+                    trial = list(current)
+                    trial[i], trial[j] = trial[j], trial[i]
+                    trial = tuple(trial)
+                    trial_result = schedule(nodes, outputs_x, outputs_y, trial)
+                    evaluations += 1
+                    if (score(trial_result), trial) < (
+                            score(candidate_result), candidate_order):
+                        candidate_order = trial
+                        candidate_result = trial_result
+            if score(candidate_result) < score(current_result):
+                current = candidate_order
+                current_result = candidate_result
+            else:
+                local_optima += 1
+                break
+        if (score(current_result), current) < (score(best_result), best_order):
+            best_result, best_order = current_result, current
+
+    return best_result, best_order, evaluations, local_optima
 
 def analyze(name, terms):
     xforms = [x for x, _, _ in terms]
@@ -152,11 +209,13 @@ def analyze(name, terms):
     youtputs = tuple(ymap.get(v, v) for v in youtputs)
 
     results = []
-    for order in candidate_orders(len(terms)):
+    orders = candidate_orders(len(terms))
+    for order in orders:
         results.append(schedule(nodes, xoutputs, youtputs, order))
-    best = min(results, key=lambda r: (
-        r["peak_clean_ancillas"], r["parity_cnot_total"],
-        r["recomputed_xor_nodes"]))
+    best = min(results, key=score)
+    best, best_order, swap_evaluations, local_optima = refine_by_pair_swaps(
+        nodes, xoutputs, youtputs, orders, results)
+    assert score(best) <= min(score(result) for result in results)
     worst = max(results, key=lambda r: (
         r["peak_clean_ancillas"], r["parity_cnot_total"]))
     independent = prep_cnot_cost(terms)
@@ -166,9 +225,14 @@ def analyze(name, terms):
     print(f"  AND/Toffoli leaves: {len(terms)} (fixed)")
     print(f"  independent prepare+unprepare CNOT estimate: {independent}")
     print(f"  all-at-once shared DAG CNOT estimate: {full_shared_roundtrip}")
-    print(f"  lifetime-aware best order: {best}")
-    print(f"  lifetime-aware worst tested order: {worst}")
-    print(f"  tested deterministic orders: {len(results)}")
+    print(f"  best after pair-swap refinement: {best}")
+    print(f"  refined order: {best_order}")
+    print(f"  pair-swap schedule evaluations: {swap_evaluations}")
+    print(f"  starts reaching a pair-swap local optimum: {local_optima}")
+    print(f"  best before refinement: {min(results, key=score)}")
+    print(f"  worst tested random/structured order: {worst}")
+    print(f"  tested deterministic + seeded random orders: {len(results)}")
+    print("  random-order search: 4096 permutations; seed=20270101 + term_count")
     print("  baseline clean parity ancillas: 0 (in-place parity accumulation model)")
     print("  shared-DAG peak clean ancillas: "
           f"{best['peak_clean_ancillas']} (best tested order)")
