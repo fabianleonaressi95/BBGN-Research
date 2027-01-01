@@ -49,8 +49,10 @@ def run_audit():
                         for i, c in sorted(support.items())],
             "q_checks": {},
         }
-        # The three braid operators are involutive Hecke solutions at q=+/-1.
-        # D itself is a projector, not asserted to be a braid solution.
+        # D is a projector used to build R_F, not itself a Hecke operator.
+        if name == "diagonal_projector_D":
+            checks[name]["role"] = "projector; not tested as a Hecke/braid operator"
+            continue
         for q in (1, -1):
             values = coeffs + [q]
             checks[name]["q_checks"][str(q)] = {
