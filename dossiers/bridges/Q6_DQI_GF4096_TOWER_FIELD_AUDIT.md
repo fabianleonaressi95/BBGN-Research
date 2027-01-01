@@ -85,3 +85,8 @@ python scripts/audits/q6_dqi_gf4096_tower.py
 ```
 
 The script uses only the Python standard library and prints PASS/FAIL checks. No external package, hardware, or floating-point arithmetic is used.
+
+
+## Explicit isomorphism to the public nested-tower coordinates
+
+The follow-up dossier [Q6_DQI_EXTERNAL_TOWER_BASIS_MAP.md](Q6_DQI_EXTERNAL_TOWER_BASIS_MAP.md) now fixes the public tower's deterministic generator/root convention and gives the exact 12×12 GF(2) forward and inverse matrices between its packed tower coordinates and the Q6 coordinates above. The companion standard-library audit is `scripts/audits/q6_dqi_external_tower_basis_map.py`. It checks invertibility, all 4096 coordinate images, inverse round-trips, and multiplicativity on all 144 binary basis pairs. This is a coordinate certificate only; it is not a circuit-cost or decoder-performance result.
