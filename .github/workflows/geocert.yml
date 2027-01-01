@@ -1,0 +1,26 @@
+name: GeoCert prototype tests
+
+on:
+  push:
+    paths:
+      - "geocert/**"
+      - ".github/workflows/geocert.yml"
+  pull_request:
+    paths:
+      - "geocert/**"
+      - ".github/workflows/geocert.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run GeoCert tests
+        run: python -m unittest discover -s geocert/tests -v
+      - name: Produce and verify example certificate
+        run: |
+          python -m geocert.producer geocert/examples/filled_triangle.json -o /tmp/triangle.cert.json
+          python -m geocert.verify geocert/examples/filled_triangle.json /tmp/triangle.cert.json
