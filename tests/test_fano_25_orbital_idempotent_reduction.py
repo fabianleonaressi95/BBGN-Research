@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 import unittest
+from fractions import Fraction
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"))
 from fano_25_orbital_idempotent_reduction import (
     gl32,orbital_index,structure_constants,multiply_coeffs,run_audit
@@ -35,9 +36,10 @@ class OrbitalIdempotentReductionTests(unittest.TestCase):
         identity[0]=identity[7]=1
         diagonal=[0]*25
         diagonal[0]=1
-        signed=[0]*25
-        signed[0]=signed[7]=1
-        signed[10]=-1
+        signed=[Fraction(0)]*25
+        signed[0]=Fraction(1)
+        signed[7]=Fraction(1,2)
+        signed[10]=Fraction(-1,2)
         for e in (zero,identity,diagonal,signed):
             self.assertEqual(multiply_coeffs(e,e,self.C),e)
         twice=[2*x for x in signed]
