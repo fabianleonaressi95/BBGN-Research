@@ -9,6 +9,7 @@ No hardware routing, Majorana parity-measurement gadget, or fault-tolerant
 overhead is inferred.
 """
 from collections import Counter
+import random
 from q6_dqi_mul_kk_k_ablation import (
     gf4_terms, precompose, tower_data, mat_inverse, prep_cnot_cost,
 )
@@ -127,15 +128,20 @@ def schedule(nodes, outputs_x, outputs_y, order, n_inputs=12):
     }
 
 
-def candidate_orders(n):
+def candidate_orders(n, random_trials=4096, seed=20270101):
+    """Deterministic baseline orders plus a reproducible random-order search."""
     natural = tuple(range(n))
     reverse = tuple(reversed(natural))
-    # Deterministic greedy ordering: prefer terms whose two outputs have the
-    # largest immediate dependency overlap with already selected terms.
-    # Also test rotations to avoid privileging the arbitrary source ordering.
     orders = [natural, reverse]
     for shift in range(1, n):
         orders.append(tuple((i + shift) % n for i in range(n)))
+    rng = random.Random(seed + n)
+    for _ in range(random_trials):
+        order = list(natural)
+        rng.shuffle(order)
+        orders.append(tuple(order))
+    assert all(len(order) == n and set(order) == set(natural)
+               for order in orders)
     return orders
 
 
@@ -152,7 +158,8 @@ def analyze(name, terms):
     youtputs = tuple(ymap.get(v, v) for v in youtputs)
 
     results = []
-    for order in candidate_orders(len(terms)):
+    orders = candidate_orders(len(terms))
+    for order in orders:
         results.append(schedule(nodes, xoutputs, youtputs, order))
     best = min(results, key=lambda r: (
         r["peak_clean_ancillas"], r["parity_cnot_total"],
@@ -168,7 +175,8 @@ def analyze(name, terms):
     print(f"  all-at-once shared DAG CNOT estimate: {full_shared_roundtrip}")
     print(f"  lifetime-aware best order: {best}")
     print(f"  lifetime-aware worst tested order: {worst}")
-    print(f"  tested deterministic orders: {len(results)}")
+    print(f"  tested deterministic + seeded random orders: {len(results)}")
+    print("  random-order search: 4096 permutations; seed=20270101 + term_count")
     print("  baseline clean parity ancillas: 0 (in-place parity accumulation model)")
     print("  shared-DAG peak clean ancillas: "
           f"{best['peak_clean_ancillas']} (best tested order)")
