@@ -39,7 +39,7 @@ for the even sizes used here. Consequently:
 \[
 P(4)=9,\qquad P(6)=27,\qquad P(12)=81.
 \]
-The degree-12 field multiplier's three size-6 polynomial products therefore account for 81 Toffoli-like ANDs in this recursive model.
+The degree-12 field multiplier's three size-6 polynomial products therefore account for 63 Toffoli-like ANDs in this recursive model.
 
 For the Q6 quadratic-tower formula
 \[
@@ -49,7 +49,7 @@ the Karatsuba form requires three GF(64) multiplications:
 \[
 p=ac,\quad q=bd,\quad r=(a+b)(c+d).
 \]
-At 27 nonlinear operations per GF(64) multiplication, this is
+At 21 nonlinear operations per GF(64) multiplication, this is
 \[
 3\cdot27=81
 \]
@@ -59,7 +59,7 @@ For the public cubic-tower product, the five GF(16) evaluations each require 9 n
 \[
 5\cdot9=45,
 \]
-again before the controlled-input ANDs and linear overhead. Thus the straightforward Q6 quadratic-tower product is already worse in nonlinear count (81 vs 45), and it carries wider six-bit evaluation registers. It cannot be claimed as a DQI multiplication improvement.
+again before the controlled-input ANDs and linear overhead. Thus the straightforward Q6 quadratic-tower product is already worse in nonlinear count (63 vs 45), and it carries wider six-bit evaluation registers. It cannot be claimed as a DQI multiplication improvement.
 
 For reference, the public GF(4^6) CRT construction reports 42, below both estimates above.
 
