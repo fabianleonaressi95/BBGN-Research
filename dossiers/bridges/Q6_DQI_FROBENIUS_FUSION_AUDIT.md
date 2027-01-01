@@ -6,8 +6,8 @@ Test whether the 12-bit conversion from the public nested-tower coordinate syste
 
 ## Coordinate conventions
 
-- Field polynomial: (p(x)=x^{12}+x^6+x^4+x+1), encoded as `0x1053).
-- (alpha=x), and (eta=alpha^{65}), the order-63 generator of the unique (GF(64)) subfield (in this polynomial basis, `0x18c`; its six-bit relative trace coefficient is `0x36`).
+- Field polynomial: (p(x)=x^{12}+x^6+x^4+x+1), encoded as `0x1053`.
+- (alpha=x), and (\\beta=alpha^{65}), the order-63 generator of the unique (GF(64)) subfield (in this polynomial basis, `0x18c`; its six-bit relative trace coefficient is `0x36`).
 - Q6 coordinates use the ordered basis (1,\beta,\ldots,\beta^5,\alpha,\alpha\beta,\ldots,\alpha\beta^5).
 - The external-tower-to-Q6 conversion matrix (M) is represented by its 12 columns in `scripts/audits/q6_dqi_frobenius_fusion_audit.py`.
 
@@ -51,13 +51,13 @@ The standard-library-only script:
 
 ## Fused-map synthesis search
 
-The script additionally tests 50,000 seeded input-wire permutations of the fused 12-by-12 map, charging every input transposition as three CNOTs. It reports the best sampled candidate and certifies the selected matrix factorization exactly. This is a heuristic search, not an exhaustive search over CNOT circuits.
+The script additionally tests 50,000 seeded input-wire permutations of the fused 12-by-12 map, charging every input transposition as three CNOTs. An independent reproduction of this search found a best overall cost of **55**, attained by the identity ordering; the best non-identity sampled candidate costs **67** (40 row XOR, 3 row SWAP, 6 input SWAP). The selected factorization check is exact. The search is heuristic, not exhaustive over CNOT circuits.
 
 ## Evidence status
 
-- **EXACT_CERTIFICATE:** CI has exhaustively checked the composition and field semantics over all 4096 inputs; the selected synthesis factorization is also checked exactly.
-- **NUMERIC:** the 52 / 46 / 55 / 43 CNOT-equivalent figures use one Gauss–Jordan schedule. The permutation-search result is a seeded heuristic, with SWAP=3 CNOT.
-- **OPEN:** confirmation that the real DQI layers are adjacent in the same coordinate convention; synthesis with the target quantum compiler; compiled CNOT/Toffoli/T-depth/ancilla and peak-live-qubit comparison.
+- **EXACT_CERTIFICATE (CI run #299):** composition and field semantics were exhaustively checked over all 4096 inputs. The selected synthesis-factorization check is present in the newer script revision but still awaits a fresh CI run.
+- **NUMERIC:** the 52 / 46 / 55 / 43 CNOT-equivalent figures use one Gauss–Jordan schedule. The 50,000-permutation search found no improvement over 55; this is a seeded heuristic, with SWAP=3 CNOT.
+- **OPEN:** fresh CI execution of the expanded search script; confirmation that the real DQI layers are adjacent in the same coordinate convention; synthesis with the target quantum compiler; compiled CNOT/Toffoli/T-depth/ancilla and peak-live-qubit comparison.
 - **NOT CLAIMED:** compiled-circuit PASS, global CNOT optimality, physical-qubit reduction, QEC improvement, or end-to-end DQI/Kaggle score improvement.
 
 The 43-count difference is a local linear-layer opportunity. It becomes an end-to-end DQI saving only if the real circuit contains these adjacent layers in the same coordinate convention and the compiler does not already perform the fusion.
