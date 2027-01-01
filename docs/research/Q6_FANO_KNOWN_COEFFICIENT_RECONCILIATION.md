@@ -23,11 +23,11 @@ The relevant representatives and supports are:
 Thus:
 \[
 I=A_0+A_7,\qquad P=A_0+A_{10},\qquad
-D=A_0+A_3,
+D=A_0,
 \]
 where \(D\) projects onto equal-label pairs, and
 \[
-R_F=2D-P=A_0+2A_3-A_{10}.
+R_F=2D-P=A_0-A_{10}.
 \]
 
 These are exact basis translations, not numerical fits.
