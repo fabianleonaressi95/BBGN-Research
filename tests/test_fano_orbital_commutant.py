@@ -11,7 +11,7 @@ class FanoOrbitalCommutantTests(unittest.TestCase):
         group_size, orbit_count, sizes = verify()
         self.assertEqual(group_size, 168)
         self.assertEqual(orbit_count, 25)
-        self.assertEqual(sizes, [1] + [42] * 13 + [168] * 11)
+        self.assertEqual(sizes, [7] + [42] * 13 + [168] * 11)
 
 
 if __name__ == "__main__":
