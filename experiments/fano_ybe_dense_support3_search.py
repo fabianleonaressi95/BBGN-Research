@@ -9,6 +9,8 @@ from fractions import Fraction
 from itertools import combinations, product
 import json
 
+from fano_ybe_support4_unit_search import run_search as run_support4_search
+
 from fano_ybe_system import (
     braid_equations, eval_equations, gl32, hecke_equations, orbital_index,
 )
@@ -128,6 +130,7 @@ if __name__ == "__main__":
     report = {
         "unit_coefficient_search": run_search(),
         "four_value_coefficient_grid_search": run_coefficient_grid_search(),
+        "support_four_unit_search": run_support4_search(),
         "scope": "exact finite domains only; no classification of the full 25-parameter complex solution variety",
     }
     print(json.dumps(report, indent=2, sort_keys=True))
@@ -136,3 +139,4 @@ if __name__ == "__main__":
     assert report["four_value_coefficient_grid_search"]["candidate_count"] == 588800
     assert report["four_value_coefficient_grid_search"]["hecke_survivors"] == 0
     assert report["four_value_coefficient_grid_search"]["braid_solutions"] == []
+    assert report["support_four_unit_search"]["candidate_count"] == 809600
