@@ -306,6 +306,11 @@ def main():
     wrapper_pairs = 4 * 70
     old_total = 2 * (r_products + m2_products) * tk_compute + wrapper_pairs * wrapper_pair
     new_total = 2 * (r_products + m2_products) * kk_compute
+    assert (r_products, m2_products, wrapper_pairs) == (3710, 1260, 280)
+    assert (tk_compute, kk_compute, wrapper_pair) == (974, 1086, 122)
+    assert (old_total, new_total, old_total - new_total) == (
+        9715720, 10794840, -1079120
+    )
     print("Pinned public source:", UPSTREAM)
     print("Bilinear terms: 42 in both variants; same 42 nonlinear AND/Toffoli terms")
     print(f"TO_TOWER CNOT program: {len(to_tower)}")
