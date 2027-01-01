@@ -402,3 +402,21 @@ global-optimality proof, does not exhaust all permutations, and does not
 change the abstract 42-Toffoli nonlinear layer into a physical Majorana
 protocol. No compiled depth, routing, fault-tolerant qubit count, or
 end-to-end decoder score is inferred.
+
+
+## 16. Contiguous four-leaf insertion neighborhood
+
+The next bounded refinement extends the deterministic block-relocation
+neighborhood to contiguous block lengths two, three, and four. It retains
+the same seeds, two best-improvement passes, lexicographic objective,
+deterministic tie-break, exact GF(2) mask checks, and clean-uncomputation
+invariant. The report continues to expose the single-leaf insertion result
+separately from the block-refined result.
+
+Focused CI is pending for this extension. No four-leaf improvement is
+claimed before the scheduler output and regression suite complete.
+
+**Limits:** NUMERIC / HEURISTIC logical scheduling only. The 42 Toffoli
+leaves remain abstract; no global-optimality proof, physical Majorana
+measurement protocol, non-Clifford implementation, backend compilation,
+routing, fault-tolerant overhead, or end-to-end DQI score is claimed.
