@@ -70,6 +70,10 @@ Columns are the images of the Q6 coordinate unit vectors under (M^{-1}):
 | ((M^{-1})_{10}) | `0x675` |
 | ((M^{-1})_{11}) | `0x88f` |
 
+## Register-schedule follow-up
+
+The companion dossier [Q6_DQI_REGISTER_SCHEDULE_EXPERIMENT.md](Q6_DQI_REGISTER_SCHEDULE_EXPERIMENT.md) audits the 6+6 block structure and states the controlled native-basis/Q6-basis experiment. The map preserves the GF(64) subfield filtration but has a full-rank cross-coupling block. A pure basis relabeling preserves high-level coefficient lifetimes; any register-count or circuit-resource improvement must come from arithmetic resynthesis, compiler fusion, or a changed reversible allocation policy.
+
 ## Exact checks and interpretation
 
 The companion script `scripts/audits/q6_dqi_external_tower_basis_map.py` independently reconstructs both fields and the deterministic generator/root choice. It checks:
