@@ -85,3 +85,30 @@ python3 scripts/audits/q6_hypercube_quantum_network_audit.py
 ```
 
 The program uses only the Python standard library. The JSON output contains exact commutator ranks and all block row-sum distributions. CI is the independent execution gate; until it completes, this dossier's computational status is pending.
+
+
+## 7. CI execution result — PASS
+
+GitHub Actions run **#1** completed successfully on 2027-01-01:
+
+- Run ID: `53137020669`
+- Job: `exact-audit`
+- Job ID: `164546083230`
+- Conclusion: `success`
+- The script completed all assertions and emitted the JSON certificate.
+
+Exact rational ranks of the commutators [A,P_C], in the order of the refined cells:
+
+| Cell C | Size | rank over Q | Nonzero entries |
+|---|---:|---:|---:|
+| zero | 1 | 2 | 12 |
+| point | 7 | 14 | 48 |
+| line | 7 | 14 | 48 |
+| incident | 21 | 42 | 180 |
+| nonincident | 28 | 44 | 192 |
+
+For the original four coarse cells (zero, left, right, mixed), the exact ranks are respectively 2, 14, 14, 26. All are nonzero. The refined five-cell partition is not equitable; the script reports nonconstant block row sums.
+
+The exact finite-graph audit is therefore **PASS / EXACT_CERTIFICATE**. The negative invariance result is also exact: no one of the proposed Fano cells is an invariant subspace of the standard Q6 adjacency. The antipodal transfer identity is exact algebraically, independently of CI.
+
+This CI result does **not** establish a Fano-modified physical network, a BBGN Hamiltonian, a torsion coupling, or a new transfer protocol. Those remain open construction problems.
