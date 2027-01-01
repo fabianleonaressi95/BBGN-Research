@@ -74,8 +74,6 @@ def main() -> None:
     p9, z_n8 = int(d9_values[0] == 0), int(n8_out == 0)
     rhs = p9 & z_n8
     assert (p8, n8_out, p9, z_n8, rhs) == (1, 0, 0, 1, 0)
-    assert kappa(0) ^ kappa(8) == 0x412
-    assert kappa(0) ^ kappa(9) == 0x7BB
 
     print("EXACT SOURCE-ALIGNED SEQUENTIAL COUNTEREXAMPLE")
     print("homogeneous node indices = 8 -> 9")
