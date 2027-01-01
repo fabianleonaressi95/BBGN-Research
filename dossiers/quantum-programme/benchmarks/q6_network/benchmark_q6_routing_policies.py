@@ -75,6 +75,7 @@ def simulate_paths(paths,rng,horizon):
     flows=[{"path":p,"links":{},"done":False} for p in paths]
     occupancy=[0]*N; max_occupancy=0; attempts=0; swaps=0
     for slot in range(horizon):
+        edge_used=set()
         for fi in rng.permutation(len(flows)):
             flow=flows[int(fi)]
             if flow["done"]:continue
@@ -84,9 +85,9 @@ def simulate_paths(paths,rng,horizon):
                 flow["links"]={}; links=flow["links"]
             for u,v in zip(path,path[1:]):
                 e=(min(u,v),max(u,v))
-                if e in links:continue
+                if e in links or e in edge_used:continue
                 if occupancy[u]>=MEMORY_PER_NODE or occupancy[v]>=MEMORY_PER_NODE:continue
-                attempts+=1
+                attempts+=1; edge_used.add(e)
                 if rng.random()<P_LINK:
                     links[e]=slot; occupancy[u]+=1; occupancy[v]+=1
                 break
