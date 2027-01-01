@@ -41,3 +41,15 @@ The public competition frontier has since moved substantially beyond the v4 base
 ## License and attribution
 
 The copied DQI source files and notebook are from the upstream repository at the pinned commit above. Preserve the upstream license and attribution when redistributing or modifying them. This repository's additions do not claim authorship of the upstream v4 decoder.
+
+## Stronger public frontier candidate: 892 qubits
+
+The `frontier892/` subdirectory adds a second, more competitive public implementation:
+- it rebuilds a published 892-qubit DQI candidate from ahoirg's pinned source bundle;
+- it applies a documented patch set to the public q18 decoder;
+- it runs the official verifier at the default salt and salts `s1`, `s2`;
+- the Kaggle notebook `BBGN_DQI_892_Kaggle.ipynb` packages the resulting `dqi.kmb` into an existing complete submission.
+
+The upstream report gives 892 qubits, 407,005.2 mean Toffolis, and cost (3.85777\times10^{11}), about 63.35x against the DQI reference. These are upstream local-verifier results, not a result produced by this repository yet. The public competition frontier has since reported approximately 80x for DQI, so this is a stronger reproducible baseline, not the current best known result.
+
+The notebook requires three mounted Kaggle inputs: competition data, the public `ahoirg/qcc-reproducible-circuit-assets` dataset, and one complete prior `submission.zip`. It clones this public branch to obtain the build scripts. It does not ask the user to upload or hand-build `kickmix/` or the official verifier; those are supplied by the competition dataset.
