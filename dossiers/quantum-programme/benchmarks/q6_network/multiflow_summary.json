@@ -291,17 +291,6 @@
       "mean_fidelity": 0.8498531919359593,
       "mean_max_node_memory_used": 5.3,
       "edges": 192
-    },
-    {
-      "topology": "Random_6reg_04",
-      "flows": 32,
-      "replicates": 10,
-      "mean_delivery_fraction": 0.515625,
-      "sd_delivery_fraction": 0.07547592,
-      "mean_latency_slots": 8.134541450551513,
-      "mean_fidelity": 0.8470140051363881,
-      "mean_max_node_memory_used": 5.7,
-      "edges": 192
     }
   ]
 }
