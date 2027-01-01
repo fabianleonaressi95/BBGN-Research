@@ -58,8 +58,13 @@ for g in GL:
         gh=mm(g,h)
         assert R[gh]==imul(R[g],R[h])
 
-# Faithfulness: the 168 induced matrices are all distinct.
+# Faithfulness and orientation: the 168 induced matrices are distinct;
+# every permutation of the seven points is even, so det rho(g)=+1.
 assert len(set(R.values()))==168
+for g in GL:
+    perm=[act(g,p) for p in range(1,8)]
+    inversions=sum(perm[i]>perm[j] for i in range(7) for j in range(i+1,7))
+    assert inversions % 2 == 0
 
 # Isometry to standard Euclidean Q6 axes:
 # S = I + ((sqrt(7)-1)/6) J, so S^T S = I+J = G.
@@ -69,6 +74,7 @@ assert len(set(R.values()))==168
 print("GEOM-BB-13C EXACT RATIONAL PASS")
 print("GL(3,2) elements:",len(GL))
 print("faithful 6D augmentation representation: PASS")
+print("all 168 actions orientation-preserving; image lies in SO(6): PASS")
 print("rho(g)^T G rho(g)=G for all 168 elements: PASS")
 print("rho(gh)=rho(g)rho(h) for all 28,224 pairs: PASS")
 print("S^T S=G with S=I+((sqrt(7)-1)/6)J: EXACT ALGEBRAIC IDENTITY")
