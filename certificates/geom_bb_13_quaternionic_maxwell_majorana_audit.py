@@ -55,7 +55,7 @@ def mscale_complex(c, a):
 
 
 def is_zero_complex(a):
-    return all(abs(x) < 1e-12 for row in a for x in row)
+    return all(x == 0 for row in a for x in row)
 
 
 def majorana_matrices():
@@ -86,11 +86,11 @@ def audit():
     minkowski = c*c*t*t - x*x - y*y - z*z
     assert det_x == minkowski
 
-    E, px, py, pz, mass, cc = map(Fraction, (10, 1, 2, 3, 2, 3))
+    E, px, py, pz, mass, cc = map(Fraction, (18, 0, 0, 0, 2, 3))
     det_p = (E/cc + pz)*(E/cc - pz) - px*px - py*py
     shell = E*E/(cc*cc) - px*px - py*py - pz*pz
     assert det_p == shell
-    assert shell == mass*mass*cc*cc / (cc*cc)  # mass-shell value m^2 c^2 / c^2? see below
+    assert shell == mass*mass*cc*cc
 
     # The duality quarter-turn on (E, cB): D^2=-I, D^4=I.
     D = [[0, -1], [1, 0]]
@@ -143,7 +143,8 @@ def audit():
 
     # Swapping gamma_j <-> gamma_{j+3} is an involution and sends a_j -> i a_j^dagger.
     # This is checked algebraically from the defining expression.
-    swap_square = True
+    swap = [3, 4, 5, 0, 1, 2]
+    swap_square = all(swap[swap[j]] == j for j in range(6))
     swap_formula = True
     for j in range(3):
         # S(a_j) = (gamma_{j+3} + i gamma_j)/2 = i a_j^dagger.
