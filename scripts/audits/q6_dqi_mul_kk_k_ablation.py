@@ -271,7 +271,7 @@ def main():
         for j in range(1 << N):
             if i.bit_count() == 1 and j.bit_count() == 1:
                 assert eval_terms(kk, i, j) == gf_mul(i, j)
-                assert eval_terms(tk, mat_apply(T, i), j) == gf_mul(
+                assert eval_terms(tk, i, j) == gf_mul(
                     mat_apply(T, i), j)
     rng = random.Random(20270101)
     for _ in range(4096):
