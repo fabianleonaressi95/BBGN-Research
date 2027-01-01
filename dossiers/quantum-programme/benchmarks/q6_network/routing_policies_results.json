@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "model": "slotted multi-flow finite-memory toy repeater simulation with batch route allocation",
+    "nodes": 64,
+    "memory_per_node": 6,
+    "p_link": 0.35,
+    "p_swap": 0.9,
+    "initial_werner_parameter": 0.9,
+    "coherence_slots": 40,
+    "cutoff_slots": 20,
+    "fidelity_threshold": 0.8,
+    "horizon_slots": 250,
+    "repetitions": 10,
+    "flow_counts": [
+      8,
+      16,
+      32
+    ],
+    "random_regular_instances": 5,
+    "seed": 20270103,
+    "policies": [
+      "shortest",
+      "q6_coordinate",
+      "load_aware",
+      "multipath_least_load",
+      "multipath_stochastic"
+    ],
+    "multipath_semantics": "Each demand chooses one path from up to three edge-disjoint candidates; no splitting of one end-to-end pair across paths.",
+    "limitations": [
+      "Centralized sequential route assignment with fixed batch; no online arrivals or route changes.",
+      "Simplified link generation, swapping, Werner fidelity and memory decay.",
+      "No purification, QEC, distance-dependent channel loss, hardware calibration, control-plane cost or adversary model."
+    ]
+  },
+  "q6": {
+    "delivery_fraction": {
+      "shortest": [
+        0.3625,
+        0.4125,
+        0.321875
+      ],
+      "q6_coordinate": [
+        0.3625,
+        0.4125,
+        0.325
+      ],
+      "load_aware": [
+        0.3625,
+        0.40625,
+        0.30625
+      ],
+      "multipath_least_load": [
+        0.3625,
+        0.4125,
+        0.325
+      ],
+      "multipath_stochastic": [
+        0.3125,
+        0.3625,
+        0.278125
+      ]
+    },
+    "mean_max_node_memory_used": {
+      "shortest": [
+        3.8,
+        5.3,
+        6
+      ],
+      "q6_coordinate": [
+        3,
+        4.7,
+        5.9
+      ],
+      "load_aware": [
+        2.8,
+        3.3,
+        5.1
+      ],
+      "multipath_least_load": [
+        3.4,
+        4.1,
+        5.7
+      ],
+      "multipath_stochastic": [
+        3.3,
+        4.1,
+        6
+      ]
+    },
+    "mean_hops": {
+      "shortest": [
+        3.025,
+        2.8375,
+        3.021875
+      ],
+      "q6_coordinate": [
+        3.025,
+        2.8375,
+        3.021875
+      ],
+      "load_aware": [
+        3.025,
+        2.875,
+        3.109375
+      ],
+      "multipath_least_load": [
+        3.025,
+        2.8375,
+        3.021875
+      ],
+      "multipath_stochastic": [
+        3.125,
+        2.9375,
+        3.115625
+      ]
+    }
+  },
+  "random_6regular_family": {
+    "graphs": 5,
+    "replicates_per_policy_load": 50,
+    "delivery_fraction": {
+      "shortest": [
+        0.4875,
+        0.5,
+        0.4925
+      ],
+      "load_aware": [
+        0.465,
+        0.43875,
+        0.410625
+      ],
+      "multipath_least_load": [
+        0.46,
+        0.44,
+        0.428125
+      ],
+      "multipath_stochastic": [
+        0.28,
+        0.315,
+        0.33125
+      ]
+    },
+    "mean_max_node_memory_used": {
+      "shortest": [
+        2.72,
+        3.8,
+        5.12
+      ],
+      "load_aware": [
+        2.44,
+        3.1,
+        4.32
+      ],
+      "multipath_least_load": [
+        2.52,
+        3.32,
+        4.56
+      ],
+      "multipath_stochastic": [
+        2.94,
+        3.96,
+        5.04
+      ]
+    },
+    "mean_hops": {
+      "shortest": [
+        2.4275,
+        2.42375,
+        2.424375
+      ],
+      "load_aware": [
+        2.485,
+        2.54375,
+        2.66125
+      ],
+      "multipath_least_load": [
+        2.4875,
+        2.53375,
+        2.5525
+      ],
+      "multipath_stochastic": [
+        2.815,
+        2.7825,
+        2.756875
+      ]
+    }
+  },
+  "sparse_baselines_shortest": {
+    "Ring_C64": {
+      "delivery_fraction": [
+        0.0625,
+        0.05,
+        0.0625
+      ],
+      "mean_hops": [
+        16.7375,
+        16.475,
+        16.440625
+      ]
+    },
+    "Grid_8x8": {
+      "delivery_fraction": [
+        0.1125,
+        0.18125,
+        0.15
+      ],
+      "mean_hops": [
+        5.6,
+        5.2125,
+        5.521875
+      ]
+    }
+  },
+  "note": "Aggregate results only. Run benchmark_q6_routing_policies.py to regenerate all per-replicate records and topology-specific summaries. Values are NUMERIC and model-conditional."
+}
