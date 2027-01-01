@@ -1,30 +1,25 @@
-# Q6 Fano: exact support-three search at nondegenerate q
+# Q6 Fano: exact support-three searches at nondegenerate q
 
-This follow-up searches every operator with exactly three nonzero coefficients in the 25-orbital diagonal \(GL(3,2)\)-commutant, each coefficient in \(\{-1,+1\}\), and \(q\in\{\pm2,\pm\frac12\}\).
+This dossier records two finite exact searches in the 25-orbital diagonal \(GL(3,2)\)-commutant.
 
-The domain contains
+## Search A — unit coefficients
+
+Exactly three active orbitals, each coefficient in \(\{-1,+1\}\), and \(q\in\{\pm2,\pm\frac12\}\):
 \[
 \binom{25}{3}2^3\cdot4=73\,600
 \]
-pairs \((R,q)\). All arithmetic is exact rational arithmetic. The implementation first checks the 98 Hecke equations. It constructs and checks the full braid-defect system only for Hecke survivors.
+candidate pairs. GitHub Actions checked all 98 Hecke equations exactly and found **0 Hecke survivors**.
 
-## Result from GitHub Actions
+## Search B — four-value coefficient grid
 
-<badge>EXACT_CERTIFICATE</badge>
-
-All 73,600 candidates fail the Hecke quadratic:
+Exactly three active orbitals, each coefficient independently in \(\{-2,-1,+1,+2\}\), with the same four q-values:
 \[
-\boxed{N_{\mathrm{Hecke\ survivors}}=0.}
+\binom{25}{3}4^3\cdot4=588\,800
 \]
-Consequently there are no braid candidates in this finite domain. The workflow completed successfully and the script now asserts this zero-survivor result, so a change in the computation fails CI.
+candidate pairs. For speed, the script pre-restricts each Hecke polynomial to the selected three orbital variables and \(q\), without dropping any monomial that can be nonzero. All arithmetic is exact rational arithmetic. The full braid equations are constructed and checked for every Hecke survivor.
 
-This extends the previous support-at-most-two finite search by testing support exactly three away from \(q=\pm1\).
+The CI report is the authority for the survivor and braid-solution counts; they are not assumed in advance.
 
 ## Interpretation limit
 
-This is an exact finite no-go result only for:
-- exactly three active orbitals among the 25;
-- every active coefficient equal to \(+1\) or \(-1\);
-- \(q\in\{\pm2,\pm\frac12\}\).
-
-It does not exclude other coefficient values, larger supports, or generic solutions in the full 25-parameter complex variety.
+Even an empty solution set is a finite no-go result only for the stated support, coefficient and q grids. It does not exclude other coefficient values, larger supports, or generic solutions in the full 25-parameter complex variety.
