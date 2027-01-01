@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "archive/bbgn-reproducibility-assets"
+      - "research/q6-dqi-gf64-tower-audit"
   pull_request:
     paths:
       - "scripts/**"
