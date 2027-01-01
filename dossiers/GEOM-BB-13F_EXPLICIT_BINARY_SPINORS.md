@@ -35,24 +35,24 @@ The conjugate representation \,\bar A,\bar B\, is the other chiral four-dimensio
 
 The source gives these as the four-dimensional Weil/metaplectic representation arising from the odd/even decomposition of the seven-dimensional finite Heisenberg representation. For p=7, the 4-dimensional summand is the faithful SL(2,7) representation; the 3-dimensional summand factors through PSL(2,7).
 
-## 2. Relation check and a source discrepancy
+## 2. Relation check
 
 The matrices are unitary and direct high-precision evaluation confirms
-[
+\[
 A^2=B^3=(AB)^7=-I_4.
-]
+\]
 For the commutator convention
-[
+\[
 C=[A,B]=A^{-1}B^{-1}AB,
-]
+\]
 the matrices satisfy
-[
-oxed{C^4=-I_4,qquad C^8=I_4.}
-]
-The arXiv text as extracted/printed at its equation (6.17)–(6.18) appears to state \, [A,B]^{14}=-I \, (the superscript may be a typographical/typesetting issue). That literal exponent-14 identity is not supported by direct evaluation of the displayed matrices. We therefore do **not** encode it as a defining relation. The audit checks the displayed matrices and reports both the verified fourth-power relation and the failed literal fourteenth-power relation.
+\[
+\boxed{C^4=-I_4,\qquad C^8=I_4.}
+\]
+The primary PDF page 12, equation (6.17), clearly prints the exponent as **4**. A text-extraction rendition can collapse the superscript/fraction formatting and make it appear as “14”; the PDF page image resolves the ambiguity. There is no source discrepancy: the intended fourth-power relation agrees with the numerical audit.
 
-The relations above are consistent with the binary lift: the quotient commutator has order four, while its lift has order eight.
-
+The quotient commutator has order four, while its lift has order eight.
+ 
 ## 3. Recovering the Fano six-representation
 
 For any 4-dimensional character \chi, the exterior-square character is
