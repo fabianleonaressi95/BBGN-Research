@@ -127,3 +127,5 @@ No CI workflow or automatic merge is part of this phase.
 - **GEOM-BB-13H — Common/relative Q6 rotations:** `GEOM-BB-13H_COMMON_RELATIVE_Q6_ROTATIONS.md` (explicit \(\mathfrak{so}(3)_L\oplus\mathfrak{so}(3)_R\), common/relative brackets, and Clifford spin-bivector action).
 
 - **GEOM-BB-13I — Leibniz binocular finite/infinitesimal bridge:** `GEOM-BB-13I_LEIBNIZ_BINOCULAR_FINITE_INFINITESIMAL_BRIDGE.md` (global relative-pose factorisation; local midpoint/log chart; exact Leibniz angular-velocity identity; Q6 relative block generator; quaternion double-cover convention).
+
+- **GEOM-BB-13J — Leibniz tetrad/Lorentz boost bridge:** `GEOM-BB-13J_LEIBNIZ_TETRAD_LORENTZ_BOOST_BRIDGE.md` (relative tetrad in SO+(1,3); exact Leibniz law; observer-time-axis boost/rotation factorisation; SL(2,C) momentum lift; obstruction to putting Lorentz boosts inside Euclidean SO(6); distinct (3,3) bivector carrier).
