@@ -251,3 +251,82 @@ The preferred candidate remains `MUL_TK_K`: its shared-DAG total is 42 CNOT lowe
 **Important comparison caveat:** the independent baseline's zero clean parity ancillas comes from in-place parity accumulation, while the shared schedule uses explicit clean ancillas (40 or 42 at its best). These are different workspace conventions; the CNOT reduction is meaningful inside the stated logical parity-network model, but it is not a hardware-equivalent Pareto comparison. No physical Majorana advantage is claimed.
 
 Reproduction: `python scripts/audits/q6_dqi_majorana_liveness_schedule.py`.
+
+
+## 12. Nonlinear fanout and parallel Clifford+T reference (CI run 53124440754)
+
+Added `scripts/audits/q6_dqi_majorana_nonlinear_fanout.py` to the focused
+reproducibility workflow. GitHub Actions run **53124440754** (run number 437,
+commit `02ec113b63196f557c04fc568703173efacdf832`) completed successfully:
+all 13 workflow steps passed, including the nonlinear audit and the focused
+test suite (**42 tests, 72 subtests**).
+
+For both `MUL_TK_K` and `MUL_KK_K`, the audit reports the same nonlinear
+structure:
+
+| Quantity | Result |
+|---|---:|
+| Bilinear AND / abstract Toffoli leaves | 42 |
+| Distinct X controls | 42 |
+| Distinct Y controls | 42 |
+| Abstract Toffoli supports pairwise disjoint | PASS |
+| Reference exact Clifford+T T-count (7 T per Toffoli) | 294 |
+| Reference parallel T-depth | 3 |
+| Clean AND target ancillas | 42 |
+| Output-fanout CNOTs | 246 |
+| Maximum fanout of one AND result | 10 |
+| Maximum AND terms feeding one output bit | 26 |
+
+The output-bit fan-in vector is
+`[22, 12, 20, 26, 22, 24, 22, 22, 20, 22, 22, 12]`.
+Both representations have identical values in this audit; hence the
+nonlinear fanout calculation does not distinguish them.
+
+### Resource trade-off: sequential liveness versus all-at-once parallelism
+
+Combining this audit with the preceding liveness and shared-DAG reports gives
+two different logical scheduling points for `MUL_TK_K`:
+
+| Schedule point | Parity CNOT compute+uncompute | Peak clean parity workspace | Nonlinear layer |
+|---|---:|---:|---|
+| Lifetime-aware sequential leaves | 314 | 40 (best of 43 tested orders) | 42 leaves processed serially by the scheduler |
+| All-at-once parity materialization | 314 | 124 clean parity ancillas | 42 disjoint Toffolis can occupy one parallel layer |
+
+The all-at-once point additionally needs 42 clean AND-target ancillas, so its
+explicit workspace count is 124 parity ancillas + 42 AND targets = **166 clean
+work ancillas**, excluding data/input registers and any implementation
+overhead. The lifetime-aware scheduler's 40 figure counts parity ancillas
+only; that scheduler does not model the target-ancilla lifetime of a concrete
+Toffoli gadget, so it must not be presented as a complete total-qubit count.
+
+Under the standard exact 7-T Toffoli reference decomposition, the all-at-once
+disjoint layer has 294 T gates and T-depth 3. If the 42 leaves are instead
+serialized one after another, the corresponding reference T-depth is 126
+(42 sequential Toffoli layers × 3 T-depth each). This is a schedule-level
+comparison only: it assumes the parity controls have already been computed,
+does not include the CNOT depth of their XOR DAG, and is not a physical
+compiler result.
+
+The 246 output-fanout CNOTs are applied to distribute the 42 nonlinear
+results into the 12 output bits. The 42 AND targets can only be uncomputed
+after this fanout has consumed them.
+
+**Evidence classification:**
+- **PASS (CI/software):** the new fanout audit and focused workflow passed
+  in run `53124440754`.
+- **EXACT_CERTIFICATE (abstract combinatorial structure):** the script
+  verifies 42 distinct X controls, 42 distinct Y controls, unique control
+  pairs, and pairwise-disjoint abstract Toffoli supports for each variant.
+- **NUMERIC (reference resource model):** 294 T, T-depth 3 in the fully
+  parallel layer, 246 output-fanout CNOTs, and the workspace counts above.
+- **OPEN:** physical Majorana-native nonlinear gadget; parity-network
+  Clifford depth and routing; measurement/feed-forward; error correction;
+  hardware qubit count; and end-to-end DQI performance.
+
+**Critical limitation:** the 7-T/3-T-depth construction is a conventional
+Clifford+T reference for Toffoli, not a Majorana-native implementation.
+The parallel T-depth assumes all 84 parity controls are simultaneously
+available. No topological protection, quantum advantage, or hardware-depth
+claim follows from this audit.
+
+Reproduction: `python scripts/audits/q6_dqi_majorana_nonlinear_fanout.py`.
