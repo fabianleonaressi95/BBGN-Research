@@ -289,6 +289,42 @@ def refine_by_block_insertions(nodes, outputs_x, outputs_y, seed_orders,
     assert best_result is not None
     return best_result, best_order, evaluations, local_optima
 
+
+def refine_by_perturbation(nodes, outputs_x, outputs_y, incumbent_order,
+                           restarts=8, seed=20270109):
+    """Deterministic iterated perturbation plus single-leaf insertion descent.
+
+    Each restart perturbs the incumbent by a reproducible number of random
+    pair swaps, then runs the existing best-improvement insertion descent.
+    This explores distinct attraction basins instead of enlarging contiguous
+    block lengths. The incumbent is retained, so the result cannot regress.
+    """
+    rng = random.Random(seed)
+    best_result = schedule(nodes, outputs_x, outputs_y, incumbent_order)
+    best_order = tuple(incumbent_order)
+    evaluations = 0
+    local_optima = 0
+    restart_orders = []
+
+    for restart in range(restarts):
+        trial = list(best_order)
+        swaps = 1 + (restart % 6)
+        for _ in range(swaps):
+            i, j = rng.sample(range(len(trial)), 2)
+            trial[i], trial[j] = trial[j], trial[i]
+        restart_orders.append(tuple(trial))
+
+    for initial in restart_orders:
+        result, order, count, optima = refine_by_insertions(
+            nodes, outputs_x, outputs_y, [initial], max_passes=2)
+        evaluations += count
+        local_optima += optima
+        if (score(result), order) < (score(best_result), best_order):
+            best_result, best_order = result, order
+
+    return best_result, best_order, evaluations, local_optima
+
+
 def analyze(name, terms):
     xforms = [x for x, _, _ in terms]
     yforms = [y for _, y, _ in terms]
@@ -321,6 +357,10 @@ def analyze(name, terms):
         zip(results, orders), key=lambda item: (score(item[0]), item[1]))[:3])
     best, best_order, block_evaluations, block_local_optima = (
         refine_by_block_insertions(nodes, xoutputs, youtputs, block_seeds))
+    perturbation_best, perturbation_order, perturbation_evaluations, perturbation_local_optima = (
+        refine_by_perturbation(nodes, xoutputs, youtputs, best_order))
+    assert score(perturbation_best) <= score(best)
+    best, best_order = perturbation_best, perturbation_order
     assert score(best) <= score(insertion_best)
     assert score(best) <= score(pair_swap_best)
     assert score(best) <= min(score(result) for result in results)
@@ -343,6 +383,9 @@ def analyze(name, terms):
     print(f"  best after block-insertion refinement: {best}")
     print(f"  block-insertion schedule evaluations: {block_evaluations}")
     print(f"  block-insertion starts reaching a local optimum: {block_local_optima}")
+    print(f"  best after perturbation + insertion refinement: {best}")
+    print(f"  perturbation insertion evaluations: {perturbation_evaluations}")
+    print(f"  perturbation starts reaching a local optimum: {perturbation_local_optima}")
     print(f"  best before refinement: {min(results, key=score)}")
     print(f"  worst tested random/structured order: {worst}")
     print(f"  tested deterministic + seeded random orders: {len(results)}")
