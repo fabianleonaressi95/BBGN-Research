@@ -177,7 +177,68 @@ def main():
     print(f"PASS: primitive tower generator g=0x{g:03x}; polynomial root=0x{root:03x}")
     print("PASS: invertible 12x12 map and all 4096 distinct coordinate images")
     print("PASS: field-multiplication homomorphism on all 144 binary basis pairs")
-    print("tower-coordinate basis vector -> Q6-coordinate image:")
+    # Register-scheduling audit: expose the 6+6 block structure of the map.
+    matrix_rows = [
+        sum(((tower_to_q6[j] >> i) & 1) << j for j in range(12))
+        for i in range(12)
+    ]
+    lower_left = [
+        [(matrix_rows[i] >> j) & 1 for j in range(6)]
+        for i in range(6, 12)
+    ]
+    assert all(not any(row) for row in lower_left), (
+        "the selected map unexpectedly mixes the GF(64) subfield into "
+        "the quotient coordinate"
+    )
+
+    def binary_rank(block):
+        work = [sum(bit << j for j, bit in enumerate(row)) for row in block]
+        rank = 0
+        for col in range(len(block[0])):
+            pivot = next((r for r in range(rank, len(work))
+                          if (work[r] >> col) & 1), None)
+            if pivot is None:
+                continue
+            work[rank], work[pivot] = work[pivot], work[rank]
+            for r in range(len(work)):
+                if r != rank and ((work[r] >> col) & 1):
+                    work[r] ^= work[rank]
+            rank += 1
+        return rank
+
+    def row_reduction_cost(rows):
+        work = rows[:]
+        swaps = xors = 0
+        for col in range(len(work)):
+            pivot = next((r for r in range(col, len(work))
+                          if (work[r] >> col) & 1), None)
+            assert pivot is not None
+            if pivot != col:
+                work[col], work[pivot] = work[pivot], work[col]
+                swaps += 1
+            for r in range(len(work)):
+                if r != col and ((work[r] >> col) & 1):
+                    work[r] ^= work[col]
+                    xors += 1
+        assert work == [1 << i for i in range(len(work))]
+        return xors, swaps
+
+    upper_left = [[(matrix_rows[i] >> j) & 1 for j in range(6)]
+                  for i in range(6)]
+    upper_right = [[(matrix_rows[i] >> (j + 6)) & 1 for j in range(6)]
+                   for i in range(6)]
+    lower_right = [[(matrix_rows[i] >> (j + 6)) & 1 for j in range(6)]
+                   for i in range(6, 12)]
+    assert binary_rank(upper_left) == 6
+    assert binary_rank(upper_right) == 6
+    assert binary_rank(lower_right) == 6
+    xor_count, swap_count = row_reduction_cost(matrix_rows)
+
+    print("PASS: 6+6 block structure; lower-left block is zero")
+    print("PASS: subfield, cross-coupling, and quotient blocks each have rank 6")
+    print(f"LINEAR SYNTHESIS BASELINE: {xor_count} row-XORs + {swap_count} wire swaps")
+    print("This is a Gaussian-elimination synthesis count, not a CNOT optimum.")
+\n    print("tower-coordinate basis vector -> Q6-coordinate image:")
     for j, col in enumerate(tower_to_q6):
         print(f"  e{j:02d} -> 0x{col:03x}")
     print("inverse columns:")
