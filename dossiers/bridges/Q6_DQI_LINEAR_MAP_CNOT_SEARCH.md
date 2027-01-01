@@ -20,8 +20,8 @@ The search uses Python's standard-library PRNG with seed `20270101`. It is repro
 ## Result
 
 - Natural-order Gaussian baseline: **52 CNOT** (40 row XOR + 4 row SWAP).
-- Seeded 50,000-permutation search: **64 CNOT best found** (40 row XOR + 1 row SWAP + 7 input-wire SWAP).
-- The heuristic search therefore **does not improve** the natural-order baseline.
+- Seeded 50,000-permutation search: **52 CNOT best overall**, attained by retaining the natural input order; no sampled permutation improves it.
+- The heuristic search therefore **does not improve** the natural-order baseline. (The best non-identity sampled permutation is not used as the headline result because the natural-order baseline is already included in the comparison.)
 - Exact factorization check: the reconstructed 12×12 matrix equals the target matrix.
 
 The raw elimination count for a permuted matrix is not a fair circuit cost by itself: the input permutation must be charged. Omitting those input SWAPs can create a false apparent improvement.
