@@ -119,6 +119,17 @@ The accompanying audit uses rational 4×4 Lorentz matrices and a rational future
 
 This exact rational audit certifies the real Lorentz geometry. The displayed \(SL(2,\mathbb C)\) and \(SU(2)\) formulas are proved algebraically in the text; the audit does not claim to be a machine-checked proof of every complex spinor identity.
 
+### Explicit SU(2) matrix in the rational example
+
+For the audited rotation, \(\cos\theta=12/13\) and \(\sin\theta=5/13\). Its two SU(2) lifts are
+\[
+w_\pm=\pm\begin{pmatrix}
+(5-i)/\sqrt{26}&0\\
+0&(5+i)/\sqrt{26}
+\end{pmatrix}.
+\]
+They are unitary, have determinant one, and induce the same SO(3) rotation. The sign is the nontrivial kernel of \(SU(2)\to SO(3)\). This closed form is an algebraic consequence of the exact rational rotation matrix; the Python certificate checks the underlying SO(3) matrix over \(\mathbb Q\), not a floating-point approximation of this radical-valued spinor.
+
 ## 8. Claim ledger
 
 | Claim | Status |
