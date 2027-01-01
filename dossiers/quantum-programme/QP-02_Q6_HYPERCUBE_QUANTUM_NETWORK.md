@@ -154,3 +154,13 @@ The policies share traffic pairs within each graph/load/replicate. Five random 6
 Random 6-regular graphs outperform Q6 for every tested policy and load in this pilot. Q6 coordinate order produces similar delivery to shortest path and slightly lower peak memory occupancy in this model; load-aware routing reduces peak occupancy but sacrifices some delivery. The current route-diversity heuristics do not improve delivery. These negative results do not refute published multipath protocols, because this benchmark does not allocate parallel entanglement resources across multiple paths. Evidence: **NUMERIC**, model-conditional.
 
 Relevant literature includes Pant et al. (2019), Halder et al. (2024), and Mishra & Cheong (2026, *Physical Review A* 114, L040601). The next stage must implement actual concurrent edge-disjoint path resource allocation with explicit per-link capacities and scheduling.
+
+
+## Next experiment: genuine concurrent multipath allocation
+
+The route-diversity policies in the first routing pilot choose one candidate path per request; they are not concurrent multipath distribution. A separate implementation now models each request as an integer demand of independent Bell pairs split across up to (k=1,2,3) pairwise edge-disjoint paths, with concurrent path jobs, shared repeater memory, and per-edge attempt capacity:
+
+- [Protocol and evidence gates](benchmarks/q6_network/CONCURRENT_MULTIPATH_BENCHMARK.md)
+- [Reproducible simulator](benchmarks/q6_network/benchmark_q6_concurrent_multipath.py)
+
+**Status: OPEN — implementation committed, execution and numerical results pending.** No performance claim is made until the script is run and its resource invariants are checked. This is entanglement distribution, not a QKD security result.
