@@ -9,7 +9,7 @@ import json
 import sympy as sp
 
 P = tuple(range(1, 8))
-LINES = tuple(sorted({tuple(sorted((a, b, a ^ b))
+LINES = tuple(sorted({tuple(sorted((a, b, a ^ b)))
                        for a, b in combinations(P, 2)}))
 assert len(LINES) == 7
 
