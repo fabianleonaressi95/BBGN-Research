@@ -478,3 +478,53 @@ each signal is released when its final consumer has executed, with recursive
 reverse-DAG uncomputation; a shared parity node may remain live across several
 leaves until its final use. The cleanup pass repeats this same lifetime-aware
 schedule to erase the retained AND targets.
+
+
+
+## 16. Gate-disjoint parallel logical list scheduler
+
+Added `scripts/audits/q6_dqi_majorana_parallel_list_scheduler.py` and wired
+it into the focused reproducibility workflow.
+
+Unlike the aggregate serial upper-bound calculation in section 14, this
+audit emits an explicit reversible gate stream. It keeps the X and Y input
+banks disjoint, allocates distinct parity ancillas, and includes:
+- parity-DAG compute, the 42 nonlinear Toffolis, and liveness-aware parity
+  uncompute;
+- all 246 output-fanout CNOTs, using the exact 26-colour matching schedule;
+- a second parity/Toffoli pass to clear all 42 retained AND targets.
+
+For each gate, the scheduler records its support (two wires for CNOT and
+three for Toffoli) and the preceding gate on each touched wire. The ASAP
+list scheduler places a gate only after all of its per-wire predecessors.
+Consequently, gates in a common layer have pairwise-disjoint wire support,
+and the emitted layered schedule preserves the sequential circuit on every
+wire. The fanout block is separated by phase barriers and retains the
+constructively certified 26 matching layers.
+
+The script evaluates all 43 deterministic baseline leaf orders for each
+representation and selects the smallest observed depth, breaking ties by
+clean-workspace count, CNOT count, and order. This is a finite candidate
+search, not a proof of globally minimum depth.
+
+**Evidence classification:**
+- **EXACT_CERTIFICATE (logical schedule):** every emitted gate has its
+  per-wire predecessor constraints respected; each parallel layer is
+  checked for wire-disjointness; parity ancillas return to zero; all 42 AND
+  targets are cleared after output fanout; the 246 fanout CNOTs use the
+  exact 26-layer edge-colouring.
+- **NUMERIC (candidate ASAP schedule):** parallel depth, depth reduction,
+  and peak logical clean-work ancillas are reported by CI after execution.
+  These are schedule results, not physical hardware depth.
+- **OPEN:** global gate-order/depth optimality, routing and connectivity,
+  Majorana-native nonlinear gadgets, measurement/feed-forward, QEC, and
+  backend compilation.
+
+The serial reference for `MUL_TK_K` remains 738 abstract layers
+(628 parity CNOT + 84 Toffoli + 26 fanout layers). The new list scheduler
+is intended to find a lower feasible logical depth while retaining the
+same reversible gate count; do not interpret a lower logical depth as a
+hardware or Majorana-native result until those implementation layers exist.
+
+Reproduction:
+`python scripts/audits/q6_dqi_majorana_parallel_list_scheduler.py`.
