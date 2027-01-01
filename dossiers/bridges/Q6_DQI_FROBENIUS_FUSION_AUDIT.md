@@ -7,11 +7,11 @@ Test whether the 12-bit conversion from the public nested-tower coordinate syste
 ## Coordinate conventions
 
 - Field polynomial: (p(x)=x^{12}+x^6+x^4+x+1), encoded as `0x1053).
-- (alpha=x), and (eta=alpha^{65}), the order-63 generator of the unique (GF(64)) subfield.
+- (alpha=x), and (eta=alpha^{65}), the order-63 generator of the unique (GF(64)) subfield (in this polynomial basis, `0x18c`; its six-bit relative trace coefficient below is `0x36`).
 - Q6 coordinates use the ordered basis (1,\beta,\ldots,\beta^5,\alpha,\alpha\beta,\ldots,\alpha\beta^5).
 - The external-tower-to-Q6 conversion matrix (M) is represented by its 12 columns in `scripts/audits/q6_dqi_frobenius_fusion_audit.py`.
 
-## Composition
+The audit script now explicitly checks `beta == 0x18c`, its order 63, and its minimal polynomial `X^6+X^5+1`. The value `0x36` is **not** the packed polynomial-field element `beta`; it is the relative trace coefficient `T` in the quadratic-tower representation.\n\n## Composition
 
 The sequential implementation applies (M), then (F^3). The fused implementation applies the single linear map (F^3M). Since both maps are linear over (GF(2)), their composition is another 12-by-12 binary matrix.
 
