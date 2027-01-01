@@ -82,16 +82,16 @@ It extends uniquely as a derivation of the Clifford algebra because
 \]
 Equivalently, it is implemented on a spin module by a bivector generator. With the convention \(\gamma(v)=\sum_i v_i\gamma_i\), one may take
 \[
-\widehat A=-\frac14\sum_{i,j=1}^6 A_{ij}\gamma_i\gamma_j,
+\widehat A=+\frac14\sum_{i,j=1}^6 A_{ij}\gamma_i\gamma_j,
 \qquad
 [\widehat A,\gamma(v)]=\gamma(Av).
 \]
 (The sign follows from \([\gamma_i\gamma_j,\gamma_k]=2(\delta_{jk}\gamma_i-\delta_{ik}\gamma_j)\).)
 For the two blocks this gives
 \[
-\widehat L_a=-\frac14\sum_{i,j=1}^3(K_a)_{ij}\gamma_i\gamma_j,
+\widehat L_a=+\frac14\sum_{i,j=1}^3(K_a)_{ij}\gamma_i\gamma_j,
 \quad
-\widehat R_a=-\frac14\sum_{i,j=1}^3(K_a)_{ij}\gamma_{i+3}\gamma_{j+3},
+\widehat R_a=+\frac14\sum_{i,j=1}^3(K_a)_{ij}\gamma_{i+3}\gamma_{j+3},
 \]
 and
 \[
@@ -108,7 +108,7 @@ The accompanying standard-library audit constructs the six integer 6×6 matrices
 - all common/relative bracket identities;
 - \(L=(C+D)/2\), \(R=(C-D)/2\);
 - preservation of the Euclidean metric infinitesimally, hence preservation of the Clifford anticommutator;
-- the explicit block form of the common and relative generators.
+- the explicit block form of the common and relative generators;\n- the exact coefficient identity for the spin implementation, \([\\widehat A,\\gamma_k]=\\sum_l A_{lk}\\gamma_l\), using the Clifford commutator formula.
 
 All checks use integer arithmetic. This certifies the Lie-algebra representation, not an experimentally calibrated camera-to-Q6 map.
 
