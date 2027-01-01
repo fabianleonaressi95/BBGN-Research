@@ -1,6 +1,9 @@
 name: Q6 Fano vesica trifase Hamiltonian audit
 
 on:
+  push:
+    branches:
+      - "research/q6-fano-vesica-triphase-hamiltonian"
   workflow_dispatch:
   pull_request:
     paths:
