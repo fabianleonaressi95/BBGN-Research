@@ -115,6 +115,7 @@ def main():
 
     natural = evaluate(matrix, tuple(range(N)))
     best = (natural[0], tuple(range(N)), natural)
+    best_nonidentity = None
 
     rng = random.Random(SEED)
     for _ in range(TRIALS):
@@ -123,6 +124,9 @@ def main():
         result = evaluate(matrix, tuple(permutation))
         if result[0] < best[0]:
             best = (result[0], tuple(permutation), result)
+        if tuple(permutation) != tuple(range(N)):
+            if best_nonidentity is None or result[0] < best_nonidentity[0]:
+                best_nonidentity = (result[0], tuple(permutation), result)
 
     cost, permutation, result = best
     _, xors, row_swaps, input_swaps, permuted = result
@@ -143,6 +147,11 @@ def main():
     print(f"BEST FOUND: {cost} CNOT")
     print(f"  row XOR={xors}, row SWAP={row_swaps}, input SWAP={input_swaps}")
     print(f"  permutation={list(permutation)}")
+    if best_nonidentity is not None:
+        nc, np, nr = best_nonidentity
+        print(f"BEST NON-IDENTITY SAMPLE: {nc} CNOT")
+        print(f"  row XOR={nr[1]}, row SWAP={nr[2]}, input SWAP={nr[3]}")
+        print(f"  permutation={list(np)}")
     print("PASS: exact 12x12 matrix factorization reconstructed")
     print("LIMIT: heuristic sample only; no global optimality claim")
 
