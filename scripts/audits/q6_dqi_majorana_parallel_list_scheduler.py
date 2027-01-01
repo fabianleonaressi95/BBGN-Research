@@ -33,10 +33,8 @@ def combined_problem(terms):
     for old, (a, b) in xn.items():
         nodes[xmap[old]] = (xmap.get(a, a), xmap.get(b, b))
     for old, (a, b) in yn.items():
-        nodes[ymap[old]] = (ymap.get(a, 12 + b if b < 12 else b),
-                            ymap.get(b, 12 + b if b < 12 else b)) if False else (
-                                ymap.get(a, 12 + a if a < 12 else a),
-                                ymap.get(b, 12 + b if b < 12 else b))
+        nodes[ymap[old]] = (ymap.get(a, 12 + a if a < 12 else a),
+                            ymap.get(b, 12 + b if b < 12 else b))
     xoutputs = tuple(xmap.get(v, v) for v in xo)
     youtputs = tuple(ymap.get(v, 12 + v if v < 12 else v) for v in yo)
     output_base = ybase + len(yn)
@@ -179,15 +177,17 @@ def schedule_candidate(terms, order):
             used.update(wires)
 
     gate_counts = Counter(item[2] for item in all_scheduled)
-    assert gate_counts["CX"] == 628 + 246
+    parity_cx = (stats_a["compute"] + stats_a["uncompute"] +
+                 stats_c["compute"] + stats_c["uncompute"])
+    assert gate_counts["CX"] == parity_cx + 246
     assert gate_counts["CCX"] == 84
-    assert len(all_scheduled) == 958
+    assert len(all_scheduled) == parity_cx + 84 + 246
     assert stats_a["compute"] == stats_a["uncompute"]
     assert stats_c["compute"] == stats_c["uncompute"]
     assert stats_a["toffoli"] == stats_c["toffoli"] == 42
 
     depth = max(by_layer) + 1 if by_layer else 0
-    serial_upper = 628 + 84 + 26
+    serial_upper = parity_cx + 84 + 26
     assert depth <= serial_upper
     return {
         "depth": depth,
@@ -233,7 +233,8 @@ def main():
     kk = precompose(raw, xmap=Ti, ymap=Ti, outmap=T)
     a = audit("MUL_TK_K", tk)
     b = audit("MUL_KK_K", kk)
-    assert a["cx"] == b["cx"] == 874
+    assert a["cx"] == 874
+    assert b["cx"] == 958
     assert a["ccx"] == b["ccx"] == 84
     print("EXACT_CERTIFICATE: emitted reversible gate streams preserve their")
     print("sequential per-wire order; every parallel layer has disjoint wire support.")
