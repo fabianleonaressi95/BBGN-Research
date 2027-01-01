@@ -196,6 +196,50 @@ def refine_by_pair_swaps(nodes, outputs_x, outputs_y, orders, results,
 
     return best_result, best_order, evaluations, local_optima
 
+
+def refine_by_insertions(nodes, outputs_x, outputs_y, seed_orders,
+                         max_passes=2):
+    """Deterministic best-improvement single-leaf relocation descent."""
+    best_result = None
+    best_order = None
+    evaluations = 0
+    local_optima = 0
+    unique_seeds = sorted(set(tuple(order) for order in seed_orders))
+
+    for initial in unique_seeds:
+        current = initial
+        current_result = schedule(nodes, outputs_x, outputs_y, current)
+        for _ in range(max_passes):
+            candidate_order = current
+            candidate_result = current_result
+            n = len(current)
+            for source in range(n):
+                for destination in range(n):
+                    if source == destination:
+                        continue
+                    trial = list(current)
+                    moved = trial.pop(source)
+                    trial.insert(destination, moved)
+                    trial = tuple(trial)
+                    trial_result = schedule(nodes, outputs_x, outputs_y, trial)
+                    evaluations += 1
+                    if (score(trial_result), trial) < (
+                            score(candidate_result), candidate_order):
+                        candidate_order = trial
+                        candidate_result = trial_result
+            if score(candidate_result) < score(current_result):
+                current = candidate_order
+                current_result = candidate_result
+            else:
+                local_optima += 1
+                break
+        if best_result is None or (
+                score(current_result), current) < (score(best_result), best_order):
+            best_result, best_order = current_result, current
+
+    assert best_result is not None
+    return best_result, best_order, evaluations, local_optima
+
 def analyze(name, terms):
     xforms = [x for x, _, _ in terms]
     yforms = [y for _, y, _ in terms]
@@ -213,8 +257,16 @@ def analyze(name, terms):
     for order in orders:
         results.append(schedule(nodes, xoutputs, youtputs, order))
     best = min(results, key=score)
-    best, best_order, swap_evaluations, local_optima = refine_by_pair_swaps(
+    best, best_order, swap_evaluations, swap_local_optima = refine_by_pair_swaps(
         nodes, xoutputs, youtputs, orders, results)
+    pair_swap_best = best
+    pair_swap_order = best_order
+    insertion_seeds = [pair_swap_order]
+    insertion_seeds.extend(order for _, order in sorted(
+        zip(results, orders), key=lambda item: (score(item[0]), item[1]))[:12])
+    best, best_order, insertion_evaluations, insertion_local_optima = (
+        refine_by_insertions(nodes, xoutputs, youtputs, insertion_seeds))
+    assert score(best) <= score(pair_swap_best)
     assert score(best) <= min(score(result) for result in results)
     worst = max(results, key=lambda r: (
         r["peak_clean_ancillas"], r["parity_cnot_total"]))
@@ -225,10 +277,13 @@ def analyze(name, terms):
     print(f"  AND/Toffoli leaves: {len(terms)} (fixed)")
     print(f"  independent prepare+unprepare CNOT estimate: {independent}")
     print(f"  all-at-once shared DAG CNOT estimate: {full_shared_roundtrip}")
-    print(f"  best after pair-swap refinement: {best}")
+    print(f"  best after pair-swap refinement: {pair_swap_best}")
+    print(f"  best after insertion refinement: {best}")
     print(f"  refined order: {best_order}")
     print(f"  pair-swap schedule evaluations: {swap_evaluations}")
-    print(f"  starts reaching a pair-swap local optimum: {local_optima}")
+    print(f"  starts reaching a pair-swap local optimum: {swap_local_optima}")
+    print(f"  insertion schedule evaluations: {insertion_evaluations}")
+    print(f"  insertion starts reaching a local optimum: {insertion_local_optima}")
     print(f"  best before refinement: {min(results, key=score)}")
     print(f"  worst tested random/structured order: {worst}")
     print(f"  tested deterministic + seeded random orders: {len(results)}")
