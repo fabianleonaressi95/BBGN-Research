@@ -286,3 +286,31 @@ improvement is claimed until the workflow passes and reports the measured
 results. All previous limitations remain: abstract CNOT/Toffoli model only,
 with no physical Majorana gadget, backend compilation, routing, or
 end-to-end decoder claim.
+
+
+## 13. Single-leaf insertion-neighborhood refinement
+
+The pair-swap search is extended with a deterministic insertion neighborhood.
+For each seed order, every ordered pair of distinct positions is evaluated:
+one nonlinear leaf is removed and reinserted at the destination position.
+The optimizer accepts the best strict lexicographic improvement under the
+existing objective (peak live clean parity ancillas, parity CNOT total,
+recomputed XOR nodes), with the leaf-order tuple as deterministic tie-break.
+
+Seeds comprise the best pair-swap-refined order plus the 12 best orders from
+the original 4,139-order scan. Each seed receives at most two best-improvement
+passes. The implementation counts all schedule evaluations, deduplicates
+identical seeds, and asserts that the insertion result is no worse than both
+the pair-swap result and the original scan minimum.
+
+This is a larger local neighborhood than pair swaps, but still not an
+exhaustive search over all permutations and not a global-optimality
+certificate.
+
+**Evidence status:** implementation added on branch
+`research/q6-dqi-parity-insertion-search`; CI results pending. No new
+ancilla or CNOT improvement is claimed until CI reports measured results.
+All previous evidence limits remain: logical reversible CNOT/Toffoli
+scheduling only, abstract Toffoli leaves, and no physical Majorana gadget,
+backend compilation, routing, fault-tolerant overhead, or end-to-end DQI
+decoder gain.
