@@ -114,3 +114,22 @@ The reported probability is the fraction of Monte Carlo trials that both complet
 - [PR #111 — Fano-compatible Hamiltonian and vesica-triphase bridge](https://github.com/fabianleonaressi95/BBGN-Research/pull/111).
 
 **Change log:** 2027-01-01 — initial dossier expanded with reproducible 64-node topology and single-flow entanglement pilot. The pilot is exploratory and does not establish a physical network advantage.
+
+
+## 5A. Multi-flow finite-memory pilot (2027-01-01)
+
+A second benchmark now adds simultaneous requests and shared per-node memory. The code, aggregate results, and methods are in [benchmarks/q6_network/benchmark_q6_multiflow.py](benchmarks/q6_network/benchmark_q6_multiflow.py), [multiflow_summary.json](benchmarks/q6_network/multiflow_summary.json), and [MULTIFLOW_BENCHMARK.md](benchmarks/q6_network/MULTIFLOW_BENCHMARK.md).
+
+The model uses 64 nodes, memory capacity 6 per node, 8/16/32 simultaneous flows, 10 traffic replicates, 250 slots, fixed shortest paths, probabilistic elementary-link generation and swapping, a 20-slot cutoff, and target fidelity 0.80. Q6 and each random 6-regular graph have 192 edges.
+
+| Topology | 8 flows | 16 flows | 32 flows |
+|---|---:|---:|---:|
+| Q6 | 0.400 | 0.413 | 0.306 |
+| Ring C64 | 0.063 | 0.050 | 0.066 |
+| Grid 8x8 | 0.113 | 0.169 | 0.144 |
+| Random 6-regular family mean (5 graphs) | 0.473 | 0.460 | 0.498 |
+
+These are mean fractions of requested flows delivered within the horizon with F >= 0.80. Q6 reaches its memory ceiling in the 32-flow setting. Random 6-regular graphs outperform Q6 on this metric at every tested load in this pilot. Evidence: **NUMERIC**, preliminary and model-conditional.
+
+This stage still uses fixed shortest paths; it does not yet compare coordinate-ordered, load-aware, or edge-disjoint multipath routing. No physical-network advantage is established. The model scope is consistent with the literature's treatment of simultaneous entanglement flows, finite memory, and probabilistic swapping (Pant et al. 2019; effective routing design 2020; Halder et al. 2024).
+
