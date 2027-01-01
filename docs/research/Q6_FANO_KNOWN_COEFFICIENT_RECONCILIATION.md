@@ -48,7 +48,7 @@ R_F^2=I,
 \]
 and is the nontrivial incidence-blind/diagonal-equality-sensitive braid
 operator already identified in the earlier bounded search. The exact test
-is deliberately repeated on its explicit three-orbital coefficient vector,
+is deliberately repeated on its explicit two-orbital coefficient vector,
 rather than relying on a sparse-search summary.
 
 ## 3. Separate 49x49 spectral ansatz
