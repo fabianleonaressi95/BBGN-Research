@@ -27,3 +27,8 @@ python benchmark_q6_multiflow.py --repetitions 10 --horizon 250 --flows 8 16 32 
 ```
 
 This is still an abstract model: fixed shortest paths, no traffic arrivals/queues, no adaptive or multipath routing, and no hardware calibration. The random 6-regular family again exceeds Q6 in mean delivered-flow fraction at all tested loads. See [the full methods and interpretation](MULTIFLOW_BENCHMARK.md).
+
+
+## Routing-policy comparison
+
+See [benchmark_q6_routing_policies.py](benchmark_q6_routing_policies.py) and [ROUTING_POLICIES_BENCHMARK.md](ROUTING_POLICIES_BENCHMARK.md) for shortest-path, Q6 coordinate-order, load-aware, and route-diversity candidate selection policies under the same multi-flow finite-memory model. The JSON summary and per-run data are in [routing_policies_results.json](routing_policies_results.json). The multipath heuristics select one path from up to three edge-disjoint candidates; they do not split a single entanglement request across parallel paths.
