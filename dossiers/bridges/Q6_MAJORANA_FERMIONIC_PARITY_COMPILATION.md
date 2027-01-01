@@ -188,11 +188,44 @@ the peak with an independent in-place parity-accumulation baseline (zero
 *clean parity ancillas* in that abstract model); this is a resource trade-off,
 not a hardware-equivalent comparison.
 
-**Evidence status:** implementation committed; focused CI run
-`53105266180` was still running when this dossier text was added. No numerical
-liveness result or PASS is claimed until the scheduler step completes.
+**Evidence status:** scheduler step and complete focused job passed in CI run
+`53105319968` (job `164447137887`); numerical results are recorded in Section 10.
 
 **Limits:** this is a logical reversible CNOT/Toffoli schedule. It does not
 compile a physical Majorana multi-parity measurement, supply a non-Clifford
 Toffoli realization, or estimate routing, error correction, hardware depth,
 or physical qubits.
+
+
+## 10. Lifetime-aware scheduler results — CI PASS
+
+GitHub Actions run `53105319968`, job `164447137887`, completed successfully.
+The scheduler step passed, the GF(2) output-mask certificates held, and the
+focused regression suite finished with **42 tests and 72 subtests passed**.
+
+| Representation | Fixed Toffoli leaves | Independent parity CNOT estimate | Shared-DAG parity CNOT (compute + uncompute) | Peak live clean parity ancillas, best tested order | Peak, worst tested order |
+|---|---:|---:|---:|---:|---:|
+| `MUL_TK_K` | 42 | 728 | 314 (157 + 157) | 40 | 47 |
+| `MUL_KK_K` | 42 | 840 | 356 (178 + 178) | 42 | 56 |
+
+The scheduler tested **43 deterministic orders** for each representation
+(natural order, reverse order, and cyclic rotations). In the best tested order,
+no XOR node had to be recomputed. The nonlinear count remained exactly 42.
+
+**Interpretation:** relative to the all-at-once shared-DAG estimate, lifetime
+management lowers the observed peak from 124 to 40 clean parity ancillas for
+`MUL_TK_K`, and from 136 to 42 for `MUL_KK_K`, without increasing the
+parity CNOT totals in the best tested schedules. The tested order sensitivity
+is visible in the worst peaks (47 and 56 respectively).
+
+These figures are **NUMERIC / HEURISTIC logical-circuit estimates**, not
+compiled hardware costs. The independent baseline uses in-place parity
+accumulation and therefore zero *clean parity ancillas* in this abstract
+model; it is not a hardware-equivalent comparison. CNOT counts cover only
+the reversible linear parity network. The 42 Toffoli leaves are abstract
+fixed nonlinear operations; this audit does not implement them with Majorana
+braiding or a physical non-Clifford gadget.
+
+**Still OPEN:** globally optimal ordering, depth optimization, physical
+Majorana parity measurement, non-Clifford realization, routing, fault-tolerant
+overhead, and end-to-end DQI decoder compilation or score improvement.
