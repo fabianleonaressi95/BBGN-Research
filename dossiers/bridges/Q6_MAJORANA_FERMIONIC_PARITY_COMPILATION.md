@@ -1,0 +1,117 @@
+# Q6–Majorana fermionic-parity compilation bridge
+
+**Parent:** PR #77, branch `research/q6-dqi-gf64-tower-audit`  
+**Status:** algebraic dictionary established; physical/compiler implementation OPEN.  
+**Related audit:** `scripts/audits/q6_dqi_shared_parity_synthesis.py`  
+**Pinned arithmetic source:** `MaricelPS/verifiable-quantum-compilation`, commit `23cbf3b0ce340474866a2cd66faa0ca5ec6c8639`.
+
+## 1. Scope and precise claim
+
+This dossier gives an exact algebraic encoding of the *linear parity signals* in the 42-term Q6–DQI bilinear multiplier as commuting fermionic occupation-parity observables.
+
+It does **not** identify Q6 with a physical Majorana device, show that braiding implements the multiplier, or claim a topologically protected implementation. The nonlinear AND layer remains a separate resource.
+
+## 2. Fermionic convention
+
+Use two independent banks, (X) and (Y), each containing 12 complex fermionic modes. Thus there are 24 complex modes, equivalently 48 Majorana generators:
+[
+\gamma_0,\ldots,\gamma_{47},\qquad
+\{\gamma_a,\gamma_b\}=2\delta_{ab}.
+]
+For each mode (j), choose
+[
+\gamma_{2j}=c_j+c_j^\dagger,\qquad
+\gamma_{2j+1}=-i(c_j-c_j^\dagger).
+]
+With this convention,
+[
+Z_j=1-2n_j=-i\gamma_{2j}\gamma_{2j+1}.
+]
+The (Z_j) are Hermitian involutions and commute for distinct modes.
+
+For a 12-bit mask (s\in\mathbb F_2^{12}), define
+[
+Z_X(s)=\prod_{j:s_j=1}Z_{X,j},\qquad
+Z_Y(s)=\prod_{j:s_j=1}Z_{Y,j}.
+]
+On an occupation basis state labelled by bit strings (x,y\in\mathbb F_2^{12}),
+[
+Z_X(s)|x\rangle=(-1)^{s\cdot x}|x\rangle,
+\quad
+Z_Y(t)|y\rangle=(-1)^{t\cdot y}|y\rangle.
+]
+Therefore the Boolean parity bits represented by the Q6 linear forms are exactly
+[
+b_X(s)=\frac{I-Z_X(s)}2=s\cdot x\pmod 2,
+\quad
+b_Y(t)=\frac{I-Z_Y(t)}2=t\cdot y\pmod 2
+]
+on the computational/occupation basis.
+
+Every such observable is a product of disjoint-pair Majorana bilinears. All these parity observables commute, including between the two independent banks.
+
+## 3. Meaning of the shared XOR-DAG
+
+A shared XOR-DAG node with mask (s=a\oplus b) represents
+[
+Z_X(s)=Z_X(a)Z_X(b)
+]
+(and analogously in the (Y) bank), because the occupation-parity generators commute and square to identity. Thus common subexpressions in the classical parity network have an exact commuting-observable counterpart.
+
+The current greedy audit reports, for the 42 bilinear terms:
+
+| Bilinear form | Independent parity preparation + unpreparation | Shared XOR-DAG compute + uncompute | Estimated clean parity ancillas |
+|---|---:|---:|---:|
+| `MUL_TK_K` | 728 CNOT | 314 CNOT | 124 |
+| `MUL_KK_K` | 840 CNOT | 356 CNOT | 136 |
+
+These are the values printed by focused GitHub Actions run `53104340427` (job `164444110049`), whose shared-parity step completed successfully. The CNOT figures are the audit's linear parity-network model, not a compiled Majorana-gate count. Ancillas are abstract clean parity-signal workspaces, not asserted to be physical Majorana zero modes.
+
+## 4. Nonlinear AND is not supplied by the parity dictionary
+
+For two commuting parity bits (b_X(s)) and (b_Y(t)), the joint-one projector is
+[
+\Pi_{11}(s,t)=b_X(s)b_Y(t)
+=\frac{(I-Z_X(s))(I-Z_Y(t))}{4}.
+]
+This gives an exact operator expression for each Boolean AND leaf on occupation-basis inputs.
+
+However, a reversible multiplier must compute, preserve, combine, and uncompute these nonlinear values. A projector identity alone is not a gate implementation. In particular:
+
+- Majorana bilinear braids in the standard idealized model generate Clifford operations; they do not automatically provide the required Toffoli/AND action.
+- A measurement-based implementation would need a fully specified parity-measurement protocol, ancilla preparation, feed-forward, and correction rules.
+- A unitary implementation would need an explicit non-Clifford resource or interaction model.
+- The current XOR-DAG estimate does not include these costs, measurement depth, routing, error correction, or physical-qubit overhead.
+
+Consequently, the exact parity-observable dictionary is established, while a Majorana realization of the full 42-AND multiplier remains OPEN.
+
+## 5. Proposed next compiler experiment
+
+A meaningful next comparison should keep the nonlinear layer fixed and compile only the parity interface in two ways:
+
+1. Independent parity extraction for every bilinear term.
+2. Shared parity extraction using the greedy XOR-DAG, with explicit lifetime and uncomputation of each parity ancilla.
+
+For each candidate, record:
+[
+(\text{parity measurements},\text{clean ancillas}_{\max},
+\text{non-Clifford resources},\text{measurement rounds},
+\text{feed-forward depth},\text{logical error budget}).
+]
+The compiler must verify the complete reversible truth table, not merely the parity eigenvalues.
+
+A useful first target is a small exact instance (e.g. 3 or 4 modes per bank) before attempting the full 12+12-mode multiplier. This will expose whether shared parity signals reduce total measurement/ancilla cost after their lifetimes and uncomputation are included.
+
+## 6. Evidence labels
+
+- **EXACT_CERTIFICATE (algebraic):** (Z_X(s)) and (Z_Y(t)) reproduce the Q6 linear parity forms on occupation-basis states; their products implement XOR of masks and all such observables commute.
+- **PASS (software audit):** shared XOR-DAG estimator completed in CI run `53104340427`; focused suite: 42 tests and 72 subtests passed.
+- **NUMERIC / HEURISTIC:** 728→314 and 840→356 CNOT parity-network estimates, with 124 and 136 abstract clean ancillas respectively.
+- **OPEN:** physical Majorana encoding, parity-measurement schedule, non-Clifford AND realization, fault-tolerant overhead, and full compiled comparison.
+- **NOT CLAIMED:** Majorana braiding advantage, quantum advantage, topological protection of the full multiplier, or reduction in physical qubits.
+
+## 7. Reproducibility
+
+- [Shared-parity XOR-DAG audit](../../scripts/audits/q6_dqi_shared_parity_synthesis.py)
+- [PR #77](https://github.com/fabianleonaressi95/BBGN-Research/pull/77)
+- [Pinned upstream tower emitter](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/tower.py)
