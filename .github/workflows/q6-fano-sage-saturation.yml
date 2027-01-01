@@ -1,0 +1,27 @@
+name: Q6 Fano SageMath exact saturation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sage-saturation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull official SageMath image
+        run: docker pull sagemath/sagemath:latest
+      - name: Run exact generic-q and t=1 saturations
+        run: |
+          mkdir -p build
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/workspace" \
+            -w /workspace \
+            sagemath/sagemath:latest \
+            sage -python experiments/q6_25_orbital_saturation.sage \
+            | tee build/q6_25_orbital_saturation_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-25-orbital-sage-saturation
+          path: build/q6_25_orbital_saturation_report.json
+          if-no-files-found: error
