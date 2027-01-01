@@ -41,37 +41,58 @@ The audit checks:
 
 The comparison models a forward recurrence sweep and its reverse recurrence sweep. Both call `emit_bilinear`; the measurement-uncompute routine used internally by `TowerInverse` is not substituted for the decoder's reverse recurrence.
 
-## 3. Evidence boundary
+## 3. Why the first apparent saving does not survive the real schedule
 
-- **EXACT_CERTIFICATE (pending corrected CI):** bilinear equality is checked on a basis-pair certificate (144 pairs) plus 4096 seeded input pairs. Because the maps are bilinear over GF(2), the basis-pair check alone certifies equality if it passes.
-- **NUMERIC (emitter-level):** CNOT totals count the exact upstream source's form preparation, unpreparation, output fanout, and basis-wrapper CNOT operations.
-- **NOT CLAIMED:** target-backend compiled circuit, depth, measurement schedule, phase-correction equivalence, physical qubit/ancilla peak, end-to-end decoder score, or reduction in actual Kaggle resources.
+The first audit compared one bilinear multiplication plus one wrapper pair in each direction and reported 20 fewer emitter-level CNOTs. That was not the actual decoder schedule: in `decoder.py`, each `_to_tower` / `_from_tower` pair surrounds an entire loop containing many multiplications, not one multiplication.
 
-## 4. Upstream source locations
+The pinned `dqi/bounds_k20.json` gives:
+- Phase 1: `sum(R) = 3710` bilinear products per direction.
+- Phase 2: `sum(M2) = 1260) bilinear products per direction.
+- Total: 4,970 products per direction, 9,940 across forward and reverse recurrences.
+- There are 70 forward and 70 reverse steps in each phase, hence 280 wrapper pairs total.
+
+Using the source-emitter costs from the audit:
+- public `MUL_TK_K`: 974 CNOT per bilinear product;
+- folded `MUL_KK_K`: 1,086 CNOT per bilinear product;
+- one `_to_tower` + `_from_tower` pair: 122 CNOT.
+
+The corrected schedule totals are therefore:
+[
+C_{public}=9940\cdot974+280\cdot122=9,715,720,
+]
+[
+C_{folded}=9940\cdot1086=10,794,840.
+]
+
+**The folded candidate is worse by 1,079,120 emitter-level CNOTs** under the actual pinned recurrence multiplicities. It removes wrappers, but pays the 112-CNOT penalty 9,940 times to save only 280 wrapper pairs. The candidate should not replace the public mixed-basis implementation.
+
+This corrects and supersedes the earlier one-product-per-sweep comparison (2,192 versus 2,172). That comparison was algebraically valid but did not model the multiplicity of the loops in the submitted decoder.
+
+## 4. Backend compilation boundary
+
+The pinned upstream repository explicitly does not redistribute the competition data. Its `dqi/_paths.py` requires `COMP_DIR` containing the organizer-provided `kickmix/` and `verifiers/` directories; its README instructs users to obtain these from the competition page. Those assets are not present in this repository/CI environment. Consequently, the official kickmix circuit builder, phase verifier, and full DQI submission cannot be run here.
+
+The source-level emitter count is enough to reject this candidate on the published schedule; no backend claim is needed. A true compiled ablation remains possible only in an environment supplied with the official competition assets.
+
+## 5. Upstream source locations
 
 - [Decoder: basis maps and multiplication variants](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/decoder.py)
 - [Decoder: forward and reverse recurrence sweeps](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/decoder.py)
 - [Tower bilinear emitters and precompose](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/tower.py)
 - [GF(4^6)-CRT 42-AND terms](https://github.com/MaricelPS/verifiable-quantum-compilation/blob/23cbf3b0ce340474866a2cd66faa0ca5ec6c8639/dqi/gf4_mul.py)
 
-## 5. Measured emitter-level result (CI #331 PASS)
+## 6. Bilinear identity verification (CI #331 PASS)
 
-The corrected audit passed in GitHub Actions run #331, commit `9c191d0d75b8e4dc156eb29e41db57c74982c0ac`.
+The algebraic audit passed in GitHub Actions run #331, commit `9c191d0d75b8e4dc156eb29e41db57c74982c0ac`:
+- 144 binary basis-pair identities for both bilinear maps;
+- 4096 deterministic seeded input-pair checks for both maps;
+- 42 tests and 72 subtests in the focused suite.
 
-| Quantity | Public mixed-basis | Folded all-kickmix |
-|---|---:|---:|
-| Nonlinear AND/Toffoli terms | 42 | 42 |
-| Emitter CNOTs per recurrence sweep | 974 | 1086 |
-| Explicit basis-wrapper CNOTs per sweep | 122 | 0 |
-| Forward + reverse recurrence total | 2192 | 2172 |
+The expanded recurrence-multiplicity audit is now in the focused CI workflow. Its corrected result must be taken from the new run after this commit, not retroactively attributed to run #331.
 
-Thus:
-- the folded bilinear form costs **112 more** emitter CNOTs per sweep;
-- it removes **122 wrapper CNOTs** per sweep;
-- over forward and reverse sweeps, the net difference is **20 fewer emitter-level CNOTs** (2192 → 2172).
+## 7. Evidence boundary
 
-The script also passed all 144 binary basis-pair identities and 4096 seeded input-pair checks for both forms. The focused test suite passed: 42 tests and 72 subtests.
-
-## 6. Evidence boundary
-
-This is a small, source-level CNOT-count reduction under the exact upstream emitter schedule, not a compiled backend result. It does not yet establish depth reduction, ancilla or peak-qubit reduction, phase-verifier equivalence, or a DQI benchmark score improvement. The first audit attempt exposed a mixed-basis operand convention error; the corrected assertion passed in run #331.
+- **EXACT_CERTIFICATE:** both bilinear maps agree on all 144 binary basis pairs; bilinearity extends this to all inputs.
+- **NUMERIC / SOURCE-LEVEL:** the corrected pinned-schedule count estimates 9,715,720 CNOT for the public form and 10,794,840 for the folded candidate, so the candidate loses by 1,079,120.
+- **OPEN:** official kickmix backend compilation and phase-verifier execution, because organizer competition assets are not available in this repository/CI environment.
+- No depth, physical-qubit, ancilla, QEC, or DQI score improvement is claimed.
