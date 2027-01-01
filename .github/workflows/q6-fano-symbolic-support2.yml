@@ -1,0 +1,31 @@
+name: Q6 Fano symbolic support-two classification
+on:
+  pull_request:
+    paths:
+      - "experiments/fano_ybe_symbolic_support2.py"
+      - "tests/test_fano_ybe_symbolic_support2.py"
+      - ".github/workflows/q6-fano-symbolic-support2.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  groebner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install sympy==1.14.0
+      - name: Exact symbolic unit tests
+        run: python -m unittest discover -s tests -p 'test_fano_ybe_symbolic_support2.py' -v
+      - name: Classify all supports of size one and two
+        run: |
+          mkdir -p build
+          python experiments/fano_ybe_symbolic_support2.py | tee build/q6_fano_symbolic_support2.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: q6-fano-symbolic-support2
+          path: build/q6_fano_symbolic_support2.json
+          if-no-files-found: error
