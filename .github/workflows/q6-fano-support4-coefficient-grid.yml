@@ -9,6 +9,9 @@ on:
       - "experiments/fano_49_spectral_coefficient_reconciliation.py"
       - "tests/test_fano_known_coefficient_reconciliation.py"
       - "tests/test_fano_49_spectral_coefficient_reconciliation.py"
+      - "experiments/fano_49_spectral_ybe_audit.py"
+      - "tests/test_fano_49_spectral_ybe_audit.py"
+      - "docs/q6_fano_49_spectral_ybe_audit.md"
       - ".github/workflows/q6-fano-support4-coefficient-grid.yml"
   workflow_dispatch:
 permissions:
@@ -27,6 +30,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_fano_ybe_support4_coefficient_grid_search.py' -v
           python -m unittest discover -s tests -p 'test_fano_known_coefficient_reconciliation.py' -v
           python -m unittest discover -s tests -p 'test_fano_49_spectral_coefficient_reconciliation.py' -v
+          python -m unittest discover -s tests -p 'test_fano_49_spectral_ybe_audit.py' -v
       - name: Exhaustive exact Hecke and braid search
         run: |
           mkdir -p build
@@ -35,6 +39,8 @@ jobs:
         run: python experiments/fano_known_coefficient_reconciliation.py | tee build/q6_fano_known_coefficients.json
       - name: Reconcile separate 49x49 spectral ansatz
         run: python experiments/fano_49_spectral_coefficient_reconciliation.py | tee build/q6_fano_49_spectral_coefficients.json
+      - name: Audit all 16 spectral Hecke points for braid/YBE
+        run: python experiments/fano_49_spectral_ybe_audit.py | tee build/q6_fano_49_spectral_ybe.json
       - uses: actions/upload-artifact@v4
         with:
           name: q6-fano-coefficient-reconciliation
