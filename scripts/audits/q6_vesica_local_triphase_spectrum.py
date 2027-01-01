@@ -95,8 +95,8 @@ assert sp.simplify(sp.im(ratio_non)) == 0
 assert sp.simplify(sp.sqrt(2) - sp.Rational(0)) != 0
 # Explicitly verify that the ratios are irrational by checking their
 # square-free radical coefficients after rationalization.
-assert sp.expand(ratio_inc - sp.Rational(11, 7)) != 0
-assert sp.expand(ratio_non - sp.Rational(9, 4)) != 0
+assert sp.simplify(ratio_inc - (sp.Rational(11, 7) + sp.Rational(6, 7)*sp.sqrt(2))) == 0
+assert sp.simplify(ratio_non - (sp.Rational(9, 7) + sp.Rational(4, 7)*sp.sqrt(2))) == 0
 
 result = {
     "status": "EXACT_CERTIFICATE",
