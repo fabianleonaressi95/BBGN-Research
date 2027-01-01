@@ -30,7 +30,7 @@ def poly_add(dst,src,scale=1):
         if v: dst[mon]=v
         elif mon in dst: del dst[mon]
 def times_var(poly,var):
-    return {tuple(sorted(mon+(var,)):c for mon,c in poly.items()}
+    return {tuple(sorted(mon + (var,))): coeff for mon, coeff in poly.items()}
 def apply_R(state_poly,side,orb):
     out=defaultdict(dict)
     for (x,y,z),poly in state_poly.items():
