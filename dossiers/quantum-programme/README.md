@@ -5,7 +5,7 @@ This folder separates three related but logically independent research tracks.
 | Dossier | Subject | Primary question | Current status |
 |---|---|---|---|
 | [QP-01](QP-01_DQI_VERIFIED_CIRCUIT_COMPILATION.md) | DQI verified circuit compilation | Can resources be reduced while preserving the exact circuit semantics and all official verifier conditions? | Candidate with 892 qubits has a reported value error on salt `s1`; not accepted. |
-| [QP-02](QP-02_Q6_HYPERCUBE_QUANTUM_NETWORK.md) | Q6 hypercube quantum network | What network primitives and routing properties follow from the six-dimensional hypercube, and which require hardware/noise models? | Mathematical graph baseline; network performance remains to be tested. |
+| [QP-02](QP-02_Q6_HYPERCUBE_QUANTUM_NETWORK.md) | Q6 hypercube quantum network | What network primitives and routing properties follow from the six-dimensional hypercube, and which require hardware/noise models? | Graph baseline plus exploratory 64-node routing/entanglement pilot; random 6-regular is stronger in the matched-edge pilot. |
 | [QP-03](QP-03_Q6_GEOMETRIC_QKD_RESEARCH.md) | Q6-inspired QKD research | Can a Q6 geometry organize a QKD protocol without weakening a composable security proof? | Exploratory programme only; no Q6-QKD protocol or security proof is claimed. |
 
 ## Separation rule
@@ -26,4 +26,4 @@ Use the repository-wide labels: **PROVED**, **EXACT_CERTIFICATE**, **NUMERIC**, 
 - [PR #110 — Q6 hypercube quantum-network and Fano-sector audit](https://github.com/fabianleonaressi95/BBGN-Research/pull/110)
 - [PR #111 — Q6 Fano-compatible Hamiltonian and vesica-triphase bridge](https://github.com/fabianleonaressi95/BBGN-Research/pull/111)
 
-These pull requests remain independent and are not merged by this documentation change.
+The Q6 pilot script and output are in [benchmarks/q6_network](benchmarks/q6_network/README.md). These pull requests remain independent and are not merged by this documentation change.
