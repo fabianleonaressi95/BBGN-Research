@@ -95,6 +95,7 @@ def build_report():
             checks[name][f"q={q}"]={"hecke":eval_equations(hecke,values),
                                    "braid":eval_equations(braid,values)}
     return {"group_order":len(group),"orbital_count":len(reps4),
+      "orbital_representatives":[list(x) for x in reps4],
       "orbital_sizes":sorted(len({tuple(apply_matrix(g,x) for x in r) for g in group}) for r in reps4),
       "triple_orbit_representatives":[list(x) for x in reps3],
       "hecke_equation_count":len(hecke),
