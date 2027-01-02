@@ -121,3 +121,30 @@ This is a symbolic Boolean phase ledger. It is not a probability calculation and
 The source-level hybrid dispatch and CarryBank chronology are now pinned. The next computation still required is the candidate-faithful forward state propagation through groups 0–16, including the fused chart installed by the transform, followed by reverse marker reconstruction and branch-support analysis. The existing Python legal-syndrome and stratified scripts do not implement that transformed prefix, so they remain explicitly non-candidate-faithful.
 
 **No candidate-level failure is claimed in this addendum.** The exact local homogeneous recurrence counterexample remains an algebraic certificate; the legal-RS witness and 32/140 screen remain results for the earlier, non-hybrid prefix model.
+
+
+## 9. HMR branch phase: global versus relative (scope refinement)
+
+The Boolean repayment ledger gives a branch-dependent sign
+\[
+s_{\mathbf m}=(-1)^{\Delta(\mathbf m)},\qquad
+\Delta(\mathbf m)=\sum_{g=7}^{15}m_g(P_g\oplus P_g^{\rm rec})\pmod 2.
+\]
+A sign difference is not automatically an observable error. If the HMR outcomes \(\mathbf m\) are irreversibly recorded as classical outcomes and the sign multiplies the entire Kraus operator of each fixed branch, then
+\[
+(s_{\mathbf m}K_{\mathbf m})\rho(s_{\mathbf m}K_{\mathbf m})^*
+=K_{\mathbf m}\rho K_{\mathbf m}^*,
+\]
+so that branch-global sign cancels in the conditional density operator.
+
+A discrepancy can affect an observable only if it is not global on the complete branch state—for example, if it is relative between coherent components/register sectors, or if branches are coherently recombined before decoherence. The current Boolean ledger does not decide which case holds in the complete installed circuit.
+
+### Exact next proof obligation
+
+The candidate-faithful audit must therefore retain the HMR instrument and all registers that can carry coherence through finish_partial_chart, the reverse marker reconstruction, and final output extraction. For each supported outcome branch it must determine whether the CarryBank sign is:
+1. a scalar phase on the entire branch Kraus operator (operationally invisible after classical conditioning); or
+2. a relative phase within the branch state / between coherently recombined branches (potentially observable).
+
+Required deliverables are (i) branch support or an exact symbolic support certificate, (ii) the complete branch operator or an equivalent state-transition certificate, and (iii) a final output comparison. A Boolean pole mismatch alone, even with a nonzero formal phase bit, is insufficient.
+
+**Status:** this phase-observability question is OPEN. No candidate-893 observable failure is claimed by this dossier.
