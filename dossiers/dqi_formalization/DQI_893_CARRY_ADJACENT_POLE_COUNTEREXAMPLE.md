@@ -1,129 +1,93 @@
-# DQI 893 — exact local counterexample to the unrestricted carry recurrence
+# DQI 893 — source-aligned adjacent-pole counterexample
 
-**Parent:** PR #116  
-**Status:** EXACT_LOCAL_COUNTEREXAMPLE / PREFIX_REACHABILITY_OPEN  
-**No circuit modification; no merge.**
+**Status:** EXACT_CERTIFICATE (local homogeneous recurrence and legal sparse syndrome) / CONDITIONAL (unrestricted prefix) / OPEN (official-distribution impact).  
+**Scope:** first two homogeneous nodes in pinned q18 decoder, zero-based groups gi=8 and gi=9.  
+**Circuit:** unchanged; PR remains unmerged.
 
-## 1. Claim under audit
+## 1. Source alignment
 
-The carry reconstruction uses
+The exact q18 final_decoder/decode.py has
+```python
+EXTERNAL_HOMOGENEOUS = frozenset(range(8, 17))
+```
+and dispatches to external_node_chain only for those indices. Thus gi=7 is an ordinary node; the earlier 7→8 witness was not aligned to the homogeneous-chain dispatch. The corrected test uses gi=8→9.
 
-\[
-P_{g-1}^{\rm rec}=P_g\land Z_{24}(N_{g-1}),
-\]
+For each homogeneous node gi, the source sets
+[
+c_g=2g,quad kappa_i=(2i)^2+2i+K,quad
+q_{j,g}=kappa_{lfloor j/2floor}+kappa_g,quad K=2048.
+]
+The 24-bit field is represented as (a+by), (y^2+y=K), with
+[
+(a+by)(c+dy)=(ac+Kbd)+(ad+bc+bd)y.
+]
+The source computes the pole flag from (D=0), swaps (N,D), then normalizes. The N-pair postprocessing is zero-preserving, so the post-swap N output is the next homogeneous node's head (H_{2g}).
 
-where (P_i=[D_i=0]), and the marker is
+## 2. Exact local witness: gi=8→9
 
-\[
-N_{g-1}=\operatorname{combine}(\texttt{words}[4(g-1):4(g-1)+2]).
-\]
+Set (H_1=1), all other (H_0,ldots,H_{15}=0). The exact affine pole map is
+[
+D_8(0)=mathtt{0x0006AC},quad D_8(1)=mathtt{0x0002BE},quad
+D_8(N)=D_8(0)+mathtt{0x000412}N.
+]
+Choosing (N_8^{in}=mathtt{0x000110}) gives
+[
+D_8=0,quad N_8^{pre-cswap}=mathtt{0x000BE7},quad P_8=1.
+]
+The pole swap and zero-preserving normalization/local shear give (H_{16}=N_8^{out}=0).
 
-The required adjacent-pole identity is therefore
+For gi=9, set (N_9^{in}=0), reuse the first 16 heads, and append (H_{16}=0), (H_{17}=L_8^{out}). For five tested values of (H_{17}), (D_9=mathtt{0x0007BB}
+e0), so (P_9=0). Hence (P_8=1) but (P_9land Z_{24}(N_8^{out})=0).
 
-\[
-[D_{g-1}=0]=[D_g=0]\land[N_{g-1}=0].
-\]
+## 3. Legal RS-syndrome witness
 
-## 2. Pole-relevant exact transition
+The source-aligned legal-syndrome test now removes the unrestricted-domain caveat for existence of a counterexample. Take
+[
+e_0=1,qquad e_j=0 (j
+e0).
+]
+Then (operatorname{wt}(e)=1le35), and under the official syndrome convention
+[
+S_i=sum_{j=0}^{4094}e_jalpha^{(i+1)j},
+]
+we have (S_i=1) for every (i=0,ldots,69). The exact initial 70×70 map, ordinary nodes gi=0..7, and homogeneous nodes gi=8,9 give
+[
+P_8=1,quad N_8^{out}=0,quad P_9=0.
+]
+The proposed identity (P_8=P_9land Z_{24}(N_8^{out})) therefore fails on an actual legal RS syndrome, not merely on an arbitrary 70-register input.
 
-In the recovered DQI-39 source:
-- (GF(2^{12})) uses polynomial (0x1053);
-- (K=2048);
-- (GF(2^{24})) is represented as (a+b y), (y^2+y=K);
-- (kappa_i=(2i)^2+2i+K);
-- the head scalar at position (j) in group (g) is (q_{j,g}=\kappa_{\lfloor j/2\rfloor}+\kappa_g);
-- the group correction is (c_g=2g).
+This is a **support-level** counterexample, not a claim that the official verifier is likely to sample it. The benchmark draws the weight from the squared principal-eigenvector coordinates; for the OPI parameters the weight-1 probability is numerically about (3.4	imes10^{-24}). Thus the existence of this legal input does not establish a measurable effect on the 102,400-shot official score. The exact probability and aggregate failure mass over all affected weights remain a separate quantitative question.
 
-The head (H_j=a_j+b_jy) is conjugated around the product by
-(a_j\mapsto a_j+c_gb_j). The corrected-product operation changes (L), not (D). The Frobenius square on (D) and its inverse square cancel. Thus the pole-relevant state update is exactly
+## 4. Prefix audit
 
-\[
-\widetilde H_j=(a_j+c_gb_j)+b_jy,
-\]
+Groups gi=0..7 are ordinary nodes. For gi=1..7, all (q_{j,g}
+e0) and the XOR-sum of their inverses is zero. The ordinary-node maps are triangular and reversible when their measurement transcript is retained. The source initial 70×70 matrix has exact rank 70 over GF((2^{12})). The unrestricted-prefix test records these algebraic checks; the explicit legal syndrome above independently establishes that at least one failure state is in the allowed RS image.
 
-\[
-(D',N')=
-\begin{cases}
-(N+\widetilde H_0,\ q_{0,g}D),&j=0,\\
-(N+\widetilde H_jD,\ q_{j,g}D),&j>0.
-\end{cases}
-\]
-
-The first line is also the product formula with (D=1).
-
-## 3. Exact witness at the first carried transition
-
-Take group (g=7), with 14 heads:
-- (H_1=1);
-- (H_j=0) for all (j\ne1);
-- initial (N_7=0x05A).
-
-The first two head scalars are
-
-\[
-q_{0,7}=q_{1,7}=\kappa_0+\kappa_7=0x05A.
-\]
-
-The first step gives (D_1=N_7=0x05A), (N_1=0x05A). The second step gives
-
-\[
-D_2=0x05A+1\cdot0x05A=0,
-\]
-
-and all remaining zero heads preserve (D_7=0). Exact evaluation in the stated field gives
-
-\[
-\boxed{D_7=0,\qquad N_7=0x00005A\ne0.}
-\]
-
-The following group-8 chain has heads (H_0,\ldots,H_{13}) as above, followed by
-(H_{14}=N_7=0x05A) and (H_{15}=L_7=0), with initial (N_8=0). Its exact output is
-
-\[
-\boxed{D_8=0x0006AC\ne0.}
-\]
-
-The post-node local shear on (N_7) is (a\mapsto a+14b). Since (N_7=0x05A) has (b=0), the marker remains nonzero after that shear.
-
-Therefore
-
-\[
-P_7=1,\qquad P_8=0,\qquad Z_{24}(N_7)=0,
-\]
-
-so
-
-\[
-P_8\land Z_{24}(N_7)=0\ne1=P_7.
-\]
-
-This is an exact algebraic counterexample to the recurrence on the unrestricted local register domain.
-
-## 4. Reproducibility
-
-Run:
+## 5. Reproduction
 
 ```bash
 python tests/dqi/carry_adjacent_pole_counterexample.py
+python tests/dqi/carry_prefix_reachability_unrestricted.py
+python tests/dqi/carry_legal_syndrome_witness.py
 ```
 
-The script implements only the finite-field operations and pole-relevant state transition. It asserts the witness and prints the exact values. It has no third-party dependencies.
+All three tests use exact finite-field arithmetic and no third-party dependencies. No circuit is changed by these audits.
 
-## 5. What this does — and does not — establish
+## 6. Weight-law impact bound and stratified screen
 
-**Established:** the adjacent-pole recurrence is not a formal identity of the unrestricted external-node-chain register transition. It cannot be justified solely by the local group algebra or by the zero-test implementation.
+The official verifier's `optimal_dqi_weights(4095,35,12,2016)` returns the principal unit eigenvector (w_0,\ldots,w_{35}) of its specified symmetric tridiagonal matrix, and the sampler draws (W=k) with probability (w_k^2). Conditional on (W=k), it chooses (k) distinct positions uniformly and (k) nonzero field symbols uniformly from (GF(2^{12})^*\). This is visible in the verifier implementation and is the contract described by QArena.
 
-**Not established:** that this witness is reached after the actual prefix of extraction groups 0–6 in the admitted 893 decoder. The prefix uses reversible ordinary-node/jet transformations and local shears. Its image at the entrance to group 7 must be characterized before this local witness can be promoted to a full-decoder counterexample.
+Recomputing that eigenvector with double-precision symmetric eigensolving gives
+[
+\Pr[W=1]=3.2189518468051096\times10^{-24}.
+]
+The particular witness (e_0=1) therefore has probability
+[
+\Pr[e=e_0]=\frac{\Pr[W=1]}{4095\cdot4095}
+=1.9195819952591815\times10^{-31}.
+]
+Even the pessimistic event that **every** weight-one error is a failing input has per-shot probability at most (3.219\times10^{-24}). Over 102,400 independent shots, the union bound is (3.297\times10^{-19}). The specific witness's 102,400-shot union bound is (1.966\times10^{-26}). These bounds apply only to weight one; they do not bound failures at weights 2–35.
 
-The initial 70-by-70 linear map in the recovered final-decoder geometry is invertible (the source's exact row-reduction routine requires a pivot in every column), but that alone does not settle the image of the preceding extraction prefix.
+A new deterministic stratified screen samples four legal errors at each fixed weight 1–35, with distinct uniform positions and uniform nonzero symbols. It runs the exact source-aligned syndrome map and the exact local decoder-value model. This is diagnostic sampling only: it is not exhaustive and does not replace the official verifier. Its output is recorded by the focused CI workflow.
 
-## 6. Required next proof
-
-There are now two possible outcomes:
-
-1. **Prefix exclusion theorem:** prove that every state reachable at the entrance to group 7 satisfies an invariant excluding (D_7=0\land N_7\ne0), and prove the other direction needed for the recurrence.
-2. **Reachable counterexample:** construct a legal input whose prefix output equals the witness above (or another state violating the recurrence), then the 893 carry implementation is not exact on the full input domain.
-
-Until one of these is done, the carry recurrence remains **OPEN**, and the carry optimization must not be described as exact.
-
-The public DQI-39 snapshot is not yet byte-verified against the SHA-pinned bundle in log5.pdf; the witness is exact for the recovered source semantics. The pinned source's external-chain-step and group definitions must still be compared byte-for-byte before transferring the result as a certificate for the admitted 893 bundle.
+The same high-precision eigenvector gives \(\Pr[W<19]=3.466155701968961\times10^{-6}\), so a 102,400-shot run has expected count 0.355 of such low-weight samples (approximately 29.9% probability of at least one). Thus the weight-one witness is negligible, but this alone cannot dismiss all low weights: weights 2–18 collectively carry more mass, and their failure status must be screened separately. The distribution is concentrated at weights 27–34, so the high-weight strata are the most important practical screen.\n\nThe correct practical conclusion is therefore narrow: the universal adjacent-pole identity is false on the legal input set, while the discovered weight-one witness has negligible mass under the official distribution. The total failure probability over weights 2–35 remains OPEN until a complete algebraic classification or a sufficiently strong bound is proved.
