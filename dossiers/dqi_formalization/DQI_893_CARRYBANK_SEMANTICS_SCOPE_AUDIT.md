@@ -87,3 +87,37 @@ The focused reproducibility workflow completed **PASS** on head `0e0cb10ef6b7af2
 - all other tested weights 2..35: 0/4 each.
 
 These counts describe the current test model only. The prefix mismatch above prevents treating them as candidate-level results. The Q6 bridge audit was still running when this note was prepared.
+
+
+## 7. Exact hybrid chronology (expanded)
+
+The installer patch inserts the CarryBank operations at the forward/reverse dispatch boundary. Its operational chronology is:
+
+| Group | Forward handling | Reverse handling |
+|---|---|---|
+| 0–5 | ordinary node | ordinary inverse |
+| 6 | homogeneous node; observer may inspect the pole, but the original token retains (P_6) | uses the explicit (P_6) in the token; no CarryBank lookup |
+| 7–15 | homogeneous node; `push` measures (P_g) into one stored bit (m_g), then frees that pole wire | `take(g)` applies (CZ(P_g^{rec},m_g)), frees (m_g), and returns the live reconstructed pole |
+| 16 | homogeneous node; `push` retains (P_{16}) as the live carry, without an HMR mask | `take(16)` returns that live pole without a repayment CZ |
+
+During reverse processing of a group (g>7), immediately after the pole-controlled swap, the installer computes
+[
+P_{g-1}^{rec}=P_g^{rec}land Z_{24}(N_{g-1}^{marker})
+]
+and calls `advance(g,next_pole)`. At (g=7), it passes `None`, so the bank closes with no reconstructed (P_6); reverse group 6 returns to the explicit token pole. This is why the hybrid candidate's carry invariant is specifically about the chain (P_7,ldots,P_{16}), not about a carry through group 6.
+
+For every measured group (g=7,ldots,15), define the branchwise debt bit
+[
+delta_g=m_g(P_goplus P_g^{rec}).
+]
+The accumulated repayment phase is exactly
+[
+(-1)^{sum_{g=7}^{15}delta_g}.
+]
+This is a symbolic Boolean phase ledger. It is not a probability calculation and does not assert that a particular ((m_7,ldots,m_{15})) branch has nonzero support after the complete quantum computation.
+
+## 8. Current completion boundary
+
+The source-level hybrid dispatch and CarryBank chronology are now pinned. The next computation still required is the candidate-faithful forward state propagation through groups 0–16, including the fused chart installed by the transform, followed by reverse marker reconstruction and branch-support analysis. The existing Python legal-syndrome and stratified scripts do not implement that transformed prefix, so they remain explicitly non-candidate-faithful.
+
+**No candidate-level failure is claimed in this addendum.** The exact local homogeneous recurrence counterexample remains an algebraic certificate; the legal-RS witness and 32/140 screen remain results for the earlier, non-hybrid prefix model.
