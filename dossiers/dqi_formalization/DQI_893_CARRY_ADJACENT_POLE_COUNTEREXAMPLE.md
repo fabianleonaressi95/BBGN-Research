@@ -72,3 +72,22 @@ python tests/dqi/carry_legal_syndrome_witness.py
 ```
 
 All three tests use exact finite-field arithmetic and no third-party dependencies. No circuit is changed by these audits.
+
+## 6. Weight-law impact bound and stratified screen
+
+The official verifier's `optimal_dqi_weights(4095,35,12,2016)` returns the principal unit eigenvector (w_0,\ldots,w_{35}) of its specified symmetric tridiagonal matrix, and the sampler draws (W=k) with probability (w_k^2). Conditional on (W=k), it chooses (k) distinct positions uniformly and (k) nonzero field symbols uniformly from (GF(2^{12})^*\). This is visible in the verifier implementation and is the contract described by QArena.
+
+Recomputing that eigenvector with double-precision symmetric eigensolving gives
+[
+\Pr[W=1]=3.2189514824430357\times10^{-24}.
+]
+The particular witness (e_0=1) therefore has probability
+[
+\Pr[e=e_0]=\frac{\Pr[W=1]}{4095\cdot4095}
+=1.9195817779763796\times10^{-31}.
+]
+Even the pessimistic event that **every** weight-one error is a failing input has per-shot probability at most (3.219\times10^{-24}). Over 102,400 independent shots, the union bound is (3.297\times10^{-19}). The specific witness's 102,400-shot union bound is (1.966\times10^{-26}). These bounds apply only to weight one; they do not bound failures at weights 2–35.
+
+A new deterministic stratified screen samples four legal errors at each fixed weight 1–35, with distinct uniform positions and uniform nonzero symbols. It runs the exact source-aligned syndrome map and the exact local decoder-value model. This is diagnostic sampling only: it is not exhaustive and does not replace the official verifier. Its output is recorded by the focused CI workflow.
+
+The correct practical conclusion is therefore narrow: the universal adjacent-pole identity is false on the legal input set, while the discovered weight-one witness has negligible mass under the official distribution. The total failure probability over weights 2–35 remains OPEN until a complete algebraic classification or a sufficiently strong bound is proved.
