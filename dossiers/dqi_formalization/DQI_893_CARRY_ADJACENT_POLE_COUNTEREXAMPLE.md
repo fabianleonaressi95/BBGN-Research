@@ -79,15 +79,15 @@ The official verifier's `optimal_dqi_weights(4095,35,12,2016)` returns the princ
 
 Recomputing that eigenvector with double-precision symmetric eigensolving gives
 [
-\Pr[W=1]=3.2189514824430357\times10^{-24}.
+\Pr[W=1]=3.2189518468051096\times10^{-24}.
 ]
 The particular witness (e_0=1) therefore has probability
 [
 \Pr[e=e_0]=\frac{\Pr[W=1]}{4095\cdot4095}
-=1.9195817779763796\times10^{-31}.
+=1.9195819952591815\times10^{-31}.
 ]
 Even the pessimistic event that **every** weight-one error is a failing input has per-shot probability at most (3.219\times10^{-24}). Over 102,400 independent shots, the union bound is (3.297\times10^{-19}). The specific witness's 102,400-shot union bound is (1.966\times10^{-26}). These bounds apply only to weight one; they do not bound failures at weights 2–35.
 
 A new deterministic stratified screen samples four legal errors at each fixed weight 1–35, with distinct uniform positions and uniform nonzero symbols. It runs the exact source-aligned syndrome map and the exact local decoder-value model. This is diagnostic sampling only: it is not exhaustive and does not replace the official verifier. Its output is recorded by the focused CI workflow.
 
-The same eigenvector gives \(\Pr[W<19]=3.466155701968961\times10^{-6}\), so a 102,400-shot run has expected count 0.355 of such low-weight samples (approximately 29.9% probability of at least one). Thus the weight-one witness is negligible, but this alone cannot dismiss all low weights: weights 2–18 collectively carry more mass, and their failure status must be screened separately. The distribution is concentrated at weights 27–34, so the high-weight strata are the most important practical screen.\n\nThe correct practical conclusion is therefore narrow: the universal adjacent-pole identity is false on the legal input set, while the discovered weight-one witness has negligible mass under the official distribution. The total failure probability over weights 2–35 remains OPEN until a complete algebraic classification or a sufficiently strong bound is proved.
+The same high-precision eigenvector gives \(\Pr[W<19]=3.466155701968961\times10^{-6}\), so a 102,400-shot run has expected count 0.355 of such low-weight samples (approximately 29.9% probability of at least one). Thus the weight-one witness is negligible, but this alone cannot dismiss all low weights: weights 2–18 collectively carry more mass, and their failure status must be screened separately. The distribution is concentrated at weights 27–34, so the high-weight strata are the most important practical screen.\n\nThe correct practical conclusion is therefore narrow: the universal adjacent-pole identity is false on the legal input set, while the discovered weight-one witness has negligible mass under the official distribution. The total failure probability over weights 2–35 remains OPEN until a complete algebraic classification or a sufficiently strong bound is proved.
