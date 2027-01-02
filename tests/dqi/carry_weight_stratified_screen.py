@@ -45,6 +45,9 @@ def evaluate(A: list[list[int]], S: list[int]) -> tuple[int, int, int]:
 def main() -> None:
     rng = random.Random(SEED)
     A = initial_matrix()
+    # In GF(2^12) with modulus 0x1053, alpha=2 has order 4095.
+    assert p12(ALPHA, M) == 1
+    assert all(p12(ALPHA, M // prime) != 1 for prime in (3, 5, 7, 13))
     powers = [p12(ALPHA, j) for j in range(M)]
     total = failures = 0
     by_weight: list[tuple[int, int]] = []
