@@ -148,3 +148,15 @@ The candidate-faithful audit must therefore retain the HMR instrument and all re
 Required deliverables are (i) branch support or an exact symbolic support certificate, (ii) the complete branch operator or an equivalent state-transition certificate, and (iii) a final output comparison. A Boolean pole mismatch alone, even with a nonzero formal phase bit, is insufficient.
 
 **Status:** this phase-observability question is OPEN. No candidate-893 observable failure is claimed by this dossier.
+
+
+## 10. CI refresh on the phase-observability addendum
+
+The documentation head `77164690fa32b86b29c78e85fc96fb48ce7eee0f` has two associated GitHub Actions runs, both completed successfully:
+
+- `BBGN focused reproducibility`, run `53296326935` (run number 581): **SUCCESS**.
+- `Q6 PR12–PR16–PR17 Bridge Audit`, run `53296326981` (run number 614): **SUCCESS**.
+
+This confirms the configured workflow suite passes on the current documentation head. It does not upgrade the CarryBank result to a candidate-faithful quantum certificate: the workflow's legal-syndrome and stratified scripts still implement the earlier ordinary-0..7 / homogeneous-8..9 prefix, as documented above. In particular, CI success must not be read as validation of HMR branch support, fused-chart coherence, or final output equivalence. Those remain **OPEN**.
+
+No circuit source or test script was changed in this CI refresh.
